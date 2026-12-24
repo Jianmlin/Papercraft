@@ -8,10 +8,10 @@
     "releaseTag": "v1.0",
     "cdnPrefix": "https://ghfast.top/https://github.com/Jianmlin/Papercraft/releases/download/v1.0/",
     "total": 343,
-    "realCovers": 172,
+    "realCovers": 174,
     "placeholderCovers": 1,
     "tierRule": "≤12 页归为简模，≥13 页归为精模",
-    "blueprintCovers": 170,
+    "blueprintCovers": 168,
     "originalCount": 19,
     "communityCount": 324
   },
@@ -6117,7 +6117,7 @@
       "sizeMB": 19.32,
       "sizeBytes": 20259885,
       "cover": "covers/PM-225.png",
-      "hasRealCover": false,
+      "hasRealCover": true,
       "isOriginal": false,
       "fileName": "PM-225-B772ER-Scoot.pdf",
       "fileUrl": "https://ghfast.top/https://github.com/Jianmlin/Papercraft/releases/download/v1.0/PM-225-B772ER-Scoot.pdf",
@@ -6128,7 +6128,7 @@
         "1:120"
       ],
       "designer": "HermerCraft / 社区重绘",
-      "coverType": "blueprint"
+      "coverType": "real"
     },
     {
       "id": "PM-226",
@@ -6143,7 +6143,7 @@
       "sizeMB": 9.39,
       "sizeBytes": 9851016,
       "cover": "covers/PM-226.png",
-      "hasRealCover": false,
+      "hasRealCover": true,
       "isOriginal": false,
       "fileName": "PM-226-B772LR-Air-Canada-Old-Livery.pdf",
       "fileUrl": "https://ghfast.top/https://github.com/Jianmlin/Papercraft/releases/download/v1.0/PM-226-B772LR-Air-Canada-Old-Livery.pdf",
@@ -6154,7 +6154,7 @@
         "1:120"
       ],
       "designer": "HermerCraft / Edwin Rodríguez",
-      "coverType": "blueprint"
+      "coverType": "real"
     },
     {
       "id": "PM-227",
