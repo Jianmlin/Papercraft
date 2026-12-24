@@ -23,5 +23,31 @@
   "supabase": {
     "url": "https://aowkvmqryipbaqrwagmf.supabase.co",
     "anonKey": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImFvd2t2bXFyeWlwYmFxcndhZ21mIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTgwNzEyNzUsImV4cCI6MjExMzY0NzI3NX0.uKiHzsA3svBRYamhPmGD35y5cVNcY5G3uhZVpiUJbCY"
+  },
+  "banner": {
+    "enabled": false,
+    "text": "欢迎来到谁说这豆老啊 · 航空纸模免费图纸档案馆！持续更新中。",
+    "link": "",
+    "speed": 24,
+    "theme": "dark",
+    "dismissible": true
+  },
+  "popup": {
+    "enabled": false,
+    "id": "notice-20261224",
+    "level": "maintenance",
+    "title": "站点维护公告",
+    "body": "本网站预计将于本周末进行短暂维护，期间部分图纸可能暂时无法下载。感谢各位飞友支持！",
+    "buttonText": "我知道了",
+    "linkText": "",
+    "linkUrl": "",
+    "showOnce": true
+  },
+  "tip": {
+    "enabled": true,
+    "title": "请豆老喝杯咖啡",
+    "subtitle": "所有免费图纸均为兴趣制作与整理，如果觉得好看或对你有所帮助，欢迎自愿打赏支持更新（量力而行，未成年人请勿打赏）。",
+    "wechatQr": "",
+    "alipayQr": ""
   }
 }

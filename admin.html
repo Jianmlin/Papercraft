@@ -365,6 +365,67 @@
           </div>
         </div>
         <div class="card">
+          <h3>顶部滚动横幅（右 → 左）</h3>
+          <div class="fg">
+            <div class="fld"><label>是否启用横幅</label>
+              <select id="c-ban-enabled"><option value="false">关闭</option><option value="true">开启滚动</option></select>
+            </div>
+            <div class="fld"><label>配色风格</label>
+              <select id="c-ban-theme"><option value="dark">深墨底白字</option><option value="light">浅灰底黑字</option></select>
+            </div>
+            <div class="fld full"><label>滚动文案</label><input id="c-ban-text" placeholder="如：本周末系统维护，敬请留意；新图纸持续更新中！" /></div>
+            <div class="fld"><label>点击跳转链接（可选）</label><input id="c-ban-link" placeholder="https://... 或 #custom" /></div>
+            <div class="fld"><label>单次滚动时长（秒，越小越快）</label><input id="c-ban-speed" type="number" min="8" max="80" value="24" /></div>
+            <div class="fld"><label>允许访客关闭</label>
+              <select id="c-ban-dismiss"><option value="true">允许</option><option value="false">不允许</option></select>
+            </div>
+          </div>
+        </div>
+        <div class="card">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px;flex-wrap:wrap;">
+            <h3 style="margin:0;">站点弹窗公告（维护 / 提醒）</h3>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <button type="button" class="btn-line" id="c-pop-bump" style="height:28px;font-size:12px;">刷新弹窗 ID</button>
+              <button type="button" class="btn-line" id="c-pop-preview" style="height:28px;font-size:12px;">预览弹窗</button>
+            </div>
+          </div>
+          <div class="fg">
+            <div class="fld"><label>是否启用弹窗</label>
+              <select id="c-pop-enabled"><option value="false">关闭</option><option value="true">开启弹窗</option></select>
+            </div>
+            <div class="fld"><label>公告类型</label>
+              <select id="c-pop-level"><option value="maintenance">维护公告</option><option value="warning">重要提醒</option><option value="info">站点通知</option></select>
+            </div>
+            <div class="fld"><label>公告标题</label><input id="c-pop-title" placeholder="如：站点维护公告" /></div>
+            <div class="fld"><label>弹窗 ID（换新 ID 后旧访客会再次看到）</label><input id="c-pop-id" placeholder="notice-20261224" /></div>
+            <div class="fld full"><label>公告正文（支持换行）</label><textarea id="c-pop-body" rows="3" placeholder="如：预计本周末进行短暂维护，期间部分图纸可能暂时无法下载。"></textarea></div>
+            <div class="fld"><label>确认按钮文案</label><input id="c-pop-btn" placeholder="我知道了" /></div>
+            <div class="fld"><label>展示频率</label>
+              <select id="c-pop-once"><option value="true">每个弹窗 ID 仅弹一次</option><option value="false">每次打开都弹</option></select>
+            </div>
+            <div class="fld"><label>附加按钮文字（可选）</label><input id="c-pop-link-txt" placeholder="查看详情" /></div>
+            <div class="fld"><label>附加按钮链接（可选）</label><input id="c-pop-link-url" placeholder="https://... 或 #guide" /></div>
+          </div>
+        </div>
+        <div class="card">
+          <h3>打赏支持（微信赞赏码 / 支付宝收款码）</h3>
+          <div class="fg">
+            <div class="fld"><label>是否显示打赏入口</label>
+              <select id="c-tip-enabled"><option value="true">显示</option><option value="false">隐藏</option></select>
+            </div>
+            <div class="fld"><label>弹窗标题</label><input id="c-tip-title" placeholder="请豆老喝杯咖啡" /></div>
+            <div class="fld full"><label>说明文案</label><textarea id="c-tip-sub" rows="2" placeholder="自愿打赏支持更新，量力而行，未成年人请勿打赏。"></textarea></div>
+            <div class="fld"><label>微信赞赏码路径 / URL</label><input id="c-tip-wx" placeholder="assets/tip-wechat.png" /></div>
+            <div class="fld"><label>直接上传微信赞赏码</label>
+              <div style="display:flex;gap:8px;align-items:center;"><input id="c-tip-wx-file" type="file" accept="image/png,image/jpeg,image/webp" /><button type="button" class="btn-line" id="c-tip-wx-up" style="white-space:nowrap;">上传</button></div>
+            </div>
+            <div class="fld"><label>支付宝收款码路径 / URL</label><input id="c-tip-ali" placeholder="assets/tip-alipay.png" /></div>
+            <div class="fld"><label>直接上传支付宝收款码</label>
+              <div style="display:flex;gap:8px;align-items:center;"><input id="c-tip-ali-file" type="file" accept="image/png,image/jpeg,image/webp" /><button type="button" class="btn-line" id="c-tip-ali-up" style="white-space:nowrap;">上传</button></div>
+            </div>
+          </div>
+        </div>
+        <div class="card">
           <h3>GitHub 提交令牌（仅存于当前浏览器 localStorage）</h3>
           <div class="fg three">
             <div class="fld"><label>GitHub PAT</label><input id="gh-pat" type="password" placeholder="ghp_... / github_pat_..." /></div>
@@ -384,6 +445,22 @@
     </main>
   </div>
 
+  <div id="admin-pop-preview" style="position:fixed;inset:0;background:rgba(20,20,19,.38);z-index:110;display:none;align-items:center;justify-content:center;padding:18px;">
+    <div style="background:#fff;border:1px solid #e8e8e3;border-radius:14px;width:100%;max-width:440px;overflow:hidden;">
+      <div style="padding:14px 18px;border-bottom:1px solid #e8e8e3;display:flex;align-items:center;justify-content:space-between;">
+        <h3 id="ap-title" style="margin:0;font-size:15px;"></h3>
+        <button type="button" id="ap-close" style="border:0;background:transparent;font-size:20px;color:#555550;cursor:pointer;">×</button>
+      </div>
+      <div style="padding:18px;">
+        <div id="ap-badge" style="display:inline-block;font-size:11px;font-weight:600;padding:3px 9px;border-radius:999px;border:1px solid #d2d2cc;margin-bottom:10px;"></div>
+        <p id="ap-body" style="font-size:13.5px;color:#555550;line-height:1.7;white-space:pre-line;margin:0 0 18px;"></p>
+        <div style="display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;">
+          <span id="ap-link" class="btn-line" style="display:none;height:34px;align-items:center;"></span>
+          <button type="button" id="ap-ok" class="btn-ink" style="height:34px;">我知道了</button>
+        </div>
+      </div>
+    </div>
+  </div>
   <div class="toast" id="toast"></div>
 
   <script>
@@ -658,6 +735,29 @@
       $("#c-ig-url").value = s.instagramUrl || "";
       $("#c-em1").value = (s.emails && s.emails[0]) || "";
       $("#c-em2").value = (s.emails && s.emails[1]) || "";
+      const b = c.banner || {};
+      $("#c-ban-enabled").value = b.enabled ? "true" : "false";
+      $("#c-ban-theme").value = b.theme === "light" ? "light" : "dark";
+      $("#c-ban-text").value = b.text || "";
+      $("#c-ban-link").value = b.link || "";
+      $("#c-ban-speed").value = Number(b.speed) || 24;
+      $("#c-ban-dismiss").value = b.dismissible === false ? "false" : "true";
+      const p = c.popup || {};
+      $("#c-pop-enabled").value = p.enabled ? "true" : "false";
+      $("#c-pop-level").value = ["maintenance", "warning", "info"].includes(p.level) ? p.level : "maintenance";
+      $("#c-pop-title").value = p.title || "";
+      $("#c-pop-id").value = p.id || "notice-" + new Date().toISOString().slice(0, 10).replace(/-/g, "");
+      $("#c-pop-body").value = p.body || "";
+      $("#c-pop-btn").value = p.buttonText || "我知道了";
+      $("#c-pop-once").value = p.showOnce === false ? "false" : "true";
+      $("#c-pop-link-txt").value = p.linkText || "";
+      $("#c-pop-link-url").value = p.linkUrl || "";
+      const t = c.tip || {};
+      $("#c-tip-enabled").value = t.enabled === false ? "false" : "true";
+      $("#c-tip-title").value = t.title || "请豆老喝杯咖啡";
+      $("#c-tip-sub").value = t.subtitle || "";
+      $("#c-tip-wx").value = t.wechatQr || "";
+      $("#c-tip-ali").value = t.alipayQr || "";
       $("#c-sb-url").value = localStorage.getItem("pc_sb_url") || (c.supabase && c.supabase.url) || "";
       $("#c-sb-key").value = localStorage.getItem("pc_sb_key") || (c.supabase && c.supabase.anonKey) || "";
       $("#gh-pat").value = localStorage.getItem("pc_gh_pat") || "";
@@ -681,11 +781,37 @@
         backupPrefix: $("#c-bak").value.trim(),
         social: {
           xhsId: $("#c-xhs-id").value.trim(),
-          xhsName: $("#c-xhs-name").value.trim() || "谁说这豆老啊？",
+          xhsName: $("#c-xhs-name").value.trim() || "小红书",
           xhsUrl: $("#c-xhs-url").value.trim(),
           instagramHandle: $("#c-ig").value.trim(),
           instagramUrl: $("#c-ig-url").value.trim(),
           emails: [$("#c-em1").value.trim(), $("#c-em2").value.trim()].filter(Boolean),
+        },
+        banner: {
+          enabled: $("#c-ban-enabled").value === "true",
+          theme: $("#c-ban-theme").value === "light" ? "light" : "dark",
+          text: $("#c-ban-text").value.trim(),
+          link: $("#c-ban-link").value.trim(),
+          speed: Math.max(8, Math.min(80, parseInt($("#c-ban-speed").value, 10) || 24)),
+          dismissible: $("#c-ban-dismiss").value !== "false",
+        },
+        popup: {
+          enabled: $("#c-pop-enabled").value === "true",
+          id: $("#c-pop-id").value.trim() || "notice-" + Date.now(),
+          level: $("#c-pop-level").value,
+          title: $("#c-pop-title").value.trim(),
+          body: $("#c-pop-body").value.trim(),
+          buttonText: $("#c-pop-btn").value.trim() || "我知道了",
+          linkText: $("#c-pop-link-txt").value.trim(),
+          linkUrl: $("#c-pop-link-url").value.trim(),
+          showOnce: $("#c-pop-once").value !== "false",
+        },
+        tip: {
+          enabled: $("#c-tip-enabled").value !== "false",
+          title: $("#c-tip-title").value.trim() || "请豆老喝杯咖啡",
+          subtitle: $("#c-tip-sub").value.trim(),
+          wechatQr: $("#c-tip-wx").value.trim(),
+          alipayQr: $("#c-tip-ali").value.trim(),
         },
         supabase: {
           url: $("#c-sb-url").value.trim(),
@@ -889,6 +1015,61 @@
         if (obj.supabase?.anonKey) localStorage.setItem("pc_sb_key", obj.supabase.anonKey);
         pushGithubJson("site_config.json", obj, "cfg-status");
       });
+
+      $("#c-pop-bump").addEventListener("click", () => {
+        $("#c-pop-id").value = "notice-" + new Date().toISOString().replace(/[-:T.Z]/g, "").slice(0, 12);
+        toast("已生成新弹窗 ID，提交后所有访客会再次看到该公告");
+      });
+      $("#c-pop-preview").addEventListener("click", () => {
+        const lvl = $("#c-pop-level").value;
+        const badge = $("#ap-badge");
+        badge.textContent = lvl === "maintenance" ? "维护公告" : (lvl === "warning" ? "重要提醒" : "站点通知");
+        badge.style.background = lvl === "maintenance" ? "#fbf6ee" : (lvl === "warning" ? "#fdf4f4" : "#f6f6f4");
+        badge.style.color = lvl === "maintenance" ? "#7a4c12" : (lvl === "warning" ? "#9e2a2b" : "#555550");
+        badge.style.borderColor = lvl === "maintenance" ? "#d9b88c" : (lvl === "warning" ? "#dfb6b6" : "#d2d2cc");
+        $("#ap-title").textContent = $("#c-pop-title").value.trim() || "站点公告";
+        $("#ap-body").textContent = $("#c-pop-body").value.trim() || "（暂无正文）";
+        $("#ap-ok").textContent = $("#c-pop-btn").value.trim() || "我知道了";
+        const lt = $("#c-pop-link-txt").value.trim(), lu = $("#c-pop-link-url").value.trim();
+        if (lt && lu) { $("#ap-link").textContent = lt; $("#ap-link").style.display = "inline-flex"; }
+        else { $("#ap-link").style.display = "none"; }
+        $("#admin-pop-preview").style.display = "flex";
+      });
+      $("#ap-close").addEventListener("click", () => { $("#admin-pop-preview").style.display = "none"; });
+      $("#ap-ok").addEventListener("click", () => { $("#admin-pop-preview").style.display = "none"; });
+      $("#admin-pop-preview").addEventListener("click", e => { if (e.target.id === "admin-pop-preview") e.target.style.display = "none"; });
+
+      async function uploadQrPng(fileInputId, targetInputId, repoPath) {
+        const file = $(fileInputId).files?.[0];
+        if (!file) { setSt("cfg-status", "请先选择收款码图片。", "err"); return; }
+        const dataUrl = await new Promise((res, rej) => {
+          const r = new FileReader();
+          r.onload = () => res(r.result);
+          r.onerror = () => rej(new Error("读取图片失败"));
+          r.readAsDataURL(file);
+        });
+        const img = await new Promise((res, rej) => {
+          const i = new Image();
+          i.onload = () => res(i);
+          i.onerror = () => rej(new Error("图片解码失败"));
+          i.src = dataUrl;
+        });
+        const maxSide = 720;
+        const scale = Math.min(1, maxSide / Math.max(img.width, img.height));
+        const cv = document.createElement("canvas");
+        cv.width = Math.max(1, Math.round(img.width * scale));
+        cv.height = Math.max(1, Math.round(img.height * scale));
+        cv.getContext("2d").drawImage(img, 0, 0, cv.width, cv.height);
+        const pngUrl = cv.toDataURL("image/png");
+        const b64 = pngUrl.split(",")[1];
+        const ok = await pushGithubRaw(repoPath, b64, "cfg-status", `chore(admin): update ${repoPath}`);
+        if (ok) {
+          $(targetInputId).value = repoPath;
+          toast(`已上传 ${repoPath}，别忘了点击「提交到 GitHub main」保存路径`);
+        }
+      }
+      $("#c-tip-wx-up").addEventListener("click", () => uploadQrPng("#c-tip-wx-file", "#c-tip-wx", "assets/tip-wechat.png").catch(e => setSt("cfg-status", e.message, "err")));
+      $("#c-tip-ali-up").addEventListener("click", () => uploadQrPng("#c-tip-ali-file", "#c-tip-ali", "assets/tip-alipay.png").catch(e => setSt("cfg-status", e.message, "err")));
     });
   </script>
 </body>
