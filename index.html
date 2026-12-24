@@ -882,6 +882,7 @@
       const s = String(u || "").trim();
       if (!s) return "";
       if (/^(https?:\/\/|#|\.\/|\/)/i.test(s)) return s;
+      if (/^[a-z0-9._-]+\/[a-z0-9._/-]+$/i.test(s)) return "./" + s;
       return "";
     }
 
