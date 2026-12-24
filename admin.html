@@ -292,7 +292,7 @@
         </div>
         <div class="tbl-wrap">
           <table>
-            <thead><tr><th>NetID</th><th>昵称</th><th>邮箱</th><th>角色</th><th>注册时间</th><th>操作</th></tr></thead>
+            <thead><tr><th>NetID</th><th>昵称</th><th>邮箱</th><th>角色</th><th>注册 / 最近 IP</th><th>注册时间</th><th>操作</th></tr></thead>
             <tbody id="u-tbody"></tbody>
           </table>
         </div>
@@ -579,9 +579,13 @@
             <option value="admin" ${u.role === "admin" ? "selected" : ""}>管理员</option>
           </select>
         </td>
+        <td class="mono" style="font-size:11.5px;line-height:1.45;">
+          <div>注：${esc(u.signup_ip || "—")}</div>
+          <div style="color:var(--ink-3);">近：${esc(u.last_ip || "—")}${u.ip_region ? " · " + esc(u.ip_region) : ""}</div>
+        </td>
         <td class="mono">${String(u.created_at || "").slice(0, 10)}</td>
         <td><button class="btn-edit" data-u-save="${esc(u.id)}">保存</button></td>
-      </tr>`).join("") || `<tr><td colspan="6" style="color:var(--ink-3);">暂无用户</td></tr>`;
+      </tr>`).join("") || `<tr><td colspan="7" style="color:var(--ink-3);">暂无用户</td></tr>`;
       $$("[data-u-save]").forEach(btn => btn.addEventListener("click", async () => {
         const uid = btn.dataset.uSave;
         const tr = btn.closest("tr");

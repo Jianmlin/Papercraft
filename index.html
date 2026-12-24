@@ -33,7 +33,7 @@
     img { display: block; max-width: 100%; }
 
     /* Floating Pill Responsive Navbar */
-    .hd-shell { position: sticky; top: 0; z-index: 40; padding: 12px 16px 6px; pointer-events: none; }
+    .hd-shell { position: sticky; top: 0; z-index: 40; padding: 12px 16px 8px; pointer-events: none; background: rgba(246, 246, 244, 0.86); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
     .hd { position: relative; max-width: var(--max); margin: 0 auto; height: 58px; padding: 0 10px 0 11px; border-radius: 999px; background: var(--ink); color: #fff; box-shadow: 0 10px 28px rgba(20, 20, 19, 0.14); display: flex; align-items: center; justify-content: space-between; gap: 14px; pointer-events: auto; }
     .brand { display: flex; align-items: center; gap: 10px; font-weight: 600; font-size: 14px; letter-spacing: -0.01em; color: #fff; white-space: nowrap; flex-shrink: 0; }
     .brand-dot { width: 36px; height: 36px; border-radius: 50%; background: #fff; overflow: hidden; border: 1.5px solid rgba(255, 255, 255, 0.22); display: block; flex-shrink: 0; }
@@ -48,10 +48,44 @@
     .hd-adm:hover { color: #fff; background: rgba(255, 255, 255, 0.1); }
     .hd-cta { border: 0; background: #fff; color: var(--ink); height: 38px; padding: 0 18px; border-radius: 999px; font-size: 13px; font-weight: 600; display: inline-flex; align-items: center; justify-content: center; white-space: nowrap; transition: opacity .14s; }
     .hd-cta:hover { opacity: 0.9; }
-    .hd-user-pill { display: inline-flex; align-items: center; gap: 7px; background: #fff; color: var(--ink); border-radius: 999px; height: 38px; padding: 0 12px 0 6px; font-size: 12.5px; font-weight: 500; white-space: nowrap; }
-    .hd-user-pill .user-av { width: 26px; height: 26px; border-radius: 50%; }
-    .hd-user-pill .hd-logout { border: 0; background: transparent; color: var(--ink-3); font-size: 11.5px; padding: 2px 4px; margin-left: 2px; border-radius: 6px; }
+    .hd-user-pill { display: inline-flex; align-items: center; gap: 4px; background: #fff; color: var(--ink); border-radius: 999px; height: 38px; padding: 0 10px 0 5px; font-size: 12.5px; font-weight: 500; white-space: nowrap; }
+    .hd-profile-btn { display: inline-flex; align-items: center; gap: 7px; border: 0; background: transparent; color: inherit; padding: 2px 4px 2px 1px; border-radius: 999px; font: inherit; transition: opacity .14s; }
+    .hd-profile-btn:hover { opacity: 0.78; }
+    .hd-user-pill .user-av { width: 26px; height: 26px; border-radius: 50%; flex-shrink: 0; }
+    .hd-user-pill .hd-logout { border: 0; background: transparent; color: var(--ink-3); font-size: 11.5px; padding: 3px 6px; margin-left: 1px; border-radius: 999px; border-left: 1px solid var(--line); }
     .hd-user-pill .hd-logout:hover { color: var(--ink); background: var(--soft); }
+
+    /* User Profile Page */
+    .prof-shell { max-width: 820px; margin: 0 auto; display: flex; flex-direction: column; gap: 16px; }
+    .prof-hero { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 24px; display: flex; align-items: center; justify-content: space-between; gap: 20px; flex-wrap: wrap; }
+    .prof-id { display: flex; align-items: center; gap: 16px; min-width: 0; flex: 1; }
+    .prof-av-lg { width: 64px; height: 64px; border-radius: 50%; color: #fff; font-size: 26px; font-weight: 600; display: grid; place-items: center; flex-shrink: 0; }
+    .prof-name-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .prof-name { margin: 0; font-size: 20px; font-weight: 600; letter-spacing: -0.02em; }
+    .prof-badge { font-size: 11px; font-weight: 600; padding: 2px 8px; border-radius: 999px; border: 1px solid var(--line-2); color: var(--ink-2); background: var(--bg); }
+    .prof-badge.admin { background: var(--ink); border-color: var(--ink); color: #fff; }
+    .prof-meta-line { font-family: var(--mono); font-size: 12px; color: var(--ink-3); margin-top: 2px; }
+    .prof-bio { font-size: 13px; color: var(--ink-2); margin: 6px 0 0; line-height: 1.5; }
+    .prof-stats { display: flex; align-items: center; gap: 22px; flex-shrink: 0; }
+    .prof-stat { text-align: center; min-width: 52px; }
+    .prof-stat strong { display: block; font-family: var(--mono); font-size: 20px; font-weight: 600; line-height: 1.2; }
+    .prof-stat span { font-size: 11.5px; color: var(--ink-3); }
+    .prof-info-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    .prof-cell { background: var(--bg); border: 1px solid var(--line); border-radius: 10px; padding: 11px 13px; min-width: 0; }
+    .prof-cell span { display: block; font-size: 11px; color: var(--ink-3); margin-bottom: 3px; }
+    .prof-cell strong { display: block; font-family: var(--mono); font-size: 12.5px; font-weight: 500; color: var(--ink); word-break: break-all; }
+    .prof-note { font-size: 11.5px; color: var(--ink-3); margin: 12px 0 0; line-height: 1.5; }
+    .prof-act-item { padding: 12px 0; border-bottom: 1px solid var(--line); display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+    .prof-act-item:last-child { border-bottom: 0; padding-bottom: 0; }
+    .prof-act-title { font-size: 13.5px; color: var(--ink); margin: 0 0 4px; line-height: 1.5; word-break: break-word; }
+    .prof-act-sub { font-size: 11.5px; color: var(--ink-3); font-family: var(--mono); }
+    @media (max-width: 640px) {
+      .prof-hero { padding: 18px 16px; }
+      .prof-av-lg { width: 52px; height: 52px; font-size: 21px; }
+      .prof-name { font-size: 17.5px; }
+      .prof-stats { width: 100%; justify-content: space-around; padding-top: 14px; border-top: 1px solid var(--line); }
+      .prof-info-grid { grid-template-columns: 1fr; }
+    }
     .nav-toggle { display: none; width: 38px; height: 38px; border: 0; border-radius: 50%; background: rgba(255, 255, 255, 0.1); color: #fff; align-items: center; justify-content: center; padding: 0; flex-shrink: 0; transition: background .14s; }
     .nav-toggle:hover { background: rgba(255, 255, 255, 0.18); }
     .nav-drawer { display: none; position: absolute; top: calc(100% + 10px); left: 0; right: 0; background: var(--ink); color: #fff; border-radius: 26px; padding: 16px 14px; box-shadow: 0 18px 42px rgba(20, 20, 19, 0.24); flex-direction: column; align-items: stretch; gap: 4px; z-index: 45; opacity: 0; transform: translateY(-8px); pointer-events: none; transition: opacity .18s ease, transform .18s ease; }
@@ -680,6 +714,13 @@
         <button type="button" class="btn-ink" data-open-tip style="height:34px;padding:0 16px;">打赏支持</button>
       </div>
     </section>
+
+    <!-- ========== 个人主页 ========== -->
+    <section class="view" id="view-profile">
+      <div class="prof-shell" id="profile-root">
+        <div class="empty">登录后可查看个人主页与账号详情。</div>
+      </div>
+    </section>
   </main>
 
   <!-- Minimalist Editorial Footer -->
@@ -892,6 +933,7 @@
       if (history.replaceState) history.replaceState(null, "", "#" + t);
       if (t === "moments" && S.sbReady) loadMoments();
       if (t === "wish" && S.sbReady) loadWishes();
+      if (t === "profile") renderProfilePage();
       window.scrollTo({ top: 0, behavior: "instant" });
     }
 
@@ -1081,10 +1123,83 @@
       }
     }
 
+    function fmtDateTime(iso) {
+      if (!iso) return "—";
+      const d = new Date(iso);
+      if (isNaN(d.getTime())) return String(iso).slice(0, 19).replace("T", " ");
+      const p = n => String(n).padStart(2, "0");
+      return `${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())} ${p(d.getHours())}:${p(d.getMinutes())}`;
+    }
+    function daysJoined(iso) {
+      if (!iso) return 0;
+      const ms = Date.now() - new Date(iso).getTime();
+      return Math.max(1, Math.floor(ms / 86400000) + 1);
+    }
+    function detectDevice() {
+      const ua = navigator.userAgent || "";
+      let os = "未知系统";
+      if (/iPhone/i.test(ua)) os = "iPhone";
+      else if (/iPad/i.test(ua)) os = "iPad";
+      else if (/Android/i.test(ua)) os = "Android";
+      else if (/Windows/i.test(ua)) os = "Windows";
+      else if (/Mac OS X|Macintosh/i.test(ua)) os = "macOS";
+      else if (/Linux/i.test(ua)) os = "Linux";
+      let br = "浏览器";
+      if (/MicroMessenger/i.test(ua)) br = "微信内置";
+      else if (/Edg\//i.test(ua)) br = "Edge";
+      else if (/Chrome\//i.test(ua) && !/Edg\//i.test(ua)) br = "Chrome";
+      else if (/Firefox\//i.test(ua)) br = "Firefox";
+      else if (/Safari\//i.test(ua) && !/Chrome\//i.test(ua)) br = "Safari";
+      return `${os} · ${br}`;
+    }
+    async function detectClientNet() {
+      if (S.netInfo && S.netInfo.ip) return S.netInfo;
+      const withTimeout = async (url) => {
+        const ctl = new AbortController();
+        const tid = setTimeout(() => ctl.abort(), 3500);
+        try {
+          const r = await fetch(url, { signal: ctl.signal, cache: "no-store" });
+          if (!r.ok) return null;
+          return await r.json();
+        } catch { return null; }
+        finally { clearTimeout(tid); }
+      };
+      const j = await withTimeout("https://ipwho.is/");
+      if (j && j.success !== false && j.ip) {
+        const parts = [j.country, j.region, j.city].filter(Boolean);
+        S.netInfo = { ip: String(j.ip).slice(0, 64), region: parts.join(" · ").slice(0, 100) || "" };
+        return S.netInfo;
+      }
+      const j2 = await withTimeout("https://api.ipify.org?format=json");
+      if (j2 && j2.ip) {
+        S.netInfo = { ip: String(j2.ip).slice(0, 64), region: "" };
+        return S.netInfo;
+      }
+      return { ip: "", region: "" };
+    }
+
+    async function syncProfileTelemetry() {
+      if (!S.sb || !S.user) return;
+      const key = "pc_ip_synced_" + S.user.id;
+      if (sessionStorage.getItem(key) === "1" && S.netInfo?.ip) return;
+      const net = await detectClientNet();
+      const dev = detectDevice();
+      const patch = { last_device: dev, last_login_at: new Date().toISOString() };
+      if (net.ip) patch.last_ip = net.ip;
+      if (net.region) patch.ip_region = net.region;
+      try {
+        const { data } = await S.sb.from("profiles").update(patch).eq("id", S.user.id).select("*").maybeSingle();
+        if (data) S.profile = data;
+        sessionStorage.setItem(key, "1");
+        if ($("#view-profile")?.classList.contains("active")) renderProfilePage(true);
+      } catch {}
+    }
+
     async function loadProfile() {
       if (!S.sb || !S.user) return;
-      const { data } = await S.sb.from("profiles").select("net_id,display_name,role,avatar_color").eq("id", S.user.id).maybeSingle();
+      const { data } = await S.sb.from("profiles").select("*").eq("id", S.user.id).maybeSingle();
       S.profile = data || { display_name: S.user.user_metadata?.display_name || S.user.email.split("@")[0], role: "user", avatar_color: S.user.user_metadata?.avatar_color || "#141413" };
+      syncProfileTelemetry();
     }
 
     function renderAuthArea() {
@@ -1092,13 +1207,217 @@
       if (S.user) {
         const name = S.profile?.display_name || S.user.email.split("@")[0];
         const col = S.profile?.avatar_color || "#141413";
-        box.innerHTML = `<span class="hd-user-pill"><span class="user-av" style="background:${esc(col)}">${esc(name.slice(0,1).toUpperCase())}</span><span style="max-width:86px;overflow:hidden;text-overflow:ellipsis;">${esc(name)}</span><button class="hd-logout" id="btn-logout">退出</button></span>`;
-        $("#btn-logout").addEventListener("click", async () => { await S.sb?.auth.signOut(); toast("已退出登录"); });
+        box.innerHTML = `<span class="hd-user-pill"><button type="button" class="hd-profile-btn" id="btn-open-profile" title="进入个人主页"><span class="user-av" style="background:${esc(col)}">${esc(name.slice(0,1).toUpperCase())}</span><span style="max-width:84px;overflow:hidden;text-overflow:ellipsis;">${esc(name)}</span></button><button type="button" class="hd-logout" id="btn-logout">退出</button></span>`;
+        $("#btn-open-profile").addEventListener("click", () => switchTab("profile"));
+        $("#btn-logout").addEventListener("click", async () => {
+          await S.sb?.auth.signOut();
+          toast("已退出登录");
+          if ($("#view-profile")?.classList.contains("active")) switchTab("archive");
+        });
         if (hint) hint.textContent = `当前身份：${name}`;
       } else {
         box.innerHTML = `<button class="hd-cta" id="btn-auth-open">登录 / 注册</button>`;
         $("#btn-auth-open").addEventListener("click", () => openModal("auth-modal"));
         if (hint) hint.textContent = "登录后可发布动态、点赞与评论";
+      }
+      if ($("#view-profile")?.classList.contains("active")) renderProfilePage(true);
+    }
+
+    const PROF_COLORS = ["#141413", "#3a4a5e", "#4a5d4e", "#6b4444", "#5a5244", "#2f4f6f"];
+    async function renderProfilePage(skipNetFetch) {
+      const root = $("#profile-root");
+      if (!root) return;
+      if (!S.user) {
+        root.innerHTML = `<div class="empty"><p style="margin:0 0 14px;">登录后即可查看你的个人主页、注册时间、IP 记录与互动历史。</p><button type="button" class="btn-ink" id="prof-login-cta" style="height:36px;padding:0 20px;">登录 / 注册</button></div>`;
+        $("#prof-login-cta")?.addEventListener("click", () => openModal("auth-modal"));
+        return;
+      }
+      const p = S.profile || {};
+      const name = p.display_name || S.user.email.split("@")[0];
+      const col = p.avatar_color || "#141413";
+      const isAdm = p.role === "admin";
+      const joinedAt = p.created_at || S.user.created_at;
+      const lastLogin = p.last_login_at || S.user.last_sign_in_at;
+      const curIp = S.netInfo?.ip || p.last_ip || (skipNetFetch ? "暂无法获取" : "获取中...");
+      const curRegion = S.netInfo?.region || p.ip_region || (skipNetFetch ? "—" : "获取中...");
+      const curDev = p.last_device || detectDevice();
+
+      let myPosts = [], myWishes = [], likeCount = 0;
+      if (S.sb) {
+        try {
+          const [mp, mw] = await Promise.all([
+            S.sb.from("moments_posts").select("id,content,model_id,created_at").eq("user_id", S.user.id).order("created_at", { ascending: false }).limit(20),
+            S.sb.from("wishes").select("id,aircraft,livery,votes_count,status,created_at").eq("user_id", S.user.id).order("created_at", { ascending: false }).limit(20),
+          ]);
+          myPosts = mp.data || [];
+          myWishes = mw.data || [];
+          if (myPosts.length) {
+            const ids = myPosts.map(x => x.id);
+            const lk = await S.sb.from("moments_likes").select("post_id").in("post_id", ids);
+            likeCount = (lk.data || []).length;
+          }
+        } catch {}
+      }
+
+      root.innerHTML = `
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;">
+          <h2 class="page-title" style="margin:0;">个人主页</h2>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            ${isAdm ? `<a class="btn-line" href="./admin.html" style="height:32px;">进入管理后台</a>` : ""}
+            <button type="button" class="btn-line" id="prof-back" style="height:32px;">返回档案库</button>
+          </div>
+        </div>
+
+        <div class="prof-hero">
+          <div class="prof-id">
+            <div class="prof-av-lg" id="prof-av-lg" style="background:${esc(col)}">${esc(name.slice(0,1).toUpperCase())}</div>
+            <div style="min-width:0;">
+              <div class="prof-name-row">
+                <h3 class="prof-name">${esc(name)}</h3>
+                <span class="prof-badge ${isAdm ? "admin" : ""}">${isAdm ? "管理员" : "飞友会员"}</span>
+              </div>
+              <div class="prof-meta-line">${p.net_id ? "@" + esc(p.net_id) + " · " : ""}已加入 ${daysJoined(joinedAt)} 天</div>
+              ${p.bio ? `<p class="prof-bio">${esc(p.bio)}</p>` : ""}
+            </div>
+          </div>
+          <div class="prof-stats">
+            <div class="prof-stat"><strong>${myPosts.length}</strong><span>留言</span></div>
+            <div class="prof-stat"><strong>${myWishes.length}</strong><span>许愿</span></div>
+            <div class="prof-stat"><strong>${likeCount}</strong><span>获赞</span></div>
+          </div>
+        </div>
+
+        <div class="panel" style="margin-bottom:0;">
+          <h3>账号信息</h3>
+          <div class="prof-info-grid">
+            <div class="prof-cell"><span>绑定邮箱</span><strong>${esc(S.user.email || p.email || "—")}</strong></div>
+            <div class="prof-cell"><span>NetID</span><strong>${esc(p.net_id || "未设置")}</strong></div>
+            <div class="prof-cell"><span>注册时间</span><strong>${esc(fmtDateTime(joinedAt))}</strong></div>
+            <div class="prof-cell"><span>最近登录</span><strong>${esc(fmtDateTime(lastLogin))}</strong></div>
+            <div class="prof-cell"><span>注册 IP</span><strong>${esc(p.signup_ip || "未记录（早期账号）")}</strong></div>
+            <div class="prof-cell"><span>当前 / 最近 IP</span><strong id="prof-cur-ip">${esc(curIp)}</strong></div>
+            <div class="prof-cell"><span>IP 归属地</span><strong id="prof-cur-region">${esc(curRegion)}</strong></div>
+            <div class="prof-cell"><span>访问设备</span><strong>${esc(curDev)}</strong></div>
+          </div>
+          <p class="prof-note">隐私说明：邮箱、注册 IP 与当前 IP 仅对你本人及站点管理员可见，不会在留言板、许愿池或任何公开页面展示。</p>
+        </div>
+
+        <div class="panel" style="margin-bottom:0;">
+          <h3>编辑资料</h3>
+          <form id="prof-edit-form" class="fg">
+            <div class="fld"><label>昵称 *</label><input id="pe-nick" required maxlength="32" value="${esc(name)}" /></div>
+            <div class="fld"><label>头像底色</label>
+              <div class="swatches" id="pe-swatches" style="margin-top:4px;">
+                ${PROF_COLORS.map(c => `<button type="button" class="swatch ${c === col ? "active" : ""}" data-c="${c}" style="background:${c}"></button>`).join("")}
+              </div>
+            </div>
+            <div class="fld full"><label>个人简介</label><textarea id="pe-bio" rows="2" maxlength="160" placeholder="介绍一下你最喜欢的机型或涂装...">${esc(p.bio || "")}</textarea></div>
+            <div class="fld full" style="display:flex;flex-direction:row;align-items:center;gap:10px;flex-wrap:wrap;">
+              <button type="submit" class="btn-ink" style="height:36px;padding:0 18px;">保存资料</button>
+              <span id="pe-status" style="font-size:12.5px;color:var(--ink-3);"></span>
+            </div>
+          </form>
+          <details style="margin-top:16px;padding-top:12px;border-top:1px solid var(--line);">
+            <summary style="cursor:pointer;font-size:13px;color:var(--ink-2);font-weight:500;">修改登录密码</summary>
+            <form id="prof-pwd-form" class="fg" style="margin-top:12px;">
+              <div class="fld"><label>新密码（至少 6 位）</label><input id="pp-new" type="password" required minlength="6" placeholder="输入新密码" /></div>
+              <div class="fld"><label>确认新密码</label><input id="pp-new2" type="password" required minlength="6" placeholder="再次输入新密码" /></div>
+              <div class="fld full" style="display:flex;flex-direction:row;align-items:center;gap:10px;flex-wrap:wrap;">
+                <button type="submit" class="btn-line" style="height:34px;padding:0 16px;">更新密码</button>
+                <span id="pp-status" style="font-size:12.5px;color:var(--ink-3);"></span>
+              </div>
+            </form>
+          </details>
+        </div>
+
+        <div class="panel" style="margin-bottom:0;">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px;">
+            <h3 style="margin:0;">我的互动</h3>
+            <div class="tip-tabs" id="prof-act-tabs" style="margin:0;">
+              <button type="button" class="active" data-pa="posts">我的留言 ${myPosts.length}</button>
+              <button type="button" data-pa="wishes">我的许愿 ${myWishes.length}</button>
+            </div>
+          </div>
+          <div id="prof-act-body">
+            ${myPosts.length ? myPosts.map(mp => `
+              <div class="prof-act-item">
+                <div style="min-width:0;">
+                  <p class="prof-act-title">${esc(mp.content)}</p>
+                  <div class="prof-act-sub">${esc(fmtDateTime(mp.created_at))}${mp.model_id ? ` · 关联 ${esc(mp.model_id)}` : ""}</div>
+                </div>
+                <button type="button" class="btn-link" data-jump-moments style="color:var(--ink-2);flex-shrink:0;">查看</button>
+              </div>`).join("") : `<div style="color:var(--ink-3);font-size:13px;padding:12px 0;">还没有发布过留言动态。</div>`}
+          </div>
+        </div>
+      `;
+
+      let selColor = col;
+      $("#prof-back")?.addEventListener("click", () => switchTab("archive"));
+      $$("#pe-swatches .swatch").forEach(sw => sw.addEventListener("click", () => {
+        selColor = sw.dataset.c;
+        $$("#pe-swatches .swatch").forEach(x => x.classList.toggle("active", x === sw));
+        const av = $("#prof-av-lg");
+        if (av) av.style.background = selColor;
+      }));
+      $("#prof-edit-form")?.addEventListener("submit", async e => {
+        e.preventDefault();
+        const st = $("#pe-status");
+        const nick = $("#pe-nick").value.trim();
+        const bio = $("#pe-bio").value.trim() || null;
+        if (!nick) { st.textContent = "昵称不能为空"; return; }
+        st.textContent = "保存中...";
+        const { data, error } = await S.sb.from("profiles").update({ display_name: nick, bio, avatar_color: selColor }).eq("id", S.user.id).select("*").maybeSingle();
+        if (error) { st.style.color = "var(--danger)"; st.textContent = "保存失败：" + error.message; return; }
+        S.profile = data || { ...S.profile, display_name: nick, bio, avatar_color: selColor };
+        toast("资料已更新");
+        renderAuthArea();
+      });
+      $("#prof-pwd-form")?.addEventListener("submit", async e => {
+        e.preventDefault();
+        const st = $("#pp-status");
+        const p1 = $("#pp-new").value, p2 = $("#pp-new2").value;
+        if (p1 !== p2) { st.style.color = "var(--danger)"; st.textContent = "两次输入的密码不一致"; return; }
+        st.style.color = "var(--ink-3)"; st.textContent = "更新中...";
+        const { error } = await S.sb.auth.updateUser({ password: p1 });
+        if (error) { st.style.color = "var(--danger)"; st.textContent = "修改失败：" + error.message; return; }
+        e.target.reset();
+        st.style.color = "var(--ok)"; st.textContent = "密码已更新";
+        toast("密码修改成功");
+      });
+      $$("[data-jump-moments]", root).forEach(b => b.addEventListener("click", () => switchTab("moments")));
+      $$("#prof-act-tabs button").forEach(btn => btn.addEventListener("click", () => {
+        $$("#prof-act-tabs button").forEach(x => x.classList.toggle("active", x === btn));
+        const body = $("#prof-act-body");
+        if (btn.dataset.pa === "wishes") {
+          body.innerHTML = myWishes.length ? myWishes.map(w => `
+            <div class="prof-act-item">
+              <div style="min-width:0;">
+                <p class="prof-act-title">${esc(w.aircraft)} · ${esc(w.livery)}</p>
+                <div class="prof-act-sub">${esc(fmtDateTime(w.created_at))} · 助力 ${w.votes_count || 0} · ${esc(w.status || "待评估")}</div>
+              </div>
+              <button type="button" class="btn-link" data-jump-wish style="color:var(--ink-2);flex-shrink:0;">查看</button>
+            </div>`).join("") : `<div style="color:var(--ink-3);font-size:13px;padding:12px 0;">还没有提交过许愿。</div>`;
+          $$("[data-jump-wish]", body).forEach(b => b.addEventListener("click", () => switchTab("wish")));
+        } else {
+          body.innerHTML = myPosts.length ? myPosts.map(mp => `
+            <div class="prof-act-item">
+              <div style="min-width:0;">
+                <p class="prof-act-title">${esc(mp.content)}</p>
+                <div class="prof-act-sub">${esc(fmtDateTime(mp.created_at))}${mp.model_id ? ` · 关联 ${esc(mp.model_id)}` : ""}</div>
+              </div>
+              <button type="button" class="btn-link" data-jump-moments style="color:var(--ink-2);flex-shrink:0;">查看</button>
+            </div>`).join("") : `<div style="color:var(--ink-3);font-size:13px;padding:12px 0;">还没有发布过留言动态。</div>`;
+          $$("[data-jump-moments]", body).forEach(b => b.addEventListener("click", () => switchTab("moments")));
+        }
+      }));
+
+      if (!skipNetFetch && !S.netInfo?.ip) {
+        detectClientNet().then(net => {
+          const ipEl = $("#prof-cur-ip"), rgEl = $("#prof-cur-region");
+          if (ipEl) ipEl.textContent = net.ip || p.last_ip || "暂无法获取";
+          if (rgEl) rgEl.textContent = net.region || p.ip_region || "—";
+          if (net.ip) syncProfileTelemetry();
+        });
       }
     }
 
@@ -1414,7 +1733,7 @@
       document.addEventListener("click", e => { if (!e.target.closest(".hd")) setNavDrawer(false); });
       document.addEventListener("keydown", e => { if (e.key === "Escape") setNavDrawer(false); });
       const h = location.hash.replace("#", "");
-      if (["archive","moments","wish","custom","guide"].includes(h)) switchTab(h);
+      if (["archive","moments","wish","custom","guide","profile"].includes(h)) switchTab(h);
       $$("[data-copy]").forEach(b => b.addEventListener("click", () => copy(b.dataset.copy, `已复制：${b.dataset.copy}`)));
       $$("[data-close]").forEach(b => b.addEventListener("click", () => closeModal(b.dataset.close)));
       $$(".backdrop").forEach(bg => bg.addEventListener("click", e => { if (e.target === bg) closeModal(bg.id); }));
@@ -1452,7 +1771,9 @@
           if (S.authMode === "register") {
             const nick = $("#au-nick").value.trim() || ident.split("@")[0];
             const net_id = $("#au-netid").value.trim() || null;
-            const { data, error } = await S.sb.auth.signUp({ email: ident, password, options: { data: { net_id, display_name: nick, avatar_color: S.avatarColor } } });
+            const net = await detectClientNet();
+            const dev = detectDevice();
+            const { data, error } = await S.sb.auth.signUp({ email: ident, password, options: { data: { net_id, display_name: nick, avatar_color: S.avatarColor, signup_ip: net.ip || null, ip_region: net.region || null, last_device: dev } } });
             if (error) throw error;
             st.className = "status-note ok";
             st.textContent = data.session ? "注册成功！" : "注册成功！请查收确认邮件后登录。";

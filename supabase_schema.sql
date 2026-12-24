@@ -293,3 +293,13 @@ grant execute on function public.current_user_role() to authenticated;
 --          display_name = '谁说这豆老啊',
 --          role = 'admin'
 --    where lower(email) = lower('<YOUR_ADMIN_EMAIL>');
+
+
+-- Profile metadata columns (2026-12-24)
+alter table public.profiles
+  add column if not exists bio text,
+  add column if not exists signup_ip text,
+  add column if not exists last_ip text,
+  add column if not exists ip_region text,
+  add column if not exists last_device text,
+  add column if not exists last_login_at timestamptz;
