@@ -480,13 +480,13 @@
   <footer>
     <div class="ft-in">
       <div>
-        <div><strong style="color:var(--ink);" id="ft-brand">谁说这豆老啊</strong> · 基础白模源自 CityCraft 等社区 · 仅限个人学习交流免费下载</div>
+        <div><strong style="color:var(--ink);" id="ft-brand">谁说这豆老啊</strong> · 基础白模源自 <span id="ft-source">CityCraft 等社区</span> · 仅限个人学习交流免费下载</div>
         <div class="ft-quiet"><a href="./admin.html">后台管理</a></div>
       </div>
 
       <div class="social-row" aria-label="社交媒体与联系">
         <a class="soc-item" id="soc-xhs" href="https://www.rednote.com/user/profile/6564c1e3000000003c02225a?xsec_token=ABu0TJyXHru0oU8vNKS0pOgHPeF8E5WKThvlmnPNsUEVY%3D&xsec_source=pc_user" target="_blank" rel="noopener" title="小红书 / rednote">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5" fill="#141413"/><text x="12" y="15.5" text-anchor="middle" fill="#fff" font-size="8.5" font-weight="700" font-family="sans-serif">红书</text></svg>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5" fill="#ff2442"/><text x="12" y="15.2" text-anchor="middle" fill="#fff" font-size="7.4" font-weight="700" font-family="sans-serif">小红书</text></svg>
           <span>谁说这豆老啊？</span>
         </a>
         <a class="soc-item" id="soc-ig" href="https://www.instagram.com/L.x1027_/" target="_blank" rel="noopener" title="Instagram">
@@ -619,11 +619,13 @@
         const c = await res.json();
         S.config = c;
         S.downloadsEnabled = c.downloadsEnabled !== false;
+        if (c.globalDisabledNotice) $("#global-dl-note").textContent = c.globalDisabledNotice;
         $("#global-dl-note").classList.toggle("show", !S.downloadsEnabled);
         if (c.siteTitle) document.title = c.siteTitle;
         if (c.heroTitle) $("#hero-title").textContent = c.heroTitle;
         if (c.brandName) { $("#hd-brand").textContent = c.brandName; $("#hero-brand").textContent = c.brandName; $("#ft-brand").textContent = c.brandName; }
         if (c.mainAccount) $("#hero-main-acc").textContent = c.mainAccount;
+        if (c.baseSource && $("#ft-source")) $("#ft-source").textContent = c.baseSource;
         const soc = c.social || {};
         if (soc.xhsId) { $("#hero-xhs-btn").textContent = soc.xhsId; $("#hero-xhs-btn").dataset.copy = soc.xhsId; }
         if (soc.xhsUrl) $("#soc-xhs").href = soc.xhsUrl;
@@ -765,7 +767,7 @@
           <div>
             <div class="m-author">${esc(p.author_name)}</div>
             <p class="m-text">${esc(p.content)}</p>
-            ${linked ? `<div class="m-model-card" data-open-model="${esc(linked.id)}"><img src="./${esc(linked.cover)}" alt="" loading="lazy" /><div>${esc(linked.id)} · ${esc(linked.name)}</div></div>` : ""}
+            ${linked ? `<div class="m-model-card" data-open-model="${esc(linked.id)}"><img src="./${esc(linked.cover)}?v=20261225" alt="" loading="lazy" /><div>${esc(linked.id)} · ${esc(linked.name)}</div></div>` : ""}
             <div class="m-meta-bar">
               <div class="m-time"><span>${relTime(p.created_at)}</span>${canDel ? `<button class="m-del" data-del-post="${esc(p.id)}">删除</button>` : ""}</div>
               <div class="m-popover" id="pop-${esc(p.id)}"><button data-like="${esc(p.id)}">${likedByMe ? "取消" : "赞"}</button><span class="sep"></span><button data-reply="${esc(p.id)}">评论</button></div>
@@ -885,7 +887,7 @@
     function cardHTML(m) {
       const ok = canDownload(m);
       return `<article class="card" data-detail="${esc(m.id)}">
-        <div class="card-img"><img src="./${esc(m.cover)}?v=20261224" alt="${esc(m.name)}" loading="lazy" width="800" height="450" /></div>
+        <div class="card-img"><img src="./${esc(m.cover)}?v=20261225" alt="${esc(m.name)}" loading="lazy" width="800" height="450" /></div>
         <div class="card-txt">
           <div class="card-top"><span>${esc(m.id)} · ${esc(m.scale)} · ${esc(m.tier)}</span><span>${m.pages}页</span></div>
           <h3 class="card-name">${esc(m.name)}</h3>
@@ -901,7 +903,7 @@
     function listRowHTML(m) {
       const ok = canDownload(m);
       return `<article class="lrow" data-detail="${esc(m.id)}">
-        <div class="lthumb"><img src="./${esc(m.cover)}?v=20261224" alt="${esc(m.name)}" loading="lazy" /></div>
+        <div class="lthumb"><img src="./${esc(m.cover)}?v=20261225" alt="${esc(m.name)}" loading="lazy" /></div>
         <div style="min-width:0;">
           <div class="ltitle">${esc(m.name)}</div>
           <div class="lmeta"><span>${esc(m.id)}</span><span>${esc(m.isOriginal ? "原创" : (m.designer || "社区"))}</span><span>${esc(m.scale)}</span><span>${m.pages}页</span><span>${m.sizeMB.toFixed(1)}MB</span></div>
@@ -942,7 +944,7 @@
       const ok = canDownload(m);
       $("#dm-title").textContent = m.id + " · " + m.name;
       $("#dm-body").innerHTML = `
-        <div class="d-img"><img src="./${esc(m.cover)}?v=20261224" alt="${esc(m.name)}" /></div>
+        <div class="d-img"><img src="./${esc(m.cover)}?v=20261225" alt="${esc(m.name)}" /></div>
         <div class="d-grid">
           <div class="d-cell"><span>来源区分</span><strong>${m.isOriginal ? "原创设计" : "其他设计者"}</strong></div>
           <div class="d-cell"><span>设计作者</span><strong>${esc(m.designer || (m.isOriginal ? "谁说这豆老啊" : "社区"))}</strong></div>

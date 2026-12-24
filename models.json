@@ -8,10 +8,10 @@
     "releaseTag": "v1.0",
     "cdnPrefix": "https://ghfast.top/https://github.com/Jianmlin/Papercraft/releases/download/v1.0/",
     "total": 343,
-    "realCovers": 113,
+    "realCovers": 114,
     "placeholderCovers": 1,
     "tierRule": "≤12 页归为简模，≥13 页归为精模",
-    "blueprintCovers": 229,
+    "blueprintCovers": 228,
     "originalCount": 19,
     "communityCount": 324
   },
@@ -4972,7 +4972,7 @@
       "sizeMB": 13.56,
       "sizeBytes": 14219161,
       "cover": "covers/PM-181.png",
-      "hasRealCover": false,
+      "hasRealCover": true,
       "isOriginal": false,
       "fileName": "PM-181-Airbus-A380-800-Qatar-Airways.pdf",
       "fileUrl": "https://ghfast.top/https://github.com/Jianmlin/Papercraft/releases/download/v1.0/PM-181-Airbus-A380-800-Qatar-Airways.pdf",
@@ -4983,7 +4983,7 @@
         "1:120"
       ],
       "designer": "HermerCraft / Edwin Rodríguez",
-      "coverType": "blueprint"
+      "coverType": "real"
     },
     {
       "id": "PM-182",

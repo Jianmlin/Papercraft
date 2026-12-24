@@ -9,6 +9,7 @@
   "cdnPrefix": "https://ghfast.top/https://github.com/Jianmlin/Papercraft/releases/download/v1.0/",
   "backupPrefix": "https://github.com/Jianmlin/Papercraft/releases/download/v1.0/",
   "downloadsEnabled": true,
+  "globalDisabledNotice": "当前全站图纸暂时停止下载，稍后恢复开放，敬请谅解。",
   "social": {
     "xhsId": "9137830815",
     "xhsName": "谁说这豆老啊？",
