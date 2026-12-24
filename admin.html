@@ -1,0 +1,763 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>管理控制台 · 谁说这豆老啊</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23141413'/%3E%3Cpath d='M25 20v-2l-8-5V5.5a1.5 1.5 0 0 0-3 0V13l-8 5v2l8-2.5V23l-2 1.5V26l3.5-1 3.5 1v-1.5L17 23v-5.5l8 2.5z' fill='%23fff'/%3E%3C/svg%3E" />
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js" defer></script>
+  <style>
+    :root {
+      --bg: #f6f6f4;
+      --surface: #ffffff;
+      --ink: #141413;
+      --ink-2: #555550;
+      --ink-3: #8c8c86;
+      --line: #e6e6e1;
+      --line-2: #cfcfc8;
+      --soft: #efefe9;
+      --danger: #9e2a2b;
+      --ok: #255f38;
+      --sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      --mono: "SF Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    body { margin: 0; font-family: var(--sans); background: var(--bg); color: var(--ink); font-size: 13.5px; line-height: 1.5; }
+    a { color: inherit; text-decoration: none; }
+    button, input, select, textarea { font: inherit; color: inherit; }
+    button { cursor: pointer; }
+
+    /* Auth gate screen (full-page, no popout modal) */
+    .gate {
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+    }
+    .gate-card {
+      width: 100%;
+      max-width: 400px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 32px 28px;
+    }
+    .gate-card h1 { margin: 0 0 6px; font-size: 20px; font-weight: 600; letter-spacing: -0.02em; }
+    .gate-card p { margin: 0 0 22px; font-size: 12.5px; color: var(--ink-2); }
+
+    /* App Shell with Side Navigation */
+    .shell { display: none; min-height: 100vh; grid-template-columns: 232px 1fr; }
+    .shell.open { display: grid; }
+    .side {
+      background: var(--surface);
+      border-right: 1px solid var(--line);
+      display: flex;
+      flex-direction: column;
+      padding: 20px 14px;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+    }
+    .side-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 4px 10px 18px;
+      border-bottom: 1px solid var(--line);
+      margin-bottom: 14px;
+    }
+    .side-mark {
+      width: 28px; height: 28px; border-radius: 7px; background: var(--ink); color: #fff;
+      display: grid; place-items: center; flex-shrink: 0;
+    }
+    .side-brand strong { font-size: 14px; display: block; line-height: 1.2; }
+    .side-brand span { font-size: 11px; color: var(--ink-3); }
+    .side-nav { display: flex; flex-direction: column; gap: 3px; flex: 1; }
+    .sn-btn {
+      display: flex; align-items: center; gap: 10px;
+      border: 0; background: transparent; padding: 9px 12px; border-radius: 8px;
+      font-size: 13px; color: var(--ink-2); text-align: left; width: 100%;
+      transition: background .12s, color .12s;
+    }
+    .sn-btn:hover { background: var(--soft); color: var(--ink); }
+    .sn-btn.active { background: var(--ink); color: #fff; font-weight: 500; }
+    .side-foot {
+      border-top: 1px solid var(--line);
+      padding-top: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 12px;
+      color: var(--ink-2);
+    }
+
+    .main { padding: 32px 36px 64px; min-width: 0; }
+    .pane { display: none; }
+    .pane.active { display: block; }
+    .pane-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; margin-bottom: 22px; flex-wrap: wrap; }
+    .pane-head h2 { margin: 0 0 4px; font-size: 22px; font-weight: 600; letter-spacing: -0.02em; }
+    .pane-head p { margin: 0; font-size: 12.5px; color: var(--ink-2); }
+
+    .stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-bottom: 20px; }
+    .stat { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; }
+    .stat-v { font-family: var(--mono); font-size: 24px; font-weight: 600; line-height: 1.2; }
+    .stat-k { font-size: 12px; color: var(--ink-3); margin-top: 2px; }
+
+    .card { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 20px; }
+    .card + .card { margin-top: 14px; }
+    .card h3 { margin: 0 0 14px; font-size: 14.5px; font-weight: 600; }
+
+    .fg { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    .fg.three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .fld { display: flex; flex-direction: column; gap: 5px; }
+    .fld.full { grid-column: 1 / -1; }
+    .fld label { font-size: 12px; color: var(--ink-2); }
+    .fld input, .fld select, .fld textarea {
+      border: 1px solid var(--line); background: var(--bg); border-radius: 8px; padding: 8px 11px; outline: none;
+    }
+    .fld input:focus, .fld select:focus, .fld textarea:focus { border-color: var(--ink); background: var(--surface); }
+
+    .btn-ink { border: 1px solid var(--ink); background: var(--ink); color: #fff; padding: 7px 15px; border-radius: 999px; font-size: 12.5px; font-weight: 500; white-space: nowrap; }
+    .btn-ink:hover { opacity: .86; }
+    .btn-line { border: 1px solid var(--line-2); background: var(--surface); color: var(--ink); padding: 7px 14px; border-radius: 999px; font-size: 12.5px; white-space: nowrap; }
+    .btn-line:hover { border-color: var(--ink); }
+    .btn-del { border: 0; background: transparent; color: var(--danger); font-size: 12px; padding: 2px 6px; }
+    .btn-edit { border: 0; background: transparent; color: var(--ink); text-decoration: underline; font-size: 12px; padding: 2px 6px; }
+
+    .tbl-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); }
+    table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+    th, td { padding: 10px 12px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: middle; }
+    th { background: var(--bg); font-weight: 600; color: var(--ink-2); font-size: 11.5px; white-space: nowrap; }
+    tr:last-child td { border-bottom: 0; }
+    .mono { font-family: var(--mono); }
+    .pill { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 11px; border: 1px solid var(--line); background: var(--bg); color: var(--ink-2); }
+    .pill.admin { background: var(--ink); border-color: var(--ink); color: #fff; }
+    .status { font-size: 12.5px; padding: 9px 12px; border-radius: 8px; background: var(--bg); color: var(--ink-2); margin-top: 12px; }
+    .status.ok { background: #f3faf5; color: var(--ok); }
+    .status.err { background: #fdf4f4; color: var(--danger); }
+
+    .toast {
+      position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%) translateY(10px);
+      background: var(--ink); color: #fff; padding: 8px 16px; border-radius: 999px; font-size: 12.5px;
+      opacity: 0; pointer-events: none; transition: all .16s; z-index: 99;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    @media (max-width: 860px) {
+      .shell.open { grid-template-columns: 1fr; }
+      .side { position: static; height: auto; border-right: 0; border-bottom: 1px solid var(--line); }
+      .side-nav { flex-direction: row; flex-wrap: wrap; }
+      .sn-btn { width: auto; }
+      .main { padding: 20px 16px 48px; }
+      .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .fg, .fg.three { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <!-- 全屏登录门禁（不使用弹窗） -->
+  <div class="gate" id="gate">
+    <div class="gate-card">
+      <h1>后台管理登录</h1>
+      <p>输入管理员 NetID（<code>Jianming</code>）或邮箱登录。认证与权限校验通过 Supabase Auth + RLS 完成，仓库不存储明文密码。</p>
+      <form id="login-form" class="fg" style="grid-template-columns:1fr;">
+        <div class="fld">
+          <label for="l-id">NetID / 邮箱</label>
+          <input id="l-id" type="text" required placeholder="Jianming 或邮箱" value="Jianming" />
+        </div>
+        <div class="fld">
+          <label for="l-pw">密码</label>
+          <input id="l-pw" type="password" required placeholder="输入密码" />
+        </div>
+        <button class="btn-ink" type="submit" style="height:38px;">登录管理端</button>
+      </form>
+      <div class="status" id="l-status" style="display:none;"></div>
+      <div style="margin-top:16px;padding-top:14px;border-top:1px solid var(--line);font-size:12px;color:var(--ink-3);display:flex;justify-content:space-between;">
+        <a href="./index.html">← 返回主站</a>
+        <button type="button" id="gate-sb-toggle" style="border:0;background:transparent;text-decoration:underline;color:var(--ink-2);padding:0;font-size:12px;">配置 Supabase</button>
+      </div>
+      <div id="gate-sb-box" style="display:none;margin-top:12px;">
+        <div class="fg" style="grid-template-columns:1fr;">
+          <div class="fld"><label>Project URL</label><input id="gsb-url" placeholder="https://xxxx.supabase.co" /></div>
+          <div class="fld"><label>Anon / Publishable Key</label><input id="gsb-key" placeholder="eyJ... 或 sb_publishable_..." /></div>
+          <button class="btn-line" type="button" id="gsb-save">保存 Supabase 连接</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 侧边栏主后台界面 -->
+  <div class="shell" id="shell">
+    <aside class="side">
+      <div class="side-brand">
+        <div class="side-mark">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z"/></svg>
+        </div>
+        <div>
+          <strong>管理控制台</strong>
+          <span>谁说这豆老啊</span>
+        </div>
+      </div>
+
+      <nav class="side-nav">
+        <button class="sn-btn active" data-pane="overview">概览</button>
+        <button class="sn-btn" data-pane="models">图纸与 PDF 管理</button>
+        <button class="sn-btn" data-pane="users">账号与权限</button>
+        <button class="sn-btn" data-pane="wishes">许愿池管理</button>
+        <button class="sn-btn" data-pane="moments">朋友圈留言管理</button>
+        <button class="sn-btn" data-pane="settings">站点与社交信息</button>
+      </nav>
+
+      <div class="side-foot">
+        <div id="me-label" style="font-family:var(--mono);font-size:11.5px;">管理员</div>
+        <div style="display:flex;gap:12px;">
+          <a href="./index.html" style="text-decoration:underline;">访问主站</a>
+          <button id="btn-signout" style="border:0;background:transparent;padding:0;text-decoration:underline;color:var(--danger);font-size:12px;">退出登录</button>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <!-- 1. 概览 -->
+      <section class="pane active" id="pane-overview">
+        <div class="pane-head">
+          <div><h2>概览</h2><p>网站 PDF 目录（GitHub）与账号/许愿/留言数据（Supabase）汇总。</p></div>
+          <button class="btn-line" id="btn-refresh-all">刷新全部数据</button>
+        </div>
+        <div class="stats">
+          <div class="stat"><div class="stat-v" id="ov-models">—</div><div class="stat-k">图纸总数</div></div>
+          <div class="stat"><div class="stat-v" id="ov-orig">—</div><div class="stat-k">原创设计（Self）</div></div>
+          <div class="stat"><div class="stat-v" id="ov-users">—</div><div class="stat-k">注册账号数</div></div>
+          <div class="stat"><div class="stat-v" id="ov-posts">—</div><div class="stat-k">留言动态数</div></div>
+        </div>
+        <div class="card">
+          <h3>快捷操作</h3>
+          <p style="margin:0 0 12px;color:var(--ink-2);font-size:12.5px;">PDF 资产直接由 GitHub Releases `v1.0` 与 `ghfast.top` 分发，Supabase 仅管理账号、许愿池与留言板。</p>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button class="btn-ink" data-jump="models">管理图纸与 PDF</button>
+            <button class="btn-line" data-jump="users">管理注册账号</button>
+            <button class="btn-line" data-jump="settings">修改站点与社交链接</button>
+            <a class="btn-line" href="https://github.com/Jianmlin/Papercraft/releases/tag/v1.0" target="_blank" rel="noopener">打开 GitHub Releases</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. 图纸与 PDF 管理 -->
+      <section class="pane" id="pane-models">
+        <div class="pane-head">
+          <div><h2>图纸与 PDF 管理</h2><p>修改元数据后可直接通过 GitHub API 提交 <code>models.json</code>，或导出本地覆盖。</p></div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button class="btn-line" id="m-export">导出 models.json</button>
+            <button class="btn-ink" id="m-push">提交到 GitHub main</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3 id="m-form-title">新增 / 编辑图纸条目</h3>
+          <form id="m-form" class="fg three">
+            <div class="fld"><label>编号 *</label><input id="mf-id" required placeholder="PM-344" /></div>
+            <div class="fld"><label>标题 *</label><input id="mf-name" required placeholder="中国商飞 C919 东航" /></div>
+            <div class="fld"><label>机型</label><input id="mf-aircraft" placeholder="COMAC C919" /></div>
+            <div class="fld"><label>航司</label><input id="mf-airline" placeholder="中国东方航空" /></div>
+            <div class="fld"><label>系列</label>
+              <select id="mf-series"><option>波音</option><option>空客</option><option>国产客机</option><option>其他</option></select>
+            </div>
+            <div class="fld"><label>细分机型</label><input id="mf-family" placeholder="C919" /></div>
+            <div class="fld"><label>规格</label>
+              <select id="mf-tier"><option>简模</option><option>精模</option></select>
+            </div>
+            <div class="fld"><label>比例</label><input id="mf-scale" value="1:100" /></div>
+            <div class="fld"><label>页数</label><input id="mf-pages" type="number" min="1" value="12" /></div>
+            <div class="fld"><label>体积 (MB)</label><input id="mf-size" type="number" step="0.01" value="5.0" /></div>
+            <div class="fld"><label>设计作者</label><input id="mf-designer" placeholder="谁说这豆老啊（原创）" /></div>
+            <div class="fld"><label>来源归属</label>
+              <select id="mf-orig"><option value="true">原创设计（Self）</option><option value="false">其他设计者</option></select>
+            </div>
+            <div class="fld full"><label>安全 PDF 文件名（GitHub Releases v1.0）*</label><input id="mf-file" required placeholder="PM-344-COMAC-C919-MU.pdf" /></div>
+            <div class="fld full" style="flex-direction:row;gap:8px;align-items:center;">
+              <button class="btn-ink" type="submit">保存条目到列表</button>
+              <button class="btn-line" type="button" id="mf-reset">清空表单</button>
+            </div>
+          </form>
+          <div class="status" id="m-status" style="display:none;"></div>
+        </div>
+
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;gap:10px;flex-wrap:wrap;">
+            <input id="m-search" placeholder="筛选编号、标题、设计者..." style="border:1px solid var(--line);border-radius:999px;padding:6px 14px;background:var(--bg);width:280px;max-width:100%;outline:none;" />
+            <span id="m-count" style="font-size:12px;color:var(--ink-3);">0 条</span>
+          </div>
+          <div class="tbl-wrap" style="max-height:460px;overflow:auto;">
+            <table>
+              <thead><tr><th>编号</th><th>标题</th><th>来源 / 作者</th><th>系列 / 规格</th><th>页数</th><th>操作</th></tr></thead>
+              <tbody id="m-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. 账号与权限 -->
+      <section class="pane" id="pane-users">
+        <div class="pane-head">
+          <div><h2>账号与权限</h2><p>查看与管理 Supabase 注册用户（管理员角色切换与昵称编辑）。</p></div>
+          <button class="btn-line" id="u-refresh">刷新列表</button>
+        </div>
+        <div class="tbl-wrap">
+          <table>
+            <thead><tr><th>NetID</th><th>昵称</th><th>邮箱</th><th>角色</th><th>注册时间</th><th>操作</th></tr></thead>
+            <tbody id="u-tbody"></tbody>
+          </table>
+        </div>
+        <p style="font-size:12px;color:var(--ink-3);margin-top:10px;">注：彻底删除 Auth 登录凭据或重置密码请前往 Supabase Dashboard → Authentication → Users。</p>
+      </section>
+
+      <!-- 4. 许愿池管理 -->
+      <section class="pane" id="pane-wishes">
+        <div class="pane-head">
+          <div><h2>许愿池管理</h2><p>审核飞友许愿机型、更新排期状态（待评估 / 排期中 / 已发布）或删除条目。</p></div>
+          <button class="btn-line" id="w-refresh">刷新</button>
+        </div>
+        <div class="tbl-wrap">
+          <table>
+            <thead><tr><th>机型</th><th>航司 / 涂装</th><th>提交者</th><th>助力数</th><th>状态</th><th>操作</th></tr></thead>
+            <tbody id="w-tbody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- 5. 朋友圈留言管理 -->
+      <section class="pane" id="pane-moments">
+        <div class="pane-head">
+          <div><h2>朋友圈留言管理</h2><p>查看与清理社区动态及评论。</p></div>
+          <button class="btn-line" id="p-refresh">刷新</button>
+        </div>
+        <div class="tbl-wrap">
+          <table>
+            <thead><tr><th>作者</th><th>内容</th><th>关联图纸</th><th>点赞/评论</th><th>时间</th><th>操作</th></tr></thead>
+            <tbody id="p-tbody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- 6. 站点与社交信息 -->
+      <section class="pane" id="pane-settings">
+        <div class="pane-head">
+          <div><h2>站点与社交信息</h2><p>编辑后提交 <code>site_config.json</code> 到 GitHub <code>main</code> 分支即全站同步更新。</p></div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button class="btn-line" id="cfg-export">导出 site_config.json</button>
+            <button class="btn-ink" id="cfg-push">提交到 GitHub main</button>
+          </div>
+        </div>
+        <div class="card">
+          <h3>基础信息与 Social Media</h3>
+          <div class="fg">
+            <div class="fld"><label>站点标题</label><input id="c-title" /></div>
+            <div class="fld"><label>首页主标题</label><input id="c-hero" /></div>
+            <div class="fld"><label>创作者名称</label><input id="c-brand" /></div>
+            <div class="fld"><label>小红书号</label><input id="c-xhs-id" /></div>
+            <div class="fld full"><label>小红书（rednote）主页链接</label><input id="c-xhs-url" /></div>
+            <div class="fld"><label>Instagram 用户名</label><input id="c-ig" /></div>
+            <div class="fld"><label>Instagram 主页链接</label><input id="c-ig-url" /></div>
+            <div class="fld"><label>邮箱 1</label><input id="c-em1" /></div>
+            <div class="fld"><label>邮箱 2</label><input id="c-em2" /></div>
+            <div class="fld full"><label>PDF 国内加速前缀</label><input id="c-cdn" /></div>
+            <div class="fld"><label>Supabase Project URL</label><input id="c-sb-url" /></div>
+            <div class="fld"><label>Supabase Anon Key</label><input id="c-sb-key" /></div>
+          </div>
+        </div>
+        <div class="card">
+          <h3>GitHub 提交令牌（仅存于当前浏览器 localStorage）</h3>
+          <div class="fg three">
+            <div class="fld"><label>GitHub PAT</label><input id="gh-pat" type="password" placeholder="ghp_... / github_pat_..." /></div>
+            <div class="fld"><label>仓库</label><input id="gh-repo" value="Jianmlin/Papercraft" /></div>
+            <div class="fld"><label>分支</label><input id="gh-branch" value="main" /></div>
+          </div>
+          <div class="status" id="cfg-status" style="display:none;"></div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const A = {
+      config: null,
+      modelsMeta: {},
+      models: [],
+      sb: null,
+      user: null,
+      profile: null,
+    };
+    const $ = (s, r = document) => r.querySelector(s);
+    const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
+    const esc = v => String(v ?? "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;");
+    let tt;
+    function toast(msg) {
+      const el = $("#toast"); el.textContent = msg; el.classList.add("show");
+      clearTimeout(tt); tt = setTimeout(() => el.classList.remove("show"), 2200);
+    }
+
+    function setSt(id, msg, cls = "") {
+      const el = $("#" + id);
+      el.style.display = "block";
+      el.className = `status ${cls}`.trim();
+      el.textContent = msg;
+    }
+
+    function getSbCreds() {
+      const url = (localStorage.getItem("pc_sb_url") || A.config?.supabase?.url || "").trim();
+      const key = (localStorage.getItem("pc_sb_key") || A.config?.supabase?.anonKey || "").trim();
+      return { url, key };
+    }
+
+    async function loadBaseFiles() {
+      try {
+        const cr = await fetch("./site_config.json", { cache: "no-cache" });
+        if (cr.ok) A.config = await cr.json();
+      } catch {}
+      try {
+        const mr = await fetch("./models.json", { cache: "no-cache" });
+        if (mr.ok) {
+          const d = await mr.json();
+          A.modelsMeta = d.meta || {};
+          A.models = d.models || [];
+        }
+      } catch {}
+      fillConfigForm();
+      renderModelsTable();
+      $("#ov-models").textContent = A.models.length;
+      $("#ov-orig").textContent = A.models.filter(m => m.isOriginal).length;
+    }
+
+    function initSb() {
+      const { url, key } = getSbCreds();
+      $("#gsb-url").value = url;
+      $("#gsb-key").value = key;
+      if (!url || !key || !window.supabase) return null;
+      A.sb = window.supabase.createClient(url, key);
+      return A.sb;
+    }
+
+    async function checkSession() {
+      if (!initSb()) return;
+      const { data } = await A.sb.auth.getSession();
+      if (!data?.session?.user) return;
+      A.user = data.session.user;
+      const { data: prof } = await A.sb.from("profiles").select("*").eq("id", A.user.id).maybeSingle();
+      A.profile = prof;
+      if (prof?.role === "admin") {
+        enterShell();
+      } else {
+        setSt("l-status", "当前账号不是管理员（role !== admin），请在 Supabase SQL Editor 中将该账号设为 admin。", "err");
+      }
+    }
+
+    async function enterShell() {
+      $("#gate").style.display = "none";
+      $("#shell").classList.add("open");
+      $("#me-label").textContent = `${A.profile?.net_id || A.profile?.display_name || "admin"} (admin)`;
+      await refreshSupabaseData();
+    }
+
+    async function refreshSupabaseData() {
+      if (!A.sb) return;
+      const [uRes, wRes, pRes, cRes] = await Promise.all([
+        A.sb.from("profiles").select("*").order("created_at", { ascending: false }),
+        A.sb.from("wishes").select("*").order("votes_count", { ascending: false }),
+        A.sb.from("moments_posts").select("*").order("created_at", { ascending: false }),
+        A.sb.from("moments_comments").select("id,post_id"),
+      ]);
+      const users = uRes.data || [];
+      const wishes = wRes.data || [];
+      const posts = pRes.data || [];
+      const comments = cRes.data || [];
+      $("#ov-users").textContent = users.length;
+      $("#ov-posts").textContent = posts.length;
+
+      // Users table
+      $("#u-tbody").innerHTML = users.map(u => `<tr>
+        <td class="mono">${esc(u.net_id || "—")}</td>
+        <td>${esc(u.display_name)}</td>
+        <td class="mono">${esc(u.email || "—")}</td>
+        <td><span class="pill ${u.role === "admin" ? "admin" : ""}">${esc(u.role)}</span></td>
+        <td class="mono">${String(u.created_at || "").slice(0, 10)}</td>
+        <td>
+          <button class="btn-edit" data-toggle-role="${esc(u.id)}" data-cur="${esc(u.role)}">${u.role === "admin" ? "设为普通用户" : "设为管理员"}</button>
+        </td>
+      </tr>`).join("") || `<tr><td colspan="6" style="color:var(--ink-3);">暂无用户</td></tr>`;
+      $$("[data-toggle-role]").forEach(btn => btn.addEventListener("click", async () => {
+        const next = btn.dataset.cur === "admin" ? "user" : "admin";
+        const { error } = await A.sb.from("profiles").update({ role: next }).eq("id", btn.dataset.toggleRole);
+        if (error) { toast("操作失败：" + error.message); return; }
+        toast("角色已更新");
+        refreshSupabaseData();
+      }));
+
+      // Wishes table
+      $("#w-tbody").innerHTML = wishes.map(w => `<tr>
+        <td><strong>${esc(w.aircraft)}</strong></td>
+        <td>${esc(w.livery)}</td>
+        <td>${esc(w.author_name)}</td>
+        <td class="mono">${w.votes_count}</td>
+        <td>
+          <select data-w-st="${esc(w.id)}" style="border:1px solid var(--line);border-radius:6px;padding:3px 6px;background:var(--bg);">
+            ${["待评估", "排期中", "已发布"].map(s => `<option ${w.status === s ? "selected" : ""}>${s}</option>`).join("")}
+          </select>
+        </td>
+        <td><button class="btn-del" data-w-del="${esc(w.id)}">删除</button></td>
+      </tr>`).join("") || `<tr><td colspan="6" style="color:var(--ink-3);">暂无许愿</td></tr>`;
+      $$("[data-w-st]").forEach(sel => sel.addEventListener("change", async () => {
+        const { error } = await A.sb.from("wishes").update({ status: sel.value }).eq("id", sel.dataset.wSt);
+        toast(error ? error.message : "状态已更新");
+      }));
+      $$("[data-w-del]").forEach(btn => btn.addEventListener("click", async () => {
+        await A.sb.from("wishes").delete().eq("id", btn.dataset.wDel);
+        toast("已删除");
+        refreshSupabaseData();
+      }));
+
+      // Moments table
+      $("#p-tbody").innerHTML = posts.map(p => {
+        const cc = comments.filter(c => c.post_id === p.id).length;
+        return `<tr>
+          <td><strong>${esc(p.author_name)}</strong></td>
+          <td style="max-width:340px;">${esc(p.content)}</td>
+          <td class="mono">${esc(p.model_id || "—")}</td>
+          <td class="mono">${cc} 评论</td>
+          <td class="mono">${String(p.created_at || "").slice(0, 10)}</td>
+          <td><button class="btn-del" data-p-del="${esc(p.id)}">删除</button></td>
+        </tr>`;
+      }).join("") || `<tr><td colspan="6" style="color:var(--ink-3);">暂无动态</td></tr>`;
+      $$("[data-p-del]").forEach(btn => btn.addEventListener("click", async () => {
+        await A.sb.from("moments_posts").delete().eq("id", btn.dataset.pDel);
+        toast("动态已删除");
+        refreshSupabaseData();
+      }));
+    }
+
+    /* Models table + form */
+    function renderModelsTable() {
+      const q = ($("#m-search").value || "").trim().toLowerCase();
+      const filtered = A.models.filter(m => !q || [m.id, m.name, m.aircraft, m.designer, m.family].join(" ").toLowerCase().includes(q));
+      $("#m-count").textContent = `共 ${filtered.length} 条（显示前 150 条）`;
+      $("#m-tbody").innerHTML = filtered.slice(0, 150).map(m => `<tr>
+        <td class="mono">${esc(m.id)}</td>
+        <td>${esc(m.name)}</td>
+        <td>${m.isOriginal ? `<span class="pill admin">原创</span>` : `<span class="pill">社区</span>`} ${esc(m.designer || "")}</td>
+        <td>${esc(m.series)} / ${esc(m.tier)}</td>
+        <td class="mono">${m.pages}</td>
+        <td style="white-space:nowrap;">
+          <button class="btn-edit" data-m-edit="${esc(m.id)}">编辑</button>
+          <button class="btn-del" data-m-del="${esc(m.id)}">删除</button>
+        </td>
+      </tr>`).join("");
+      $$("[data-m-edit]").forEach(btn => btn.addEventListener("click", () => {
+        const m = A.models.find(x => x.id === btn.dataset.mEdit);
+        if (!m) return;
+        $("#mf-id").value = m.id;
+        $("#mf-name").value = m.name;
+        $("#mf-aircraft").value = m.aircraft || "";
+        $("#mf-airline").value = m.airline || "";
+        $("#mf-series").value = m.series || "波音";
+        $("#mf-family").value = m.family || "";
+        $("#mf-tier").value = m.tier || "简模";
+        $("#mf-scale").value = m.scale || "1:100";
+        $("#mf-pages").value = m.pages || 12;
+        $("#mf-size").value = m.sizeMB || 0;
+        $("#mf-designer").value = m.designer || "";
+        $("#mf-orig").value = m.isOriginal ? "true" : "false";
+        $("#mf-file").value = m.fileName || "";
+        $("#m-form-title").textContent = `编辑条目：${m.id}`;
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }));
+      $$("[data-m-del]").forEach(btn => btn.addEventListener("click", () => {
+        A.models = A.models.filter(x => x.id !== btn.dataset.mDel);
+        renderModelsTable();
+        setSt("m-status", `已移除 ${btn.dataset.mDel}，点击「提交到 GitHub main」生效。`, "ok");
+      }));
+    }
+
+    function fillConfigForm() {
+      const c = A.config || {};
+      const s = c.social || {};
+      $("#c-title").value = c.siteTitle || "";
+      $("#c-hero").value = c.heroTitle || "";
+      $("#c-brand").value = c.brandName || "";
+      $("#c-xhs-id").value = s.xhsId || "";
+      $("#c-xhs-url").value = s.xhsUrl || "";
+      $("#c-ig").value = s.instagramHandle || "";
+      $("#c-ig-url").value = s.instagramUrl || "";
+      $("#c-em1").value = (s.emails && s.emails[0]) || "";
+      $("#c-em2").value = (s.emails && s.emails[1]) || "";
+      $("#c-cdn").value = c.cdnPrefix || "";
+      $("#c-sb-url").value = localStorage.getItem("pc_sb_url") || (c.supabase && c.supabase.url) || "";
+      $("#c-sb-key").value = localStorage.getItem("pc_sb_key") || (c.supabase && c.supabase.anonKey) || "";
+      $("#gh-pat").value = localStorage.getItem("pc_gh_pat") || "";
+    }
+
+    function buildConfigObj() {
+      return {
+        ...(A.config || {}),
+        siteTitle: $("#c-title").value.trim(),
+        heroTitle: $("#c-hero").value.trim(),
+        brandName: $("#c-brand").value.trim(),
+        cdnPrefix: $("#c-cdn").value.trim(),
+        social: {
+          xhsId: $("#c-xhs-id").value.trim(),
+          xhsName: "谁说这豆老啊？",
+          xhsUrl: $("#c-xhs-url").value.trim(),
+          instagramHandle: $("#c-ig").value.trim(),
+          instagramUrl: $("#c-ig-url").value.trim(),
+          emails: [$("#c-em1").value.trim(), $("#c-em2").value.trim()].filter(Boolean),
+        },
+        supabase: {
+          url: $("#c-sb-url").value.trim(),
+          anonKey: $("#c-sb-key").value.trim(),
+        },
+      };
+    }
+
+    async function pushGithubFile(path, obj, statusId) {
+      const token = $("#gh-pat").value.trim() || localStorage.getItem("pc_gh_pat") || "";
+      const repo = $("#gh-repo").value.trim() || "Jianmlin/Papercraft";
+      const branch = $("#gh-branch").value.trim() || "main";
+      if (!token) { setSt(statusId, "请先在「站点与社交信息」填入 GitHub PAT。", "err"); return; }
+      localStorage.setItem("pc_gh_pat", token);
+      setSt(statusId, `正在提交 ${path} 到 GitHub...`);
+      try {
+        let sha;
+        const getR = await fetch(`https://api.github.com/repos/${repo}/contents/${path}?ref=${encodeURIComponent(branch)}`, {
+          headers: { Authorization: `Bearer ${token}`, Accept: "application/vnd.github+json" },
+        });
+        if (getR.ok) sha = (await getR.json()).sha;
+        const content = btoa(unescape(encodeURIComponent(JSON.stringify(obj, null, 2))));
+        const putR = await fetch(`https://api.github.com/repos/${repo}/contents/${path}`, {
+          method: "PUT",
+          headers: { Authorization: `Bearer ${token}`, Accept: "application/vnd.github+json", "Content-Type": "application/json" },
+          body: JSON.stringify({ message: `chore(admin): update ${path}`, content, branch, ...(sha ? { sha } : {}) }),
+        });
+        if (!putR.ok) throw new Error(`HTTP ${putR.status}`);
+        const res = await putR.json();
+        setSt(statusId, `提交成功！Commit ${(res.commit?.sha || "").slice(0, 7)}（Pages 约 1 分钟后刷新）`, "ok");
+      } catch (e) {
+        setSt(statusId, `提交失败：${e.message}`, "err");
+      }
+    }
+
+    function downloadJson(name, obj) {
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(new Blob([JSON.stringify(obj, null, 2)], { type: "application/json" }));
+      a.download = name; a.click();
+    }
+
+    function switchPane(name) {
+      $$(".sn-btn").forEach(b => b.classList.toggle("active", b.dataset.pane === name));
+      $$(".pane").forEach(p => p.classList.toggle("active", p.id === "pane-" + name));
+    }
+
+    document.addEventListener("DOMContentLoaded", async () => {
+      await loadBaseFiles();
+      checkSession();
+
+      $$(".sn-btn").forEach(b => b.addEventListener("click", () => switchPane(b.dataset.pane)));
+      $$("[data-jump]").forEach(b => b.addEventListener("click", () => switchPane(b.dataset.jump)));
+      $("#gate-sb-toggle").addEventListener("click", () => {
+        const box = $("#gate-sb-box");
+        box.style.display = box.style.display === "none" ? "block" : "none";
+      });
+      $("#gsb-save").addEventListener("click", () => {
+        localStorage.setItem("pc_sb_url", $("#gsb-url").value.trim());
+        localStorage.setItem("pc_sb_key", $("#gsb-key").value.trim());
+        initSb();
+        setSt("l-status", "已保存 Supabase 连接，请使用管理员账号登录。", "ok");
+      });
+
+      $("#login-form").addEventListener("submit", async e => {
+        e.preventDefault();
+        if (!initSb()) {
+          setSt("l-status", "请先点击「配置 Supabase」填入 Project URL 与 anon key。", "err");
+          return;
+        }
+        const ident = $("#l-id").value.trim();
+        const password = $("#l-pw").value;
+        setSt("l-status", "正在验证...");
+        try {
+          let email = ident;
+          if (!ident.includes("@")) {
+            const { data: resolved } = await A.sb.rpc("resolve_login_email", { p_identifier: ident });
+            email = resolved || (A.config?.adminEmailMap?.[ident.toLowerCase()]) || "";
+            if (!email) throw new Error("未找到该 NetID 对应的邮箱，请先在 Supabase 绑定或直接输入邮箱。");
+          }
+          const { data, error } = await A.sb.auth.signInWithPassword({ email, password });
+          if (error) throw error;
+          A.user = data.user;
+          const { data: prof } = await A.sb.from("profiles").select("*").eq("id", A.user.id).maybeSingle();
+          A.profile = prof;
+          if (prof?.role !== "admin") throw new Error("此账号无管理员权限（请在 Supabase profiles 表将 role 设为 'admin'）。");
+          enterShell();
+        } catch (err) {
+          setSt("l-status", err.message, "err");
+        }
+      });
+
+      $("#btn-signout").addEventListener("click", async () => {
+        await A.sb?.auth.signOut();
+        location.reload();
+      });
+
+      $("#btn-refresh-all").addEventListener("click", refreshSupabaseData);
+      $("#u-refresh").addEventListener("click", refreshSupabaseData);
+      $("#w-refresh").addEventListener("click", refreshSupabaseData);
+      $("#p-refresh").addEventListener("click", refreshSupabaseData);
+      $("#m-search").addEventListener("input", renderModelsTable);
+
+      $("#m-form").addEventListener("submit", e => {
+        e.preventDefault();
+        const id = $("#mf-id").value.trim();
+        const fileName = $("#mf-file").value.trim();
+        const cdn = A.config?.cdnPrefix || "https://ghfast.top/https://github.com/Jianmlin/Papercraft/releases/download/v1.0/";
+        const bak = A.config?.backupPrefix || "https://github.com/Jianmlin/Papercraft/releases/download/v1.0/";
+        const entry = {
+          id,
+          name: $("#mf-name").value.trim(),
+          aircraft: $("#mf-aircraft").value.trim(),
+          airline: $("#mf-airline").value.trim(),
+          series: $("#mf-series").value,
+          family: $("#mf-family").value.trim() || $("#mf-series").value,
+          tier: $("#mf-tier").value,
+          scale: $("#mf-scale").value.trim() || "1:100",
+          pages: parseInt($("#mf-pages").value, 10) || 12,
+          sizeMB: parseFloat($("#mf-size").value) || 0,
+          designer: $("#mf-designer").value.trim(),
+          isOriginal: $("#mf-orig").value === "true",
+          cover: `covers/${id}.png`,
+          hasRealCover: false,
+          coverType: "blueprint",
+          fileName,
+          fileUrl: cdn + fileName,
+          backupUrl: bak + fileName,
+        };
+        const idx = A.models.findIndex(x => x.id === id);
+        if (idx >= 0) A.models[idx] = { ...A.models[idx], ...entry };
+        else A.models.unshift(entry);
+        renderModelsTable();
+        $("#ov-models").textContent = A.models.length;
+        $("#ov-orig").textContent = A.models.filter(m => m.isOriginal).length;
+        setSt("m-status", `已保存 ${id} 到当前列表，点击「提交到 GitHub main」生效。`, "ok");
+      });
+      $("#mf-reset").addEventListener("click", () => { $("#m-form").reset(); $("#m-form-title").textContent = "新增 / 编辑图纸条目"; });
+      $("#m-export").addEventListener("click", () => downloadJson("models.json", { meta: { ...A.modelsMeta, total: A.models.length }, models: A.models }));
+      $("#m-push").addEventListener("click", () => pushGithubFile("models.json", { meta: { ...A.modelsMeta, total: A.models.length }, models: A.models }, "m-status"));
+
+      $("#cfg-export").addEventListener("click", () => downloadJson("site_config.json", buildConfigObj()));
+      $("#cfg-push").addEventListener("click", () => {
+        const obj = buildConfigObj();
+        if (obj.supabase?.url) localStorage.setItem("pc_sb_url", obj.supabase.url);
+        if (obj.supabase?.anonKey) localStorage.setItem("pc_sb_key", obj.supabase.anonKey);
+        pushGithubFile("site_config.json", obj, "cfg-status");
+      });
+    });
+  </script>
+</body>
+</html>

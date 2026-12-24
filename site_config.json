@@ -1,0 +1,30 @@
+{
+  "siteTitle": "谁说这豆老啊 · 航空纸模图纸档案馆",
+  "heroTitle": "航空纸模免费图纸",
+  "brandName": "谁说这豆老啊",
+  "mainAccount": "@momo",
+  "baseSource": "CityCraft 等社区",
+  "githubRepo": "Jianmlin/Papercraft",
+  "releaseTag": "v1.0",
+  "cdnPrefix": "https://ghfast.top/https://github.com/Jianmlin/Papercraft/releases/download/v1.0/",
+  "backupPrefix": "https://github.com/Jianmlin/Papercraft/releases/download/v1.0/",
+  "social": {
+    "xhsId": "9137830815",
+    "xhsName": "谁说这豆老啊？",
+    "xhsUrl": "https://www.rednote.com/user/profile/6564c1e3000000003c02225a?xsec_token=ABu0TJyXHru0oU8vNKS0pOgHPeF8E5WKThvlmnPNsUEVY%3D&xsec_source=pc_user",
+    "instagramHandle": "L.x1027_",
+    "instagramUrl": "https://www.instagram.com/L.x1027_/",
+    "emails": [
+      "l.jianming0718@gmail.com",
+      "l.jianming@kakao.com"
+    ]
+  },
+  "supabase": {
+    "url": "",
+    "anonKey": ""
+  },
+  "adminNetIdHint": "Jianming",
+  "adminEmailMap": {
+    "jianming": "l.jianming0718@gmail.com"
+  }
+}

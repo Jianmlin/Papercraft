@@ -1,31 +1,66 @@
 -- ============================================================
--- Papercraft · Supabase Schema
--- 1. Real atomic download counts (model_downloads + RPC)
--- 2. User profiles (linked to Supabase Auth)
--- 3. WeChat Moments-style message board (posts / likes / comments)
+-- Papercraft · Supabase Schema (v2)
+-- Responsibilities:
+--   1. Accounts & Profiles (supports NetID + admin role)
+--   2. Wish Pool (wishes + wish_votes, real persistence)
+--   3. WeChat Moments-style Message Board (posts / likes / comments)
+-- Note: PDF downloads go directly from GitHub Releases / ghfast.top.
 -- Run this once in Supabase Dashboard -> SQL Editor.
 -- ============================================================
 
--- 1) Profiles (display name & square avatar color)
+-- 1) Profiles (supports NetID, role, square avatar color)
 create table if not exists public.profiles (
   id uuid primary key references auth.users (id) on delete cascade,
+  net_id text unique,
+  email text,
   display_name text not null check (char_length(display_name) between 1 and 32),
+  role text not null default 'user' check (role in ('user', 'admin')),
   avatar_color text not null default '#141413',
   created_at timestamptz not null default now()
 );
 
+-- Safe column adds if upgrading from v1
+alter table public.profiles add column if not exists net_id text unique;
+alter table public.profiles add column if not exists email text;
+alter table public.profiles add column if not exists role text not null default 'user';
+
 alter table public.profiles enable row level security;
 
+-- Helper: check if current authenticated user is admin
+create or replace function public.is_admin()
+returns boolean
+language sql
+security definer
+stable
+set search_path = public
+as $$
+  select exists (
+    select 1 from public.profiles
+    where id = auth.uid() and role = 'admin'
+  );
+$$;
+
+drop policy if exists "profiles_select_all" on public.profiles;
 create policy "profiles_select_all" on public.profiles
   for select using (true);
 
+drop policy if exists "profiles_insert_own" on public.profiles;
 create policy "profiles_insert_own" on public.profiles
-  for insert with check (auth.uid() = id);
+  for insert with check (auth.uid() = id and role = 'user');
 
-create policy "profiles_update_own" on public.profiles
-  for update using (auth.uid() = id);
+drop policy if exists "profiles_update_own_or_admin" on public.profiles;
+create policy "profiles_update_own_or_admin" on public.profiles
+  for update using (auth.uid() = id or public.is_admin())
+  with check (
+    public.is_admin()
+    or (auth.uid() = id and role = (select p.role from public.profiles p where p.id = auth.uid()))
+  );
 
--- Automatically create profile row on signup using user_metadata.display_name
+drop policy if exists "profiles_delete_admin" on public.profiles;
+create policy "profiles_delete_admin" on public.profiles
+  for delete using (public.is_admin());
+
+-- Auto-create profile row on signup
 create or replace function public.handle_new_user()
 returns trigger
 language plpgsql
@@ -33,13 +68,17 @@ security definer
 set search_path = public
 as $$
 begin
-  insert into public.profiles (id, display_name, avatar_color)
+  insert into public.profiles (id, net_id, email, display_name, role, avatar_color)
   values (
     new.id,
+    nullif(trim(new.raw_user_meta_data->>'net_id'), ''),
+    new.email,
     coalesce(nullif(trim(new.raw_user_meta_data->>'display_name'), ''), split_part(new.email, '@', 1)),
+    'user',
     coalesce(nullif(trim(new.raw_user_meta_data->>'avatar_color'), ''), '#141413')
   )
-  on conflict (id) do nothing;
+  on conflict (id) do update
+    set email = excluded.email;
   return new;
 end;
 $$;
@@ -49,44 +88,106 @@ create trigger on_auth_user_created
   after insert on auth.users
   for each row execute procedure public.handle_new_user();
 
--- 2) Real download counts (atomic increment via RPC)
-create table if not exists public.model_downloads (
-  model_id text primary key,
-  download_count bigint not null default 0,
-  updated_at timestamptz not null default now()
+-- Resolve NetID -> email safely for login screen (does not expose full user list)
+create or replace function public.resolve_login_email(p_identifier text)
+returns text
+language sql
+security definer
+stable
+set search_path = public
+as $$
+  select email from public.profiles
+  where lower(net_id) = lower(trim(p_identifier))
+  limit 1;
+$$;
+grant execute on function public.resolve_login_email(text) to anon, authenticated;
+
+-- 2) Wish Pool (real wishes & real persistent votes)
+create table if not exists public.wishes (
+  id uuid primary key default gen_random_uuid(),
+  user_id uuid references auth.users (id) on delete set null,
+  author_name text not null default '匿名飞友',
+  aircraft text not null check (char_length(aircraft) between 1 and 80),
+  livery text not null check (char_length(livery) between 1 and 120),
+  note text check (note is null or char_length(note) <= 500),
+  status text not null default '待评估' check (status in ('待评估', '排期中', '已发布')),
+  votes_count integer not null default 0,
+  created_at timestamptz not null default now()
 );
 
-alter table public.model_downloads enable row level security;
+alter table public.wishes enable row level security;
 
-create policy "downloads_select_all" on public.model_downloads
+drop policy if exists "wishes_select_all" on public.wishes;
+create policy "wishes_select_all" on public.wishes
   for select using (true);
 
--- Atomic RPC callable by both anon & authenticated visitors
-create or replace function public.increment_download(p_model_id text)
-returns bigint
+drop policy if exists "wishes_insert_auth" on public.wishes;
+create policy "wishes_insert_auth" on public.wishes
+  for insert with check (auth.uid() = user_id);
+
+drop policy if exists "wishes_update_admin" on public.wishes;
+create policy "wishes_update_admin" on public.wishes
+  for update using (public.is_admin());
+
+drop policy if exists "wishes_delete_own_or_admin" on public.wishes;
+create policy "wishes_delete_own_or_admin" on public.wishes
+  for delete using (auth.uid() = user_id or public.is_admin());
+
+create table if not exists public.wish_votes (
+  wish_id uuid not null references public.wishes (id) on delete cascade,
+  user_id uuid not null references auth.users (id) on delete cascade,
+  created_at timestamptz not null default now(),
+  primary key (wish_id, user_id)
+);
+
+alter table public.wish_votes enable row level security;
+
+drop policy if exists "wish_votes_select_all" on public.wish_votes;
+create policy "wish_votes_select_all" on public.wish_votes
+  for select using (true);
+
+drop policy if exists "wish_votes_insert_own" on public.wish_votes;
+create policy "wish_votes_insert_own" on public.wish_votes
+  for insert with check (auth.uid() = user_id);
+
+drop policy if exists "wish_votes_delete_own" on public.wish_votes;
+create policy "wish_votes_delete_own" on public.wish_votes
+  for delete using (auth.uid() = user_id or public.is_admin());
+
+-- Atomic toggle vote RPC
+create or replace function public.toggle_wish_vote(p_wish_id uuid)
+returns table(voted boolean, votes_count integer)
 language plpgsql
 security definer
 set search_path = public
 as $$
 declare
-  new_count bigint;
+  v_uid uuid := auth.uid();
+  v_exists boolean;
+  v_new integer;
 begin
-  if p_model_id is null or char_length(p_model_id) = 0 or char_length(p_model_id) > 64 then
-    raise exception 'invalid model_id';
+  if v_uid is null then
+    raise exception '请先登录后助力';
   end if;
 
-  insert into public.model_downloads (model_id, download_count, updated_at)
-  values (p_model_id, 1, now())
-  on conflict (model_id) do update
-    set download_count = public.model_downloads.download_count + 1,
-        updated_at = now()
-  returning download_count into new_count;
+  select exists(
+    select 1 from public.wish_votes where wish_id = p_wish_id and user_id = v_uid
+  ) into v_exists;
 
-  return new_count;
+  if v_exists then
+    delete from public.wish_votes where wish_id = p_wish_id and user_id = v_uid;
+    update public.wishes set votes_count = greatest(0, public.wishes.votes_count - 1)
+    where id = p_wish_id returning public.wishes.votes_count into v_new;
+    return query select false, v_new;
+  else
+    insert into public.wish_votes (wish_id, user_id) values (p_wish_id, v_uid);
+    update public.wishes set votes_count = public.wishes.votes_count + 1
+    where id = p_wish_id returning public.wishes.votes_count into v_new;
+    return query select true, v_new;
+  end if;
 end;
 $$;
-
-grant execute on function public.increment_download(text) to anon, authenticated;
+grant execute on function public.toggle_wish_vote(uuid) to authenticated;
 
 -- 3) WeChat Moments-style Message Board
 create table if not exists public.moments_posts (
@@ -101,14 +202,15 @@ create table if not exists public.moments_posts (
 
 alter table public.moments_posts enable row level security;
 
-create policy "posts_select_all" on public.moments_posts
-  for select using (true);
+drop policy if exists "posts_select_all" on public.moments_posts;
+create policy "posts_select_all" on public.moments_posts for select using (true);
 
-create policy "posts_insert_auth" on public.moments_posts
-  for insert with check (auth.uid() = user_id);
+drop policy if exists "posts_insert_auth" on public.moments_posts;
+create policy "posts_insert_auth" on public.moments_posts for insert with check (auth.uid() = user_id);
 
-create policy "posts_delete_own" on public.moments_posts
-  for delete using (auth.uid() = user_id);
+drop policy if exists "posts_delete_own_or_admin" on public.moments_posts;
+create policy "posts_delete_own_or_admin" on public.moments_posts
+  for delete using (auth.uid() = user_id or public.is_admin());
 
 create table if not exists public.moments_likes (
   post_id uuid not null references public.moments_posts (id) on delete cascade,
@@ -120,14 +222,15 @@ create table if not exists public.moments_likes (
 
 alter table public.moments_likes enable row level security;
 
-create policy "likes_select_all" on public.moments_likes
-  for select using (true);
+drop policy if exists "likes_select_all" on public.moments_likes;
+create policy "likes_select_all" on public.moments_likes for select using (true);
 
-create policy "likes_insert_auth" on public.moments_likes
-  for insert with check (auth.uid() = user_id);
+drop policy if exists "likes_insert_auth" on public.moments_likes;
+create policy "likes_insert_auth" on public.moments_likes for insert with check (auth.uid() = user_id);
 
-create policy "likes_delete_own" on public.moments_likes
-  for delete using (auth.uid() = user_id);
+drop policy if exists "likes_delete_own_or_admin" on public.moments_likes;
+create policy "likes_delete_own_or_admin" on public.moments_likes
+  for delete using (auth.uid() = user_id or public.is_admin());
 
 create table if not exists public.moments_comments (
   id uuid primary key default gen_random_uuid(),
@@ -141,15 +244,25 @@ create table if not exists public.moments_comments (
 
 alter table public.moments_comments enable row level security;
 
-create policy "comments_select_all" on public.moments_comments
-  for select using (true);
+drop policy if exists "comments_select_all" on public.moments_comments;
+create policy "comments_select_all" on public.moments_comments for select using (true);
 
-create policy "comments_insert_auth" on public.moments_comments
-  for insert with check (auth.uid() = user_id);
+drop policy if exists "comments_insert_auth" on public.moments_comments;
+create policy "comments_insert_auth" on public.moments_comments for insert with check (auth.uid() = user_id);
 
-create policy "comments_delete_own" on public.moments_comments
-  for delete using (auth.uid() = user_id);
+drop policy if exists "comments_delete_own_or_admin" on public.moments_comments;
+create policy "comments_delete_own_or_admin" on public.moments_comments
+  for delete using (auth.uid() = user_id or public.is_admin());
 
--- Helpful indexes
+create index if not exists idx_wishes_votes on public.wishes (votes_count desc, created_at desc);
 create index if not exists idx_moments_posts_created on public.moments_posts (created_at desc);
 create index if not exists idx_moments_comments_post on public.moments_comments (post_id, created_at asc);
+
+-- 4) Admin account promotion (run AFTER creating l.jianming0718@gmail.com in Authentication -> Users)
+--    Set your chosen password securely inside Supabase Dashboard -> Authentication -> Users -> Add user.
+--    Then run:
+--    update public.profiles
+--      set net_id = 'Jianming',
+--          display_name = '谁说这豆老啊',
+--          role = 'admin'
+--    where lower(email) = 'l.jianming0718@gmail.com';

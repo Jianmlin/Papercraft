@@ -26,409 +26,125 @@
 
     *, *::before, *::after { box-sizing: border-box; }
     html { -webkit-font-smoothing: antialiased; }
-    body {
-      margin: 0;
-      background: var(--bg);
-      color: var(--ink);
-      font-family: var(--sans);
-      font-size: 14px;
-      line-height: 1.55;
-    }
+    body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--sans); font-size: 14px; line-height: 1.55; }
     a { color: inherit; text-decoration: none; }
     button, input, select, textarea { font: inherit; color: inherit; }
     button { cursor: pointer; }
     img { display: block; max-width: 100%; }
 
-    /* ---- Minimal Header ---- */
+    /* Minimal Header */
     .hd {
-      position: sticky;
-      top: 0;
-      z-index: 40;
+      position: sticky; top: 0; z-index: 40;
       background: rgba(246, 246, 244, 0.94);
       backdrop-filter: blur(10px);
       -webkit-backdrop-filter: blur(10px);
       border-bottom: 1px solid var(--line);
     }
     .hd-in {
-      max-width: var(--max);
-      margin: 0 auto;
-      padding: 0 24px;
-      height: 58px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
+      max-width: var(--max); margin: 0 auto; padding: 0 24px; height: 58px;
+      display: flex; align-items: center; justify-content: space-between; gap: 16px;
     }
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 9px;
-      font-weight: 600;
-      font-size: 14.5px;
-      letter-spacing: -0.01em;
-      white-space: nowrap;
-    }
-    .brand-dot {
-      width: 26px;
-      height: 26px;
-      border-radius: 7px;
-      background: var(--ink);
-      color: #fff;
-      display: grid;
-      place-items: center;
-      flex-shrink: 0;
-    }
+    .brand { display: flex; align-items: center; gap: 9px; font-weight: 600; font-size: 14.5px; letter-spacing: -0.01em; white-space: nowrap; }
+    .brand-dot { width: 26px; height: 26px; border-radius: 7px; background: var(--ink); color: #fff; display: grid; place-items: center; flex-shrink: 0; }
 
-    .nav {
-      display: flex;
-      align-items: center;
-      gap: 22px;
-      height: 100%;
-    }
+    .nav { display: flex; align-items: center; gap: 22px; height: 100%; }
     .nav-btn {
-      position: relative;
-      height: 100%;
-      border: 0;
-      background: transparent;
-      padding: 0 2px;
-      font-size: 13.5px;
-      color: var(--ink-2);
-      white-space: nowrap;
-      transition: color 0.14s;
+      position: relative; height: 100%; border: 0; background: transparent; padding: 0 2px;
+      font-size: 13.5px; color: var(--ink-2); white-space: nowrap; transition: color 0.14s;
     }
     .nav-btn:hover { color: var(--ink); }
     .nav-btn.active { color: var(--ink); font-weight: 600; }
-    .nav-btn.active::after {
-      content: "";
-      position: absolute;
-      left: 0; right: 0; bottom: -1px;
-      height: 2px;
-      background: var(--ink);
-    }
+    .nav-btn.active::after { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; background: var(--ink); }
 
     .hd-right { display: flex; align-items: center; gap: 8px; }
-    .btn-link {
-      border: 0;
-      background: transparent;
-      padding: 5px 8px;
-      font-size: 12.5px;
-      color: var(--ink-2);
-      border-radius: 6px;
-      white-space: nowrap;
-    }
+    .btn-link { border: 0; background: transparent; padding: 5px 8px; font-size: 12.5px; color: var(--ink-2); border-radius: 6px; white-space: nowrap; }
     .btn-link:hover { color: var(--ink); background: var(--soft); }
     .btn-ink {
-      border: 1px solid var(--ink);
-      background: var(--ink);
-      color: #fff;
-      padding: 6px 14px;
-      border-radius: 999px;
-      font-size: 12.5px;
-      font-weight: 500;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 5px;
-      white-space: nowrap;
-      transition: opacity 0.14s;
+      border: 1px solid var(--ink); background: var(--ink); color: #fff; padding: 6px 14px;
+      border-radius: 999px; font-size: 12.5px; font-weight: 500;
+      display: inline-flex; align-items: center; justify-content: center; gap: 5px; white-space: nowrap;
     }
-    .btn-ink:hover { opacity: 0.85; }
+    .btn-ink:hover { opacity: 0.86; }
     .btn-line {
-      border: 1px solid var(--line-2);
-      background: var(--surface);
-      color: var(--ink);
-      padding: 6px 13px;
-      border-radius: 999px;
-      font-size: 12.5px;
-      font-weight: 500;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 5px;
-      white-space: nowrap;
-      transition: border-color 0.14s, background 0.14s;
+      border: 1px solid var(--line-2); background: var(--surface); color: var(--ink); padding: 6px 13px;
+      border-radius: 999px; font-size: 12.5px; font-weight: 500;
+      display: inline-flex; align-items: center; justify-content: center; gap: 5px; white-space: nowrap;
     }
     .btn-line:hover { border-color: var(--ink); }
     .user-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      border: 1px solid var(--line-2);
-      background: var(--surface);
-      border-radius: 999px;
-      padding: 3px 11px 3px 4px;
-      font-size: 12.5px;
+      display: inline-flex; align-items: center; gap: 7px; border: 1px solid var(--line-2);
+      background: var(--surface); border-radius: 999px; padding: 3px 10px 3px 4px; font-size: 12.5px;
     }
-    .user-av {
-      width: 22px;
-      height: 22px;
-      border-radius: 50%;
-      color: #fff;
-      font-size: 11px;
-      font-weight: 600;
-      display: grid;
-      place-items: center;
-    }
+    .user-av { width: 22px; height: 22px; border-radius: 5px; color: #fff; font-size: 11px; font-weight: 600; display: grid; place-items: center; }
 
-    /* ---- Main Container ---- */
-    .wrap {
-      max-width: var(--max);
-      margin: 0 auto;
-      padding: 36px 24px 80px;
-    }
+    /* Container */
+    .wrap { max-width: var(--max); margin: 0 auto; padding: 36px 24px 80px; }
     .view { display: none; }
     .view.active { display: block; animation: fade .18s ease; }
     @keyframes fade { from { opacity: 0; } to { opacity: 1; } }
 
-    /* ---- Ultra-Minimal Open Hero ---- */
+    /* Open Hero */
     .hero-open {
-      padding: 4px 0 28px;
-      border-bottom: 1px solid var(--line);
-      margin-bottom: 24px;
-      display: flex;
-      align-items: flex-end;
-      justify-content: space-between;
-      gap: 24px;
-      flex-wrap: wrap;
+      padding: 4px 0 28px; border-bottom: 1px solid var(--line); margin-bottom: 24px;
+      display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; flex-wrap: wrap;
     }
-    .hero-open h1 {
-      margin: 0 0 8px;
-      font-size: clamp(26px, 3vw, 34px);
-      font-weight: 600;
-      letter-spacing: -0.03em;
-      line-height: 1.15;
-    }
-    .hero-sub {
-      margin: 0;
-      font-size: 13.5px;
-      color: var(--ink-2);
-    }
-    .hero-sub button {
-      border: 0;
-      background: transparent;
-      padding: 0;
-      font-family: var(--mono);
-      font-size: 12.5px;
-      color: var(--ink);
-      text-decoration: underline;
-      text-underline-offset: 3px;
-    }
-    .hero-nums {
-      display: flex;
-      align-items: baseline;
-      gap: 22px;
-      flex-wrap: wrap;
-      font-family: var(--mono);
-    }
+    .hero-open h1 { margin: 0 0 8px; font-size: clamp(26px, 3vw, 34px); font-weight: 600; letter-spacing: -0.03em; line-height: 1.15; }
+    .hero-sub { margin: 0; font-size: 13.5px; color: var(--ink-2); }
+    .hero-sub button { border: 0; background: transparent; padding: 0; font-family: var(--mono); font-size: 12.5px; color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
+    .hero-nums { display: flex; align-items: baseline; gap: 24px; flex-wrap: wrap; font-family: var(--mono); }
     .hn-item { display: flex; flex-direction: column; }
     .hn-val { font-size: 20px; font-weight: 600; letter-spacing: -0.02em; line-height: 1.2; }
     .hn-lbl { font-family: var(--sans); font-size: 11.5px; color: var(--ink-3); }
 
-    /* ---- Quiet Borderless Controls ---- */
-    .controls {
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-      margin-bottom: 24px;
-    }
-    .ctrl-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
-    .seg {
-      display: inline-flex;
-      background: var(--soft);
-      border: 1px solid var(--line);
-      border-radius: 999px;
-      padding: 3px;
-      gap: 2px;
-    }
-    .seg button {
-      border: 0;
-      background: transparent;
-      padding: 5px 14px;
-      border-radius: 999px;
-      font-size: 12.5px;
-      color: var(--ink-2);
-      white-space: nowrap;
-      transition: all 0.14s;
-    }
-    .seg button.active {
-      background: var(--surface);
-      color: var(--ink);
-      font-weight: 600;
-      box-shadow: 0 1px 2px rgba(20, 20, 19, 0.06);
-    }
+    /* Controls */
+    .controls { display: flex; flex-direction: column; gap: 14px; margin-bottom: 24px; }
+    .ctrl-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+    .seg { display: inline-flex; background: var(--soft); border: 1px solid var(--line); border-radius: 999px; padding: 3px; gap: 2px; }
+    .seg button { border: 0; background: transparent; padding: 5px 14px; border-radius: 999px; font-size: 12.5px; color: var(--ink-2); white-space: nowrap; }
+    .seg button.active { background: var(--surface); color: var(--ink); font-weight: 600; box-shadow: 0 1px 2px rgba(20, 20, 19, 0.06); }
     .seg .c { font-family: var(--mono); font-size: 11px; color: var(--ink-3); margin-left: 3px; }
     .seg button.active .c { color: var(--ink-2); }
 
     .chips { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; }
-    .chip {
-      border: 1px solid transparent;
-      background: transparent;
-      color: var(--ink-2);
-      padding: 4px 10px;
-      border-radius: 999px;
-      font-size: 12.5px;
-      transition: all 0.12s;
-    }
+    .chip { border: 1px solid transparent; background: transparent; color: var(--ink-2); padding: 4px 10px; border-radius: 999px; font-size: 12.5px; }
     .chip:hover { color: var(--ink); background: var(--soft); }
-    .chip.active {
-      background: var(--ink);
-      color: #fff;
-      font-weight: 500;
-    }
+    .chip.active { background: var(--ink); color: #fff; font-weight: 500; }
     .chip-sm { font-family: var(--mono); font-size: 11.5px; padding: 3px 9px; border: 1px solid var(--line); background: var(--surface); }
     .chip-sm.active { border-color: var(--ink); background: var(--surface); color: var(--ink); font-weight: 600; }
 
     .search-line { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-    .search-wrap { position: relative; width: 280px; max-width: 100%; }
+    .search-wrap { position: relative; width: 270px; max-width: 100%; }
     .search-wrap svg { position: absolute; left: 11px; top: 50%; transform: translateY(-50%); color: var(--ink-3); pointer-events: none; }
-    .search-in {
-      width: 100%;
-      height: 34px;
-      padding: 0 28px 0 32px;
-      border: 1px solid var(--line);
-      border-radius: 999px;
-      background: var(--surface);
-      font-size: 12.5px;
-      outline: none;
-    }
+    .search-in { width: 100%; height: 34px; padding: 0 28px 0 32px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); font-size: 12.5px; outline: none; }
     .search-in:focus { border-color: var(--ink); }
-    .sel {
-      height: 34px;
-      padding: 0 11px;
-      border: 1px solid var(--line);
-      border-radius: 999px;
-      background: var(--surface);
-      font-size: 12.5px;
-      outline: none;
-    }
-    .vs {
-      display: inline-flex;
-      border: 1px solid var(--line);
-      border-radius: 999px;
-      background: var(--surface);
-      padding: 2px;
-    }
-    .vs button {
-      border: 0;
-      background: transparent;
-      width: 28px;
-      height: 28px;
-      border-radius: 999px;
-      display: grid;
-      place-items: center;
-      color: var(--ink-3);
-    }
+    .sel { height: 34px; padding: 0 11px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); font-size: 12.5px; outline: none; }
+    .vs { display: inline-flex; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); padding: 2px; }
+    .vs button { border: 0; background: transparent; width: 28px; height: 28px; border-radius: 999px; display: grid; place-items: center; color: var(--ink-3); }
     .vs button.active { background: var(--soft); color: var(--ink); }
 
-    /* ---- Section Split (原创 vs 其他设计者) ---- */
-    .sec-head {
-      display: flex;
-      align-items: baseline;
-      justify-content: space-between;
-      margin: 28px 0 14px;
-      padding-bottom: 8px;
-      border-bottom: 1px solid var(--line);
-      gap: 12px;
-    }
+    /* Section Split */
+    .sec-head { display: flex; align-items: baseline; justify-content: space-between; margin: 28px 0 14px; padding-bottom: 8px; border-bottom: 1px solid var(--line); gap: 12px; }
     .sec-head:first-of-type { margin-top: 8px; }
-    .sec-head h2 {
-      margin: 0;
-      font-size: 15px;
-      font-weight: 600;
-      letter-spacing: -0.01em;
-    }
+    .sec-head h2 { margin: 0; font-size: 15px; font-weight: 600; letter-spacing: -0.01em; }
     .sec-head span { font-size: 12px; color: var(--ink-3); }
 
-    /* ---- Minimal Pure-White Aircraft Cards ---- */
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 18px 16px;
-    }
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: 12px;
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-      cursor: pointer;
-      transition: border-color 0.16s, transform 0.16s;
-    }
+    /* Pure-White Aircraft Cards */
+    .grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px 16px; }
+    .card { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; display: flex; flex-direction: column; cursor: pointer; transition: border-color 0.16s, transform 0.16s; }
     .card:hover { border-color: var(--ink); transform: translateY(-1px); }
-    .card-img {
-      width: 100%;
-      aspect-ratio: 16 / 9;
-      background: #ffffff;
-      border-bottom: 1px solid #f2f2ee;
-      overflow: hidden;
-    }
-    .card-img img {
-      width: 100%;
-      height: 100%;
-      object-fit: contain;
-      background: #ffffff;
-      transition: transform 0.22s ease;
-    }
+    .card-img { width: 100%; aspect-ratio: 16 / 9; background: #fff; border-bottom: 1px solid #f2f2ee; overflow: hidden; }
+    .card-img img { width: 100%; height: 100%; object-fit: contain; background: #fff; transition: transform 0.22s ease; }
     .card:hover .card-img img { transform: scale(1.03); }
-    .card-txt {
-      padding: 12px 14px 13px;
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-    }
-    .card-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      font-family: var(--mono);
-      font-size: 11px;
-      color: var(--ink-3);
-      gap: 6px;
-    }
-    .card-name {
-      margin: 0;
-      font-size: 13.5px;
-      font-weight: 500;
-      color: var(--ink);
-      line-height: 1.38;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-    .card-foot {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      font-size: 11.5px;
-      color: var(--ink-3);
-      margin-top: 2px;
-    }
-    .card-dl-link {
-      color: var(--ink);
-      font-weight: 500;
-      padding: 1px 0;
-      border-bottom: 1px solid transparent;
-    }
+    .card-txt { padding: 12px 14px 13px; display: flex; flex-direction: column; gap: 4px; }
+    .card-top { display: flex; align-items: center; justify-content: space-between; font-family: var(--mono); font-size: 11px; color: var(--ink-3); gap: 6px; }
+    .card-name { margin: 0; font-size: 13.5px; font-weight: 500; color: var(--ink); line-height: 1.38; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .card-foot { display: flex; align-items: center; justify-content: space-between; font-size: 11.5px; color: var(--ink-3); margin-top: 2px; }
+    .card-dl-link { color: var(--ink); font-weight: 500; border-bottom: 1px solid transparent; }
     .card-dl-link:hover { border-bottom-color: var(--ink); }
 
     /* List View */
-    .list { display: flex; flex-direction: column; gap: 0; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
-    .lrow {
-      display: grid;
-      grid-template-columns: 116px 1fr auto;
-      gap: 16px;
-      align-items: center;
-      padding: 10px 16px 10px 10px;
-      border-bottom: 1px solid var(--line);
-      cursor: pointer;
-    }
+    .list { display: flex; flex-direction: column; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+    .lrow { display: grid; grid-template-columns: 116px 1fr auto; gap: 16px; align-items: center; padding: 10px 16px 10px 10px; border-bottom: 1px solid var(--line); cursor: pointer; }
     .lrow:last-child { border-bottom: 0; }
     .lrow:hover { background: #fafaf8; }
     .lthumb { width: 116px; aspect-ratio: 16/9; background: #fff; border: 1px solid #f0f0ec; border-radius: 6px; overflow: hidden; }
@@ -437,226 +153,58 @@
     .ltitle { font-size: 14px; font-weight: 500; margin-bottom: 2px; }
 
     .load-more { margin: 26px 0 8px; text-align: center; }
-    .empty {
-      padding: 52px 24px;
-      text-align: center;
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: 12px;
-      color: var(--ink-2);
-    }
+    .empty { padding: 48px 24px; text-align: center; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; color: var(--ink-2); }
 
-    /* ---- WeChat Moments (朋友圈) Message Board ---- */
-    .moments-shell {
-      max-width: 680px;
-      margin: 0 auto;
+    /* WeChat Moments (朋友圈) */
+    .moments-shell { max-width: 680px; margin: 0 auto; }
+    .sb-banner {
+      background: var(--surface); border: 1px solid var(--line); border-radius: 12px;
+      padding: 14px 18px; margin-bottom: 16px; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+      font-size: 12.5px; color: var(--ink-2);
     }
-    .moments-banner {
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: 12px;
-      padding: 16px 18px;
-      margin-bottom: 16px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
-      font-size: 13px;
-      color: var(--ink-2);
-    }
-    .composer {
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: 12px;
-      padding: 16px;
-      margin-bottom: 18px;
-    }
-    .composer textarea {
-      width: 100%;
-      border: 0;
-      outline: none;
-      resize: vertical;
-      min-height: 68px;
-      font-size: 14px;
-      background: transparent;
-    }
-    .composer-foot {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      padding-top: 10px;
-      border-top: 1px solid var(--line);
-      flex-wrap: wrap;
-    }
-    .feed {
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: 12px;
-      overflow: hidden;
-    }
-    .moment-item {
-      display: grid;
-      grid-template-columns: 42px 1fr;
-      gap: 12px;
-      padding: 18px 20px;
-      border-bottom: 1px solid var(--line);
-      position: relative;
-    }
+    .composer { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 16px; margin-bottom: 18px; }
+    .composer textarea { width: 100%; border: 0; outline: none; resize: vertical; min-height: 68px; font-size: 14px; background: transparent; }
+    .composer-foot { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding-top: 10px; border-top: 1px solid var(--line); flex-wrap: wrap; }
+    .feed { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+    .moment-item { display: grid; grid-template-columns: 42px 1fr; gap: 12px; padding: 18px 20px; border-bottom: 1px solid var(--line); position: relative; }
     .moment-item:last-child { border-bottom: 0; }
-    .m-avatar {
-      width: 42px;
-      height: 42px;
-      border-radius: 6px; /* Classic WeChat Moments square avatar with subtle radius */
-      color: #fff;
-      font-weight: 600;
-      font-size: 16px;
-      display: grid;
-      place-items: center;
-      flex-shrink: 0;
-    }
-    .m-author {
-      font-size: 14.5px;
-      font-weight: 600;
-      color: var(--ink);
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      margin-bottom: 4px;
-    }
-    .m-tag {
-      font-size: 10.5px;
-      font-weight: 500;
-      padding: 1px 6px;
-      border-radius: 4px;
-      background: var(--ink);
-      color: #fff;
-    }
-    .m-text {
-      margin: 0 0 10px;
-      font-size: 14px;
-      line-height: 1.55;
-      color: var(--ink);
-      white-space: pre-wrap;
-      word-break: break-word;
-    }
-    .m-model-card {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      background: var(--bg);
-      border: 1px solid var(--line);
-      border-radius: 8px;
-      padding: 6px 10px 6px 6px;
-      margin-bottom: 10px;
-      max-width: 340px;
-      cursor: pointer;
-    }
+    .m-avatar { width: 42px; height: 42px; border-radius: 6px; color: #fff; font-weight: 600; font-size: 16px; display: grid; place-items: center; flex-shrink: 0; }
+    .m-author { font-size: 14.5px; font-weight: 600; color: var(--ink); margin-bottom: 4px; display: flex; align-items: center; gap: 6px; }
+    .m-role { font-size: 10px; background: var(--ink); color: #fff; padding: 1px 5px; border-radius: 4px; font-weight: 500; }
+    .m-text { margin: 0 0 10px; font-size: 14px; line-height: 1.55; white-space: pre-wrap; word-break: break-word; }
+    .m-model-card { display: flex; align-items: center; gap: 10px; background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 6px 10px 6px 6px; margin-bottom: 10px; max-width: 340px; cursor: pointer; }
     .m-model-card:hover { border-color: var(--ink); }
-    .m-model-card img {
-      width: 72px;
-      aspect-ratio: 16 / 9;
-      object-fit: contain;
-      background: #fff;
-      border-radius: 4px;
-      flex-shrink: 0;
-    }
+    .m-model-card img { width: 72px; aspect-ratio: 16/9; object-fit: contain; background: #fff; border-radius: 4px; flex-shrink: 0; }
     .m-model-card div { min-width: 0; font-size: 12.5px; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .m-meta-bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      position: relative;
-    }
+    .m-meta-bar { display: flex; align-items: center; justify-content: space-between; position: relative; }
     .m-time { font-size: 12px; color: var(--ink-3); display: flex; align-items: center; gap: 10px; }
     .m-del { border: 0; background: transparent; padding: 0; font-size: 12px; color: var(--ink-3); }
     .m-del:hover { color: var(--danger); }
-    .m-more-btn {
-      width: 32px;
-      height: 20px;
-      border: 0;
-      border-radius: 4px;
-      background: var(--bg);
-      color: var(--ink-2);
-      font-size: 13px;
-      font-weight: 700;
-      line-height: 1;
-      letter-spacing: 1px;
-      display: grid;
-      place-items: center;
-    }
+    .m-more-btn { width: 32px; height: 20px; border: 0; border-radius: 4px; background: var(--bg); color: var(--ink-2); font-size: 13px; font-weight: 700; line-height: 1; display: grid; place-items: center; }
     .m-more-btn:hover { background: var(--soft); color: var(--ink); }
     .m-popover {
-      position: absolute;
-      right: 40px;
-      top: 50%;
-      transform: translateY(-50%);
-      background: #2c2c2a;
-      color: #fff;
-      border-radius: 6px;
-      display: none;
-      align-items: center;
-      overflow: hidden;
-      z-index: 10;
+      position: absolute; right: 40px; top: 50%; transform: translateY(-50%);
+      background: #2c2c2a; color: #fff; border-radius: 6px; display: none; align-items: center; overflow: hidden; z-index: 10;
       box-shadow: 0 4px 14px rgba(0, 0, 0, 0.16);
     }
     .m-popover.open { display: flex; }
-    .m-popover button {
-      border: 0;
-      background: transparent;
-      color: #fff;
-      padding: 6px 14px;
-      font-size: 12.5px;
-      white-space: nowrap;
-    }
+    .m-popover button { border: 0; background: transparent; color: #fff; padding: 6px 14px; font-size: 12.5px; white-space: nowrap; }
     .m-popover button:hover { background: rgba(255,255,255,0.12); }
     .m-popover .sep { width: 1px; height: 14px; background: rgba(255,255,255,0.18); }
-
-    /* Classic WeChat Moments nested gray likes + comments box */
-    .m-react-box {
-      margin-top: 10px;
-      background: var(--bg);
-      border-radius: 6px;
-      padding: 7px 10px;
-      font-size: 13px;
-    }
-    .m-likes {
-      color: var(--ink-2);
-      padding-bottom: 5px;
-      line-height: 1.5;
-    }
+    .m-react-box { margin-top: 10px; background: var(--bg); border-radius: 6px; padding: 7px 10px; font-size: 13px; }
+    .m-likes { color: var(--ink-2); padding-bottom: 5px; line-height: 1.5; }
     .m-likes.with-comments { border-bottom: 1px solid var(--line); margin-bottom: 5px; }
-    .m-comment {
-      line-height: 1.5;
-      padding: 2px 0;
-      cursor: pointer;
-      border-radius: 4px;
-    }
+    .m-comment { line-height: 1.5; padding: 2px 0; cursor: pointer; border-radius: 4px; }
     .m-comment:hover { background: var(--soft); }
     .m-comment strong { font-weight: 600; color: var(--ink); }
-    .m-comment-input {
-      display: none;
-      gap: 6px;
-      margin-top: 8px;
-    }
+    .m-comment-input { display: none; gap: 6px; margin-top: 8px; }
     .m-comment-input.open { display: flex; }
-    .m-comment-input input {
-      flex: 1;
-      height: 32px;
-      border: 1px solid var(--line-2);
-      border-radius: 6px;
-      padding: 0 10px;
-      background: var(--surface);
-      font-size: 13px;
-      outline: none;
-    }
-    .m-comment-input input:focus { border-color: var(--ink); }
+    .m-comment-input input { flex: 1; height: 32px; border: 1px solid var(--line-2); border-radius: 6px; padding: 0 10px; background: var(--surface); font-size: 13px; outline: none; }
 
-    /* ---- Other Minimal Sub-Pages ---- */
+    /* Sub-pages */
     .page-title { margin: 0 0 6px; font-size: 24px; font-weight: 600; letter-spacing: -0.025em; }
-    .page-sub { margin: 0 0 24px; font-size: 13.5px; color: var(--ink-2); }
-    .two { display: grid; grid-template-columns: 1.15fr 1fr; gap: 20px; align-items: start; }
+    .page-sub { margin: 0 0 22px; font-size: 13.5px; color: var(--ink-2); }
+    .two { display: grid; grid-template-columns: 1.1fr 1fr; gap: 20px; align-items: start; }
     .panel { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 22px; }
     .panel + .panel { margin-top: 14px; }
     .panel h3 { margin: 0 0 14px; font-size: 15px; font-weight: 600; }
@@ -664,26 +212,10 @@
     .fld { display: flex; flex-direction: column; gap: 5px; }
     .fld.full { grid-column: 1 / -1; }
     .fld label { font-size: 12px; color: var(--ink-2); }
-    .fld input, .fld select, .fld textarea {
-      border: 1px solid var(--line);
-      background: var(--bg);
-      border-radius: 8px;
-      padding: 8px 11px;
-      outline: none;
-    }
+    .fld input, .fld select, .fld textarea { border: 1px solid var(--line); background: var(--bg); border-radius: 8px; padding: 8px 11px; outline: none; }
     .fld input:focus, .fld select:focus, .fld textarea:focus { border-color: var(--ink); background: var(--surface); }
     .fld textarea { resize: vertical; min-height: 70px; }
-    .brief {
-      font-family: var(--mono);
-      font-size: 12px;
-      background: var(--bg);
-      border: 1px solid var(--line);
-      border-radius: 8px;
-      padding: 12px;
-      white-space: pre-wrap;
-      margin: 12px 0;
-      line-height: 1.6;
-    }
+    .brief { font-family: var(--mono); font-size: 12px; background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 12px; white-space: pre-wrap; margin: 12px 0; line-height: 1.6; }
     .tbl { width: 100%; border-collapse: collapse; font-size: 13px; }
     .tbl th, .tbl td { text-align: left; padding: 9px 6px; border-bottom: 1px solid var(--line); }
     .tbl th { font-size: 12px; color: var(--ink-3); font-weight: 500; }
@@ -691,62 +223,36 @@
     .ul { margin: 0; padding-left: 18px; color: var(--ink-2); display: flex; flex-direction: column; gap: 7px; font-size: 13.5px; }
     .ul strong { color: var(--ink); }
 
-    .wish-row {
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: 10px;
-      padding: 14px 16px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 14px;
-      margin-bottom: 10px;
-    }
-    .vote-btn {
-      min-width: 60px;
-      border: 1px solid var(--line-2);
-      background: var(--bg);
-      border-radius: 8px;
-      padding: 6px 10px;
-      font-family: var(--mono);
-      font-size: 13px;
-      font-weight: 600;
-      text-align: center;
-    }
+    .wish-row { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 15px 18px; display: flex; justify-content: space-between; align-items: center; gap: 14px; margin-bottom: 10px; }
+    .wish-status { display: inline-block; font-size: 10.5px; padding: 1px 6px; border-radius: 4px; background: var(--soft); color: var(--ink-2); margin-left: 6px; font-weight: 500; }
+    .vote-btn { min-width: 64px; border: 1px solid var(--line-2); background: var(--bg); border-radius: 9px; padding: 7px 10px; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 1px; }
+    .vote-btn strong { font-family: var(--mono); font-size: 15px; line-height: 1.1; }
+    .vote-btn span { font-size: 10px; color: var(--ink-3); }
     .vote-btn.voted { background: var(--ink); border-color: var(--ink); color: #fff; }
+    .vote-btn.voted span { color: rgba(255,255,255,0.8); }
 
-    /* ---- Modals ---- */
-    .backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(20, 20, 19, 0.38);
-      z-index: 90;
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 18px;
+    /* Social Media Footer */
+    footer { border-top: 1px solid var(--line); padding: 28px 24px; background: var(--surface); margin-top: 40px; }
+    .ft-in { max-width: var(--max); margin: 0 auto; display: flex; justify-content: space-between; gap: 20px; flex-wrap: wrap; align-items: center; font-size: 12.5px; color: var(--ink-3); }
+    .social-row { display: flex; align-items: center; flex-wrap: wrap; gap: 14px; }
+    .soc-item {
+      display: inline-flex; align-items: center; gap: 6px;
+      color: var(--ink-2); font-size: 12.5px; padding: 5px 10px;
+      border-radius: 999px; border: 1px solid var(--line); background: var(--bg);
+      transition: border-color .14s, color .14s;
     }
+    .soc-item:hover { border-color: var(--ink); color: var(--ink); }
+    .soc-item svg { width: 15px; height: 15px; flex-shrink: 0; }
+    .ft-quiet { display: flex; align-items: center; gap: 14px; margin-top: 8px; font-size: 11.5px; color: var(--ink-3); }
+    .ft-quiet a:hover, .ft-quiet button:hover { color: var(--ink); text-decoration: underline; }
+    .ft-quiet button { border: 0; background: transparent; padding: 0; font-size: 11.5px; color: var(--ink-3); }
+
+    /* Modals (Detail, Auth, Supabase setup ONLY — Admin is separate admin.html!) */
+    .backdrop { position: fixed; inset: 0; background: rgba(20, 20, 19, 0.38); z-index: 90; display: none; align-items: center; justify-content: center; padding: 18px; }
     .backdrop.open { display: flex; }
-    .modal {
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: 14px;
-      width: 100%;
-      max-width: 720px;
-      max-height: 90vh;
-      overflow-y: auto;
-    }
+    .modal { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; width: 100%; max-width: 720px; max-height: 90vh; overflow-y: auto; }
     .modal.sm { max-width: 440px; }
-    .modal-hd {
-      padding: 15px 20px;
-      border-bottom: 1px solid var(--line);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      position: sticky;
-      top: 0;
-      background: var(--surface);
-    }
+    .modal-hd { padding: 15px 20px; border-bottom: 1px solid var(--line); display: flex; align-items: center; justify-content: space-between; position: sticky; top: 0; background: var(--surface); }
     .modal-hd h3 { margin: 0; font-size: 15px; font-weight: 600; }
     .modal-x { border: 0; background: transparent; font-size: 20px; color: var(--ink-2); line-height: 1; padding: 2px 6px; }
     .modal-bd { padding: 20px; }
@@ -763,32 +269,7 @@
     .status-note.err { color: var(--danger); background: #fdf4f4; }
     .status-note.ok { color: var(--ok); background: #f3faf5; }
 
-    /* Footer */
-    footer {
-      border-top: 1px solid var(--line);
-      padding: 24px;
-      font-size: 12px;
-      color: var(--ink-3);
-    }
-    .ft-in { max-width: var(--max); margin: 0 auto; display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; align-items: center; }
-    .ft-links { display: flex; gap: 16px; align-items: center; }
-    .ft-links button { border: 0; background: transparent; padding: 0; font-size: 12px; color: var(--ink-2); text-decoration: underline; text-underline-offset: 3px; }
-
-    .toast {
-      position: fixed;
-      bottom: 22px;
-      left: 50%;
-      transform: translateX(-50%) translateY(12px);
-      background: var(--ink);
-      color: #fff;
-      padding: 9px 16px;
-      border-radius: 999px;
-      font-size: 12.5px;
-      opacity: 0;
-      pointer-events: none;
-      transition: all 0.18s;
-      z-index: 120;
-    }
+    .toast { position: fixed; bottom: 22px; left: 50%; transform: translateX(-50%) translateY(12px); background: var(--ink); color: #fff; padding: 9px 16px; border-radius: 999px; font-size: 12.5px; opacity: 0; pointer-events: none; transition: all 0.18s; z-index: 120; }
     .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
     @media (max-width: 1024px) { .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
@@ -815,19 +296,19 @@
         <span class="brand-dot" aria-hidden="true">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z"/></svg>
         </span>
-        <span>谁说这豆老啊</span>
+        <span id="hd-brand">谁说这豆老啊</span>
       </a>
 
       <nav class="nav" aria-label="主导航">
         <button class="nav-btn active" data-tab="archive">档案库</button>
         <button class="nav-btn" data-tab="moments">留言板</button>
+        <button class="nav-btn" data-tab="wish">许愿池</button>
         <button class="nav-btn" data-tab="custom">定制</button>
         <button class="nav-btn" data-tab="guide">指南</button>
-        <button class="nav-btn" data-tab="wish">许愿</button>
       </nav>
 
       <div class="hd-right">
-        <button class="btn-link hide-sm" data-copy="9137830815" title="复制小红书号">9137830815</button>
+        <a class="btn-link hide-sm" href="./admin.html" id="hd-admin-link" style="display:none;">管理后台</a>
         <span id="auth-area">
           <button class="btn-ink" id="btn-auth-open">登录 / 注册</button>
         </span>
@@ -840,16 +321,16 @@
     <section class="view active" id="view-archive">
       <div class="hero-open">
         <div>
-          <h1>航空纸模免费图纸</h1>
+          <h1 id="hero-title">航空纸模免费图纸</h1>
           <p class="hero-sub">
-            创作者「谁说这豆老啊」（小红书 <button data-copy="9137830815">9137830815</button> · 大号 @momo）· 原创涂装与社区精选分开陈列 · 基础白模源自 CityCraft 等社区
+            创作者「<span id="hero-brand">谁说这豆老啊</span>」（小红书 <button data-copy="9137830815" id="hero-xhs-btn">9137830815</button> · 大号 <span id="hero-main-acc">@momo</span>）· 原创涂装与社区精选分开陈列 · PDF 由 GitHub Releases 直链下载
           </p>
         </div>
         <div class="hero-nums">
           <div class="hn-item"><span class="hn-val" id="st-total">—</span><span class="hn-lbl">图纸</span></div>
           <div class="hn-item"><span class="hn-val" id="st-orig">—</span><span class="hn-lbl">我的原创</span></div>
           <div class="hn-item"><span class="hn-val" id="st-comm">—</span><span class="hn-lbl">其他设计者</span></div>
-          <div class="hn-item"><span class="hn-val" id="st-dl">—</span><span class="hn-lbl" id="st-dl-lbl">真实下载</span></div>
+          <div class="hn-item"><span class="hn-val" id="st-size">—</span><span class="hn-lbl">总矢量体积</span></div>
         </div>
       </div>
 
@@ -868,10 +349,9 @@
             </div>
             <select class="sel" id="sort-sel" aria-label="排序">
               <option value="default">推荐排序</option>
-              <option value="dl-desc">真实下载最多</option>
               <option value="id-asc">编号升序</option>
               <option value="pages-asc">页数少 → 多</option>
-              <option value="pages-desc">页数多 → 少</option>
+              <option value="pages-desc">页数多 → 大</option>
               <option value="size-asc">体积小 → 大</option>
             </select>
             <div class="vs">
@@ -910,12 +390,12 @@
             <h2 class="page-title" style="margin-bottom:2px;">飞友留言板</h2>
             <p class="page-sub" style="margin:0;">像朋友圈一样晒成机进度、求涂装或交流折纸心得。</p>
           </div>
-          <button class="btn-line" id="btn-sb-cfg-top" style="font-size:12px;">Supabase 配置</button>
+          <button class="btn-line" id="btn-sb-cfg-top" style="font-size:12px;">连接 Supabase</button>
         </div>
 
-        <div class="moments-banner" id="sb-banner" style="display:none;">
-          <span>尚未接入 Supabase：填入 Project URL 与 anon key（并执行建表 SQL）后，立即启用真实账号注册、下载量统计与朋友圈留言板。</span>
-          <button class="btn-ink" id="btn-sb-cfg-banner">立即配置</button>
+        <div class="sb-banner" id="sb-banner-m" style="display:none;">
+          <span>账号、许愿助力与留言板由 Supabase 托管；填入 Project URL 与 anon key 后立即启用（PDF 下载仍直连 GitHub）。</span>
+          <button class="btn-ink" id="btn-sb-cfg-m">立即连接</button>
         </div>
 
         <div class="composer">
@@ -931,8 +411,39 @@
           </div>
         </div>
 
-        <div class="feed" id="moments-feed">
-          <div style="padding:40px 20px;text-align:center;color:var(--ink-3);font-size:13px;">正在读取动态...</div>
+        <div class="feed" id="moments-feed"></div>
+      </div>
+    </section>
+
+    <!-- ========== 涂装许愿池（Supabase 真实数据） ========== -->
+    <section class="view" id="view-wish">
+      <h2 class="page-title">涂装许愿池</h2>
+      <p class="page-sub">许愿新机型或为已有机型助力投票，全部数据实时同步自 Supabase，高票涂装优先排期绘制。</p>
+
+      <div class="sb-banner" id="sb-banner-w" style="display:none;">
+        <span>许愿池助力投票已改为直连 Supabase，填入 Project URL 与 anon key 后即可同步全体飞友的真实许愿与助力数。</span>
+        <button class="btn-ink" id="btn-sb-cfg-w">立即连接</button>
+      </div>
+
+      <div class="two">
+        <div class="panel">
+          <h3>提交新许愿</h3>
+          <form id="wish-form" class="fg" style="grid-template-columns:1fr;">
+            <div class="fld"><label>机型 *</label><input id="w-ac" required placeholder="如：COMAC C919 / Airbus A350-900" /></div>
+            <div class="fld"><label>航司与涂装名称 *</label><input id="w-liv" required placeholder="如：东方航空 · 全球首架 B-919A" /></div>
+            <div class="fld"><label>参考描述（可选）</label><textarea id="w-note" placeholder="注册号、比例偏好（1:100 / 1:120）或涂装亮点"></textarea></div>
+            <button class="btn-ink" type="submit" style="height:36px;">投递许愿</button>
+          </form>
+        </div>
+        <div>
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;font-size:12.5px;color:var(--ink-2);">
+            <span>共 <strong id="wish-count">0</strong> 条真实许愿</span>
+            <select class="sel" id="wish-sort" style="height:30px;font-size:12px;">
+              <option value="votes">按助力数排序</option>
+              <option value="newest">按最新提交</option>
+            </select>
+          </div>
+          <div id="wish-list"></div>
         </div>
       </div>
     </section>
@@ -963,15 +474,9 @@
             </div>
             <div class="fld">
               <label for="q-tier">规格</label>
-              <select id="q-tier">
-                <option value="简模" data-p="0" data-d="0">简模</option>
-                <option value="精模" data-p="40" data-d="2">精模</option>
-              </select>
+              <select id="q-tier"><option value="简模" data-p="0" data-d="0">简模</option><option value="精模" data-p="40" data-d="2">精模</option></select>
             </div>
-            <div class="fld">
-              <label for="q-scale">比例</label>
-              <select id="q-scale"><option>1:120</option><option>1:100</option><option>1:72</option></select>
-            </div>
+            <div class="fld"><label for="q-scale">比例</label><select id="q-scale"><option>1:120</option><option>1:100</option><option>1:72</option></select></div>
             <div class="fld"><label for="q-ac">期望机型</label><input id="q-ac" value="Airbus A320neo" /></div>
             <div class="fld"><label for="q-liv">航司 / 主题</label><input id="q-liv" placeholder="如：某 VA 机队涂装" /></div>
             <div class="fld"><label for="q-reg">注册号（可选）</label><input id="q-reg" placeholder="如：B-1234" /></div>
@@ -1028,34 +533,39 @@
         </div>
       </div>
     </section>
-
-    <!-- ========== 许愿池 ========== -->
-    <section class="view" id="view-wish">
-      <h2 class="page-title">涂装许愿池</h2>
-      <p class="page-sub">许愿新机型或新彩绘（当前保存在本地浏览器，也可以直接去「留言板」发动态一起交流）。</p>
-      <div class="two">
-        <div class="panel">
-          <h3>提交许愿</h3>
-          <form id="wish-form" class="fg" style="grid-template-columns:1fr;">
-            <div class="fld"><label>机型 *</label><input id="w-ac" required placeholder="如：COMAC C919" /></div>
-            <div class="fld"><label>航司 / 涂装 *</label><input id="w-liv" required placeholder="如：中国东方航空 B-919A" /></div>
-            <div class="fld"><label>备注（可选）</label><textarea id="w-note"></textarea></div>
-            <button class="btn-ink" type="submit" style="height:36px;">提交许愿</button>
-          </form>
-        </div>
-        <div id="wish-list"></div>
-      </div>
-    </section>
   </main>
 
+  <!-- Social Media Footer -->
   <footer>
     <div class="ft-in">
-      <span>谁说这豆老啊 · 小红书 <span style="font-family:var(--mono);">9137830815</span>（@momo）· 基础白模源自 CityCraft 等社区</span>
-      <div class="ft-links">
-        <a href="https://github.com/Jianmlin/Papercraft" target="_blank" rel="noopener">GitHub</a>
-        <a href="https://github.com/Jianmlin/Papercraft/releases/tag/v1.0" target="_blank" rel="noopener">Releases v1.0</a>
-        <button id="ft-sb">Supabase 设置</button>
-        <button id="ft-admin">管理端</button>
+      <div>
+        <div><strong style="color:var(--ink);" id="ft-brand">谁说这豆老啊</strong> · 基础白模源自 CityCraft 等社区 · 仅限个人学习交流免费下载</div>
+        <div class="ft-quiet">
+          <a href="https://github.com/Jianmlin/Papercraft" target="_blank" rel="noopener">GitHub</a>
+          <a href="https://github.com/Jianmlin/Papercraft/releases/tag/v1.0" target="_blank" rel="noopener">PDF Releases v1.0</a>
+          <button id="ft-sb">Supabase 设置</button>
+          <a href="./admin.html">后台管理</a>
+        </div>
+      </div>
+
+      <div class="social-row" id="social-links" aria-label="社交媒体与联系">
+        <!-- Populated from site_config.json with defaults -->
+        <a class="soc-item" id="soc-xhs" href="https://www.rednote.com/user/profile/6564c1e3000000003c02225a?xsec_token=ABu0TJyXHru0oU8vNKS0pOgHPeF8E5WKThvlmnPNsUEVY%3D&xsec_source=pc_user" target="_blank" rel="noopener" title="小红书 / rednote">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5" fill="#141413"/><text x="12" y="15.5" text-anchor="middle" fill="#fff" font-size="8.5" font-weight="700" font-family="sans-serif">红书</text></svg>
+          <span>谁说这豆老啊？</span>
+        </a>
+        <a class="soc-item" id="soc-ig" href="https://www.instagram.com/L.x1027_/" target="_blank" rel="noopener" title="Instagram">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4.5"/><circle cx="17.5" cy="6.5" r="0.8" fill="currentColor" stroke="none"/></svg>
+          <span>@L.x1027_</span>
+        </a>
+        <a class="soc-item" id="soc-em1" href="mailto:l.jianming0718@gmail.com" title="Gmail">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>
+          <span>l.jianming0718@gmail.com</span>
+        </a>
+        <a class="soc-item" id="soc-em2" href="mailto:l.jianming@kakao.com" title="Kakao Mail">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>
+          <span>l.jianming@kakao.com</span>
+        </a>
       </div>
     </div>
   </footer>
@@ -1063,27 +573,25 @@
   <!-- 图纸详情弹窗 -->
   <div class="backdrop" id="detail-modal">
     <div class="modal">
-      <div class="modal-hd">
-        <h3 id="dm-title">图纸详情</h3>
-        <button class="modal-x" data-close="detail-modal">×</button>
-      </div>
+      <div class="modal-hd"><h3 id="dm-title">图纸详情</h3><button class="modal-x" data-close="detail-modal">×</button></div>
       <div class="modal-bd" id="dm-body"></div>
     </div>
   </div>
 
-  <!-- 注册 / 登录弹窗（Supabase Auth） -->
+  <!-- 登录 / 注册弹窗 -->
   <div class="backdrop" id="auth-modal">
     <div class="modal sm">
-      <div class="modal-hd">
-        <h3 id="auth-title">登录账号</h3>
-        <button class="modal-x" data-close="auth-modal">×</button>
-      </div>
+      <div class="modal-hd"><h3 id="auth-title">登录账号</h3><button class="modal-x" data-close="auth-modal">×</button></div>
       <div class="modal-bd">
         <div class="seg" style="width:100%;margin-bottom:16px;">
           <button type="button" class="active" id="at-login" style="flex:1;">登录</button>
           <button type="button" id="at-reg" style="flex:1;">注册新账号</button>
         </div>
         <form id="auth-form" class="fg" style="grid-template-columns:1fr;">
+          <div class="fld" id="af-netid-wrap" style="display:none;">
+            <label>NetID（用户名，可选）</label>
+            <input id="au-netid" placeholder="如：SpotterA350" maxlength="24" />
+          </div>
           <div class="fld" id="af-nick-wrap" style="display:none;">
             <label>昵称 *</label>
             <input id="au-nick" placeholder="显示在留言板上的名字" maxlength="24" />
@@ -1099,7 +607,10 @@
               <button type="button" class="swatch" data-c="#2f4f6f" style="background:#2f4f6f"></button>
             </div>
           </div>
-          <div class="fld"><label>邮箱 *</label><input id="au-email" type="email" required placeholder="you@example.com" /></div>
+          <div class="fld">
+            <label id="au-email-lbl">NetID 或邮箱 *</label>
+            <input id="au-email" type="text" required placeholder="输入 NetID 或邮箱" />
+          </div>
           <div class="fld"><label>密码 *</label><input id="au-pass" type="password" required minlength="6" placeholder="至少 6 位" /></div>
           <button class="btn-ink" type="submit" id="au-submit" style="height:38px;">登录</button>
         </form>
@@ -1108,16 +619,13 @@
     </div>
   </div>
 
-  <!-- Supabase 配置弹窗 -->
+  <!-- Supabase 连接配置弹窗 -->
   <div class="backdrop" id="sb-modal">
     <div class="modal sm">
-      <div class="modal-hd">
-        <h3>Supabase 连接配置</h3>
-        <button class="modal-x" data-close="sb-modal">×</button>
-      </div>
+      <div class="modal-hd"><h3>Supabase 连接配置</h3><button class="modal-x" data-close="sb-modal">×</button></div>
       <div class="modal-bd">
         <p style="margin:0 0 14px;font-size:12.5px;color:var(--ink-2);">
-          填入你的 Supabase Project URL 与公开 <code>anon</code> / <code>publishable</code> Key（受 RLS 保护，仅用于前端直连），保存后立刻启用真实下载统计、账户注册登录和朋友圈留言板。
+          填入 Supabase Project URL 与公开 <code>anon</code> / <code>publishable</code> Key，用于启用<strong>账号注册登录、许愿池助力投票、微信朋友圈留言板</strong>（PDF 下载直连 GitHub Releases，不经 Supabase）。
         </p>
         <div class="fg" style="grid-template-columns:1fr;">
           <div class="fld"><label>Project URL</label><input id="sb-url" placeholder="https://xxxxxxxx.supabase.co" /></div>
@@ -1132,40 +640,14 @@
     </div>
   </div>
 
-  <!-- 极简 GitHub 管理端 -->
-  <div class="backdrop" id="adm-modal">
-    <div class="modal sm">
-      <div class="modal-hd">
-        <h3>GitHub models.json 管理</h3>
-        <button class="modal-x" data-close="adm-modal">×</button>
-      </div>
-      <div class="modal-bd">
-        <p style="margin:0 0 12px;font-size:12.5px;color:var(--ink-2);">PAT 仅保存在当前浏览器 localStorage，用于调用 GitHub API 读写 <code>models.json</code>。</p>
-        <div class="fg" style="grid-template-columns:1fr;">
-          <div class="fld"><label>GitHub PAT</label><input id="adm-pat" type="password" placeholder="ghp_..." /></div>
-          <div style="display:flex;gap:8px;">
-            <button class="btn-ink" id="adm-export" style="flex:1;height:36px;">导出 models.json</button>
-            <button class="btn-line" id="adm-clear" style="height:36px;">清除令牌</button>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-
   <div class="toast" id="toast"></div>
 
   <script>
-    // 若要面向所有访客默认直连，可直接填入你的 Supabase URL 和公开 anon key（受 RLS 保护）
-    window.SUPABASE_CONFIG = {
-      url: "",
-      anonKey: "",
-    };
-
     const S = {
+      config: null,
       meta: {},
       models: [],
-      downloads: {},       // 仅保存来自 Supabase 的真实下载量
-      scope: "all",        // all | original | community
+      scope: "all",
       series: "全部",
       tier: "all",
       family: "all",
@@ -1178,30 +660,21 @@
       user: null,
       profile: null,
       posts: [],
+      wishes: [],
+      wishVoted: new Set(),
       authMode: "login",
       avatarColor: "#141413",
-      replyTarget: null,   // { postId, replyToName }
+      replyTarget: null,
     };
 
     const $ = (s, r = document) => r.querySelector(s);
     const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
     const esc = v => String(v ?? "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;");
-
     let tt;
-    function toast(msg) {
-      const el = $("#toast");
-      el.textContent = msg;
-      el.classList.add("show");
-      clearTimeout(tt);
-      tt = setTimeout(() => el.classList.remove("show"), 2200);
-    }
+    function toast(msg) { const el = $("#toast"); el.textContent = msg; el.classList.add("show"); clearTimeout(tt); tt = setTimeout(() => el.classList.remove("show"), 2200); }
     async function copy(text, msg = "已复制") {
       try { await navigator.clipboard.writeText(text); toast(msg); }
-      catch {
-        const ta = document.createElement("textarea");
-        ta.value = text; document.body.appendChild(ta); ta.select();
-        document.execCommand("copy"); document.body.removeChild(ta); toast(msg);
-      }
+      catch { const ta = document.createElement("textarea"); ta.value = text; document.body.appendChild(ta); ta.select(); document.execCommand("copy"); document.body.removeChild(ta); toast(msg); }
     }
     function relTime(iso) {
       const diff = (Date.now() - new Date(iso).getTime()) / 1000;
@@ -1209,9 +682,8 @@
       if (diff < 3600) return `${Math.floor(diff / 60)}分钟前`;
       if (diff < 86400) return `${Math.floor(diff / 3600)}小时前`;
       if (diff < 86400 * 30) return `${Math.floor(diff / 86400)}天前`;
-      return iso.slice(0, 10);
+      return String(iso || "").slice(0, 10);
     }
-
     function openModal(id) { $("#" + id).classList.add("open"); document.body.style.overflow = "hidden"; }
     function closeModal(id) { $("#" + id).classList.remove("open"); document.body.style.overflow = ""; }
 
@@ -1220,13 +692,35 @@
       $$(".view").forEach(v => v.classList.toggle("active", v.id === "view-" + t));
       if (history.replaceState) history.replaceState(null, "", "#" + t);
       if (t === "moments" && S.sbConnected) loadMoments();
+      if (t === "wish" && S.sbConnected) loadWishes();
       window.scrollTo({ top: 0, behavior: "instant" });
     }
 
-    /* ============ Supabase Integration ============ */
+    async function loadSiteConfig() {
+      try {
+        const res = await fetch("./site_config.json", { cache: "no-cache" });
+        if (!res.ok) return;
+        const c = await res.json();
+        S.config = c;
+        if (c.siteTitle) document.title = c.siteTitle;
+        if (c.heroTitle) $("#hero-title").textContent = c.heroTitle;
+        if (c.brandName) { $("#hd-brand").textContent = c.brandName; $("#hero-brand").textContent = c.brandName; $("#ft-brand").textContent = c.brandName; }
+        if (c.mainAccount) $("#hero-main-acc").textContent = c.mainAccount;
+        const soc = c.social || {};
+        if (soc.xhsId) { $("#hero-xhs-btn").textContent = soc.xhsId; $("#hero-xhs-btn").dataset.copy = soc.xhsId; }
+        if (soc.xhsUrl) { $("#soc-xhs").href = soc.xhsUrl; }
+        if (soc.xhsName) { $("span", $("#soc-xhs")).textContent = soc.xhsName; }
+        if (soc.instagramUrl) { $("#soc-ig").href = soc.instagramUrl; }
+        if (soc.instagramHandle) { $("span", $("#soc-ig")).textContent = "@" + soc.instagramHandle; }
+        if (soc.emails?.[0]) { $("#soc-em1").href = "mailto:" + soc.emails[0]; $("span", $("#soc-em1")).textContent = soc.emails[0]; }
+        if (soc.emails?.[1]) { $("#soc-em2").href = "mailto:" + soc.emails[1]; $("span", $("#soc-em2")).textContent = soc.emails[1]; }
+      } catch {}
+    }
+
+    /* ============ Supabase (Accounts, Wishes, Moments ONLY) ============ */
     function getSbCreds() {
-      const url = (window.SUPABASE_CONFIG?.url || localStorage.getItem("pc_sb_url") || "").trim();
-      const key = (window.SUPABASE_CONFIG?.anonKey || localStorage.getItem("pc_sb_key") || "").trim();
+      const url = (localStorage.getItem("pc_sb_url") || S.config?.supabase?.url || "").trim();
+      const key = (localStorage.getItem("pc_sb_key") || S.config?.supabase?.anonKey || "").trim();
       return { url, key };
     }
 
@@ -1234,18 +728,18 @@
       const { url, key } = getSbCreds();
       if (!url || !key || !window.supabase) {
         S.sb = null; S.sbConnected = false;
-        $("#sb-banner").style.display = "flex";
-        $("#st-dl").textContent = "—";
-        $("#st-dl-lbl").textContent = "下载统计待接入";
+        $("#sb-banner-m").style.display = "flex";
+        $("#sb-banner-w").style.display = "flex";
         renderAuthArea();
         renderMoments();
+        renderWishes();
         return;
       }
       try {
         S.sb = window.supabase.createClient(url, key);
         S.sbConnected = true;
-        $("#sb-banner").style.display = "none";
-        $("#st-dl-lbl").textContent = "真实下载";
+        $("#sb-banner-m").style.display = "none";
+        $("#sb-banner-w").style.display = "none";
 
         const { data: sess } = await S.sb.auth.getSession();
         S.user = sess?.session?.user || null;
@@ -1258,83 +752,113 @@
           if (S.user) await loadProfile();
           renderAuthArea();
           renderMoments();
+          loadWishes();
         });
 
-        await Promise.all([loadRealDownloads(), loadMoments()]);
-      } catch (e) {
+        await Promise.all([loadMoments(), loadWishes()]);
+      } catch {
         S.sbConnected = false;
-        $("#sb-banner").style.display = "flex";
+        $("#sb-banner-m").style.display = "flex";
+        $("#sb-banner-w").style.display = "flex";
         renderMoments();
+        renderWishes();
       }
     }
 
     async function loadProfile() {
       if (!S.sb || !S.user) return;
-      const { data } = await S.sb.from("profiles").select("display_name,avatar_color").eq("id", S.user.id).maybeSingle();
+      const { data } = await S.sb.from("profiles").select("net_id,display_name,role,avatar_color").eq("id", S.user.id).maybeSingle();
       S.profile = data || {
         display_name: S.user.user_metadata?.display_name || S.user.email.split("@")[0],
+        role: "user",
         avatar_color: S.user.user_metadata?.avatar_color || "#141413",
       };
-    }
-
-    async function loadRealDownloads() {
-      if (!S.sb) return;
-      const { data, error } = await S.sb.from("model_downloads").select("model_id,download_count");
-      if (error || !Array.isArray(data)) return;
-      const map = {};
-      let sum = 0;
-      data.forEach(r => { map[r.model_id] = Number(r.download_count) || 0; sum += map[r.model_id]; });
-      S.downloads = map;
-      $("#st-dl").textContent = sum.toLocaleString();
-      renderCatalog();
-    }
-
-    async function trackDownload(modelId) {
-      if (!S.sbConnected || !S.sb) return;
-      try {
-        const { data, error } = await S.sb.rpc("increment_download", { p_model_id: modelId });
-        if (!error && typeof data === "number") {
-          S.downloads[modelId] = data;
-          const total = Object.values(S.downloads).reduce((a, b) => a + b, 0);
-          $("#st-dl").textContent = total.toLocaleString();
-          renderCatalog();
-        }
-      } catch {}
     }
 
     function renderAuthArea() {
       const box = $("#auth-area");
       const hint = $("#composer-hint");
+      const admLink = $("#hd-admin-link");
       if (S.user) {
         const name = S.profile?.display_name || S.user.email.split("@")[0];
         const col = S.profile?.avatar_color || "#141413";
+        if (admLink) admLink.style.display = S.profile?.role === "admin" ? "inline-flex" : "none";
         box.innerHTML = `<span class="user-pill">
           <span class="user-av" style="background:${esc(col)}">${esc(name.slice(0,1).toUpperCase())}</span>
           <span>${esc(name)}</span>
           <button class="btn-link" id="btn-logout" style="padding:1px 4px;font-size:11.5px;">退出</button>
         </span>`;
-        $("#btn-logout").addEventListener("click", async () => {
-          await S.sb?.auth.signOut();
-          toast("已退出登录");
-        });
+        $("#btn-logout").addEventListener("click", async () => { await S.sb?.auth.signOut(); toast("已退出登录"); });
         if (hint) hint.textContent = `当前身份：${name}`;
       } else {
+        if (admLink) admLink.style.display = "none";
         box.innerHTML = `<button class="btn-ink" id="btn-auth-open">登录 / 注册</button>`;
         $("#btn-auth-open").addEventListener("click", () => openModal("auth-modal"));
         if (hint) hint.textContent = "登录后可发布动态、点赞与评论";
       }
     }
 
-    /* ============ Moments Board (WeChat 朋友圈 Style) ============ */
-    async function loadMoments() {
-      if (!S.sb) { renderMoments(); return; }
-      const { data: posts, error } = await S.sb
-        .from("moments_posts")
-        .select("*")
-        .order("created_at", { ascending: false })
-        .limit(60);
+    /* ============ Wish Pool (Supabase) ============ */
+    async function loadWishes() {
+      if (!S.sbConnected || !S.sb) { renderWishes(); return; }
+      const { data, error } = await S.sb.from("wishes").select("*").order("votes_count", { ascending: false }).order("created_at", { ascending: false });
       if (error) {
-        $("#moments-feed").innerHTML = `<div style="padding:36px;text-align:center;color:var(--ink-3);">读取留言失败（请确认已执行建表 SQL）：${esc(error.message)}</div>`;
+        $("#wish-list").innerHTML = `<div class="empty">读取许愿池失败（请确认已在 Supabase 执行 supabase_schema.sql）：${esc(error.message)}</div>`;
+        return;
+      }
+      S.wishes = data || [];
+      S.wishVoted = new Set();
+      if (S.user) {
+        const { data: vr } = await S.sb.from("wish_votes").select("wish_id").eq("user_id", S.user.id);
+        (vr || []).forEach(v => S.wishVoted.add(v.wish_id));
+      }
+      renderWishes();
+    }
+
+    function renderWishes() {
+      const box = $("#wish-list");
+      if (!S.sbConnected) {
+        $("#wish-count").textContent = "0";
+        box.innerHTML = `<div class="empty">连接 Supabase 后，这里将同步展示全体飞友的真实许愿与助力投票。</div>`;
+        return;
+      }
+      const list = S.wishes.slice();
+      if ($("#wish-sort").value === "newest") list.sort((a, b) => String(b.created_at).localeCompare(String(a.created_at)));
+      else list.sort((a, b) => (b.votes_count - a.votes_count));
+      $("#wish-count").textContent = list.length;
+      if (!list.length) {
+        box.innerHTML = `<div class="empty">暂无许愿记录，来提交第一个吧。</div>`;
+        return;
+      }
+      box.innerHTML = list.map(w => {
+        const voted = S.wishVoted.has(w.id);
+        return `<div class="wish-row">
+          <div>
+            <div style="font-weight:600;font-size:14.5px;">${esc(w.aircraft)} · ${esc(w.livery)}<span class="wish-status">${esc(w.status || "待评估")}</span></div>
+            ${w.note ? `<div style="font-size:12.5px;color:var(--ink-2);margin-top:3px;">${esc(w.note)}</div>` : ""}
+            <div style="font-size:11.5px;color:var(--ink-3);font-family:var(--mono);margin-top:4px;">${esc(w.author_name || "飞友")} · ${String(w.created_at || "").slice(0, 10)}</div>
+          </div>
+          <button class="vote-btn ${voted ? "voted" : ""}" data-wv="${esc(w.id)}">
+            <strong>${w.votes_count || 0}</strong>
+            <span>${voted ? "已助力" : "助力"}</span>
+          </button>
+        </div>`;
+      }).join("");
+
+      $$("[data-wv]", box).forEach(btn => btn.addEventListener("click", async () => {
+        if (!S.user) { openModal("auth-modal"); return; }
+        const { error } = await S.sb.rpc("toggle_wish_vote", { p_wish_id: btn.dataset.wv });
+        if (error) { toast("操作失败：" + error.message); return; }
+        loadWishes();
+      }));
+    }
+
+    /* ============ Moments (WeChat 朋友圈) ============ */
+    async function loadMoments() {
+      if (!S.sbConnected || !S.sb) { renderMoments(); return; }
+      const { data: posts, error } = await S.sb.from("moments_posts").select("*").order("created_at", { ascending: false }).limit(60);
+      if (error) {
+        $("#moments-feed").innerHTML = `<div style="padding:36px;text-align:center;color:var(--ink-3);">读取留言失败（请确认已执行 supabase_schema.sql）：${esc(error.message)}</div>`;
         return;
       }
       const ids = (posts || []).map(p => p.id);
@@ -1344,24 +868,16 @@
           S.sb.from("moments_likes").select("*").in("post_id", ids),
           S.sb.from("moments_comments").select("*").in("post_id", ids).order("created_at", { ascending: true }),
         ]);
-        likes = lr.data || [];
-        comments = cr.data || [];
+        likes = lr.data || []; comments = cr.data || [];
       }
-      S.posts = (posts || []).map(p => ({
-        ...p,
-        likes: likes.filter(l => l.post_id === p.id),
-        comments: comments.filter(c => c.post_id === p.id),
-      }));
+      S.posts = (posts || []).map(p => ({ ...p, likes: likes.filter(l => l.post_id === p.id), comments: comments.filter(c => c.post_id === p.id) }));
       renderMoments();
     }
 
     function renderMoments() {
       const feed = $("#moments-feed");
       if (!S.sbConnected) {
-        feed.innerHTML = `<div style="padding:48px 24px;text-align:center;color:var(--ink-3);font-size:13px;">
-          连接 Supabase 后，这里将展示所有注册飞友的真实朋友圈动态、点赞与回复。<br/>
-          建表脚本已随仓库提供（<code>supabase_schema.sql</code>）。
-        </div>`;
+        feed.innerHTML = `<div style="padding:48px 24px;text-align:center;color:var(--ink-3);font-size:13px;">连接 Supabase 后，这里将展示所有注册飞友的真实朋友圈动态、点赞与嵌套评论。<br/>建表脚本：<code style="font-family:var(--mono);">supabase_schema.sql</code></div>`;
         return;
       }
       if (!S.posts.length) {
@@ -1370,18 +886,15 @@
       }
       feed.innerHTML = S.posts.map(p => {
         const likedByMe = S.user && p.likes.some(l => l.user_id === S.user.id);
-        const canDel = S.user && p.user_id === S.user.id;
+        const canDel = S.user && (p.user_id === S.user.id || S.profile?.role === "admin");
         const linked = p.model_id ? S.models.find(m => m.id === p.model_id) : null;
         const hasReact = p.likes.length > 0 || p.comments.length > 0;
-        return `<article class="moment-item" data-pid="${esc(p.id)}">
+        return `<article class="moment-item">
           <div class="m-avatar" style="background:${esc(p.avatar_color || "#141413")}">${esc((p.author_name || "友").slice(0,1).toUpperCase())}</div>
           <div>
             <div class="m-author">${esc(p.author_name)}</div>
             <p class="m-text">${esc(p.content)}</p>
-            ${linked ? `<div class="m-model-card" data-open-model="${esc(linked.id)}">
-              <img src="./${esc(linked.cover)}" alt="" loading="lazy" />
-              <div>${esc(linked.id)} · ${esc(linked.name)}</div>
-            </div>` : ""}
+            ${linked ? `<div class="m-model-card" data-open-model="${esc(linked.id)}"><img src="./${esc(linked.cover)}" alt="" loading="lazy" /><div>${esc(linked.id)} · ${esc(linked.name)}</div></div>` : ""}
             <div class="m-meta-bar">
               <div class="m-time">
                 <span>${relTime(p.created_at)}</span>
@@ -1396,9 +909,7 @@
             </div>
             ${hasReact ? `<div class="m-react-box">
               ${p.likes.length ? `<div class="m-likes ${p.comments.length ? "with-comments" : ""}">♥ ${p.likes.map(l => esc(l.author_name)).join("，")}</div>` : ""}
-              ${p.comments.map(c => `<div class="m-comment" data-reply="${esc(p.id)}" data-reply-to="${esc(c.author_name)}">
-                <strong>${esc(c.author_name)}</strong>${c.reply_to_name ? ` 回复 <strong>${esc(c.reply_to_name)}</strong>` : ""}：${esc(c.content)}
-              </div>`).join("")}
+              ${p.comments.map(c => `<div class="m-comment" data-reply="${esc(p.id)}" data-reply-to="${esc(c.author_name)}"><strong>${esc(c.author_name)}</strong>${c.reply_to_name ? ` 回复 <strong>${esc(c.reply_to_name)}</strong>` : ""}：${esc(c.content)}</div>`).join("")}
             </div>` : ""}
             <div class="m-comment-input" id="ci-${esc(p.id)}">
               <input placeholder="评论..." maxlength="400" />
@@ -1420,78 +931,56 @@
         if (!S.user) { openModal("auth-modal"); return; }
         const pid = btn.dataset.like;
         const post = S.posts.find(x => x.id === pid);
-        const already = post?.likes.some(l => l.user_id === S.user.id);
-        if (already) {
-          await S.sb.from("moments_likes").delete().eq("post_id", pid).eq("user_id", S.user.id);
-        } else {
-          await S.sb.from("moments_likes").insert({
-            post_id: pid,
-            user_id: S.user.id,
-            author_name: S.profile?.display_name || S.user.email.split("@")[0],
-          });
-        }
+        if (post?.likes.some(l => l.user_id === S.user.id)) await S.sb.from("moments_likes").delete().eq("post_id", pid).eq("user_id", S.user.id);
+        else await S.sb.from("moments_likes").insert({ post_id: pid, user_id: S.user.id, author_name: S.profile?.display_name || S.user.email.split("@")[0] });
         loadMoments();
       }));
       $$("[data-reply]", feed).forEach(el => el.addEventListener("click", () => {
         const pid = el.dataset.reply;
         $("#pop-" + pid)?.classList.remove("open");
         if (!S.user) { openModal("auth-modal"); return; }
-        const replyTo = el.dataset.replyTo || null;
-        S.replyTarget = { postId: pid, replyToName: replyTo };
-        const box = $("#ci-" + pid);
-        box.classList.add("open");
-        const inp = $("input", box);
-        inp.placeholder = replyTo ? `回复 ${replyTo}：` : "写评论...";
-        inp.focus();
+        S.replyTarget = { postId: pid, replyToName: el.dataset.replyTo || null };
+        const box = $("#ci-" + pid); box.classList.add("open");
+        const inp = $("input", box); inp.placeholder = S.replyTarget.replyToName ? `回复 ${S.replyTarget.replyToName}：` : "写评论..."; inp.focus();
       }));
       $$("[data-send-c]", feed).forEach(btn => btn.addEventListener("click", async () => {
         const pid = btn.dataset.sendC;
         const inp = $("input", $("#ci-" + pid));
         const content = inp.value.trim();
         if (!content || !S.user) return;
-        const replyTo = S.replyTarget?.postId === pid ? S.replyTarget.replyToName : null;
         const { error } = await S.sb.from("moments_comments").insert({
-          post_id: pid,
-          user_id: S.user.id,
+          post_id: pid, user_id: S.user.id,
           author_name: S.profile?.display_name || S.user.email.split("@")[0],
-          reply_to_name: replyTo,
+          reply_to_name: S.replyTarget?.postId === pid ? S.replyTarget.replyToName : null,
           content,
         });
         if (error) { toast("评论失败：" + error.message); return; }
-        inp.value = "";
-        S.replyTarget = null;
-        loadMoments();
+        inp.value = ""; S.replyTarget = null; loadMoments();
       }));
       $$("[data-del-post]", feed).forEach(btn => btn.addEventListener("click", async () => {
         await S.sb.from("moments_posts").delete().eq("id", btn.dataset.delPost);
-        toast("已删除");
-        loadMoments();
+        toast("已删除"); loadMoments();
       }));
     }
 
-    /* ============ Catalog ============ */
+    /* ============ Catalog (Direct GitHub Downloads) ============ */
     async function loadCatalog() {
       const res = await fetch("./models.json", { cache: "no-cache" });
       const data = await res.json();
       S.meta = data.meta || {};
       S.models = data.models || [];
-
       const orig = S.models.filter(m => m.isOriginal).length;
       const comm = S.models.length - orig;
+      const totalGB = (S.models.reduce((a, m) => a + (m.sizeBytes || (m.sizeMB || 0) * 1048576), 0) / (1024 ** 3)).toFixed(2);
       $("#st-total").textContent = S.models.length;
       $("#st-orig").textContent = orig;
       $("#st-comm").textContent = comm;
+      $("#st-size").textContent = `${totalGB} GB`;
       $("#cnt-all").textContent = S.models.length;
       $("#cnt-orig").textContent = orig;
       $("#cnt-comm").textContent = comm;
-
-      // Populate model selector in Moments composer
-      $("#moment-model").innerHTML = `<option value="">关联图纸（可选）</option>` +
-        S.models.map(m => `<option value="${esc(m.id)}">${esc(m.id)} · ${esc(m.name)}</option>`).join("");
-
-      renderSeriesChips();
-      renderFamilyChips();
-      renderCatalog();
+      $("#moment-model").innerHTML = `<option value="">关联图纸（可选）</option>` + S.models.map(m => `<option value="${esc(m.id)}">${esc(m.id)} · ${esc(m.name)}</option>`).join("");
+      renderSeriesChips(); renderFamilyChips(); renderCatalog();
     }
 
     function scopedBase() {
@@ -1499,16 +988,11 @@
       if (S.scope === "community") return S.models.filter(m => !m.isOriginal);
       return S.models;
     }
-
     function renderSeriesChips() {
       const list = ["全部", "波音", "空客", "国产客机", "其他"];
       $("#series-chips").innerHTML = list.map(s => `<button class="chip ${S.series === s ? "active" : ""}" data-series="${s}">${s}</button>`).join("");
-      $$("[data-series]").forEach(b => b.addEventListener("click", () => {
-        S.series = b.dataset.series; S.family = "all"; S.limit = 24;
-        renderSeriesChips(); renderFamilyChips(); renderCatalog();
-      }));
+      $$("[data-series]").forEach(b => b.addEventListener("click", () => { S.series = b.dataset.series; S.family = "all"; S.limit = 24; renderSeriesChips(); renderFamilyChips(); renderCatalog(); }));
     }
-
     function renderFamilyChips() {
       const base = scopedBase().filter(m => S.series === "全部" || m.series === S.series);
       const map = new Map();
@@ -1516,14 +1000,9 @@
       const wrap = $("#family-chips");
       if (map.size <= 1) { wrap.innerHTML = ""; return; }
       const arr = Array.from(map.entries()).sort((a, b) => a[0].localeCompare(b[0]));
-      wrap.innerHTML = `<button class="chip chip-sm ${S.family === "all" ? "active" : ""}" data-fam="all">全部机型</button>` +
-        arr.map(([f, c]) => `<button class="chip chip-sm ${S.family === f ? "active" : ""}" data-fam="${esc(f)}">${esc(f)} ${c}</button>`).join("");
-      $$("[data-fam]", wrap).forEach(b => b.addEventListener("click", () => {
-        S.family = b.dataset.fam; S.limit = 24;
-        renderFamilyChips(); renderCatalog();
-      }));
+      wrap.innerHTML = `<button class="chip chip-sm ${S.family === "all" ? "active" : ""}" data-fam="all">全部机型</button>` + arr.map(([f, c]) => `<button class="chip chip-sm ${S.family === f ? "active" : ""}" data-fam="${esc(f)}">${esc(f)} ${c}</button>`).join("");
+      $$("[data-fam]", wrap).forEach(b => b.addEventListener("click", () => { S.family = b.dataset.fam; S.limit = 24; renderFamilyChips(); renderCatalog(); }));
     }
-
     function filterAndSort(arr) {
       const q = S.q.trim().toLowerCase();
       let list = arr.filter(m => {
@@ -1537,108 +1016,71 @@
         return true;
       });
       switch (S.sort) {
-        case "dl-desc": list.sort((a, b) => (S.downloads[b.id] || 0) - (S.downloads[a.id] || 0)); break;
         case "id-asc": list.sort((a, b) => a.id.localeCompare(b.id)); break;
         case "pages-asc": list.sort((a, b) => a.pages - b.pages); break;
         case "pages-desc": list.sort((a, b) => b.pages - a.pages); break;
         case "size-asc": list.sort((a, b) => a.sizeMB - b.sizeMB); break;
-        default:
-          list.sort((a, b) => {
-            if (!!b.isOriginal !== !!a.isOriginal) return b.isOriginal ? 1 : -1;
-            if ((b.coverType === "real") !== (a.coverType === "real")) return b.coverType === "real" ? 1 : -1;
-            return a.id.localeCompare(b.id);
-          });
+        default: list.sort((a, b) => {
+          if (!!b.isOriginal !== !!a.isOriginal) return b.isOriginal ? 1 : -1;
+          if ((b.coverType === "real") !== (a.coverType === "real")) return b.coverType === "real" ? 1 : -1;
+          return a.id.localeCompare(b.id);
+        });
       }
       return list;
-    }
-
-    function dlText(id) {
-      return S.sbConnected ? `↓ ${S.downloads[id] || 0}` : "—";
     }
 
     function cardHTML(m) {
       return `<article class="card" data-detail="${esc(m.id)}">
         <div class="card-img"><img src="./${esc(m.cover)}" alt="${esc(m.name)}" loading="lazy" width="800" height="450" /></div>
         <div class="card-txt">
-          <div class="card-top">
-            <span>${esc(m.id)} · ${esc(m.scale)} · ${esc(m.tier)}</span>
-            <span>${dlText(m.id)}</span>
-          </div>
+          <div class="card-top"><span>${esc(m.id)} · ${esc(m.scale)} · ${esc(m.tier)}</span><span>${m.pages}页</span></div>
           <h3 class="card-name">${esc(m.name)}</h3>
           <div class="card-foot">
             <span>${esc(m.isOriginal ? "谁说这豆老啊（原创）" : (m.designer || "社区设计者"))}</span>
-            <a class="card-dl-link" href="${esc(m.fileUrl)}" target="_blank" rel="noopener" download="${esc(m.fileName)}" data-dl="${esc(m.id)}">下载</a>
+            <a class="card-dl-link" href="${esc(m.fileUrl)}" target="_blank" rel="noopener" download="${esc(m.fileName)}">下载</a>
           </div>
         </div>
       </article>`;
     }
-
     function listRowHTML(m) {
       return `<article class="lrow" data-detail="${esc(m.id)}">
         <div class="lthumb"><img src="./${esc(m.cover)}" alt="${esc(m.name)}" loading="lazy" /></div>
         <div style="min-width:0;">
           <div class="ltitle">${esc(m.name)}</div>
-          <div class="lmeta">
-            <span>${esc(m.id)}</span>
-            <span>${esc(m.isOriginal ? "原创" : (m.designer || "社区"))}</span>
-            <span>${esc(m.scale)}</span>
-            <span>${m.pages}页</span>
-            <span>${m.sizeMB.toFixed(1)}MB</span>
-            <span>${dlText(m.id)}</span>
-          </div>
+          <div class="lmeta"><span>${esc(m.id)}</span><span>${esc(m.isOriginal ? "原创" : (m.designer || "社区"))}</span><span>${esc(m.scale)}</span><span>${m.pages}页</span><span>${m.sizeMB.toFixed(1)}MB</span></div>
         </div>
-        <a class="btn-ink" href="${esc(m.fileUrl)}" target="_blank" rel="noopener" download="${esc(m.fileName)}" data-dl="${esc(m.id)}">下载</a>
+        <a class="btn-ink" href="${esc(m.fileUrl)}" target="_blank" rel="noopener" download="${esc(m.fileName)}">下载</a>
       </article>`;
     }
-
-    function renderGroup(items) {
-      return S.view === "grid"
-        ? `<div class="grid">${items.map(cardHTML).join("")}</div>`
-        : `<div class="list">${items.map(listRowHTML).join("")}</div>`;
-    }
-
+    function renderGroup(items) { return S.view === "grid" ? `<div class="grid">${items.map(cardHTML).join("")}</div>` : `<div class="list">${items.map(listRowHTML).join("")}</div>`; }
     function renderCatalog() {
       const root = $("#catalog-root");
       const all = filterAndSort(scopedBase());
       if (!all.length) {
         $("#load-more-wrap").style.display = "none";
-        root.innerHTML = `<div class="empty">${S.series === "国产客机" ? "国产客机图纸筹备中，欢迎前往「许愿」或「留言板」催更。" : "没有找到匹配图纸。"}</div>`;
+        root.innerHTML = `<div class="empty">${S.series === "国产客机" ? "国产客机图纸筹备中，欢迎前往「许愿池」助力投票。" : "没有找到匹配图纸。"}</div>`;
         return;
       }
-
       if (S.scope === "all" && S.sort === "default" && !S.q.trim()) {
         const orig = all.filter(m => m.isOriginal);
         const comm = all.filter(m => !m.isOriginal);
-        const shownComm = comm.slice(0, S.limit);
         let html = "";
-        if (orig.length) {
-          html += `<div class="sec-head"><h2>原创设计 · 谁说这豆老啊</h2><span>共 ${orig.length} 份（Self 专属目录）</span></div>` + renderGroup(orig);
-        }
-        if (comm.length) {
-          html += `<div class="sec-head"><h2>其他设计者作品</h2><span>共 ${comm.length} 份（CityCraft / HermerCraft / LiveryCraft 等）</span></div>` + renderGroup(shownComm);
-        }
+        if (orig.length) html += `<div class="sec-head"><h2>原创设计 · 谁说这豆老啊</h2><span>共 ${orig.length} 份（Self 专属目录）</span></div>` + renderGroup(orig);
+        if (comm.length) html += `<div class="sec-head"><h2>其他设计者作品</h2><span>共 ${comm.length} 份（CityCraft / HermerCraft / LiveryCraft 等）</span></div>` + renderGroup(comm.slice(0, S.limit));
         root.innerHTML = html;
         $("#load-more-wrap").style.display = comm.length > S.limit ? "block" : "none";
       } else {
-        const shown = all.slice(0, S.limit);
         const title = S.scope === "original" ? "原创设计 · 谁说这豆老啊" : (S.scope === "community" ? "其他设计者作品" : "筛选结果");
-        root.innerHTML = `<div class="sec-head"><h2>${title}</h2><span>${all.length} 份</span></div>` + renderGroup(shown);
+        root.innerHTML = `<div class="sec-head"><h2>${title}</h2><span>${all.length} 份</span></div>` + renderGroup(all.slice(0, S.limit));
         $("#load-more-wrap").style.display = all.length > S.limit ? "block" : "none";
       }
-
-      $$("[data-detail]", root).forEach(el => el.addEventListener("click", e => {
-        if (e.target.closest("[data-dl]")) return;
-        openDetail(el.dataset.detail);
-      }));
-      $$("[data-dl]", root).forEach(a => a.addEventListener("click", () => trackDownload(a.dataset.dl)));
+      $$("[data-detail]", root).forEach(el => el.addEventListener("click", e => { if (e.target.closest("a")) return; openDetail(el.dataset.detail); }));
     }
 
     function openDetail(id) {
       const m = S.models.find(x => x.id === id);
       if (!m) return;
       $("#dm-title").textContent = m.id + " · " + m.name;
-      const dl = S.sbConnected ? `${S.downloads[m.id] || 0} 次` : "待接入 Supabase";
-      const coverLbl = m.coverType === "real" ? "实图侧视" : "构型涂装合成封面";
       $("#dm-body").innerHTML = `
         <div class="d-img"><img src="./${esc(m.cover)}" alt="${esc(m.name)}" /></div>
         <div class="d-grid">
@@ -1646,29 +1088,24 @@
           <div class="d-cell"><span>设计作者</span><strong>${esc(m.designer || (m.isOriginal ? "谁说这豆老啊" : "社区"))}</strong></div>
           <div class="d-cell"><span>机型版本</span><strong>${esc(m.aircraft)}</strong></div>
           <div class="d-cell"><span>比例 / 规格</span><strong>${esc(m.scale)} · ${esc(m.tier)}</strong></div>
-          <div class="d-cell"><span>页数 / 体积</span><strong>${m.pages}页 · ${m.sizeMB.toFixed(2)}MB</strong></div>
-          <div class="d-cell"><span>真实下载</span><strong>${dl}</strong></div>
-          <div class="d-cell"><span>封面类型</span><strong>${coverLbl}</strong></div>
+          <div class="d-cell"><span>页数</span><strong>${m.pages} 页</strong></div>
+          <div class="d-cell"><span>文件体积</span><strong>${m.sizeMB.toFixed(2)} MB</strong></div>
           <div class="d-cell"><span>航司</span><strong>${esc(m.airline || "—")}</strong></div>
+          <div class="d-cell"><span>封面</span><strong>${m.coverType === "real" ? "实图侧视" : "构型涂装合成"}</strong></div>
         </div>
         <div style="display:flex;gap:10px;flex-wrap:wrap;">
-          <a class="btn-ink" style="height:38px;padding:0 20px;" href="${esc(m.fileUrl)}" target="_blank" rel="noopener" download="${esc(m.fileName)}" id="dm-dl-main">国内高速直链下载</a>
-          <a class="btn-line" style="height:38px;padding:0 16px;" href="${esc(m.backupUrl)}" target="_blank" rel="noopener" id="dm-dl-bak">备用直链（GitHub 原址）</a>
+          <a class="btn-ink" style="height:38px;padding:0 20px;" href="${esc(m.fileUrl)}" target="_blank" rel="noopener" download="${esc(m.fileName)}">国内高速直链下载</a>
+          <a class="btn-line" style="height:38px;padding:0 16px;" href="${esc(m.backupUrl)}" target="_blank" rel="noopener">备用直链（GitHub 原址）</a>
           <button class="btn-line" style="height:38px;padding:0 16px;" id="dm-copy">复制直链</button>
         </div>
-        <p style="margin:12px 0 0;font-size:12px;color:var(--ink-3);">安全文件名：<code style="font-family:var(--mono);">${esc(m.fileName)}</code> · 请使用 160–200g A4 哑光卡纸、100% 原始比例单面打印。</p>
+        <p style="margin:12px 0 0;font-size:12px;color:var(--ink-3);">安全文件名：<code style="font-family:var(--mono);">${esc(m.fileName)}</code> · 图纸直接从 GitHub Releases / ghfast.top 下载，160–200g A4 哑光卡纸 100% 原大小单面打印。</p>
       `;
-      $("#dm-dl-main").addEventListener("click", () => trackDownload(m.id));
-      $("#dm-dl-bak").addEventListener("click", () => trackDownload(m.id));
       $("#dm-copy").addEventListener("click", () => copy(m.fileUrl, "已复制加速直链"));
       openModal("detail-modal");
     }
 
-    /* ============ Quote Studio ============ */
     function updateQuote() {
-      const b = $("#q-body").selectedOptions[0];
-      const c = $("#q-comp").selectedOptions[0];
-      const t = $("#q-tier").selectedOptions[0];
+      const b = $("#q-body").selectedOptions[0], c = $("#q-comp").selectedOptions[0], t = $("#q-tier").selectedOptions[0];
       const low = +b.dataset.p + +c.dataset.p + +t.dataset.p;
       const high = low + (+c.dataset.p >= 120 ? 50 : 25);
       const d = +b.dataset.d + +c.dataset.d + +t.dataset.d;
@@ -1687,192 +1124,114 @@
       ].join("\n");
     }
 
-    /* ============ Local Wish Pool ============ */
-    function renderWishes() {
-      const list = JSON.parse(localStorage.getItem("pc_wishes") || "[]");
-      const voted = new Set(JSON.parse(localStorage.getItem("pc_wvoted") || "[]"));
-      const box = $("#wish-list");
-      if (!list.length) {
-        box.innerHTML = `<div class="empty">本地暂无许愿记录。想让大家一起助力的话，推荐直接发到「留言板」。</div>`;
-        return;
-      }
-      list.sort((a, b) => b.votes - a.votes);
-      box.innerHTML = list.map(w => `<div class="wish-row">
-        <div>
-          <div style="font-weight:600;font-size:14px;">${esc(w.ac)} · ${esc(w.liv)}</div>
-          ${w.note ? `<div style="font-size:12.5px;color:var(--ink-2);margin-top:2px;">${esc(w.note)}</div>` : ""}
-        </div>
-        <button class="vote-btn ${voted.has(w.id) ? "voted" : ""}" data-wv="${esc(w.id)}">↑ ${w.votes}</button>
-      </div>`).join("");
-      $$("[data-wv]", box).forEach(btn => btn.addEventListener("click", () => {
-        const l = JSON.parse(localStorage.getItem("pc_wishes") || "[]");
-        const v = new Set(JSON.parse(localStorage.getItem("pc_wvoted") || "[]"));
-        const t = l.find(x => x.id === btn.dataset.wv);
-        if (!t) return;
-        if (v.has(t.id)) { v.delete(t.id); t.votes = Math.max(0, t.votes - 1); }
-        else { v.add(t.id); t.votes += 1; }
-        localStorage.setItem("pc_wishes", JSON.stringify(l));
-        localStorage.setItem("pc_wvoted", JSON.stringify(Array.from(v)));
-        renderWishes();
-      }));
-    }
-
-    /* ============ Init ============ */
     document.addEventListener("DOMContentLoaded", () => {
       $$("[data-tab]").forEach(el => el.addEventListener("click", e => { e.preventDefault(); switchTab(el.dataset.tab); }));
       const h = location.hash.replace("#", "");
-      if (["archive","moments","custom","guide","wish"].includes(h)) switchTab(h);
-
+      if (["archive","moments","wish","custom","guide"].includes(h)) switchTab(h);
       $$("[data-copy]").forEach(b => b.addEventListener("click", () => copy(b.dataset.copy, `已复制：${b.dataset.copy}`)));
       $$("[data-close]").forEach(b => b.addEventListener("click", () => closeModal(b.dataset.close)));
       $$(".backdrop").forEach(bg => bg.addEventListener("click", e => { if (e.target === bg) closeModal(bg.id); }));
       document.addEventListener("click", () => $$(".m-popover").forEach(p => p.classList.remove("open")));
 
-      // Scope
-      $$("#scope-seg button").forEach(b => b.addEventListener("click", () => {
-        S.scope = b.dataset.scope; S.family = "all"; S.limit = 24;
-        $$("#scope-seg button").forEach(x => x.classList.toggle("active", x === b));
-        renderFamilyChips(); renderCatalog();
-      }));
-      // Tier
-      $$("#tier-chips button").forEach(b => b.addEventListener("click", () => {
-        S.tier = b.dataset.tier; S.limit = 24;
-        $$("#tier-chips button").forEach(x => x.classList.toggle("active", x === b));
-        renderCatalog();
-      }));
-      // Search, sort, view
+      $$("#scope-seg button").forEach(b => b.addEventListener("click", () => { S.scope = b.dataset.scope; S.family = "all"; S.limit = 24; $$("#scope-seg button").forEach(x => x.classList.toggle("active", x === b)); renderFamilyChips(); renderCatalog(); }));
+      $$("#tier-chips button").forEach(b => b.addEventListener("click", () => { S.tier = b.dataset.tier; S.limit = 24; $$("#tier-chips button").forEach(x => x.classList.toggle("active", x === b)); renderCatalog(); }));
       $("#q-in").addEventListener("input", e => { S.q = e.target.value; S.limit = 24; renderCatalog(); });
       $("#sort-sel").addEventListener("change", e => { S.sort = e.target.value; renderCatalog(); });
       $("#v-grid").addEventListener("click", () => { S.view = "grid"; $("#v-grid").classList.add("active"); $("#v-list").classList.remove("active"); renderCatalog(); });
       $("#v-list").addEventListener("click", () => { S.view = "list"; $("#v-list").classList.add("active"); $("#v-grid").classList.remove("active"); renderCatalog(); });
       $("#btn-more").addEventListener("click", () => { S.limit += 24; renderCatalog(); });
 
-      // Auth modal
+      // Auth modal (supports NetID or email)
       $("#btn-auth-open").addEventListener("click", () => openModal("auth-modal"));
       $("#at-login").addEventListener("click", () => {
-        S.authMode = "login";
-        $("#at-login").classList.add("active"); $("#at-reg").classList.remove("active");
-        $("#af-nick-wrap").style.display = "none"; $("#af-color-wrap").style.display = "none";
+        S.authMode = "login"; $("#at-login").classList.add("active"); $("#at-reg").classList.remove("active");
+        $("#af-netid-wrap").style.display = "none"; $("#af-nick-wrap").style.display = "none"; $("#af-color-wrap").style.display = "none";
+        $("#au-email-lbl").textContent = "NetID 或邮箱 *"; $("#au-email").type = "text"; $("#au-email").placeholder = "输入 NetID 或邮箱";
         $("#auth-title").textContent = "登录账号"; $("#au-submit").textContent = "登录";
       });
       $("#at-reg").addEventListener("click", () => {
-        S.authMode = "register";
-        $("#at-reg").classList.add("active"); $("#at-login").classList.remove("active");
-        $("#af-nick-wrap").style.display = "flex"; $("#af-color-wrap").style.display = "flex";
+        S.authMode = "register"; $("#at-reg").classList.add("active"); $("#at-login").classList.remove("active");
+        $("#af-netid-wrap").style.display = "flex"; $("#af-nick-wrap").style.display = "flex"; $("#af-color-wrap").style.display = "flex";
+        $("#au-email-lbl").textContent = "邮箱 *"; $("#au-email").type = "email"; $("#au-email").placeholder = "you@example.com";
         $("#auth-title").textContent = "注册新账号"; $("#au-submit").textContent = "注册并登录";
       });
-      $$("#au-swatches .swatch").forEach(sw => sw.addEventListener("click", () => {
-        S.avatarColor = sw.dataset.c;
-        $$("#au-swatches .swatch").forEach(x => x.classList.toggle("active", x === sw));
-      }));
+      $$("#au-swatches .swatch").forEach(sw => sw.addEventListener("click", () => { S.avatarColor = sw.dataset.c; $$("#au-swatches .swatch").forEach(x => x.classList.toggle("active", x === sw)); }));
       $("#auth-form").addEventListener("submit", async e => {
         e.preventDefault();
         const st = $("#au-status");
-        if (!S.sbConnected || !S.sb) {
-          st.style.display = "block"; st.className = "status-note err";
-          st.textContent = "尚未连接 Supabase，请先点击页面底部「Supabase 设置」填入 Project URL 与 anon key。";
-          return;
-        }
-        const email = $("#au-email").value.trim();
+        if (!S.sbConnected || !S.sb) { st.style.display = "block"; st.className = "status-note err"; st.textContent = "请先点击「Supabase 设置」填入 Project URL 与 anon key。"; return; }
+        const ident = $("#au-email").value.trim();
         const password = $("#au-pass").value;
         st.style.display = "block"; st.className = "status-note"; st.textContent = "处理中...";
         try {
           if (S.authMode === "register") {
-            const nick = $("#au-nick").value.trim() || email.split("@")[0];
-            const { data, error } = await S.sb.auth.signUp({
-              email, password,
-              options: { data: { display_name: nick, avatar_color: S.avatarColor } },
-            });
+            const nick = $("#au-nick").value.trim() || ident.split("@")[0];
+            const net_id = $("#au-netid").value.trim() || null;
+            const { data, error } = await S.sb.auth.signUp({ email: ident, password, options: { data: { net_id, display_name: nick, avatar_color: S.avatarColor } } });
             if (error) throw error;
             st.className = "status-note ok";
-            st.textContent = data.session ? "注册成功！" : "注册成功！若项目开启了邮箱验证，请查收确认邮件后登录。";
-            if (data.session) setTimeout(() => closeModal("auth-modal"), 800);
+            st.textContent = data.session ? "注册成功！" : "注册成功！若开启了邮箱验证，请查收确认邮件。";
+            if (data.session) setTimeout(() => closeModal("auth-modal"), 700);
           } else {
+            let email = ident;
+            if (!ident.includes("@")) {
+              const { data: resolved } = await S.sb.rpc("resolve_login_email", { p_identifier: ident });
+              email = resolved || S.config?.adminEmailMap?.[ident.toLowerCase()] || "";
+              if (!email) throw new Error("未找到该 NetID 对应的邮箱，请直接用邮箱登录。");
+            }
             const { error } = await S.sb.auth.signInWithPassword({ email, password });
             if (error) throw error;
             st.className = "status-note ok"; st.textContent = "登录成功！";
             setTimeout(() => closeModal("auth-modal"), 600);
           }
-        } catch (err) {
-          st.className = "status-note err"; st.textContent = err.message;
-        }
+        } catch (err) { st.className = "status-note err"; st.textContent = err.message; }
       });
 
-      // Moments post
+      // Moments & Wish submit
       $("#btn-post-moment").addEventListener("click", async () => {
         if (!S.sbConnected) { openModal("sb-modal"); return; }
         if (!S.user) { openModal("auth-modal"); return; }
         const content = $("#moment-text").value.trim();
         if (!content) { toast("请输入内容"); return; }
-        const model_id = $("#moment-model").value || null;
         const { error } = await S.sb.from("moments_posts").insert({
-          user_id: S.user.id,
-          author_name: S.profile?.display_name || S.user.email.split("@")[0],
-          avatar_color: S.profile?.avatar_color || "#141413",
-          content,
-          model_id,
+          user_id: S.user.id, author_name: S.profile?.display_name || S.user.email.split("@")[0],
+          avatar_color: S.profile?.avatar_color || "#141413", content, model_id: $("#moment-model").value || null,
         });
         if (error) { toast("发布失败：" + error.message); return; }
-        $("#moment-text").value = "";
-        $("#moment-model").value = "";
-        toast("已发布");
-        loadMoments();
+        $("#moment-text").value = ""; $("#moment-model").value = ""; toast("已发布"); loadMoments();
+      });
+      $("#wish-sort").addEventListener("change", renderWishes);
+      $("#wish-form").addEventListener("submit", async e => {
+        e.preventDefault();
+        if (!S.sbConnected) { openModal("sb-modal"); return; }
+        if (!S.user) { openModal("auth-modal"); return; }
+        const { error } = await S.sb.from("wishes").insert({
+          user_id: S.user.id, author_name: S.profile?.display_name || S.user.email.split("@")[0],
+          aircraft: $("#w-ac").value.trim(), livery: $("#w-liv").value.trim(), note: $("#w-note").value.trim() || null, votes_count: 0,
+        });
+        if (error) { toast("提交失败：" + error.message); return; }
+        e.target.reset(); toast("许愿已提交"); loadWishes();
       });
 
       // Supabase config modal
-      const openSb = () => {
-        const { url, key } = getSbCreds();
-        $("#sb-url").value = url; $("#sb-key").value = key;
-        $("#sb-status").style.display = "none";
-        openModal("sb-modal");
-      };
-      $("#btn-sb-cfg-top").addEventListener("click", openSb);
-      $("#btn-sb-cfg-banner").addEventListener("click", openSb);
-      $("#ft-sb").addEventListener("click", openSb);
+      const openSb = () => { const { url, key } = getSbCreds(); $("#sb-url").value = url; $("#sb-key").value = key; $("#sb-status").style.display = "none"; openModal("sb-modal"); };
+      ["#btn-sb-cfg-top","#btn-sb-cfg-m","#btn-sb-cfg-w","#ft-sb"].forEach(id => $(id)?.addEventListener("click", openSb));
       $("#sb-save").addEventListener("click", async () => {
-        const url = $("#sb-url").value.trim();
-        const key = $("#sb-key").value.trim();
-        localStorage.setItem("pc_sb_url", url);
-        localStorage.setItem("pc_sb_key", key);
+        localStorage.setItem("pc_sb_url", $("#sb-url").value.trim());
+        localStorage.setItem("pc_sb_key", $("#sb-key").value.trim());
         await initSupabase();
-        const st = $("#sb-status");
-        st.style.display = "block";
+        const st = $("#sb-status"); st.style.display = "block";
         st.className = S.sbConnected ? "status-note ok" : "status-note err";
-        st.textContent = S.sbConnected ? "已连接 Supabase！真实下载与留言板已启用。" : "连接失败，请检查 URL 与 anon key。";
+        st.textContent = S.sbConnected ? "已连接 Supabase！账号、许愿池与留言板已同步启用。" : "连接失败，请检查 URL 与 anon key。";
       });
-      $("#sb-reset").addEventListener("click", async () => {
-        localStorage.removeItem("pc_sb_url"); localStorage.removeItem("pc_sb_key");
-        $("#sb-url").value = ""; $("#sb-key").value = "";
-        await initSupabase();
-      });
-
-      // Admin
-      $("#ft-admin").addEventListener("click", () => openModal("adm-modal"));
-      $("#adm-export").addEventListener("click", () => {
-        const blob = new Blob([JSON.stringify({ meta: S.meta, models: S.models }, null, 2)], { type: "application/json" });
-        const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "models.json"; a.click();
-        toast("已导出 models.json");
-      });
-      $("#adm-clear").addEventListener("click", () => { localStorage.removeItem("pc_gh_pat"); $("#adm-pat").value = ""; toast("已清除"); });
+      $("#sb-reset").addEventListener("click", async () => { localStorage.removeItem("pc_sb_url"); localStorage.removeItem("pc_sb_key"); $("#sb-url").value = ""; $("#sb-key").value = ""; await initSupabase(); });
 
       // Quote
-      $$("#q-body,#q-comp,#q-tier,#q-scale,#q-ac,#q-liv,#q-reg,#q-nick,#q-note").forEach(el => {
-        el.addEventListener("input", updateQuote); el.addEventListener("change", updateQuote);
-      });
+      $$("#q-body,#q-comp,#q-tier,#q-scale,#q-ac,#q-liv,#q-reg,#q-nick,#q-note").forEach(el => { el.addEventListener("input", updateQuote); el.addEventListener("change", updateQuote); });
       $("#btn-copy-brief").addEventListener("click", () => copy($("#q-brief").textContent, "已复制定制需求单"));
       updateQuote();
 
-      // Wish
-      $("#wish-form").addEventListener("submit", e => {
-        e.preventDefault();
-        const list = JSON.parse(localStorage.getItem("pc_wishes") || "[]");
-        list.unshift({ id: "w" + Date.now(), ac: $("#w-ac").value.trim(), liv: $("#w-liv").value.trim(), note: $("#w-note").value.trim(), votes: 1 });
-        localStorage.setItem("pc_wishes", JSON.stringify(list));
-        e.target.reset(); renderWishes(); toast("已投递许愿");
-      });
-      renderWishes();
-
-      loadCatalog().then(() => initSupabase());
+      Promise.all([loadSiteConfig(), loadCatalog()]).then(() => initSupabase());
     });
   </script>
 </body>
