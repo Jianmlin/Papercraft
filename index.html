@@ -32,17 +32,33 @@
     button { cursor: pointer; }
     img { display: block; max-width: 100%; }
 
-    .hd { position: sticky; top: 0; z-index: 40; background: rgba(246, 246, 244, 0.94); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
-    .hd-in { max-width: var(--max); margin: 0 auto; padding: 0 24px; height: 58px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
-    .brand { display: flex; align-items: center; gap: 9px; font-weight: 600; font-size: 14.5px; letter-spacing: -0.01em; white-space: nowrap; }
-    .brand-dot { width: 26px; height: 26px; border-radius: 7px; background: var(--ink); color: #fff; display: grid; place-items: center; flex-shrink: 0; }
-    .nav { display: flex; align-items: center; gap: 22px; height: 100%; }
-    .nav-btn { position: relative; height: 100%; border: 0; background: transparent; padding: 0 2px; font-size: 13.5px; color: var(--ink-2); white-space: nowrap; transition: color 0.14s; }
-    .nav-btn:hover { color: var(--ink); }
-    .nav-btn.active { color: var(--ink); font-weight: 600; }
-    .nav-btn.active::after { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; background: var(--ink); }
+    /* Floating Pill Responsive Navbar */
+    .hd-shell { position: sticky; top: 0; z-index: 40; padding: 12px 16px 6px; pointer-events: none; }
+    .hd { position: relative; max-width: var(--max); margin: 0 auto; height: 58px; padding: 0 10px 0 11px; border-radius: 999px; background: var(--ink); color: #fff; box-shadow: 0 10px 28px rgba(20, 20, 19, 0.14); display: flex; align-items: center; justify-content: space-between; gap: 14px; pointer-events: auto; }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 600; font-size: 14px; letter-spacing: -0.01em; color: #fff; white-space: nowrap; flex-shrink: 0; }
+    .brand-dot { width: 36px; height: 36px; border-radius: 50%; background: #fff; color: var(--ink); display: grid; place-items: center; flex-shrink: 0; }
+    .nav { display: flex; align-items: center; gap: 4px; }
+    .nav-btn { position: relative; border: 0; background: transparent; padding: 7px 14px; border-radius: 999px; font-size: 13.5px; color: rgba(255, 255, 255, 0.72); white-space: nowrap; transition: color .14s, background .14s; }
+    .nav-btn:hover { color: #fff; background: rgba(255, 255, 255, 0.08); }
+    .nav-btn.active { color: #fff; font-weight: 600; background: rgba(255, 255, 255, 0.15); }
 
-    .hd-right { display: flex; align-items: center; gap: 8px; }
+    .hd-right { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+    .hd-adm { border: 0; background: transparent; padding: 6px 10px; font-size: 12.5px; color: rgba(255, 255, 255, 0.78); border-radius: 999px; white-space: nowrap; transition: color .14s, background .14s; }
+    .hd-adm:hover { color: #fff; background: rgba(255, 255, 255, 0.1); }
+    .hd-cta { border: 0; background: #fff; color: var(--ink); height: 38px; padding: 0 18px; border-radius: 999px; font-size: 13px; font-weight: 600; display: inline-flex; align-items: center; justify-content: center; white-space: nowrap; transition: opacity .14s; }
+    .hd-cta:hover { opacity: 0.9; }
+    .hd-user-pill { display: inline-flex; align-items: center; gap: 7px; background: #fff; color: var(--ink); border-radius: 999px; height: 38px; padding: 0 12px 0 6px; font-size: 12.5px; font-weight: 500; white-space: nowrap; }
+    .hd-user-pill .user-av { width: 26px; height: 26px; border-radius: 50%; }
+    .hd-user-pill .hd-logout { border: 0; background: transparent; color: var(--ink-3); font-size: 11.5px; padding: 2px 4px; margin-left: 2px; border-radius: 6px; }
+    .hd-user-pill .hd-logout:hover { color: var(--ink); background: var(--soft); }
+    .nav-toggle { display: none; width: 38px; height: 38px; border: 0; border-radius: 50%; background: rgba(255, 255, 255, 0.1); color: #fff; align-items: center; justify-content: center; padding: 0; flex-shrink: 0; transition: background .14s; }
+    .nav-toggle:hover { background: rgba(255, 255, 255, 0.18); }
+    .nav-drawer { display: none; position: absolute; top: calc(100% + 10px); left: 0; right: 0; background: var(--ink); color: #fff; border-radius: 26px; padding: 16px 14px; box-shadow: 0 18px 42px rgba(20, 20, 19, 0.24); flex-direction: column; align-items: stretch; gap: 4px; z-index: 45; opacity: 0; transform: translateY(-8px); pointer-events: none; transition: opacity .18s ease, transform .18s ease; }
+    .nav-drawer.open { opacity: 1; transform: translateY(0); pointer-events: auto; }
+    .nav-drawer .nav-btn { width: 100%; text-align: center; font-size: 15.5px; padding: 12px 16px; border-radius: 14px; color: rgba(255, 255, 255, 0.78); }
+    .nav-drawer .nav-btn.active { color: #fff; background: rgba(255, 255, 255, 0.14); }
+    .nav-drawer .drawer-admin { display: none; text-align: center; font-size: 14px; padding: 10px 16px; border-radius: 14px; color: rgba(255, 255, 255, 0.72); border-top: 1px solid rgba(255, 255, 255, 0.1); margin-top: 4px; padding-top: 12px; }
+    .nav-drawer .drawer-admin:hover { color: #fff; }
     .btn-link { border: 0; background: transparent; padding: 5px 8px; font-size: 12.5px; color: var(--ink-2); border-radius: 6px; white-space: nowrap; }
     .btn-link:hover { color: var(--ink); background: var(--soft); }
     .btn-ink { border: 1px solid var(--ink); background: var(--ink); color: #fff; padding: 6px 14px; border-radius: 999px; font-size: 12.5px; font-weight: 500; display: inline-flex; align-items: center; justify-content: center; gap: 5px; white-space: nowrap; }
@@ -281,8 +297,9 @@
     .tip-tabs { display: inline-flex; background: var(--soft); border: 1px solid var(--line); border-radius: 999px; padding: 3px; gap: 2px; margin-bottom: 14px; }
     .tip-tabs button { border: 0; background: transparent; padding: 5px 16px; border-radius: 999px; font-size: 12.5px; color: var(--ink-2); }
     .tip-tabs button.active { background: var(--surface); color: var(--ink); font-weight: 600; box-shadow: 0 1px 2px rgba(20,20,19,0.06); }
-    .tip-qr-box { width: 224px; height: 224px; margin: 0 auto 14px; border: 1px dashed var(--line-2); border-radius: 12px; background: var(--bg); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; color: var(--ink-3); font-size: 12.5px; overflow: hidden; padding: 14px; text-align: center; }
-    .tip-qr-box img { width: 100%; height: 100%; object-fit: contain; border-radius: 8px; background: #fff; }
+    .tip-qr-box { width: 260px; min-height: 224px; max-height: 360px; margin: 0 auto 14px; border: 1px solid var(--line); border-radius: 14px; background: var(--bg); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; color: var(--ink-3); font-size: 12.5px; overflow: hidden; padding: 0; text-align: center; }
+    .tip-qr-box.empty { border-style: dashed; border-color: var(--line-2); padding: 18px; }
+    .tip-qr-box img { width: 100%; height: auto; max-height: 360px; object-fit: contain; display: block; background: #fff; }
     .tip-sub { font-size: 12.5px; color: var(--ink-2); line-height: 1.65; text-align: center; margin: 0 0 14px; }
 
     /* Modals */
@@ -314,9 +331,19 @@
     @media (max-width: 820px) {
       .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .two, .d-grid, .std-grid { grid-template-columns: 1fr; }
-      .hd-in { height: auto; padding: 10px 16px; flex-wrap: wrap; }
-      .nav { order: 3; width: 100%; height: 38px; overflow-x: auto; overflow-y: hidden; scrollbar-width: none; gap: 18px; }
-      .nav::-webkit-scrollbar { display: none; }
+      .hd-shell { padding: 10px 12px 4px; }
+      .hd { height: 52px; padding: 0 8px 0 8px; gap: 10px; }
+      .brand-dot { width: 34px; height: 34px; }
+      .nav { display: none; }
+      .nav-toggle { display: inline-flex; width: 36px; height: 36px; }
+      .nav-drawer { display: flex; }
+      .hd-cta, .hd-user-pill { height: 34px; font-size: 12px; padding: 0 12px; }
+      .hd-user-pill { padding: 0 10px 0 5px; }
+      .hd-user-pill .user-av { width: 24px; height: 24px; }
+      .hd-adm { display: none !important; }
+    }
+    @media (max-width: 360px) {
+      #hd-brand { display: none; }
     }
     @media (max-width: 540px) {
       .wrap { padding: 18px 12px 44px; }
@@ -348,11 +375,19 @@
   </style>
 </head>
 <body>
-  <header class="hd">
-    <div class="hd-in">
+  <!-- Configurable Sliding Banner (Right → Left) -->
+  <div class="site-banner" id="site-banner" role="region" aria-label="站点公告">
+    <div class="banner-viewport">
+      <div class="banner-track" id="banner-track"></div>
+    </div>
+    <button type="button" class="banner-close" id="banner-close" aria-label="关闭公告">×</button>
+  </div>
+
+  <div class="hd-shell">
+    <header class="hd">
       <a class="brand" href="#archive" data-tab="archive">
         <span class="brand-dot" aria-hidden="true">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z"/></svg>
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z"/></svg>
         </span>
         <span id="hd-brand">谁说这豆老啊</span>
       </a>
@@ -366,20 +401,25 @@
       </nav>
 
       <div class="hd-right">
-        <a class="btn-link hide-sm" href="./admin.html" id="hd-admin-link" style="display:none;">管理后台</a>
+        <a class="hd-adm" href="./admin.html" id="hd-admin-link" style="display:none;">管理后台</a>
         <span id="auth-area">
-          <button class="btn-ink" id="btn-auth-open">登录 / 注册</button>
+          <button class="hd-cta" id="btn-auth-open">登录 / 注册</button>
         </span>
+        <button type="button" class="nav-toggle" id="nav-toggle" aria-label="打开菜单" aria-expanded="false" aria-controls="nav-drawer">
+          <svg id="nav-ic-open" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16"/><path d="M4 12h16"/><path d="M4 17h16"/></svg>
+          <svg id="nav-ic-close" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" style="display:none;"><path d="M6 6l12 12"/><path d="M18 6L6 18"/></svg>
+        </button>
       </div>
-    </div>
-  </header>
 
-  <!-- Configurable Sliding Banner (Right → Left) -->
-  <div class="site-banner" id="site-banner" role="region" aria-label="站点公告">
-    <div class="banner-viewport">
-      <div class="banner-track" id="banner-track"></div>
-    </div>
-    <button type="button" class="banner-close" id="banner-close" aria-label="关闭公告">×</button>
+      <nav class="nav-drawer" id="nav-drawer" aria-label="移动端菜单">
+        <button class="nav-btn active" data-tab="archive">档案库</button>
+        <button class="nav-btn" data-tab="moments">留言板</button>
+        <button class="nav-btn" data-tab="wish">许愿池</button>
+        <button class="nav-btn" data-tab="custom">定制</button>
+        <button class="nav-btn" data-tab="guide">指南</button>
+        <a class="drawer-admin" href="./admin.html" id="drawer-admin-link">管理后台</a>
+      </nav>
+    </header>
   </div>
 
   <main class="wrap">
@@ -702,19 +742,18 @@
     </div>
   </div>
 
-  <!-- 打赏支持弹窗 -->
+  <!-- 打赏支持弹窗（默认微信支付，如后续配置支付宝则自动显示切换） -->
   <div class="backdrop" id="tip-modal">
     <div class="modal sm">
       <div class="modal-hd"><h3 id="tip-title">请豆老喝杯咖啡</h3><button class="modal-x" data-close="tip-modal">×</button></div>
       <div class="modal-bd" style="text-align:center;">
-        <p class="tip-sub" id="tip-sub">所有免费图纸均为兴趣制作与整理，如果觉得好看或对你有所帮助，欢迎自愿打赏支持更新（量力而行，未成年人请勿打赏）。</p>
-        <div class="tip-tabs" id="tip-tabs">
-          <button type="button" class="active" data-tip="wechat">微信赞赏</button>
+        <p class="tip-sub" id="tip-sub">所有免费图纸均为兴趣制作与整理，如果觉得好看或对你有所帮助，欢迎微信打赏支持更新（量力而行，未成年人请勿打赏）。</p>
+        <div class="tip-tabs" id="tip-tabs" style="display:none;">
+          <button type="button" class="active" data-tip="wechat">微信支付</button>
           <button type="button" data-tip="alipay">支付宝</button>
         </div>
         <div class="tip-qr-box" id="tip-qr-box">
-          <span id="tip-qr-empty">微信赞赏码待上传</span>
-          <small style="color:var(--ink-3);font-size:11px;">图片上传后将自动显示在此处</small>
+          <img src="./assets/tip-wechat.jpg" alt="微信支付收款码" />
         </div>
         <button type="button" class="btn-line" data-close="tip-modal" style="height:34px;padding:0 20px;">下次一定</button>
       </div>
@@ -819,9 +858,20 @@
     function closeModal(id) { $("#" + id).classList.remove("open"); document.body.style.overflow = ""; }
     function canDownload(m) { return S.downloadsEnabled && m.downloadStatus !== "unavailable"; }
 
+    function setNavDrawer(open) {
+      const dr = $("#nav-drawer"), btn = $("#nav-toggle"), icO = $("#nav-ic-open"), icC = $("#nav-ic-close");
+      if (!dr || !btn) return;
+      dr.classList.toggle("open", !!open);
+      btn.setAttribute("aria-expanded", open ? "true" : "false");
+      btn.setAttribute("aria-label", open ? "关闭菜单" : "打开菜单");
+      if (icO) icO.style.display = open ? "none" : "block";
+      if (icC) icC.style.display = open ? "block" : "none";
+    }
+
     function switchTab(t) {
       $$(".nav-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === t));
       $$(".view").forEach(v => v.classList.toggle("active", v.id === "view-" + t));
+      setNavDrawer(false);
       if (history.replaceState) history.replaceState(null, "", "#" + t);
       if (t === "moments" && S.sbReady) loadMoments();
       if (t === "wish" && S.sbReady) loadWishes();
@@ -888,15 +938,22 @@
 
     let tipChannel = "wechat";
     function renderTipQR(channel) {
-      tipChannel = channel || "wechat";
-      $$("#tip-tabs button").forEach(b => b.classList.toggle("active", b.dataset.tip === tipChannel));
       const t = S.config?.tip || {};
-      const src = safeUrl(tipChannel === "alipay" ? t.alipayQr : t.wechatQr);
+      const wx = safeUrl(t.wechatQr);
+      const ali = safeUrl(t.alipayQr);
+      const hasBoth = !!(wx && ali);
+      const tabs = $("#tip-tabs");
+      if (tabs) tabs.style.display = hasBoth ? "inline-flex" : "none";
+      tipChannel = hasBoth ? (channel || "wechat") : (ali && !wx ? "alipay" : "wechat");
+      $$("#tip-tabs button").forEach(b => b.classList.toggle("active", b.dataset.tip === tipChannel));
+      const src = tipChannel === "alipay" ? ali : wx;
       const box = $("#tip-qr-box");
       if (src) {
-        box.innerHTML = `<img src="${esc(src)}" alt="${tipChannel === "alipay" ? "支付宝收款码" : "微信赞赏码"}" />`;
+        box.classList.remove("empty");
+        box.innerHTML = `<img src="${esc(src)}" alt="${tipChannel === "alipay" ? "支付宝收款码" : "微信支付收款码"}" />`;
       } else {
-        box.innerHTML = `<span>${tipChannel === "alipay" ? "支付宝收款码待上传" : "微信赞赏码待上传"}</span><small style="color:var(--ink-3);font-size:11px;">图片上传后将自动显示在此处</small>`;
+        box.classList.add("empty");
+        box.innerHTML = `<span>${tipChannel === "alipay" ? "支付宝收款码待上传" : "微信支付收款码待上传"}</span><small style="color:var(--ink-3);font-size:11px;">图片上传后将自动显示在此处</small>`;
       }
     }
 
@@ -980,17 +1037,20 @@
     }
 
     function renderAuthArea() {
-      const box = $("#auth-area"), hint = $("#composer-hint"), admLink = $("#hd-admin-link");
+      const box = $("#auth-area"), hint = $("#composer-hint"), admLink = $("#hd-admin-link"), drAdm = $("#drawer-admin-link");
       if (S.user) {
         const name = S.profile?.display_name || S.user.email.split("@")[0];
         const col = S.profile?.avatar_color || "#141413";
-        if (admLink) admLink.style.display = S.profile?.role === "admin" ? "inline-flex" : "none";
-        box.innerHTML = `<span class="user-pill"><span class="user-av" style="background:${esc(col)}">${esc(name.slice(0,1).toUpperCase())}</span><span>${esc(name)}</span><button class="btn-link" id="btn-logout" style="padding:1px 4px;font-size:11.5px;">退出</button></span>`;
+        const isAdm = S.profile?.role === "admin";
+        if (admLink) admLink.style.display = isAdm ? "inline-flex" : "none";
+        if (drAdm) drAdm.style.display = isAdm ? "block" : "none";
+        box.innerHTML = `<span class="hd-user-pill"><span class="user-av" style="background:${esc(col)}">${esc(name.slice(0,1).toUpperCase())}</span><span style="max-width:86px;overflow:hidden;text-overflow:ellipsis;">${esc(name)}</span><button class="hd-logout" id="btn-logout">退出</button></span>`;
         $("#btn-logout").addEventListener("click", async () => { await S.sb?.auth.signOut(); toast("已退出登录"); });
         if (hint) hint.textContent = `当前身份：${name}`;
       } else {
         if (admLink) admLink.style.display = "none";
-        box.innerHTML = `<button class="btn-ink" id="btn-auth-open">登录 / 注册</button>`;
+        if (drAdm) drAdm.style.display = "none";
+        box.innerHTML = `<button class="hd-cta" id="btn-auth-open">登录 / 注册</button>`;
         $("#btn-auth-open").addEventListener("click", () => openModal("auth-modal"));
         if (hint) hint.textContent = "登录后可发布动态、点赞与评论";
       }
@@ -1304,6 +1364,9 @@
 
     document.addEventListener("DOMContentLoaded", () => {
       $$("[data-tab]").forEach(el => el.addEventListener("click", e => { e.preventDefault(); switchTab(el.dataset.tab); }));
+      $("#nav-toggle")?.addEventListener("click", e => { e.stopPropagation(); setNavDrawer(!$("#nav-drawer").classList.contains("open")); });
+      document.addEventListener("click", e => { if (!e.target.closest(".hd")) setNavDrawer(false); });
+      document.addEventListener("keydown", e => { if (e.key === "Escape") setNavDrawer(false); });
       const h = location.hash.replace("#", "");
       if (["archive","moments","wish","custom","guide"].includes(h)) switchTab(h);
       $$("[data-copy]").forEach(b => b.addEventListener("click", () => copy(b.dataset.copy, `已复制：${b.dataset.copy}`)));
