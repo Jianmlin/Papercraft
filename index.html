@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>谁说这豆老啊 · 航空纸模图纸档案馆</title>
   <meta name="description" content="谁说这豆老啊（小红书 9137830815 / 大号 @momo）免费航空纸模矢量 PDF 图纸库，原创涂装与社区精选分开陈列，国内免梯子直连下载。" />
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23141413'/%3E%3Cpath d='M25 20v-2l-8-5V5.5a1.5 1.5 0 0 0-3 0V13l-8 5v2l8-2.5V23l-2 1.5V26l3.5-1 3.5 1v-1.5L17 23v-5.5l8 2.5z' fill='%23fff'/%3E%3C/svg%3E" />
+  <link rel="icon" type="image/png" href="./assets/favicon.png" />
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js" defer></script>
   <style>
     :root {
@@ -36,7 +36,8 @@
     .hd-shell { position: sticky; top: 0; z-index: 40; padding: 12px 16px 6px; pointer-events: none; }
     .hd { position: relative; max-width: var(--max); margin: 0 auto; height: 58px; padding: 0 10px 0 11px; border-radius: 999px; background: var(--ink); color: #fff; box-shadow: 0 10px 28px rgba(20, 20, 19, 0.14); display: flex; align-items: center; justify-content: space-between; gap: 14px; pointer-events: auto; }
     .brand { display: flex; align-items: center; gap: 10px; font-weight: 600; font-size: 14px; letter-spacing: -0.01em; color: #fff; white-space: nowrap; flex-shrink: 0; }
-    .brand-dot { width: 36px; height: 36px; border-radius: 50%; background: #fff; color: var(--ink); display: grid; place-items: center; flex-shrink: 0; }
+    .brand-dot { width: 36px; height: 36px; border-radius: 50%; background: #fff; overflow: hidden; border: 1.5px solid rgba(255, 255, 255, 0.22); display: block; flex-shrink: 0; }
+    .brand-dot img { width: 100%; height: 100%; object-fit: cover; display: block; }
     .nav { display: flex; align-items: center; gap: 4px; }
     .nav-btn { position: relative; border: 0; background: transparent; padding: 7px 14px; border-radius: 999px; font-size: 13.5px; color: rgba(255, 255, 255, 0.72); white-space: nowrap; transition: color .14s, background .14s; }
     .nav-btn:hover { color: #fff; background: rgba(255, 255, 255, 0.08); }
@@ -217,7 +218,8 @@
     footer { border-top: 1px solid var(--line); padding: 48px 24px 36px; background: var(--surface); margin-top: auto; flex-shrink: 0; }
     .ft-in { max-width: var(--max); margin: 0 auto; display: flex; flex-direction: column; gap: 36px; }
     .ft-top { display: flex; align-items: flex-start; gap: 28px; }
-    .ft-mark { width: 34px; height: 34px; border-radius: 9px; background: var(--ink); color: #fff; display: grid; place-items: center; flex-shrink: 0; margin-top: 2px; }
+    .ft-mark { width: 36px; height: 36px; border-radius: 50%; background: #fff; border: 1px solid var(--line); overflow: hidden; display: block; flex-shrink: 0; margin-top: 2px; }
+    .ft-mark img { width: 100%; height: 100%; object-fit: cover; display: block; }
     .ft-blocks { display: flex; flex-wrap: wrap; gap: 28px 64px; flex: 1; }
     .ft-block { font-size: 13.5px; line-height: 1.65; color: #5c5c57; }
     .ft-block strong { display: block; font-size: 13.5px; font-weight: 600; color: var(--ink); margin-bottom: 2px; letter-spacing: -0.01em; }
@@ -244,7 +246,7 @@
       footer { padding: 38px 20px 30px; margin-top: auto; }
       .ft-in { gap: 28px; }
       .ft-top { display: grid; grid-template-columns: 32px 1fr; gap: 0 18px; }
-      .ft-mark { width: 32px; height: 32px; border-radius: 8px; }
+      .ft-mark { width: 34px; height: 34px; border-radius: 50%; }
       .ft-blocks { flex-direction: column; gap: 20px; }
       .ft-mid { gap: 16px; }
       .ft-icons { gap: 30px; }
@@ -387,7 +389,7 @@
     <header class="hd">
       <a class="brand" href="#archive" data-tab="archive">
         <span class="brand-dot" aria-hidden="true">
-          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z"/></svg>
+          <img src="./assets/logo.jpg" alt="" />
         </span>
         <span id="hd-brand">谁说这豆老啊</span>
       </a>
@@ -683,7 +685,7 @@
     <div class="ft-in">
       <div class="ft-top">
         <div class="ft-mark" aria-hidden="true">
-          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z"/></svg>
+          <img src="./assets/logo.jpg" alt="" />
         </div>
         <div class="ft-blocks">
           <div class="ft-block">
