@@ -8,10 +8,10 @@
     "releaseTag": "v1.0",
     "cdnPrefix": "https://ghfast.top/https://github.com/Jianmlin/Papercraft/releases/download/v1.0/",
     "total": 343,
-    "realCovers": 114,
+    "realCovers": 126,
     "placeholderCovers": 1,
     "tierRule": "≤12 页归为简模，≥13 页归为精模",
-    "blueprintCovers": 228,
+    "blueprintCovers": 216,
     "originalCount": 19,
     "communityCount": 324
   },
@@ -3671,7 +3671,7 @@
       "sizeMB": 6.73,
       "sizeBytes": 7055407,
       "cover": "covers/PM-131.png",
-      "hasRealCover": false,
+      "hasRealCover": true,
       "isOriginal": false,
       "fileName": "PM-131-A330-Cebu-Pacific-Old-Livery.pdf",
       "fileUrl": "https://ghfast.top/https://github.com/Jianmlin/Papercraft/releases/download/v1.0/PM-131-A330-Cebu-Pacific-Old-Livery.pdf",
@@ -3682,7 +3682,7 @@
         "1:100"
       ],
       "designer": "社区设计者",
-      "coverType": "blueprint"
+      "coverType": "real"
     },
     {
       "id": "PM-132",
@@ -3697,7 +3697,7 @@
       "sizeMB": 6.24,
       "sizeBytes": 6547091,
       "cover": "covers/PM-132.png",
-      "hasRealCover": false,
+      "hasRealCover": true,
       "isOriginal": false,
       "fileName": "PM-132-A339-Neo-Starlux.pdf",
       "fileUrl": "https://ghfast.top/https://github.com/Jianmlin/Papercraft/releases/download/v1.0/PM-132-A339-Neo-Starlux.pdf",
@@ -3708,7 +3708,7 @@
         "1:120"
       ],
       "designer": "社区设计者",
-      "coverType": "blueprint"
+      "coverType": "real"
     },
     {
       "id": "PM-133",
@@ -4998,7 +4998,7 @@
       "sizeMB": 24.92,
       "sizeBytes": 26132844,
       "cover": "covers/PM-182.png",
-      "hasRealCover": false,
+      "hasRealCover": true,
       "isOriginal": false,
       "fileName": "PM-182-Airbus-A380-800-Singapore-Airlines-1-120.pdf",
       "fileUrl": "https://ghfast.top/https://github.com/Jianmlin/Papercraft/releases/download/v1.0/PM-182-Airbus-A380-800-Singapore-Airlines-1-120.pdf",
@@ -5009,7 +5009,7 @@
         "1:120"
       ],
       "designer": "CityCraft / Mario Solorzano",
-      "coverType": "blueprint"
+      "coverType": "real"
     },
     {
       "id": "PM-183",
@@ -5024,7 +5024,7 @@
       "sizeMB": 14.45,
       "sizeBytes": 15155339,
       "cover": "covers/PM-183.png",
-      "hasRealCover": false,
+      "hasRealCover": true,
       "isOriginal": false,
       "fileName": "PM-183-Airbus-A380-800-Singapore-Airlines-SG-50-Special-Livery.pdf",
       "fileUrl": "https://ghfast.top/https://github.com/Jianmlin/Papercraft/releases/download/v1.0/PM-183-Airbus-A380-800-Singapore-Airlines-SG-50-Special-Livery.pdf",
@@ -5035,7 +5035,7 @@
         "1:120"
       ],
       "designer": "HermerCraft / 社区重绘",
-      "coverType": "blueprint"
+      "coverType": "real"
     },
     {
       "id": "PM-184",
@@ -5050,7 +5050,7 @@
       "sizeMB": 20.75,
       "sizeBytes": 21757501,
       "cover": "covers/PM-184.png",
-      "hasRealCover": false,
+      "hasRealCover": true,
       "isOriginal": false,
       "fileName": "PM-184-Airbus-A380-800-Thai.pdf",
       "fileUrl": "https://ghfast.top/https://github.com/Jianmlin/Papercraft/releases/download/v1.0/PM-184-Airbus-A380-800-Thai.pdf",
@@ -5061,7 +5061,7 @@
         "1:120"
       ],
       "designer": "HermerCraft / Edwin Rodríguez",
-      "coverType": "blueprint"
+      "coverType": "real"
     },
     {
       "id": "PM-185",
@@ -5961,7 +5961,7 @@
       "sizeMB": 9.86,
       "sizeBytes": 10338337,
       "cover": "covers/PM-219.png",
-      "hasRealCover": false,
+      "hasRealCover": true,
       "isOriginal": false,
       "fileName": "PM-219-B772ER-Air-France.pdf",
       "fileUrl": "https://ghfast.top/https://github.com/Jianmlin/Papercraft/releases/download/v1.0/PM-219-B772ER-Air-France.pdf",
@@ -5972,7 +5972,7 @@
         "1:120"
       ],
       "designer": "HermerCraft / Edwin Rodríguez",
-      "coverType": "blueprint"
+      "coverType": "real"
     },
     {
       "id": "PM-220",
@@ -5987,7 +5987,7 @@
       "sizeMB": 7.99,
       "sizeBytes": 8378598,
       "cover": "covers/PM-220.png",
-      "hasRealCover": false,
+      "hasRealCover": true,
       "isOriginal": false,
       "fileName": "PM-220-B772ER-Air-New-Zealand-All-Black.pdf",
       "fileUrl": "https://ghfast.top/https://github.com/Jianmlin/Papercraft/releases/download/v1.0/PM-220-B772ER-Air-New-Zealand-All-Black.pdf",
@@ -5998,7 +5998,7 @@
         "1:120"
       ],
       "designer": "HermerCraft / Edwin Rodríguez",
-      "coverType": "blueprint"
+      "coverType": "real"
     },
     {
       "id": "PM-221",
@@ -6013,7 +6013,7 @@
       "sizeMB": 5.66,
       "sizeBytes": 5939548,
       "cover": "covers/PM-221.png",
-      "hasRealCover": false,
+      "hasRealCover": true,
       "isOriginal": false,
       "fileName": "PM-221-B772ER-Asiana-Airlines.pdf",
       "fileUrl": "https://ghfast.top/https://github.com/Jianmlin/Papercraft/releases/download/v1.0/PM-221-B772ER-Asiana-Airlines.pdf",
@@ -6024,7 +6024,7 @@
         "1:120"
       ],
       "designer": "HermerCraft / Edwin Rodríguez",
-      "coverType": "blueprint"
+      "coverType": "real"
     },
     {
       "id": "PM-222",
@@ -6039,7 +6039,7 @@
       "sizeMB": 27.57,
       "sizeBytes": 28909820,
       "cover": "covers/PM-222.png",
-      "hasRealCover": false,
+      "hasRealCover": true,
       "isOriginal": false,
       "fileName": "PM-222-B772ER-British-Airways.pdf",
       "fileUrl": "https://ghfast.top/https://github.com/Jianmlin/Papercraft/releases/download/v1.0/PM-222-B772ER-British-Airways.pdf",
@@ -6050,7 +6050,7 @@
         "1:120"
       ],
       "designer": "HermerCraft / Edwin Rodríguez",
-      "coverType": "blueprint"
+      "coverType": "real"
     },
     {
       "id": "PM-223",
@@ -6065,7 +6065,7 @@
       "sizeMB": 13.86,
       "sizeBytes": 14538169,
       "cover": "covers/PM-223.png",
-      "hasRealCover": false,
+      "hasRealCover": true,
       "isOriginal": false,
       "fileName": "PM-223-B772ER-Jin-Air.pdf",
       "fileUrl": "https://ghfast.top/https://github.com/Jianmlin/Papercraft/releases/download/v1.0/PM-223-B772ER-Jin-Air.pdf",
@@ -6076,7 +6076,7 @@
         "1:120"
       ],
       "designer": "HermerCraft / Edwin Rodríguez",
-      "coverType": "blueprint"
+      "coverType": "real"
     },
     {
       "id": "PM-224",
@@ -6091,7 +6091,7 @@
       "sizeMB": 11.46,
       "sizeBytes": 12016017,
       "cover": "covers/PM-224.png",
-      "hasRealCover": false,
+      "hasRealCover": true,
       "isOriginal": false,
       "fileName": "PM-224-B772ER-Malaysia-Airlines-Old-Livery.pdf",
       "fileUrl": "https://ghfast.top/https://github.com/Jianmlin/Papercraft/releases/download/v1.0/PM-224-B772ER-Malaysia-Airlines-Old-Livery.pdf",
@@ -6102,7 +6102,7 @@
         "1:120"
       ],
       "designer": "HermerCraft / Edwin Rodríguez",
-      "coverType": "blueprint"
+      "coverType": "real"
     },
     {
       "id": "PM-225",
@@ -9159,7 +9159,7 @@
       "sizeMB": 4.14,
       "sizeBytes": 4336481,
       "cover": "covers/PM-342.png",
-      "hasRealCover": false,
+      "hasRealCover": true,
       "isOriginal": false,
       "fileName": "PM-342-Tu204-Air-Koryo.pdf",
       "fileUrl": "https://ghfast.top/https://github.com/Jianmlin/Papercraft/releases/download/v1.0/PM-342-Tu204-Air-Koryo.pdf",
@@ -9170,7 +9170,7 @@
         "1:120"
       ],
       "designer": "HermerCraft / Edwin Rodríguez",
-      "coverType": "blueprint"
+      "coverType": "real"
     },
     {
       "id": "PM-343",
