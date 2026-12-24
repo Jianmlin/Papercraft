@@ -23,7 +23,7 @@
       "airline": "其他航司",
       "series": "空客",
       "family": "A320",
-      "tier": "简模",
+      "tier": "精模",
       "scale": "1:100",
       "pages": 11,
       "sizeMB": 18.35,
@@ -41,7 +41,8 @@
         "原创涂装"
       ],
       "designer": "谁说这豆老啊（原创）",
-      "coverType": "real"
+      "coverType": "real",
+      "downloadStatus": "available"
     },
     {
       "id": "PM-002",
@@ -50,7 +51,7 @@
       "airline": "国泰航空",
       "series": "空客",
       "family": "A320",
-      "tier": "简模",
+      "tier": "精模",
       "scale": "1:120",
       "pages": 12,
       "sizeMB": 8.01,
@@ -68,7 +69,8 @@
         "原创涂装"
       ],
       "designer": "谁说这豆老啊（原创）",
-      "coverType": "real"
+      "coverType": "real",
+      "downloadStatus": "available"
     },
     {
       "id": "PM-003",
@@ -77,7 +79,7 @@
       "airline": "中国南方航空",
       "series": "空客",
       "family": "A320",
-      "tier": "简模",
+      "tier": "精模",
       "scale": "1:120",
       "pages": 12,
       "sizeMB": 11.89,
@@ -105,7 +107,7 @@
       "airline": "乐桃航空",
       "series": "空客",
       "family": "A320",
-      "tier": "简模",
+      "tier": "精模",
       "scale": "1:120",
       "pages": 12,
       "sizeMB": 7.07,
@@ -123,7 +125,8 @@
         "原创涂装"
       ],
       "designer": "谁说这豆老啊（原创）",
-      "coverType": "real"
+      "coverType": "real",
+      "downloadStatus": "available"
     },
     {
       "id": "PM-005",
@@ -159,7 +162,7 @@
       "airline": "香港航空",
       "series": "空客",
       "family": "A320",
-      "tier": "简模",
+      "tier": "精模",
       "scale": "1:100",
       "pages": 12,
       "sizeMB": 17.8,
@@ -177,7 +180,8 @@
         "原创涂装"
       ],
       "designer": "谁说这豆老啊（原创）",
-      "coverType": "real"
+      "coverType": "real",
+      "downloadStatus": "available"
     },
     {
       "id": "PM-007",
@@ -186,7 +190,7 @@
       "airline": "中国国际航空",
       "series": "空客",
       "family": "A320",
-      "tier": "简模",
+      "tier": "精模",
       "scale": "1:100",
       "pages": 12,
       "sizeMB": 6.75,
@@ -214,7 +218,7 @@
       "airline": "其他航司",
       "series": "空客",
       "family": "A320",
-      "tier": "简模",
+      "tier": "精模",
       "scale": "1:100",
       "pages": 12,
       "sizeMB": 14.93,
@@ -242,7 +246,7 @@
       "airline": "旺旺公务机",
       "series": "空客",
       "family": "A320",
-      "tier": "简模",
+      "tier": "精模",
       "scale": "1:120",
       "pages": 5,
       "sizeMB": 10.29,
@@ -260,7 +264,8 @@
         "原创涂装"
       ],
       "designer": "谁说这豆老啊（原创）",
-      "coverType": "real"
+      "coverType": "real",
+      "downloadStatus": "available"
     },
     {
       "id": "PM-010",
@@ -269,7 +274,7 @@
       "airline": "中国联合航空",
       "series": "波音",
       "family": "B737",
-      "tier": "简模",
+      "tier": "精模",
       "scale": "1:120",
       "pages": 9,
       "sizeMB": 21.6,
@@ -297,7 +302,7 @@
       "airline": "京东快递",
       "series": "波音",
       "family": "B737",
-      "tier": "简模",
+      "tier": "精模",
       "scale": "1:100",
       "pages": 12,
       "sizeMB": 5.31,
@@ -315,7 +320,8 @@
         "原创涂装"
       ],
       "designer": "谁说这豆老啊（原创）",
-      "coverType": "real"
+      "coverType": "real",
+      "downloadStatus": "available"
     },
     {
       "id": "PM-012",
@@ -324,7 +330,7 @@
       "airline": "中国南方航空",
       "series": "波音",
       "family": "B737",
-      "tier": "简模",
+      "tier": "精模",
       "scale": "1:100",
       "pages": 12,
       "sizeMB": 11.99,
@@ -434,7 +440,7 @@
       "airline": "天津航空",
       "series": "其他",
       "family": "ERJ",
-      "tier": "简模",
+      "tier": "精模",
       "scale": "1:100",
       "pages": 11,
       "sizeMB": 15.46,
@@ -452,7 +458,8 @@
         "原创涂装"
       ],
       "designer": "谁说这豆老啊（原创）",
-      "coverType": "real"
+      "coverType": "real",
+      "downloadStatus": "available"
     },
     {
       "id": "PM-017",
@@ -461,7 +468,7 @@
       "airline": "菜鸟物流",
       "series": "其他",
       "family": "Tu-204",
-      "tier": "简模",
+      "tier": "精模",
       "scale": "1:120",
       "pages": 9,
       "sizeMB": 8.22,
@@ -479,7 +486,8 @@
         "原创涂装"
       ],
       "designer": "谁说这豆老啊（原创）",
-      "coverType": "real"
+      "coverType": "real",
+      "downloadStatus": "available"
     },
     {
       "id": "PM-018",
@@ -488,7 +496,7 @@
       "airline": "巴基斯坦国际航空",
       "series": "空客",
       "family": "A310",
-      "tier": "简模",
+      "tier": "精模",
       "scale": "1:120",
       "pages": 10,
       "sizeMB": 10.92,
@@ -505,7 +513,8 @@
         "1:120"
       ],
       "designer": "社区设计者",
-      "coverType": "real"
+      "coverType": "real",
+      "downloadStatus": "available"
     },
     {
       "id": "PM-019",
@@ -514,7 +523,7 @@
       "airline": "美国航空",
       "series": "空客",
       "family": "A320",
-      "tier": "简模",
+      "tier": "精模",
       "scale": "1:100",
       "pages": 12,
       "sizeMB": 5.61,
@@ -534,7 +543,8 @@
       "widthMm": 358,
       "parts": 314,
       "designer": "CityCraft / Mario Solorzano",
-      "coverType": "real"
+      "coverType": "real",
+      "downloadStatus": "available"
     },
     {
       "id": "PM-020",
@@ -3205,7 +3215,7 @@
       "airline": "克罗地亚航空",
       "series": "空客",
       "family": "A220",
-      "tier": "简模",
+      "tier": "精模",
       "scale": "1:120",
       "pages": 6,
       "sizeMB": 6.76,
@@ -3222,7 +3232,8 @@
         "1:120"
       ],
       "designer": "LiveryCraft / 社区重绘",
-      "coverType": "real"
+      "coverType": "real",
+      "downloadStatus": "available"
     },
     {
       "id": "PM-114",
@@ -3231,7 +3242,7 @@
       "airline": "塞浦路斯航空",
       "series": "空客",
       "family": "A220",
-      "tier": "简模",
+      "tier": "精模",
       "scale": "1:120",
       "pages": 6,
       "sizeMB": 6.94,
@@ -3248,7 +3259,8 @@
         "1:120"
       ],
       "designer": "LiveryCraft / 社区重绘",
-      "coverType": "real"
+      "coverType": "real",
+      "downloadStatus": "available"
     },
     {
       "id": "PM-115",
@@ -3257,7 +3269,7 @@
       "airline": "达美航空",
       "series": "空客",
       "family": "A220",
-      "tier": "简模",
+      "tier": "精模",
       "scale": "1:120",
       "pages": 6,
       "sizeMB": 9.95,
@@ -3274,7 +3286,8 @@
         "1:120"
       ],
       "designer": "LiveryCraft / Jeferson Buitrago",
-      "coverType": "real"
+      "coverType": "real",
+      "downloadStatus": "available"
     },
     {
       "id": "PM-116",
@@ -3283,7 +3296,7 @@
       "airline": "捷蓝航空",
       "series": "空客",
       "family": "A220",
-      "tier": "简模",
+      "tier": "精模",
       "scale": "1:120",
       "pages": 6,
       "sizeMB": 6.9,
@@ -3300,7 +3313,8 @@
         "1:120"
       ],
       "designer": "LiveryCraft / 社区重绘",
-      "coverType": "real"
+      "coverType": "real",
+      "downloadStatus": "available"
     },
     {
       "id": "PM-117",
@@ -3309,7 +3323,7 @@
       "airline": "捷蓝航空",
       "series": "空客",
       "family": "A220",
-      "tier": "简模",
+      "tier": "精模",
       "scale": "1:120",
       "pages": 6,
       "sizeMB": 5.86,
@@ -3326,7 +3340,8 @@
         "1:120"
       ],
       "designer": "LiveryCraft / 社区重绘",
-      "coverType": "real"
+      "coverType": "real",
+      "downloadStatus": "available"
     },
     {
       "id": "PM-118",
@@ -3335,7 +3350,7 @@
       "airline": "大韩航空",
       "series": "空客",
       "family": "A220",
-      "tier": "简模",
+      "tier": "精模",
       "scale": "1:120",
       "pages": 6,
       "sizeMB": 12.04,
@@ -3352,7 +3367,8 @@
         "1:120"
       ],
       "designer": "LiveryCraft / Jeferson Buitrago",
-      "coverType": "real"
+      "coverType": "real",
+      "downloadStatus": "available"
     },
     {
       "id": "PM-119",
@@ -3361,7 +3377,7 @@
       "airline": "澳航连结",
       "series": "空客",
       "family": "A220",
-      "tier": "简模",
+      "tier": "精模",
       "scale": "1:120",
       "pages": 6,
       "sizeMB": 11.29,
@@ -3378,7 +3394,8 @@
         "1:120"
       ],
       "designer": "LiveryCraft / Jeferson Buitrago",
-      "coverType": "real"
+      "coverType": "real",
+      "downloadStatus": "available"
     },
     {
       "id": "PM-120",
@@ -3387,7 +3404,7 @@
       "airline": "瑞士国际航空",
       "series": "空客",
       "family": "A220",
-      "tier": "简模",
+      "tier": "精模",
       "scale": "1:120",
       "pages": 6,
       "sizeMB": 3.36,
@@ -3404,7 +3421,8 @@
         "1:120"
       ],
       "designer": "LiveryCraft / 社区重绘",
-      "coverType": "real"
+      "coverType": "real",
+      "downloadStatus": "available"
     },
     {
       "id": "PM-121",
@@ -3413,7 +3431,7 @@
       "airline": "中国南方航空",
       "series": "空客",
       "family": "A320",
-      "tier": "简模",
+      "tier": "精模",
       "scale": "1:100",
       "pages": 10,
       "sizeMB": 1.67,
@@ -3430,7 +3448,8 @@
         "1:100"
       ],
       "designer": "社区设计者",
-      "coverType": "real"
+      "coverType": "real",
+      "downloadStatus": "available"
     },
     {
       "id": "PM-122",
@@ -3439,7 +3458,7 @@
       "airline": "阿拉斯加航空",
       "series": "空客",
       "family": "A320",
-      "tier": "简模",
+      "tier": "精模",
       "scale": "1:120",
       "pages": 9,
       "sizeMB": 4.28,
@@ -3456,7 +3475,8 @@
         "1:120"
       ],
       "designer": "社区设计者",
-      "coverType": "real"
+      "coverType": "real",
+      "downloadStatus": "available"
     },
     {
       "id": "PM-123",
@@ -3465,7 +3485,7 @@
       "airline": "国泰航空",
       "series": "空客",
       "family": "A320",
-      "tier": "简模",
+      "tier": "精模",
       "scale": "1:120",
       "pages": 11,
       "sizeMB": 3.09,
@@ -3482,7 +3502,8 @@
         "1:120"
       ],
       "designer": "CityCraft / Mario Solorzano",
-      "coverType": "real"
+      "coverType": "real",
+      "downloadStatus": "available"
     },
     {
       "id": "PM-124",
@@ -3543,7 +3564,7 @@
       "airline": "捷蓝航空",
       "series": "空客",
       "family": "A320",
-      "tier": "简模",
+      "tier": "精模",
       "scale": "1:100",
       "pages": 12,
       "sizeMB": 16.78,
@@ -3560,7 +3581,8 @@
         "1:100"
       ],
       "designer": "社区设计者",
-      "coverType": "real"
+      "coverType": "real",
+      "downloadStatus": "available"
     },
     {
       "id": "PM-127",
@@ -3569,7 +3591,7 @@
       "airline": "老挝航空",
       "series": "空客",
       "family": "A320",
-      "tier": "简模",
+      "tier": "精模",
       "scale": "1:100",
       "pages": 11,
       "sizeMB": 3.22,
@@ -3586,7 +3608,8 @@
         "1:100"
       ],
       "designer": "CityCraft / Mario Solorzano",
-      "coverType": "real"
+      "coverType": "real",
+      "downloadStatus": "available"
     },
     {
       "id": "PM-128",
@@ -3595,7 +3618,7 @@
       "airline": "纯白底模",
       "series": "空客",
       "family": "A320",
-      "tier": "简模",
+      "tier": "精模",
       "scale": "1:120",
       "pages": 12,
       "sizeMB": 1.33,
@@ -3612,7 +3635,8 @@
         "1:120"
       ],
       "designer": "社区设计者",
-      "coverType": "real"
+      "coverType": "real",
+      "downloadStatus": "available"
     },
     {
       "id": "PM-129",
@@ -3621,7 +3645,7 @@
       "airline": "汉莎航空",
       "series": "空客",
       "family": "A320",
-      "tier": "简模",
+      "tier": "精模",
       "scale": "1:100",
       "pages": 11,
       "sizeMB": 2.75,
@@ -3638,7 +3662,8 @@
         "1:100"
       ],
       "designer": "CityCraft / Mario Solorzano",
-      "coverType": "real"
+      "coverType": "real",
+      "downloadStatus": "available"
     },
     {
       "id": "PM-130",
@@ -3647,7 +3672,7 @@
       "airline": "瑞士国际航空",
       "series": "空客",
       "family": "A320",
-      "tier": "简模",
+      "tier": "精模",
       "scale": "1:72",
       "pages": 10,
       "sizeMB": 1.39,
@@ -3664,7 +3689,8 @@
         "1:72"
       ],
       "designer": "Canon Creative Park",
-      "coverType": "real"
+      "coverType": "real",
+      "downloadStatus": "available"
     },
     {
       "id": "PM-131",
@@ -5078,7 +5104,7 @@
       "airline": "阿拉斯加航空",
       "series": "波音",
       "family": "B737",
-      "tier": "简模",
+      "tier": "精模",
       "scale": "1:100",
       "pages": 11,
       "sizeMB": 28.85,
@@ -5095,7 +5121,8 @@
         "1:100"
       ],
       "designer": "社区设计者",
-      "coverType": "real"
+      "coverType": "real",
+      "downloadStatus": "available"
     },
     {
       "id": "PM-186",
@@ -5130,7 +5157,7 @@
       "airline": "阿拉斯加航空",
       "series": "波音",
       "family": "B737",
-      "tier": "简模",
+      "tier": "精模",
       "scale": "1:100",
       "pages": 10,
       "sizeMB": 31.16,
@@ -5147,7 +5174,8 @@
         "1:100"
       ],
       "designer": "社区设计者",
-      "coverType": "real"
+      "coverType": "real",
+      "downloadStatus": "available"
     },
     {
       "id": "PM-188",
@@ -5156,7 +5184,7 @@
       "airline": "阿拉斯加航空",
       "series": "波音",
       "family": "B737",
-      "tier": "简模",
+      "tier": "精模",
       "scale": "1:100",
       "pages": 11,
       "sizeMB": 1.38,
@@ -5173,7 +5201,8 @@
         "1:100"
       ],
       "designer": "CityCraft / Mario Solorzano",
-      "coverType": "real"
+      "coverType": "real",
+      "downloadStatus": "available"
     },
     {
       "id": "PM-189",
@@ -5182,7 +5211,7 @@
       "airline": "阿拉斯加航空",
       "series": "波音",
       "family": "B737",
-      "tier": "简模",
+      "tier": "精模",
       "scale": "1:100",
       "pages": 11,
       "sizeMB": 6.09,
@@ -5199,7 +5228,8 @@
         "1:100"
       ],
       "designer": "社区设计者",
-      "coverType": "real"
+      "coverType": "real",
+      "downloadStatus": "available"
     },
     {
       "id": "PM-190",
@@ -5416,7 +5446,7 @@
       "airline": "大韩航空",
       "series": "波音",
       "family": "B747",
-      "tier": "简模",
+      "tier": "精模",
       "scale": "1:120",
       "pages": 12,
       "sizeMB": 4.27,
@@ -5433,7 +5463,8 @@
         "1:120"
       ],
       "designer": "Canon Creative Park",
-      "coverType": "real"
+      "coverType": "real",
+      "downloadStatus": "available"
     },
     {
       "id": "PM-199",
@@ -5468,7 +5499,7 @@
       "airline": "汉莎航空",
       "series": "波音",
       "family": "B747",
-      "tier": "简模",
+      "tier": "精模",
       "scale": "1:120",
       "pages": 12,
       "sizeMB": 11.39,
@@ -5485,7 +5516,8 @@
         "1:120"
       ],
       "designer": "Canon Creative Park",
-      "coverType": "real"
+      "coverType": "real",
+      "downloadStatus": "available"
     },
     {
       "id": "PM-201",
