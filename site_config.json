@@ -23,6 +23,6 @@
   },
   "supabase": {
     "url": "https://aowkvmqryipbaqrwagmf.supabase.co",
-    "anonKey": ""
+    "anonKey": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImFvd2t2bXFyeWlwYmFxcndhZ21mIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTgwNzEyNzUsImV4cCI6MjExMzY0NzI3NX0.uKiHzsA3svBRYamhPmGD35y5cVNcY5G3uhZVpiUJbCY"
   }
 }

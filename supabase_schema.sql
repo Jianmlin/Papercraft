@@ -275,6 +275,16 @@ create index if not exists idx_wishes_votes on public.wishes (votes_count desc, 
 create index if not exists idx_moments_posts_created on public.moments_posts (created_at desc);
 create index if not exists idx_moments_comments_post on public.moments_comments (post_id, created_at asc);
 
+-- Explicit least-privilege grants (keeps profiles emails inaccessible to anon)
+grant usage on schema public to anon, authenticated;
+grant select on public.wishes, public.wish_votes, public.moments_posts, public.moments_likes, public.moments_comments to anon, authenticated;
+grant insert, update, delete on public.wishes, public.wish_votes, public.moments_posts, public.moments_likes, public.moments_comments to authenticated;
+grant select, insert, update, delete on public.profiles to authenticated;
+grant execute on function public.resolve_login_email(text) to anon, authenticated;
+grant execute on function public.toggle_wish_vote(uuid) to authenticated;
+grant execute on function public.is_admin() to authenticated;
+grant execute on function public.current_user_role() to authenticated;
+
 -- 4) Admin account promotion (run AFTER creating your admin user in Authentication -> Users)
 --    Set your chosen password securely inside Supabase Dashboard -> Authentication -> Users -> Add user.
 --    Then run:
