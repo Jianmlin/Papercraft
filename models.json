@@ -95,7 +95,8 @@
         "原创涂装"
       ],
       "designer": "谁说这豆老啊（原创）",
-      "coverType": "real"
+      "coverType": "real",
+      "downloadStatus": "unavailable"
     },
     {
       "id": "PM-004",
@@ -203,7 +204,8 @@
         "原创涂装"
       ],
       "designer": "谁说这豆老啊（原创）",
-      "coverType": "real"
+      "coverType": "real",
+      "downloadStatus": "unavailable"
     },
     {
       "id": "PM-008",
@@ -230,7 +232,8 @@
         "原创涂装"
       ],
       "designer": "谁说这豆老啊（原创）",
-      "coverType": "real"
+      "coverType": "real",
+      "downloadStatus": "unavailable"
     },
     {
       "id": "PM-009",
@@ -284,7 +287,8 @@
         "原创涂装"
       ],
       "designer": "谁说这豆老啊（原创）",
-      "coverType": "real"
+      "coverType": "real",
+      "downloadStatus": "unavailable"
     },
     {
       "id": "PM-011",
@@ -338,7 +342,8 @@
         "原创涂装"
       ],
       "designer": "谁说这豆老啊（原创）",
-      "coverType": "real"
+      "coverType": "real",
+      "downloadStatus": "unavailable"
     },
     {
       "id": "PM-013",
@@ -419,7 +424,8 @@
         "原创涂装"
       ],
       "designer": "谁说这豆老啊（原创）",
-      "coverType": "real"
+      "coverType": "real",
+      "downloadStatus": "unavailable"
     },
     {
       "id": "PM-016",
@@ -2901,7 +2907,8 @@
         "原创涂装"
       ],
       "designer": "谁说这豆老啊（原创）",
-      "coverType": "real"
+      "coverType": "real",
+      "downloadStatus": "unavailable"
     },
     {
       "id": "PM-102",
@@ -2928,7 +2935,8 @@
         "原创涂装"
       ],
       "designer": "谁说这豆老啊（原创）",
-      "coverType": "real"
+      "coverType": "real",
+      "downloadStatus": "unavailable"
     },
     {
       "id": "PM-103",
@@ -8246,7 +8254,7 @@
       "tier": "精模",
       "scale": "1:120",
       "pages": 15,
-      "sizeMB": 3.0,
+      "sizeMB": 3,
       "sizeBytes": 3146356,
       "cover": "covers/PM-307.png",
       "hasRealCover": false,
