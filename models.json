@@ -8997,7 +8997,7 @@
       "airline": "美鹰航空",
       "series": "其他",
       "family": "ERJ",
-      "tier": "简模",
+      "tier": "精模",
       "scale": "1:100",
       "pages": 10,
       "sizeMB": 7.4,
@@ -9014,7 +9014,8 @@
         "1:100"
       ],
       "designer": "Everton Ribeiro",
-      "coverType": "blueprint"
+      "coverType": "blueprint",
+      "downloadStatus": "available"
     },
     {
       "id": "PM-332",
@@ -9023,7 +9024,7 @@
       "airline": "地平线航空",
       "series": "其他",
       "family": "ERJ",
-      "tier": "简模",
+      "tier": "精模",
       "scale": "1:100",
       "pages": 10,
       "sizeMB": 7.61,
@@ -9040,7 +9041,8 @@
         "1:100"
       ],
       "designer": "Everton Ribeiro",
-      "coverType": "blueprint"
+      "coverType": "blueprint",
+      "downloadStatus": "available"
     },
     {
       "id": "PM-333",
@@ -9049,7 +9051,7 @@
       "airline": "其他航司",
       "series": "其他",
       "family": "ERJ",
-      "tier": "简模",
+      "tier": "精模",
       "scale": "1:100",
       "pages": 10,
       "sizeMB": 6.85,
@@ -9066,7 +9068,8 @@
         "1:100"
       ],
       "designer": "Everton Ribeiro",
-      "coverType": "blueprint"
+      "coverType": "blueprint",
+      "downloadStatus": "unavailable"
     },
     {
       "id": "PM-334",
@@ -9075,7 +9078,7 @@
       "airline": "其他航司",
       "series": "其他",
       "family": "ERJ",
-      "tier": "简模",
+      "tier": "精模",
       "scale": "1:100",
       "pages": 10,
       "sizeMB": 6.81,
@@ -9092,7 +9095,8 @@
         "1:100"
       ],
       "designer": "Everton Ribeiro",
-      "coverType": "blueprint"
+      "coverType": "blueprint",
+      "downloadStatus": "unavailable"
     },
     {
       "id": "PM-335",
@@ -9101,7 +9105,7 @@
       "airline": "欧罗巴航空",
       "series": "其他",
       "family": "ERJ",
-      "tier": "简模",
+      "tier": "精模",
       "scale": "1:100",
       "pages": 10,
       "sizeMB": 7.31,
@@ -9118,7 +9122,8 @@
         "1:100"
       ],
       "designer": "Everton Ribeiro",
-      "coverType": "blueprint"
+      "coverType": "blueprint",
+      "downloadStatus": "available"
     },
     {
       "id": "PM-336",
@@ -9127,7 +9132,7 @@
       "airline": "欧罗巴航空",
       "series": "其他",
       "family": "ERJ",
-      "tier": "简模",
+      "tier": "精模",
       "scale": "1:100",
       "pages": 10,
       "sizeMB": 7.31,
@@ -9144,7 +9149,8 @@
         "1:100"
       ],
       "designer": "Everton Ribeiro",
-      "coverType": "blueprint"
+      "coverType": "blueprint",
+      "downloadStatus": "available"
     },
     {
       "id": "PM-337",
@@ -9153,7 +9159,7 @@
       "airline": "其他航司",
       "series": "其他",
       "family": "ERJ",
-      "tier": "简模",
+      "tier": "精模",
       "scale": "1:100",
       "pages": 10,
       "sizeMB": 6.86,
@@ -9170,7 +9176,8 @@
         "1:100"
       ],
       "designer": "Everton Ribeiro",
-      "coverType": "blueprint"
+      "coverType": "blueprint",
+      "downloadStatus": "unavailable"
     },
     {
       "id": "PM-338",
@@ -9179,7 +9186,7 @@
       "airline": "波兰航空",
       "series": "其他",
       "family": "ERJ",
-      "tier": "简模",
+      "tier": "精模",
       "scale": "1:100",
       "pages": 10,
       "sizeMB": 7.32,
@@ -9196,7 +9203,8 @@
         "1:100"
       ],
       "designer": "Everton Ribeiro",
-      "coverType": "blueprint"
+      "coverType": "blueprint",
+      "downloadStatus": "available"
     },
     {
       "id": "PM-339",
@@ -9205,7 +9213,7 @@
       "airline": "汉莎航空",
       "series": "其他",
       "family": "ERJ",
-      "tier": "简模",
+      "tier": "精模",
       "scale": "1:100",
       "pages": 10,
       "sizeMB": 7.17,
@@ -9222,7 +9230,8 @@
         "1:100"
       ],
       "designer": "Everton Ribeiro",
-      "coverType": "blueprint"
+      "coverType": "blueprint",
+      "downloadStatus": "available"
     },
     {
       "id": "PM-340",
@@ -9231,7 +9240,7 @@
       "airline": "天津航空",
       "series": "其他",
       "family": "ERJ",
-      "tier": "简模",
+      "tier": "精模",
       "scale": "1:100",
       "pages": 10,
       "sizeMB": 7.62,
@@ -9248,7 +9257,8 @@
         "1:100"
       ],
       "designer": "Everton Ribeiro",
-      "coverType": "blueprint"
+      "coverType": "blueprint",
+      "downloadStatus": "available"
     },
     {
       "id": "PM-341",
@@ -9257,7 +9267,7 @@
       "airline": "其他航司",
       "series": "其他",
       "family": "ERJ",
-      "tier": "简模",
+      "tier": "精模",
       "scale": "1:100",
       "pages": 10,
       "sizeMB": 6.84,
@@ -9274,7 +9284,8 @@
         "1:100"
       ],
       "designer": "Everton Ribeiro",
-      "coverType": "blueprint"
+      "coverType": "blueprint",
+      "downloadStatus": "unavailable"
     },
     {
       "id": "PM-342",
@@ -9283,7 +9294,7 @@
       "airline": "高丽航空",
       "series": "其他",
       "family": "Tu-204",
-      "tier": "简模",
+      "tier": "精模",
       "scale": "1:120",
       "pages": 8,
       "sizeMB": 4.14,
@@ -9300,7 +9311,8 @@
         "1:120"
       ],
       "designer": "HermerCraft / Edwin Rodríguez",
-      "coverType": "real"
+      "coverType": "real",
+      "downloadStatus": "available"
     },
     {
       "id": "PM-343",
@@ -9309,7 +9321,7 @@
       "airline": "纯白底模",
       "series": "其他",
       "family": "Tu-204",
-      "tier": "简模",
+      "tier": "精模",
       "scale": "1:120",
       "pages": 8,
       "sizeMB": 3.2,
@@ -9326,7 +9338,8 @@
         "1:120"
       ],
       "designer": "HermerCraft / Edwin Rodríguez",
-      "coverType": "blueprint"
+      "coverType": "blueprint",
+      "downloadStatus": "available"
     }
   ]
 }
