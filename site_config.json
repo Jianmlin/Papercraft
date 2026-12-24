@@ -12,13 +12,12 @@
   "globalDisabledNotice": "当前全站图纸暂时停止下载，稍后恢复开放，敬请谅解。",
   "social": {
     "xhsId": "9137830815",
-    "xhsName": "谁说这豆老啊？",
-    "xhsUrl": "https://www.rednote.com/user/profile/6564c1e3000000003c02225a?xsec_token=ABu0TJyXHru0oU8vNKS0pOgHPeF8E5WKThvlmnPNsUEVY%3D&xsec_source=pc_user",
+    "xhsName": "小红书",
+    "xhsUrl": "https://xhslink.com/m/1xY6H1yevjx",
     "instagramHandle": "L.x1027_",
     "instagramUrl": "https://www.instagram.com/L.x1027_/",
     "emails": [
-      "l.jianming0718@gmail.com",
-      "l.jianming@kakao.com"
+      "l.jianming0718@gmail.com"
     ]
   },
   "supabase": {

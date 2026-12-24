@@ -193,15 +193,24 @@
     .vote-btn.voted { background: var(--ink); border-color: var(--ink); color: #fff; }
     .vote-btn.voted span { color: rgba(255,255,255,0.8); }
 
-    /* Clean Social Media Footer */
-    footer { border-top: 1px solid var(--line); padding: 28px 24px; background: var(--surface); margin-top: 40px; }
-    .ft-in { max-width: var(--max); margin: 0 auto; display: flex; justify-content: space-between; gap: 20px; flex-wrap: wrap; align-items: center; font-size: 12.5px; color: var(--ink-3); }
-    .social-row { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; }
-    .soc-item { display: inline-flex; align-items: center; gap: 6px; color: var(--ink-2); font-size: 12.5px; padding: 5px 11px; border-radius: 999px; border: 1px solid var(--line); background: var(--bg); transition: border-color .14s, color .14s; }
-    .soc-item:hover { border-color: var(--ink); color: var(--ink); }
-    .soc-item svg { width: 15px; height: 15px; flex-shrink: 0; }
-    .ft-quiet { margin-top: 6px; font-size: 11.5px; color: var(--ink-3); }
+    /* Clean Minimalist Mobile-Friendly Social Footer */
+    footer { border-top: 1px solid var(--line); padding: 26px 24px 30px; background: var(--surface); margin-top: 44px; }
+    .ft-in { max-width: var(--max); margin: 0 auto; display: flex; justify-content: space-between; gap: 18px; align-items: center; font-size: 12.5px; color: var(--ink-3); }
+    .ft-copy { display: flex; flex-direction: column; gap: 4px; line-height: 1.5; }
+    .ft-quiet { font-size: 11.5px; color: var(--ink-3); display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
     .ft-quiet a:hover { color: var(--ink); text-decoration: underline; }
+    .social-row { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+    .soc-item { display: inline-flex; align-items: center; justify-content: center; gap: 6px; height: 34px; color: var(--ink-2); font-size: 12.5px; font-weight: 500; padding: 0 13px; border-radius: 999px; border: 1px solid var(--line); background: var(--bg); white-space: nowrap; transition: border-color .14s, color .14s, background .14s; }
+    .soc-item:hover { border-color: var(--ink); color: var(--ink); background: var(--surface); }
+    .soc-item svg { width: 15px; height: 15px; flex-shrink: 0; }
+    @media (max-width: 640px) {
+      footer { padding: 22px 16px 28px; }
+      .ft-in { flex-direction: column-reverse; align-items: center; text-align: center; gap: 14px; }
+      .ft-copy { align-items: center; }
+      .ft-quiet { justify-content: center; }
+      .social-row { width: 100%; justify-content: center; gap: 8px; }
+      .soc-item { flex: 1; max-width: 116px; padding: 0 10px; height: 36px; font-size: 12.5px; }
+    }
 
     /* Modals */
     .backdrop { position: fixed; inset: 0; background: rgba(20, 20, 19, 0.38); z-index: 90; display: none; align-items: center; justify-content: center; padding: 18px; }
@@ -476,30 +485,30 @@
     </section>
   </main>
 
-  <!-- Clean Social Media Footer -->
+  <!-- Clean Minimalist Social Media Footer -->
   <footer>
     <div class="ft-in">
-      <div>
-        <div><strong style="color:var(--ink);" id="ft-brand">谁说这豆老啊</strong> · 基础白模源自 <span id="ft-source">CityCraft 等社区</span> · 仅限个人学习交流免费下载</div>
-        <div class="ft-quiet"><a href="./admin.html">后台管理</a></div>
+      <div class="ft-copy">
+        <div><strong style="color:var(--ink);" id="ft-brand">谁说这豆老啊</strong> · 基础白模源自 <span id="ft-source">CityCraft 等社区</span></div>
+        <div class="ft-quiet">
+          <span>仅供个人学习交流免费下载</span>
+          <span>·</span>
+          <a href="./admin.html">后台管理</a>
+        </div>
       </div>
 
       <div class="social-row" aria-label="社交媒体与联系">
-        <a class="soc-item" id="soc-xhs" href="https://www.rednote.com/user/profile/6564c1e3000000003c02225a?xsec_token=ABu0TJyXHru0oU8vNKS0pOgHPeF8E5WKThvlmnPNsUEVY%3D&xsec_source=pc_user" target="_blank" rel="noopener" title="小红书 / rednote">
+        <a class="soc-item" id="soc-xhs" href="https://xhslink.com/m/1xY6H1yevjx" target="_blank" rel="noopener" title="小红书 · 谁说这豆老啊">
           <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5" fill="#ff2442"/><text x="12" y="15.2" text-anchor="middle" fill="#fff" font-size="7.4" font-weight="700" font-family="sans-serif">小红书</text></svg>
-          <span>谁说这豆老啊？</span>
+          <span>小红书</span>
         </a>
-        <a class="soc-item" id="soc-ig" href="https://www.instagram.com/L.x1027_/" target="_blank" rel="noopener" title="Instagram">
+        <a class="soc-item" id="soc-ig" href="https://www.instagram.com/L.x1027_/" target="_blank" rel="noopener" title="Instagram · @L.x1027_">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4.5"/><circle cx="17.5" cy="6.5" r="0.8" fill="currentColor" stroke="none"/></svg>
-          <span>@L.x1027_</span>
+          <span>Instagram</span>
         </a>
-        <a class="soc-item" id="soc-em1" href="mailto:l.jianming0718@gmail.com" title="Gmail">
+        <a class="soc-item" id="soc-em" href="mailto:l.jianming0718@gmail.com" title="l.jianming0718@gmail.com">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>
-          <span>l.jianming0718@gmail.com</span>
-        </a>
-        <a class="soc-item" id="soc-em2" href="mailto:l.jianming@kakao.com" title="Kakao Mail">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>
-          <span>l.jianming@kakao.com</span>
+          <span>邮箱</span>
         </a>
       </div>
     </div>
@@ -629,11 +638,10 @@
         const soc = c.social || {};
         if (soc.xhsId) { $("#hero-xhs-btn").textContent = soc.xhsId; $("#hero-xhs-btn").dataset.copy = soc.xhsId; }
         if (soc.xhsUrl) $("#soc-xhs").href = soc.xhsUrl;
-        if (soc.xhsName) $("span", $("#soc-xhs")).textContent = soc.xhsName;
+        if (soc.xhsName) $("#soc-xhs").title = soc.xhsName;
         if (soc.instagramUrl) $("#soc-ig").href = soc.instagramUrl;
-        if (soc.instagramHandle) $("span", $("#soc-ig")).textContent = "@" + soc.instagramHandle;
-        if (soc.emails?.[0]) { $("#soc-em1").href = "mailto:" + soc.emails[0]; $("span", $("#soc-em1")).textContent = soc.emails[0]; }
-        if (soc.emails?.[1]) { $("#soc-em2").href = "mailto:" + soc.emails[1]; $("span", $("#soc-em2")).textContent = soc.emails[1]; }
+        if (soc.instagramHandle) $("#soc-ig").title = "Instagram · @" + soc.instagramHandle;
+        if (soc.emails?.[0]) { $("#soc-em").href = "mailto:" + soc.emails[0]; $("#soc-em").title = soc.emails[0]; }
       } catch {}
     }
 
@@ -767,7 +775,7 @@
           <div>
             <div class="m-author">${esc(p.author_name)}</div>
             <p class="m-text">${esc(p.content)}</p>
-            ${linked ? `<div class="m-model-card" data-open-model="${esc(linked.id)}"><img src="./${esc(linked.cover)}?v=20261227" alt="" loading="lazy" /><div>${esc(linked.id)} · ${esc(linked.name)}</div></div>` : ""}
+            ${linked ? `<div class="m-model-card" data-open-model="${esc(linked.id)}"><img src="./${esc(linked.cover)}?v=20261228" alt="" loading="lazy" /><div>${esc(linked.id)} · ${esc(linked.name)}</div></div>` : ""}
             <div class="m-meta-bar">
               <div class="m-time"><span>${relTime(p.created_at)}</span>${canDel ? `<button class="m-del" data-del-post="${esc(p.id)}">删除</button>` : ""}</div>
               <div class="m-popover" id="pop-${esc(p.id)}"><button data-like="${esc(p.id)}">${likedByMe ? "取消" : "赞"}</button><span class="sep"></span><button data-reply="${esc(p.id)}">评论</button></div>
@@ -887,7 +895,7 @@
     function cardHTML(m) {
       const ok = canDownload(m);
       return `<article class="card" data-detail="${esc(m.id)}">
-        <div class="card-img"><img src="./${esc(m.cover)}?v=20261227" alt="${esc(m.name)}" loading="lazy" width="800" height="450" /></div>
+        <div class="card-img"><img src="./${esc(m.cover)}?v=20261228" alt="${esc(m.name)}" loading="lazy" width="800" height="450" /></div>
         <div class="card-txt">
           <div class="card-top"><span>${esc(m.id)} · ${esc(m.scale)} · ${esc(m.tier)}</span><span>${m.pages}页</span></div>
           <h3 class="card-name">${esc(m.name)}</h3>
@@ -903,7 +911,7 @@
     function listRowHTML(m) {
       const ok = canDownload(m);
       return `<article class="lrow" data-detail="${esc(m.id)}">
-        <div class="lthumb"><img src="./${esc(m.cover)}?v=20261227" alt="${esc(m.name)}" loading="lazy" /></div>
+        <div class="lthumb"><img src="./${esc(m.cover)}?v=20261228" alt="${esc(m.name)}" loading="lazy" /></div>
         <div style="min-width:0;">
           <div class="ltitle">${esc(m.name)}</div>
           <div class="lmeta"><span>${esc(m.id)}</span><span>${esc(m.isOriginal ? "原创" : (m.designer || "社区"))}</span><span>${esc(m.scale)}</span><span>${m.pages}页</span><span>${m.sizeMB.toFixed(1)}MB</span></div>
@@ -944,7 +952,7 @@
       const ok = canDownload(m);
       $("#dm-title").textContent = m.id + " · " + m.name;
       $("#dm-body").innerHTML = `
-        <div class="d-img"><img src="./${esc(m.cover)}?v=20261227" alt="${esc(m.name)}" /></div>
+        <div class="d-img"><img src="./${esc(m.cover)}?v=20261228" alt="${esc(m.name)}" /></div>
         <div class="d-grid">
           <div class="d-cell"><span>来源区分</span><strong>${m.isOriginal ? "原创设计" : "其他设计者"}</strong></div>
           <div class="d-cell"><span>设计作者</span><strong>${esc(m.designer || (m.isOriginal ? "谁说这豆老啊" : "社区"))}</strong></div>
