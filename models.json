@@ -5642,7 +5642,7 @@
       "airline": "美国航空",
       "series": "波音",
       "family": "B757",
-      "tier": "简模",
+      "tier": "精模",
       "scale": "1:120",
       "pages": 8,
       "sizeMB": 1.66,
@@ -5659,7 +5659,8 @@
         "1:120"
       ],
       "designer": "HermerCraft / Edwin Rodríguez",
-      "coverType": "real"
+      "coverType": "real",
+      "downloadStatus": "available"
     },
     {
       "id": "PM-203",
@@ -5668,7 +5669,7 @@
       "airline": "美国航空",
       "series": "波音",
       "family": "B757",
-      "tier": "简模",
+      "tier": "精模",
       "scale": "1:120",
       "pages": 8,
       "sizeMB": 1.51,
@@ -5685,7 +5686,8 @@
         "1:120"
       ],
       "designer": "CityCraft / Mario Solorzano",
-      "coverType": "real"
+      "coverType": "real",
+      "downloadStatus": "available"
     },
     {
       "id": "PM-204",
@@ -5694,7 +5696,7 @@
       "airline": "达美航空",
       "series": "波音",
       "family": "B757",
-      "tier": "简模",
+      "tier": "精模",
       "scale": "1:120",
       "pages": 8,
       "sizeMB": 4.25,
@@ -5711,7 +5713,8 @@
         "1:120"
       ],
       "designer": "HermerCraft / Edwin Rodríguez",
-      "coverType": "real"
+      "coverType": "real",
+      "downloadStatus": "available"
     },
     {
       "id": "PM-205",
@@ -5720,7 +5723,7 @@
       "airline": "冰岛航空",
       "series": "波音",
       "family": "B757",
-      "tier": "简模",
+      "tier": "精模",
       "scale": "1:120",
       "pages": 8,
       "sizeMB": 4.66,
@@ -5737,7 +5740,8 @@
         "1:120"
       ],
       "designer": "HermerCraft / Edwin Rodríguez",
-      "coverType": "blueprint"
+      "coverType": "blueprint",
+      "downloadStatus": "available"
     },
     {
       "id": "PM-206",
@@ -5746,7 +5750,7 @@
       "airline": "其他航司",
       "series": "波音",
       "family": "B757",
-      "tier": "简模",
+      "tier": "精模",
       "scale": "1:120",
       "pages": 8,
       "sizeMB": 2.65,
@@ -5763,7 +5767,8 @@
         "1:120"
       ],
       "designer": "HermerCraft / Edwin Rodríguez",
-      "coverType": "blueprint"
+      "coverType": "blueprint",
+      "downloadStatus": "available"
     },
     {
       "id": "PM-207",
@@ -5772,7 +5777,7 @@
       "airline": "美国联合航空",
       "series": "波音",
       "family": "B757",
-      "tier": "简模",
+      "tier": "精模",
       "scale": "1:120",
       "pages": 8,
       "sizeMB": 0.83,
@@ -5789,7 +5794,8 @@
         "1:120"
       ],
       "designer": "HermerCraft / Edwin Rodríguez",
-      "coverType": "blueprint"
+      "coverType": "blueprint",
+      "downloadStatus": "available"
     },
     {
       "id": "PM-208",
@@ -5798,7 +5804,7 @@
       "airline": "美国联合航空",
       "series": "波音",
       "family": "B757",
-      "tier": "简模",
+      "tier": "精模",
       "scale": "1:120",
       "pages": 8,
       "sizeMB": 2.88,
@@ -5815,7 +5821,8 @@
         "1:120"
       ],
       "designer": "CityCraft / Mario Solorzano",
-      "coverType": "blueprint"
+      "coverType": "blueprint",
+      "downloadStatus": "available"
     },
     {
       "id": "PM-209",
@@ -5824,7 +5831,7 @@
       "airline": "美国联合航空",
       "series": "波音",
       "family": "B757",
-      "tier": "简模",
+      "tier": "精模",
       "scale": "1:120",
       "pages": 8,
       "sizeMB": 1.54,
@@ -5841,7 +5848,8 @@
         "1:120"
       ],
       "designer": "CityCraft / Mario Solorzano",
-      "coverType": "blueprint"
+      "coverType": "blueprint",
+      "downloadStatus": "available"
     },
     {
       "id": "PM-210",
@@ -5850,7 +5858,7 @@
       "airline": "美国联合航空",
       "series": "波音",
       "family": "B757",
-      "tier": "简模",
+      "tier": "精模",
       "scale": "1:120",
       "pages": 8,
       "sizeMB": 1.51,
@@ -5867,7 +5875,8 @@
         "1:120"
       ],
       "designer": "CityCraft / Mario Solorzano",
-      "coverType": "blueprint"
+      "coverType": "blueprint",
+      "downloadStatus": "available"
     },
     {
       "id": "PM-211",
@@ -5876,7 +5885,7 @@
       "airline": "DHL货运",
       "series": "波音",
       "family": "B757",
-      "tier": "简模",
+      "tier": "精模",
       "scale": "1:120",
       "pages": 8,
       "sizeMB": 2.98,
@@ -5893,7 +5902,8 @@
         "1:120"
       ],
       "designer": "HermerCraft / Edwin Rodríguez",
-      "coverType": "blueprint"
+      "coverType": "blueprint",
+      "downloadStatus": "available"
     },
     {
       "id": "PM-212",
@@ -5902,7 +5912,7 @@
       "airline": "DHL货运",
       "series": "波音",
       "family": "B757",
-      "tier": "简模",
+      "tier": "精模",
       "scale": "1:120",
       "pages": 8,
       "sizeMB": 4.92,
@@ -5919,7 +5929,8 @@
         "1:120"
       ],
       "designer": "HermerCraft / Edwin Rodríguez",
-      "coverType": "blueprint"
+      "coverType": "blueprint",
+      "downloadStatus": "available"
     },
     {
       "id": "PM-213",
@@ -5928,7 +5939,7 @@
       "airline": "联邦快递",
       "series": "波音",
       "family": "B757",
-      "tier": "简模",
+      "tier": "精模",
       "scale": "1:120",
       "pages": 8,
       "sizeMB": 1.47,
@@ -5945,7 +5956,8 @@
         "1:120"
       ],
       "designer": "CityCraft / Mario Solorzano",
-      "coverType": "blueprint"
+      "coverType": "blueprint",
+      "downloadStatus": "available"
     },
     {
       "id": "PM-214",
@@ -5954,7 +5966,7 @@
       "airline": "顺丰航空",
       "series": "波音",
       "family": "B757",
-      "tier": "简模",
+      "tier": "精模",
       "scale": "1:120",
       "pages": 8,
       "sizeMB": 28.03,
@@ -5971,7 +5983,8 @@
         "1:120"
       ],
       "designer": "HermerCraft / Edwin Rodríguez",
-      "coverType": "blueprint"
+      "coverType": "blueprint",
+      "downloadStatus": "available"
     },
     {
       "id": "PM-215",
@@ -9339,7 +9352,7 @@
       ],
       "designer": "HermerCraft / Edwin Rodríguez",
       "coverType": "blueprint",
-      "downloadStatus": "available"
+      "downloadStatus": "unavailable"
     }
   ]
 }
