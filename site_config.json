@@ -18,7 +18,12 @@
     "instagramUrl": "https://www.instagram.com/L.x1027_/",
     "emails": [
       "l.jianming0718@gmail.com"
-    ]
+    ],
+    "discordUrl": "",
+    "facebookUrl": "",
+    "qqValue": "",
+    "xUrl": "",
+    "lineUrl": ""
   },
   "supabase": {
     "url": "https://aowkvmqryipbaqrwagmf.supabase.co",

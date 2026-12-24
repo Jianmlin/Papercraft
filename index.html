@@ -224,10 +224,12 @@
     .ft-block { font-size: 13.5px; line-height: 1.65; color: #5c5c57; }
     .ft-block strong { display: block; font-size: 13.5px; font-weight: 600; color: var(--ink); margin-bottom: 2px; letter-spacing: -0.01em; }
     .ft-mid { display: flex; flex-direction: column; align-items: center; gap: 18px; padding-top: 4px; }
-    .ft-icons { display: flex; align-items: center; justify-content: center; gap: 28px; }
-    .ft-icon { color: #5c5c57; display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px; transition: color .14s ease, transform .14s ease; }
+    .ft-icons { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 14px 26px; }
+    .ft-icon { color: #5c5c57; display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px; border: 0; background: transparent; padding: 0; transition: color .14s ease, transform .14s ease; }
     .ft-icon:hover { color: var(--ink); transform: translateY(-1px); }
     .ft-icon svg { width: 22px; height: 22px; display: block; }
+    .ft-icon.is-empty { opacity: 0.62; }
+    .ft-icon.is-empty:hover { opacity: 1; }
     .ft-contact { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 6px 10px; font-size: 13.5px; color: #5c5c57; }
     .ft-dotted { color: #5c5c57; border-bottom: 1px dotted #9a9a94; padding-bottom: 2px; transition: color .14s, border-color .14s; }
     .ft-dotted:hover { color: var(--ink); border-bottom-color: var(--ink); }
@@ -249,7 +251,7 @@
       .ft-mark { width: 34px; height: 34px; border-radius: 50%; }
       .ft-blocks { flex-direction: column; gap: 20px; }
       .ft-mid { gap: 16px; }
-      .ft-icons { gap: 30px; }
+      .ft-icons { gap: 12px 18px; }
       .ft-contact { font-size: 13px; }
       .ft-legal { padding-top: 4px; justify-content: flex-start; }
     }
@@ -709,6 +711,21 @@
           <a class="ft-icon" id="soc-ig" href="https://www.instagram.com/L.x1027_/" target="_blank" rel="noopener" title="Instagram · @L.x1027_" aria-label="Instagram">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.2" cy="6.8" r="1" fill="currentColor" stroke="none"/></svg>
           </a>
+          <a class="ft-icon is-empty" id="soc-discord" href="#social-discord" title="Discord（待配置）" aria-label="Discord" data-soc-label="Discord">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028 14.09 14.09 0 0 0 1.226-1.994.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.028zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/></svg>
+          </a>
+          <a class="ft-icon is-empty" id="soc-fb" href="#social-facebook" title="Facebook（待配置）" aria-label="Facebook" data-soc-label="Facebook">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22 12.06C22 6.504 17.523 2 12 2S2 6.504 2 12.06c0 5.022 3.657 9.184 8.438 9.94v-7.03H7.898v-2.91h2.54V9.845c0-2.522 1.492-3.915 3.777-3.915 1.094 0 2.238.197 2.238.197v2.476h-1.26c-1.243 0-1.63.775-1.63 1.57v1.888h2.773l-.443 2.91h-2.33V22c4.78-.756 8.437-4.918 8.437-9.94z"/></svg>
+          </a>
+          <a class="ft-icon is-empty" id="soc-qq" href="#social-qq" title="QQ（待配置）" aria-label="QQ" data-soc-label="QQ">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.003 2c-2.265 0-6.29 1.364-6.29 7.325v1.195S3.55 14.96 3.55 17.474c0 .665.17 1.025.281 1.025.114 0 .902-.484 1.748-2.072 0 0-.18 2.197 1.904 3.967 0 0-1.77.495-1.77 1.182 0 .686 4.078.43 6.29.43 2.213 0 6.29.256 6.29-.43 0-.687-1.77-1.182-1.77-1.182 2.085-1.77 1.905-3.967 1.905-3.967.845 1.588 1.634 2.072 1.746 2.072.111 0 .283-.36.283-1.025 0-2.514-2.166-6.954-2.166-6.954V9.325C18.29 3.364 14.268 2 12.003 2z"/></svg>
+          </a>
+          <a class="ft-icon is-empty" id="soc-x" href="#social-x" title="X（待配置）" aria-label="X" data-soc-label="X">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+          </a>
+          <a class="ft-icon is-empty" id="soc-line" href="#social-line" title="LINE（待配置）" aria-label="LINE" data-soc-label="LINE">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M22.5 10.7C22.5 6.02 17.8 2.2 12 2.2S1.5 6.02 1.5 10.7c0 4.2 3.72 7.71 8.75 8.38.34.07.8.23.92.52.1.27.07.68.03.95l-.15.9c-.04.26-.21 1.03.9.56 1.11-.47 6.01-3.54 8.2-6.06 1.51-1.66 2.35-3.36 2.35-5.25z"/><text x="12" y="13.2" text-anchor="middle" fill="#fff" font-size="6.1" font-weight="800" font-family="Arial, Helvetica, sans-serif" letter-spacing="-0.2">LINE</text></svg>
+          </a>
         </div>
         <div class="ft-contact">
           <a class="ft-dotted" id="soc-em" href="mailto:l.jianming0718@gmail.com">l.jianming0718@gmail.com</a>
@@ -991,6 +1008,39 @@
         if (soc.instagramUrl) $("#soc-ig").href = soc.instagramUrl;
         if (soc.instagramHandle) $("#soc-ig").title = "Instagram · @" + soc.instagramHandle;
         if (soc.emails?.[0]) { $("#soc-em").href = "mailto:" + soc.emails[0]; $("#soc-em").textContent = soc.emails[0]; }
+        const bindOptionalSocial = (id, label, val) => {
+          const el = $("#" + id);
+          if (!el) return;
+          const v = String(val || "").trim();
+          if (!v) {
+            el.classList.add("is-empty");
+            el.title = `${label}（待配置）`;
+            el.removeAttribute("target");
+            el.removeAttribute("rel");
+            el.onclick = e => { e.preventDefault(); toast(`暂未配置 ${label}，可前往后台添加`); };
+            return;
+          }
+          el.classList.remove("is-empty");
+          const url = safeUrl(v);
+          if (url && /^https?:/i.test(url)) {
+            el.href = url;
+            el.target = "_blank";
+            el.rel = "noopener";
+            el.title = label;
+            el.onclick = null;
+          } else {
+            el.href = "#copy-" + id;
+            el.removeAttribute("target");
+            el.removeAttribute("rel");
+            el.title = `${label} · ${v}（点击复制）`;
+            el.onclick = e => { e.preventDefault(); copy(v, `已复制 ${label}：${v}`); };
+          }
+        };
+        bindOptionalSocial("soc-discord", "Discord", soc.discordUrl);
+        bindOptionalSocial("soc-fb", "Facebook", soc.facebookUrl);
+        bindOptionalSocial("soc-qq", "QQ", soc.qqValue);
+        bindOptionalSocial("soc-x", "X", soc.xUrl);
+        bindOptionalSocial("soc-line", "LINE", soc.lineUrl);
         const tip = c.tip || {};
         const tipEnabled = tip.enabled !== false;
         if ($("#archive-tip-strip")) $("#archive-tip-strip").style.display = tipEnabled ? "flex" : "none";

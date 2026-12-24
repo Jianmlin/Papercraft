@@ -360,6 +360,11 @@
             <div class="fld full"><label>小红书（rednote）主页链接</label><input id="c-xhs-url" /></div>
             <div class="fld"><label>Instagram 用户名</label><input id="c-ig" /></div>
             <div class="fld"><label>Instagram 主页链接</label><input id="c-ig-url" /></div>
+            <div class="fld"><label>Discord 邀请链接 / 用户名</label><input id="c-discord" placeholder="https://discord.gg/... 或用户名" /></div>
+            <div class="fld"><label>Facebook 主页链接</label><input id="c-fb" placeholder="https://www.facebook.com/..." /></div>
+            <div class="fld"><label>QQ 号 / 加群链接</label><input id="c-qq" placeholder="QQ 号或加群链接" /></div>
+            <div class="fld"><label>X 主页链接</label><input id="c-x" placeholder="https://x.com/..." /></div>
+            <div class="fld"><label>LINE 链接 / ID</label><input id="c-line" placeholder="https://line.me/... 或 LINE ID" /></div>
             <div class="fld"><label>邮箱 1</label><input id="c-em1" /></div>
             <div class="fld"><label>邮箱 2</label><input id="c-em2" /></div>
           </div>
@@ -733,6 +738,11 @@
       $("#c-xhs-url").value = s.xhsUrl || "";
       $("#c-ig").value = s.instagramHandle || "";
       $("#c-ig-url").value = s.instagramUrl || "";
+      $("#c-discord").value = s.discordUrl || "";
+      $("#c-fb").value = s.facebookUrl || "";
+      $("#c-qq").value = s.qqValue || "";
+      $("#c-x").value = s.xUrl || "";
+      $("#c-line").value = s.lineUrl || "";
       $("#c-em1").value = (s.emails && s.emails[0]) || "";
       $("#c-em2").value = (s.emails && s.emails[1]) || "";
       const b = c.banner || {};
@@ -785,6 +795,11 @@
           xhsUrl: $("#c-xhs-url").value.trim(),
           instagramHandle: $("#c-ig").value.trim(),
           instagramUrl: $("#c-ig-url").value.trim(),
+          discordUrl: $("#c-discord").value.trim(),
+          facebookUrl: $("#c-fb").value.trim(),
+          qqValue: $("#c-qq").value.trim(),
+          xUrl: $("#c-x").value.trim(),
+          lineUrl: $("#c-line").value.trim(),
           emails: [$("#c-em1").value.trim(), $("#c-em2").value.trim()].filter(Boolean),
         },
         banner: {
