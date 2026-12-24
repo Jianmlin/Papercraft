@@ -5616,7 +5616,7 @@
       "airline": "其他航司",
       "series": "波音",
       "family": "B747",
-      "tier": "简模",
+      "tier": "精模",
       "scale": "1:120",
       "pages": 1,
       "sizeMB": 36.28,
@@ -5633,7 +5633,8 @@
         "1:120"
       ],
       "designer": "Papercraft Nony",
-      "coverType": "placeholder"
+      "coverType": "placeholder",
+      "downloadStatus": "unavailable"
     },
     {
       "id": "PM-202",
