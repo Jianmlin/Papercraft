@@ -2081,7 +2081,7 @@
       "airline": "南非航空",
       "series": "波音",
       "family": "B737",
-      "tier": "简模",
+      "tier": "精模",
       "scale": "1:100",
       "pages": 12,
       "sizeMB": 4.61,
@@ -2101,7 +2101,8 @@
       "widthMm": 358,
       "parts": 313,
       "designer": "CityCraft / Mario Solorzano",
-      "coverType": "real"
+      "coverType": "real",
+      "downloadStatus": "available"
     },
     {
       "id": "PM-072",
@@ -2110,7 +2111,7 @@
       "airline": "西南航空",
       "series": "波音",
       "family": "B737",
-      "tier": "简模",
+      "tier": "精模",
       "scale": "1:100",
       "pages": 12,
       "sizeMB": 4.85,
@@ -2130,7 +2131,8 @@
       "widthMm": 358,
       "parts": 303,
       "designer": "CityCraft / Mario Solorzano",
-      "coverType": "real"
+      "coverType": "real",
+      "downloadStatus": "available"
     },
     {
       "id": "PM-073",
@@ -2139,7 +2141,7 @@
       "airline": "西南航空",
       "series": "波音",
       "family": "B737",
-      "tier": "简模",
+      "tier": "精模",
       "scale": "1:100",
       "pages": 12,
       "sizeMB": 7.84,
@@ -2159,7 +2161,8 @@
       "widthMm": 358,
       "parts": 303,
       "designer": "CityCraft / Mario Solorzano",
-      "coverType": "real"
+      "coverType": "real",
+      "downloadStatus": "available"
     },
     {
       "id": "PM-074",
@@ -2168,7 +2171,7 @@
       "airline": "阳翼航空",
       "series": "波音",
       "family": "B737",
-      "tier": "简模",
+      "tier": "精模",
       "scale": "1:100",
       "pages": 12,
       "sizeMB": 4.05,
@@ -2188,7 +2191,8 @@
       "widthMm": 358,
       "parts": 315,
       "designer": "CityCraft / Mario Solorzano",
-      "coverType": "real"
+      "coverType": "real",
+      "downloadStatus": "available"
     },
     {
       "id": "PM-075",
@@ -2197,7 +2201,7 @@
       "airline": "Swoop航空",
       "series": "波音",
       "family": "B737",
-      "tier": "简模",
+      "tier": "精模",
       "scale": "1:100",
       "pages": 12,
       "sizeMB": 3.18,
@@ -2217,7 +2221,8 @@
       "widthMm": 358,
       "parts": 307,
       "designer": "CityCraft / Mario Solorzano",
-      "coverType": "real"
+      "coverType": "real",
+      "downloadStatus": "available"
     },
     {
       "id": "PM-076",
@@ -2226,7 +2231,7 @@
       "airline": "途易航空",
       "series": "波音",
       "family": "B737",
-      "tier": "简模",
+      "tier": "精模",
       "scale": "1:100",
       "pages": 12,
       "sizeMB": 2.77,
@@ -2246,7 +2251,8 @@
       "widthMm": 358,
       "parts": 311,
       "designer": "CityCraft / Mario Solorzano",
-      "coverType": "real"
+      "coverType": "real",
+      "downloadStatus": "available"
     },
     {
       "id": "PM-077",
@@ -2255,7 +2261,7 @@
       "airline": "美国联合航空",
       "series": "波音",
       "family": "B737",
-      "tier": "简模",
+      "tier": "精模",
       "scale": "1:100",
       "pages": 12,
       "sizeMB": 4.84,
@@ -2275,7 +2281,8 @@
       "widthMm": 358,
       "parts": 313,
       "designer": "CityCraft / Mario Solorzano",
-      "coverType": "real"
+      "coverType": "real",
+      "downloadStatus": "available"
     },
     {
       "id": "PM-078",
@@ -2284,7 +2291,7 @@
       "airline": "美国联合航空",
       "series": "波音",
       "family": "B737",
-      "tier": "简模",
+      "tier": "精模",
       "scale": "1:100",
       "pages": 12,
       "sizeMB": 5.79,
@@ -2304,7 +2311,8 @@
       "widthMm": 358,
       "parts": 313,
       "designer": "CityCraft / Mario Solorzano",
-      "coverType": "real"
+      "coverType": "real",
+      "downloadStatus": "available"
     },
     {
       "id": "PM-079",
@@ -2313,7 +2321,7 @@
       "airline": "西捷航空",
       "series": "波音",
       "family": "B737",
-      "tier": "简模",
+      "tier": "精模",
       "scale": "1:100",
       "pages": 12,
       "sizeMB": 5.07,
@@ -2333,7 +2341,8 @@
       "widthMm": 358,
       "parts": 307,
       "designer": "CityCraft / Mario Solorzano",
-      "coverType": "real"
+      "coverType": "real",
+      "downloadStatus": "available"
     },
     {
       "id": "PM-080",
@@ -2342,7 +2351,7 @@
       "airline": "亚马逊Prime Air",
       "series": "波音",
       "family": "B737",
-      "tier": "简模",
+      "tier": "精模",
       "scale": "1:100",
       "pages": 12,
       "sizeMB": 4.56,
@@ -2362,7 +2371,8 @@
       "widthMm": 358,
       "parts": 313,
       "designer": "CityCraft / Mario Solorzano",
-      "coverType": "real"
+      "coverType": "real",
+      "downloadStatus": "available"
     },
     {
       "id": "PM-081",
@@ -2371,7 +2381,7 @@
       "airline": "美国联合航空",
       "series": "波音",
       "family": "B737",
-      "tier": "简模",
+      "tier": "精模",
       "scale": "1:100",
       "pages": 12,
       "sizeMB": 4.78,
@@ -2391,7 +2401,8 @@
       "widthMm": 358,
       "parts": 313,
       "designer": "CityCraft / Mario Solorzano",
-      "coverType": "real"
+      "coverType": "real",
+      "downloadStatus": "available"
     },
     {
       "id": "PM-082",
@@ -2400,7 +2411,7 @@
       "airline": "美国联合航空",
       "series": "波音",
       "family": "B737",
-      "tier": "简模",
+      "tier": "精模",
       "scale": "1:100",
       "pages": 12,
       "sizeMB": 5.97,
@@ -2420,7 +2431,8 @@
       "widthMm": 358,
       "parts": 313,
       "designer": "CityCraft / Mario Solorzano",
-      "coverType": "real"
+      "coverType": "real",
+      "downloadStatus": "available"
     },
     {
       "id": "PM-083",
@@ -2429,7 +2441,7 @@
       "airline": "加拿大航空",
       "series": "波音",
       "family": "B737",
-      "tier": "简模",
+      "tier": "精模",
       "scale": "1:100",
       "pages": 12,
       "sizeMB": 2.82,
@@ -2448,7 +2460,8 @@
       "lengthMm": 395,
       "widthMm": 358,
       "designer": "CityCraft / Mario Solorzano",
-      "coverType": "real"
+      "coverType": "real",
+      "downloadStatus": "available"
     },
     {
       "id": "PM-084",
@@ -2457,7 +2470,7 @@
       "airline": "中国国际航空",
       "series": "波音",
       "family": "B737",
-      "tier": "简模",
+      "tier": "精模",
       "scale": "1:100",
       "pages": 12,
       "sizeMB": 9.85,
@@ -2477,7 +2490,8 @@
       "widthMm": 358,
       "parts": 300,
       "designer": "CityCraft / Mario Solorzano",
-      "coverType": "real"
+      "coverType": "real",
+      "downloadStatus": "available"
     },
     {
       "id": "PM-085",
@@ -2486,7 +2500,7 @@
       "airline": "美国航空",
       "series": "波音",
       "family": "B737",
-      "tier": "简模",
+      "tier": "精模",
       "scale": "1:100",
       "pages": 12,
       "sizeMB": 5.1,
@@ -2506,7 +2520,8 @@
       "widthMm": 358,
       "parts": 300,
       "designer": "CityCraft / Mario Solorzano",
-      "coverType": "real"
+      "coverType": "real",
+      "downloadStatus": "available"
     },
     {
       "id": "PM-086",
@@ -2515,7 +2530,7 @@
       "airline": "安纳托利亚航空",
       "series": "波音",
       "family": "B737",
-      "tier": "简模",
+      "tier": "精模",
       "scale": "1:100",
       "pages": 12,
       "sizeMB": 5.17,
@@ -2535,7 +2550,8 @@
       "widthMm": 358,
       "parts": 300,
       "designer": "CityCraft / Mario Solorzano",
-      "coverType": "real"
+      "coverType": "real",
+      "downloadStatus": "available"
     },
     {
       "id": "PM-087",
@@ -2544,7 +2560,7 @@
       "airline": "Arajet航空",
       "series": "波音",
       "family": "B737",
-      "tier": "简模",
+      "tier": "精模",
       "scale": "1:100",
       "pages": 12,
       "sizeMB": 4.74,
@@ -2564,7 +2580,8 @@
       "widthMm": 358,
       "parts": 300,
       "designer": "CityCraft / Mario Solorzano",
-      "coverType": "real"
+      "coverType": "real",
+      "downloadStatus": "available"
     },
     {
       "id": "PM-088",
@@ -2573,7 +2590,7 @@
       "airline": "Buzz航空",
       "series": "波音",
       "family": "B737",
-      "tier": "简模",
+      "tier": "精模",
       "scale": "1:100",
       "pages": 12,
       "sizeMB": 6.72,
@@ -2593,7 +2610,8 @@
       "widthMm": 358,
       "parts": 300,
       "designer": "CityCraft / Mario Solorzano",
-      "coverType": "real"
+      "coverType": "real",
+      "downloadStatus": "available"
     },
     {
       "id": "PM-089",
@@ -2602,7 +2620,7 @@
       "airline": "中国南方航空",
       "series": "波音",
       "family": "B737",
-      "tier": "简模",
+      "tier": "精模",
       "scale": "1:100",
       "pages": 12,
       "sizeMB": 3.65,
@@ -2622,7 +2640,8 @@
       "widthMm": 358,
       "parts": 300,
       "designer": "CityCraft / Mario Solorzano",
-      "coverType": "real"
+      "coverType": "real",
+      "downloadStatus": "available"
     },
     {
       "id": "PM-090",
@@ -2631,7 +2650,7 @@
       "airline": "巴基斯坦国际航空",
       "series": "波音",
       "family": "B737",
-      "tier": "简模",
+      "tier": "精模",
       "scale": "1:100",
       "pages": 12,
       "sizeMB": 3.42,
@@ -2651,7 +2670,8 @@
       "widthMm": 358,
       "parts": 300,
       "designer": "CityCraft / Mario Solorzano",
-      "coverType": "real"
+      "coverType": "real",
+      "downloadStatus": "available"
     },
     {
       "id": "PM-091",
@@ -2660,7 +2680,7 @@
       "airline": "原厂涂装",
       "series": "波音",
       "family": "B737",
-      "tier": "简模",
+      "tier": "精模",
       "scale": "1:100",
       "pages": 12,
       "sizeMB": 6.85,
@@ -2680,7 +2700,8 @@
       "widthMm": 358,
       "parts": 300,
       "designer": "CityCraft / Mario Solorzano",
-      "coverType": "real"
+      "coverType": "real",
+      "downloadStatus": "available"
     },
     {
       "id": "PM-092",
@@ -2689,7 +2710,7 @@
       "airline": "冰岛航空",
       "series": "波音",
       "family": "B737",
-      "tier": "简模",
+      "tier": "精模",
       "scale": "1:100",
       "pages": 12,
       "sizeMB": 4.75,
@@ -2709,7 +2730,8 @@
       "widthMm": 358,
       "parts": 300,
       "designer": "CityCraft / Mario Solorzano",
-      "coverType": "real"
+      "coverType": "real",
+      "downloadStatus": "available"
     },
     {
       "id": "PM-093",
@@ -2718,7 +2740,7 @@
       "airline": "冰岛航空",
       "series": "波音",
       "family": "B737",
-      "tier": "简模",
+      "tier": "精模",
       "scale": "1:100",
       "pages": 12,
       "sizeMB": 5.78,
@@ -2738,7 +2760,8 @@
       "widthMm": 358,
       "parts": 300,
       "designer": "CityCraft / Mario Solorzano",
-      "coverType": "real"
+      "coverType": "real",
+      "downloadStatus": "available"
     },
     {
       "id": "PM-094",
@@ -2747,7 +2770,7 @@
       "airline": "冰岛航空",
       "series": "波音",
       "family": "B737",
-      "tier": "简模",
+      "tier": "精模",
       "scale": "1:100",
       "pages": 12,
       "sizeMB": 4.73,
@@ -2767,7 +2790,8 @@
       "widthMm": 358,
       "parts": 300,
       "designer": "CityCraft / Mario Solorzano",
-      "coverType": "real"
+      "coverType": "real",
+      "downloadStatus": "available"
     },
     {
       "id": "PM-095",
@@ -2776,7 +2800,7 @@
       "airline": "冰岛航空",
       "series": "波音",
       "family": "B737",
-      "tier": "简模",
+      "tier": "精模",
       "scale": "1:100",
       "pages": 12,
       "sizeMB": 5.31,
@@ -2796,7 +2820,8 @@
       "widthMm": 358,
       "parts": 300,
       "designer": "CityCraft / Mario Solorzano",
-      "coverType": "real"
+      "coverType": "real",
+      "downloadStatus": "available"
     },
     {
       "id": "PM-096",
@@ -2805,7 +2830,7 @@
       "airline": "冰岛航空",
       "series": "波音",
       "family": "B737",
-      "tier": "简模",
+      "tier": "精模",
       "scale": "1:100",
       "pages": 12,
       "sizeMB": 4.77,
@@ -2825,7 +2850,8 @@
       "widthMm": 358,
       "parts": 300,
       "designer": "CityCraft / Mario Solorzano",
-      "coverType": "real"
+      "coverType": "real",
+      "downloadStatus": "available"
     },
     {
       "id": "PM-097",
@@ -2834,7 +2860,7 @@
       "airline": "济州航空",
       "series": "波音",
       "family": "B737",
-      "tier": "简模",
+      "tier": "精模",
       "scale": "1:100",
       "pages": 12,
       "sizeMB": 5.64,
@@ -2854,7 +2880,8 @@
       "widthMm": 358,
       "parts": 300,
       "designer": "CityCraft / Mario Solorzano",
-      "coverType": "real"
+      "coverType": "real",
+      "downloadStatus": "available"
     },
     {
       "id": "PM-098",
@@ -2863,7 +2890,7 @@
       "airline": "狮航",
       "series": "波音",
       "family": "B737",
-      "tier": "简模",
+      "tier": "精模",
       "scale": "1:100",
       "pages": 12,
       "sizeMB": 5.83,
@@ -2882,7 +2909,8 @@
       "lengthMm": 395,
       "widthMm": 358,
       "designer": "CityCraft / Mario Solorzano",
-      "coverType": "real"
+      "coverType": "real",
+      "downloadStatus": "available"
     },
     {
       "id": "PM-099",
@@ -2891,7 +2919,7 @@
       "airline": "波兰航空",
       "series": "波音",
       "family": "B737",
-      "tier": "简模",
+      "tier": "精模",
       "scale": "1:100",
       "pages": 12,
       "sizeMB": 4.31,
@@ -2911,7 +2939,8 @@
       "widthMm": 358,
       "parts": 300,
       "designer": "CityCraft / Mario Solorzano",
-      "coverType": "real"
+      "coverType": "real",
+      "downloadStatus": "available"
     },
     {
       "id": "PM-100",
@@ -2920,7 +2949,7 @@
       "airline": "巴拿马航空",
       "series": "波音",
       "family": "B737",
-      "tier": "简模",
+      "tier": "精模",
       "scale": "1:100",
       "pages": 12,
       "sizeMB": 4.58,
@@ -2940,7 +2969,8 @@
       "widthMm": 358,
       "parts": 300,
       "designer": "CityCraft / Mario Solorzano",
-      "coverType": "real"
+      "coverType": "real",
+      "downloadStatus": "available"
     },
     {
       "id": "PM-101",
@@ -2949,7 +2979,7 @@
       "airline": "澳航连结",
       "series": "空客",
       "family": "A220",
-      "tier": "简模",
+      "tier": "精模",
       "scale": "1:120",
       "pages": 6,
       "sizeMB": 35.17,
@@ -2977,7 +3007,7 @@
       "airline": "其他航司",
       "series": "空客",
       "family": "A220",
-      "tier": "简模",
+      "tier": "精模",
       "scale": "1:120",
       "pages": 6,
       "sizeMB": 1.99,
@@ -3005,7 +3035,7 @@
       "airline": "ITA航空",
       "series": "空客",
       "family": "A220",
-      "tier": "简模",
+      "tier": "精模",
       "scale": "1:120",
       "pages": 6,
       "sizeMB": 7.17,
@@ -3022,7 +3052,8 @@
         "1:120"
       ],
       "designer": "LiveryCraft / 社区重绘",
-      "coverType": "real"
+      "coverType": "real",
+      "downloadStatus": "available"
     },
     {
       "id": "PM-104",
@@ -3031,7 +3062,7 @@
       "airline": "加拿大航空",
       "series": "空客",
       "family": "A220",
-      "tier": "简模",
+      "tier": "精模",
       "scale": "1:120",
       "pages": 6,
       "sizeMB": 11.32,
@@ -3048,7 +3079,8 @@
         "1:120"
       ],
       "designer": "LiveryCraft / Jeferson Buitrago",
-      "coverType": "real"
+      "coverType": "real",
+      "downloadStatus": "available"
     },
     {
       "id": "PM-105",
@@ -3057,7 +3089,7 @@
       "airline": "加拿大航空",
       "series": "空客",
       "family": "A220",
-      "tier": "简模",
+      "tier": "精模",
       "scale": "1:120",
       "pages": 6,
       "sizeMB": 11.4,
@@ -3074,7 +3106,8 @@
         "1:120"
       ],
       "designer": "LiveryCraft / Jeferson Buitrago",
-      "coverType": "real"
+      "coverType": "real",
+      "downloadStatus": "available"
     },
     {
       "id": "PM-106",
@@ -3083,7 +3116,7 @@
       "airline": "法国航空",
       "series": "空客",
       "family": "A220",
-      "tier": "简模",
+      "tier": "精模",
       "scale": "1:120",
       "pages": 6,
       "sizeMB": 11.29,
@@ -3100,7 +3133,8 @@
         "1:120"
       ],
       "designer": "LiveryCraft / Jeferson Buitrago",
-      "coverType": "real"
+      "coverType": "real",
+      "downloadStatus": "available"
     },
     {
       "id": "PM-107",
@@ -3109,7 +3143,7 @@
       "airline": "波罗的海航空",
       "series": "空客",
       "family": "A220",
-      "tier": "简模",
+      "tier": "精模",
       "scale": "1:120",
       "pages": 6,
       "sizeMB": 3.53,
@@ -3126,7 +3160,8 @@
         "1:120"
       ],
       "designer": "LiveryCraft / 社区重绘",
-      "coverType": "real"
+      "coverType": "real",
+      "downloadStatus": "available"
     },
     {
       "id": "PM-108",
@@ -3135,7 +3170,7 @@
       "airline": "波罗的海航空",
       "series": "空客",
       "family": "A220",
-      "tier": "简模",
+      "tier": "精模",
       "scale": "1:120",
       "pages": 6,
       "sizeMB": 3.6,
@@ -3152,7 +3187,8 @@
         "1:120"
       ],
       "designer": "LiveryCraft / 社区重绘",
-      "coverType": "real"
+      "coverType": "real",
+      "downloadStatus": "available"
     },
     {
       "id": "PM-109",
@@ -3161,7 +3197,7 @@
       "airline": "波罗的海航空",
       "series": "空客",
       "family": "A220",
-      "tier": "简模",
+      "tier": "精模",
       "scale": "1:120",
       "pages": 6,
       "sizeMB": 3.45,
@@ -3178,7 +3214,8 @@
         "1:120"
       ],
       "designer": "LiveryCraft / 社区重绘",
-      "coverType": "real"
+      "coverType": "real",
+      "downloadStatus": "available"
     },
     {
       "id": "PM-110",
@@ -3187,7 +3224,7 @@
       "airline": "波罗的海航空",
       "series": "空客",
       "family": "A220",
-      "tier": "简模",
+      "tier": "精模",
       "scale": "1:120",
       "pages": 6,
       "sizeMB": 11.95,
@@ -3204,7 +3241,8 @@
         "1:120"
       ],
       "designer": "LiveryCraft / Jeferson Buitrago",
-      "coverType": "real"
+      "coverType": "real",
+      "downloadStatus": "available"
     },
     {
       "id": "PM-111",
@@ -3213,7 +3251,7 @@
       "airline": "空客原厂",
       "series": "空客",
       "family": "A220",
-      "tier": "简模",
+      "tier": "精模",
       "scale": "1:120",
       "pages": 6,
       "sizeMB": 6.86,
@@ -3230,7 +3268,8 @@
         "1:120"
       ],
       "designer": "LiveryCraft / 社区重绘",
-      "coverType": "real"
+      "coverType": "real",
+      "downloadStatus": "available"
     },
     {
       "id": "PM-112",
@@ -3239,7 +3278,7 @@
       "airline": "微风航空",
       "series": "空客",
       "family": "A220",
-      "tier": "简模",
+      "tier": "精模",
       "scale": "1:120",
       "pages": 6,
       "sizeMB": 5.92,
@@ -3256,7 +3295,8 @@
         "1:120"
       ],
       "designer": "LiveryCraft / 社区重绘",
-      "coverType": "real"
+      "coverType": "real",
+      "downloadStatus": "available"
     },
     {
       "id": "PM-113",
