@@ -8,9 +8,12 @@
     "releaseTag": "v1.0",
     "cdnPrefix": "https://ghfast.top/https://github.com/Jianmlin/Papercraft/releases/download/v1.0/",
     "total": 343,
-    "realCovers": 100,
-    "placeholderCovers": 243,
-    "tierRule": "≤12 页归为简模，≥13 页归为精模"
+    "realCovers": 102,
+    "placeholderCovers": 1,
+    "tierRule": "≤12 页归为简模，≥13 页归为精模",
+    "blueprintCovers": 240,
+    "originalCount": 19,
+    "communityCount": 324
   },
   "models": [
     {
@@ -36,7 +39,9 @@
         "A320",
         "1:100",
         "原创涂装"
-      ]
+      ],
+      "designer": "谁说这豆老啊（原创）",
+      "coverType": "real"
     },
     {
       "id": "PM-002",
@@ -61,7 +66,9 @@
         "A320",
         "1:120",
         "原创涂装"
-      ]
+      ],
+      "designer": "谁说这豆老啊（原创）",
+      "coverType": "real"
     },
     {
       "id": "PM-003",
@@ -86,7 +93,9 @@
         "A320",
         "1:120",
         "原创涂装"
-      ]
+      ],
+      "designer": "谁说这豆老啊（原创）",
+      "coverType": "real"
     },
     {
       "id": "PM-004",
@@ -111,7 +120,9 @@
         "A320",
         "1:120",
         "原创涂装"
-      ]
+      ],
+      "designer": "谁说这豆老啊（原创）",
+      "coverType": "real"
     },
     {
       "id": "PM-005",
@@ -136,7 +147,9 @@
         "A320",
         "1:72",
         "原创涂装"
-      ]
+      ],
+      "designer": "谁说这豆老啊（原创）",
+      "coverType": "real"
     },
     {
       "id": "PM-006",
@@ -161,7 +174,9 @@
         "A320",
         "1:100",
         "原创涂装"
-      ]
+      ],
+      "designer": "谁说这豆老啊（原创）",
+      "coverType": "real"
     },
     {
       "id": "PM-007",
@@ -186,7 +201,9 @@
         "A320",
         "1:100",
         "原创涂装"
-      ]
+      ],
+      "designer": "谁说这豆老啊（原创）",
+      "coverType": "real"
     },
     {
       "id": "PM-008",
@@ -211,7 +228,9 @@
         "A320",
         "1:100",
         "原创涂装"
-      ]
+      ],
+      "designer": "谁说这豆老啊（原创）",
+      "coverType": "real"
     },
     {
       "id": "PM-009",
@@ -236,7 +255,9 @@
         "A320",
         "1:120",
         "原创涂装"
-      ]
+      ],
+      "designer": "谁说这豆老啊（原创）",
+      "coverType": "real"
     },
     {
       "id": "PM-010",
@@ -261,7 +282,9 @@
         "B737",
         "1:120",
         "原创涂装"
-      ]
+      ],
+      "designer": "谁说这豆老啊（原创）",
+      "coverType": "real"
     },
     {
       "id": "PM-011",
@@ -286,7 +309,9 @@
         "B737",
         "1:100",
         "原创涂装"
-      ]
+      ],
+      "designer": "谁说这豆老啊（原创）",
+      "coverType": "real"
     },
     {
       "id": "PM-012",
@@ -311,7 +336,9 @@
         "B737",
         "1:100",
         "原创涂装"
-      ]
+      ],
+      "designer": "谁说这豆老啊（原创）",
+      "coverType": "real"
     },
     {
       "id": "PM-013",
@@ -336,7 +363,9 @@
         "B777",
         "1:120",
         "原创涂装"
-      ]
+      ],
+      "designer": "谁说这豆老啊（原创）",
+      "coverType": "real"
     },
     {
       "id": "PM-014",
@@ -361,7 +390,9 @@
         "B777",
         "1:120",
         "原创涂装"
-      ]
+      ],
+      "designer": "谁说这豆老啊（原创）",
+      "coverType": "real"
     },
     {
       "id": "PM-015",
@@ -386,7 +417,9 @@
         "B787",
         "1:120",
         "原创涂装"
-      ]
+      ],
+      "designer": "谁说这豆老啊（原创）",
+      "coverType": "real"
     },
     {
       "id": "PM-016",
@@ -411,7 +444,9 @@
         "ERJ",
         "1:100",
         "原创涂装"
-      ]
+      ],
+      "designer": "谁说这豆老啊（原创）",
+      "coverType": "real"
     },
     {
       "id": "PM-017",
@@ -436,7 +471,9 @@
         "Tu-204",
         "1:120",
         "原创涂装"
-      ]
+      ],
+      "designer": "谁说这豆老啊（原创）",
+      "coverType": "real"
     },
     {
       "id": "PM-018",
@@ -460,7 +497,9 @@
       "tags": [
         "A310",
         "1:120"
-      ]
+      ],
+      "designer": "社区设计者",
+      "coverType": "real"
     },
     {
       "id": "PM-019",
@@ -487,7 +526,9 @@
       ],
       "lengthMm": 338,
       "widthMm": 358,
-      "parts": 314
+      "parts": 314,
+      "designer": "CityCraft / Mario Solorzano",
+      "coverType": "real"
     },
     {
       "id": "PM-020",
@@ -514,7 +555,9 @@
       ],
       "lengthMm": 338,
       "widthMm": 358,
-      "parts": 315
+      "parts": 315,
+      "designer": "CityCraft / Mario Solorzano",
+      "coverType": "real"
     },
     {
       "id": "PM-021",
@@ -541,7 +584,9 @@
       ],
       "lengthMm": 338,
       "widthMm": 358,
-      "parts": 315
+      "parts": 315,
+      "designer": "CityCraft / Mario Solorzano",
+      "coverType": "real"
     },
     {
       "id": "PM-022",
@@ -568,7 +613,9 @@
       ],
       "lengthMm": 375,
       "widthMm": 358,
-      "parts": 316
+      "parts": 316,
+      "designer": "CityCraft / Mario Solorzano",
+      "coverType": "real"
     },
     {
       "id": "PM-023",
@@ -595,7 +642,9 @@
       ],
       "lengthMm": 375,
       "widthMm": 358,
-      "parts": 316
+      "parts": 316,
+      "designer": "CityCraft / Mario Solorzano",
+      "coverType": "real"
     },
     {
       "id": "PM-024",
@@ -622,7 +671,9 @@
       ],
       "lengthMm": 520,
       "widthMm": 468,
-      "parts": 300
+      "parts": 300,
+      "designer": "CityCraft / Mario Solorzano",
+      "coverType": "real"
     },
     {
       "id": "PM-025",
@@ -649,7 +700,9 @@
       ],
       "lengthMm": 375,
       "widthMm": 358,
-      "parts": 316
+      "parts": 316,
+      "designer": "CityCraft / Mario Solorzano",
+      "coverType": "real"
     },
     {
       "id": "PM-026",
@@ -676,7 +729,9 @@
       ],
       "lengthMm": 375,
       "widthMm": 340,
-      "parts": 314
+      "parts": 314,
+      "designer": "CityCraft / Mario Solorzano",
+      "coverType": "real"
     },
     {
       "id": "PM-027",
@@ -703,7 +758,9 @@
       ],
       "lengthMm": 375,
       "widthMm": 340,
-      "parts": 316
+      "parts": 316,
+      "designer": "CityCraft / Mario Solorzano",
+      "coverType": "real"
     },
     {
       "id": "PM-028",
@@ -730,7 +787,9 @@
       ],
       "lengthMm": 375,
       "widthMm": 340,
-      "parts": 305
+      "parts": 305,
+      "designer": "CityCraft / Mario Solorzano",
+      "coverType": "real"
     },
     {
       "id": "PM-029",
@@ -757,7 +816,9 @@
       ],
       "lengthMm": 375,
       "widthMm": 358,
-      "parts": 316
+      "parts": 316,
+      "designer": "CityCraft / Mario Solorzano",
+      "coverType": "real"
     },
     {
       "id": "PM-030",
@@ -784,7 +845,9 @@
       ],
       "lengthMm": 375,
       "widthMm": 358,
-      "parts": 302
+      "parts": 302,
+      "designer": "CityCraft / Mario Solorzano",
+      "coverType": "real"
     },
     {
       "id": "PM-031",
@@ -811,7 +874,9 @@
       ],
       "lengthMm": 375,
       "widthMm": 358,
-      "parts": 316
+      "parts": 316,
+      "designer": "CityCraft / Mario Solorzano",
+      "coverType": "real"
     },
     {
       "id": "PM-032",
@@ -838,7 +903,9 @@
       ],
       "lengthMm": 375,
       "widthMm": 358,
-      "parts": 315
+      "parts": 315,
+      "designer": "CityCraft / Mario Solorzano",
+      "coverType": "real"
     },
     {
       "id": "PM-033",
@@ -865,7 +932,9 @@
       ],
       "lengthMm": 375,
       "widthMm": 340,
-      "parts": 319
+      "parts": 319,
+      "designer": "CityCraft / Mario Solorzano",
+      "coverType": "real"
     },
     {
       "id": "PM-034",
@@ -892,7 +961,9 @@
       ],
       "lengthMm": 375,
       "widthMm": 358,
-      "parts": 307
+      "parts": 307,
+      "designer": "CityCraft / Mario Solorzano",
+      "coverType": "real"
     },
     {
       "id": "PM-035",
@@ -919,7 +990,9 @@
       ],
       "lengthMm": 375,
       "widthMm": 358,
-      "parts": 316
+      "parts": 316,
+      "designer": "CityCraft / Mario Solorzano",
+      "coverType": "real"
     },
     {
       "id": "PM-036",
@@ -946,7 +1019,9 @@
       ],
       "lengthMm": 375,
       "widthMm": 340,
-      "parts": 315
+      "parts": 315,
+      "designer": "CityCraft / Mario Solorzano",
+      "coverType": "real"
     },
     {
       "id": "PM-037",
@@ -973,7 +1048,9 @@
       ],
       "lengthMm": 375,
       "widthMm": 358,
-      "parts": 319
+      "parts": 319,
+      "designer": "CityCraft / Mario Solorzano",
+      "coverType": "real"
     },
     {
       "id": "PM-038",
@@ -1000,7 +1077,9 @@
       ],
       "lengthMm": 375,
       "widthMm": 358,
-      "parts": 319
+      "parts": 319,
+      "designer": "CityCraft / Mario Solorzano",
+      "coverType": "real"
     },
     {
       "id": "PM-039",
@@ -1027,7 +1106,9 @@
       ],
       "lengthMm": 375,
       "widthMm": 358,
-      "parts": 315
+      "parts": 315,
+      "designer": "CityCraft / Mario Solorzano",
+      "coverType": "real"
     },
     {
       "id": "PM-040",
@@ -1054,7 +1135,9 @@
       ],
       "lengthMm": 375,
       "widthMm": 358,
-      "parts": 304
+      "parts": 304,
+      "designer": "CityCraft / Mario Solorzano",
+      "coverType": "real"
     },
     {
       "id": "PM-041",
@@ -1081,7 +1164,9 @@
       ],
       "lengthMm": 375,
       "widthMm": 340,
-      "parts": 304
+      "parts": 304,
+      "designer": "CityCraft / Mario Solorzano",
+      "coverType": "real"
     },
     {
       "id": "PM-042",
@@ -1108,7 +1193,9 @@
       ],
       "lengthMm": 375,
       "widthMm": 358,
-      "parts": 316
+      "parts": 316,
+      "designer": "CityCraft / Mario Solorzano",
+      "coverType": "real"
     },
     {
       "id": "PM-043",
@@ -1135,7 +1222,9 @@
       ],
       "lengthMm": 375,
       "widthMm": 358,
-      "parts": 316
+      "parts": 316,
+      "designer": "CityCraft / Mario Solorzano",
+      "coverType": "real"
     },
     {
       "id": "PM-044",
@@ -1162,7 +1251,9 @@
       ],
       "lengthMm": 375,
       "widthMm": 358,
-      "parts": 302
+      "parts": 302,
+      "designer": "CityCraft / Mario Solorzano",
+      "coverType": "real"
     },
     {
       "id": "PM-045",
@@ -1189,7 +1280,9 @@
       ],
       "lengthMm": 375,
       "widthMm": 358,
-      "parts": 307
+      "parts": 307,
+      "designer": "CityCraft / Mario Solorzano",
+      "coverType": "real"
     },
     {
       "id": "PM-046",
@@ -1216,7 +1309,9 @@
       ],
       "lengthMm": 375,
       "widthMm": 340,
-      "parts": 316
+      "parts": 316,
+      "designer": "CityCraft / Mario Solorzano",
+      "coverType": "real"
     },
     {
       "id": "PM-047",
@@ -1243,7 +1338,9 @@
       ],
       "lengthMm": 375,
       "widthMm": 340,
-      "parts": 316
+      "parts": 316,
+      "designer": "CityCraft / Mario Solorzano",
+      "coverType": "real"
     },
     {
       "id": "PM-048",
@@ -1270,7 +1367,9 @@
       ],
       "lengthMm": 375,
       "widthMm": 358,
-      "parts": 315
+      "parts": 315,
+      "designer": "CityCraft / Mario Solorzano",
+      "coverType": "real"
     },
     {
       "id": "PM-049",
@@ -1297,7 +1396,9 @@
       ],
       "lengthMm": 441,
       "widthMm": 358,
-      "parts": 327
+      "parts": 327,
+      "designer": "CityCraft / Mario Solorzano",
+      "coverType": "real"
     },
     {
       "id": "PM-050",
@@ -1324,7 +1425,9 @@
       ],
       "lengthMm": 441,
       "widthMm": 358,
-      "parts": 330
+      "parts": 330,
+      "designer": "CityCraft / Mario Solorzano",
+      "coverType": "real"
     },
     {
       "id": "PM-051",
@@ -1351,7 +1454,9 @@
       ],
       "lengthMm": 441,
       "widthMm": 358,
-      "parts": 330
+      "parts": 330,
+      "designer": "CityCraft / Mario Solorzano",
+      "coverType": "real"
     },
     {
       "id": "PM-052",
@@ -1378,7 +1483,9 @@
       ],
       "lengthMm": 336,
       "widthMm": 358,
-      "parts": 304
+      "parts": 304,
+      "designer": "CityCraft / Mario Solorzano",
+      "coverType": "real"
     },
     {
       "id": "PM-053",
@@ -1405,7 +1512,9 @@
       ],
       "lengthMm": 336,
       "widthMm": 358,
-      "parts": 308
+      "parts": 308,
+      "designer": "CityCraft / Mario Solorzano",
+      "coverType": "real"
     },
     {
       "id": "PM-054",
@@ -1432,7 +1541,9 @@
       ],
       "lengthMm": 336,
       "widthMm": 358,
-      "parts": 307
+      "parts": 307,
+      "designer": "CityCraft / Mario Solorzano",
+      "coverType": "real"
     },
     {
       "id": "PM-055",
@@ -1459,7 +1570,9 @@
       ],
       "lengthMm": 395,
       "widthMm": 358,
-      "parts": 311
+      "parts": 311,
+      "designer": "CityCraft / Mario Solorzano",
+      "coverType": "real"
     },
     {
       "id": "PM-056",
@@ -1486,7 +1599,9 @@
       ],
       "lengthMm": 395,
       "widthMm": 358,
-      "parts": 315
+      "parts": 315,
+      "designer": "CityCraft / Mario Solorzano",
+      "coverType": "real"
     },
     {
       "id": "PM-057",
@@ -1513,7 +1628,9 @@
       ],
       "lengthMm": 395,
       "widthMm": 358,
-      "parts": 311
+      "parts": 311,
+      "designer": "CityCraft / Mario Solorzano",
+      "coverType": "real"
     },
     {
       "id": "PM-058",
@@ -1540,7 +1657,9 @@
       ],
       "lengthMm": 395,
       "widthMm": 358,
-      "parts": 315
+      "parts": 315,
+      "designer": "CityCraft / Mario Solorzano",
+      "coverType": "real"
     },
     {
       "id": "PM-059",
@@ -1567,7 +1686,9 @@
       ],
       "lengthMm": 395,
       "widthMm": 358,
-      "parts": 315
+      "parts": 315,
+      "designer": "CityCraft / Mario Solorzano",
+      "coverType": "real"
     },
     {
       "id": "PM-060",
@@ -1594,7 +1715,9 @@
       ],
       "lengthMm": 395,
       "widthMm": 358,
-      "parts": 315
+      "parts": 315,
+      "designer": "CityCraft / Mario Solorzano",
+      "coverType": "real"
     },
     {
       "id": "PM-061",
@@ -1621,7 +1744,9 @@
       ],
       "lengthMm": 395,
       "widthMm": 358,
-      "parts": 301
+      "parts": 301,
+      "designer": "CityCraft / Mario Solorzano",
+      "coverType": "real"
     },
     {
       "id": "PM-062",
@@ -1648,7 +1773,9 @@
       ],
       "lengthMm": 395,
       "widthMm": 358,
-      "parts": 301
+      "parts": 301,
+      "designer": "CityCraft / Mario Solorzano",
+      "coverType": "real"
     },
     {
       "id": "PM-063",
@@ -1675,7 +1802,9 @@
       ],
       "lengthMm": 395,
       "widthMm": 358,
-      "parts": 301
+      "parts": 301,
+      "designer": "CityCraft / Mario Solorzano",
+      "coverType": "real"
     },
     {
       "id": "PM-064",
@@ -1701,7 +1830,9 @@
         "1:120"
       ],
       "lengthMm": 328,
-      "widthMm": 285
+      "widthMm": 285,
+      "designer": "CityCraft / Mario Solorzano",
+      "coverType": "real"
     },
     {
       "id": "PM-065",
@@ -1728,7 +1859,9 @@
       ],
       "lengthMm": 395,
       "widthMm": 358,
-      "parts": 311
+      "parts": 311,
+      "designer": "CityCraft / Mario Solorzano",
+      "coverType": "real"
     },
     {
       "id": "PM-066",
@@ -1755,7 +1888,9 @@
       ],
       "lengthMm": 395,
       "widthMm": 358,
-      "parts": 313
+      "parts": 313,
+      "designer": "CityCraft / Mario Solorzano",
+      "coverType": "real"
     },
     {
       "id": "PM-067",
@@ -1782,7 +1917,9 @@
       ],
       "lengthMm": 395,
       "widthMm": 358,
-      "parts": 311
+      "parts": 311,
+      "designer": "CityCraft / Mario Solorzano",
+      "coverType": "real"
     },
     {
       "id": "PM-068",
@@ -1809,7 +1946,9 @@
       ],
       "lengthMm": 395,
       "widthMm": 358,
-      "parts": 313
+      "parts": 313,
+      "designer": "CityCraft / Mario Solorzano",
+      "coverType": "real"
     },
     {
       "id": "PM-069",
@@ -1836,7 +1975,9 @@
       ],
       "lengthMm": 395,
       "widthMm": 358,
-      "parts": 303
+      "parts": 303,
+      "designer": "CityCraft / Mario Solorzano",
+      "coverType": "real"
     },
     {
       "id": "PM-070",
@@ -1863,7 +2004,9 @@
       ],
       "lengthMm": 395,
       "widthMm": 358,
-      "parts": 313
+      "parts": 313,
+      "designer": "CityCraft / Mario Solorzano",
+      "coverType": "real"
     },
     {
       "id": "PM-071",
@@ -1890,7 +2033,9 @@
       ],
       "lengthMm": 395,
       "widthMm": 358,
-      "parts": 313
+      "parts": 313,
+      "designer": "CityCraft / Mario Solorzano",
+      "coverType": "real"
     },
     {
       "id": "PM-072",
@@ -1917,7 +2062,9 @@
       ],
       "lengthMm": 395,
       "widthMm": 358,
-      "parts": 303
+      "parts": 303,
+      "designer": "CityCraft / Mario Solorzano",
+      "coverType": "real"
     },
     {
       "id": "PM-073",
@@ -1944,7 +2091,9 @@
       ],
       "lengthMm": 395,
       "widthMm": 358,
-      "parts": 303
+      "parts": 303,
+      "designer": "CityCraft / Mario Solorzano",
+      "coverType": "real"
     },
     {
       "id": "PM-074",
@@ -1971,7 +2120,9 @@
       ],
       "lengthMm": 395,
       "widthMm": 358,
-      "parts": 315
+      "parts": 315,
+      "designer": "CityCraft / Mario Solorzano",
+      "coverType": "real"
     },
     {
       "id": "PM-075",
@@ -1998,7 +2149,9 @@
       ],
       "lengthMm": 395,
       "widthMm": 358,
-      "parts": 307
+      "parts": 307,
+      "designer": "CityCraft / Mario Solorzano",
+      "coverType": "real"
     },
     {
       "id": "PM-076",
@@ -2025,7 +2178,9 @@
       ],
       "lengthMm": 395,
       "widthMm": 358,
-      "parts": 311
+      "parts": 311,
+      "designer": "CityCraft / Mario Solorzano",
+      "coverType": "real"
     },
     {
       "id": "PM-077",
@@ -2052,7 +2207,9 @@
       ],
       "lengthMm": 395,
       "widthMm": 358,
-      "parts": 313
+      "parts": 313,
+      "designer": "CityCraft / Mario Solorzano",
+      "coverType": "real"
     },
     {
       "id": "PM-078",
@@ -2079,7 +2236,9 @@
       ],
       "lengthMm": 395,
       "widthMm": 358,
-      "parts": 313
+      "parts": 313,
+      "designer": "CityCraft / Mario Solorzano",
+      "coverType": "real"
     },
     {
       "id": "PM-079",
@@ -2106,7 +2265,9 @@
       ],
       "lengthMm": 395,
       "widthMm": 358,
-      "parts": 307
+      "parts": 307,
+      "designer": "CityCraft / Mario Solorzano",
+      "coverType": "real"
     },
     {
       "id": "PM-080",
@@ -2133,7 +2294,9 @@
       ],
       "lengthMm": 395,
       "widthMm": 358,
-      "parts": 313
+      "parts": 313,
+      "designer": "CityCraft / Mario Solorzano",
+      "coverType": "real"
     },
     {
       "id": "PM-081",
@@ -2160,7 +2323,9 @@
       ],
       "lengthMm": 421,
       "widthMm": 358,
-      "parts": 313
+      "parts": 313,
+      "designer": "CityCraft / Mario Solorzano",
+      "coverType": "real"
     },
     {
       "id": "PM-082",
@@ -2187,7 +2352,9 @@
       ],
       "lengthMm": 421,
       "widthMm": 358,
-      "parts": 313
+      "parts": 313,
+      "designer": "CityCraft / Mario Solorzano",
+      "coverType": "real"
     },
     {
       "id": "PM-083",
@@ -2213,7 +2380,9 @@
         "1:100"
       ],
       "lengthMm": 395,
-      "widthMm": 358
+      "widthMm": 358,
+      "designer": "CityCraft / Mario Solorzano",
+      "coverType": "real"
     },
     {
       "id": "PM-084",
@@ -2240,7 +2409,9 @@
       ],
       "lengthMm": 395,
       "widthMm": 358,
-      "parts": 300
+      "parts": 300,
+      "designer": "CityCraft / Mario Solorzano",
+      "coverType": "real"
     },
     {
       "id": "PM-085",
@@ -2267,7 +2438,9 @@
       ],
       "lengthMm": 395,
       "widthMm": 358,
-      "parts": 300
+      "parts": 300,
+      "designer": "CityCraft / Mario Solorzano",
+      "coverType": "real"
     },
     {
       "id": "PM-086",
@@ -2294,7 +2467,9 @@
       ],
       "lengthMm": 395,
       "widthMm": 358,
-      "parts": 300
+      "parts": 300,
+      "designer": "CityCraft / Mario Solorzano",
+      "coverType": "real"
     },
     {
       "id": "PM-087",
@@ -2321,7 +2496,9 @@
       ],
       "lengthMm": 395,
       "widthMm": 358,
-      "parts": 300
+      "parts": 300,
+      "designer": "CityCraft / Mario Solorzano",
+      "coverType": "real"
     },
     {
       "id": "PM-088",
@@ -2348,7 +2525,9 @@
       ],
       "lengthMm": 395,
       "widthMm": 358,
-      "parts": 300
+      "parts": 300,
+      "designer": "CityCraft / Mario Solorzano",
+      "coverType": "real"
     },
     {
       "id": "PM-089",
@@ -2375,7 +2554,9 @@
       ],
       "lengthMm": 395,
       "widthMm": 358,
-      "parts": 300
+      "parts": 300,
+      "designer": "CityCraft / Mario Solorzano",
+      "coverType": "real"
     },
     {
       "id": "PM-090",
@@ -2402,7 +2583,9 @@
       ],
       "lengthMm": 395,
       "widthMm": 358,
-      "parts": 300
+      "parts": 300,
+      "designer": "CityCraft / Mario Solorzano",
+      "coverType": "real"
     },
     {
       "id": "PM-091",
@@ -2429,7 +2612,9 @@
       ],
       "lengthMm": 395,
       "widthMm": 358,
-      "parts": 300
+      "parts": 300,
+      "designer": "CityCraft / Mario Solorzano",
+      "coverType": "real"
     },
     {
       "id": "PM-092",
@@ -2456,7 +2641,9 @@
       ],
       "lengthMm": 395,
       "widthMm": 358,
-      "parts": 300
+      "parts": 300,
+      "designer": "CityCraft / Mario Solorzano",
+      "coverType": "real"
     },
     {
       "id": "PM-093",
@@ -2483,7 +2670,9 @@
       ],
       "lengthMm": 395,
       "widthMm": 358,
-      "parts": 300
+      "parts": 300,
+      "designer": "CityCraft / Mario Solorzano",
+      "coverType": "real"
     },
     {
       "id": "PM-094",
@@ -2510,7 +2699,9 @@
       ],
       "lengthMm": 395,
       "widthMm": 358,
-      "parts": 300
+      "parts": 300,
+      "designer": "CityCraft / Mario Solorzano",
+      "coverType": "real"
     },
     {
       "id": "PM-095",
@@ -2537,7 +2728,9 @@
       ],
       "lengthMm": 395,
       "widthMm": 358,
-      "parts": 300
+      "parts": 300,
+      "designer": "CityCraft / Mario Solorzano",
+      "coverType": "real"
     },
     {
       "id": "PM-096",
@@ -2564,7 +2757,9 @@
       ],
       "lengthMm": 395,
       "widthMm": 358,
-      "parts": 300
+      "parts": 300,
+      "designer": "CityCraft / Mario Solorzano",
+      "coverType": "real"
     },
     {
       "id": "PM-097",
@@ -2591,7 +2786,9 @@
       ],
       "lengthMm": 395,
       "widthMm": 358,
-      "parts": 300
+      "parts": 300,
+      "designer": "CityCraft / Mario Solorzano",
+      "coverType": "real"
     },
     {
       "id": "PM-098",
@@ -2617,7 +2814,9 @@
         "1:100"
       ],
       "lengthMm": 395,
-      "widthMm": 358
+      "widthMm": 358,
+      "designer": "CityCraft / Mario Solorzano",
+      "coverType": "real"
     },
     {
       "id": "PM-099",
@@ -2644,7 +2843,9 @@
       ],
       "lengthMm": 395,
       "widthMm": 358,
-      "parts": 300
+      "parts": 300,
+      "designer": "CityCraft / Mario Solorzano",
+      "coverType": "real"
     },
     {
       "id": "PM-100",
@@ -2671,7 +2872,9 @@
       ],
       "lengthMm": 421,
       "widthMm": 358,
-      "parts": 300
+      "parts": 300,
+      "designer": "CityCraft / Mario Solorzano",
+      "coverType": "real"
     },
     {
       "id": "PM-101",
@@ -2686,7 +2889,7 @@
       "sizeMB": 35.17,
       "sizeBytes": 36881444,
       "cover": "covers/PM-101.png",
-      "hasRealCover": false,
+      "hasRealCover": true,
       "isOriginal": true,
       "fileName": "PM-101-QantasLink-A220-300-VH-X4A-Minyma-Kutjara-Tjukurpa.pdf",
       "fileUrl": "https://ghfast.top/https://github.com/Jianmlin/Papercraft/releases/download/v1.0/PM-101-QantasLink-A220-300-VH-X4A-Minyma-Kutjara-Tjukurpa.pdf",
@@ -2696,7 +2899,9 @@
         "A220",
         "1:120",
         "原创涂装"
-      ]
+      ],
+      "designer": "谁说这豆老啊（原创）",
+      "coverType": "real"
     },
     {
       "id": "PM-102",
@@ -2711,7 +2916,7 @@
       "sizeMB": 1.99,
       "sizeBytes": 2091387,
       "cover": "covers/PM-102.png",
-      "hasRealCover": false,
+      "hasRealCover": true,
       "isOriginal": true,
       "fileName": "PM-102-Reg-Fixed-HL8092.pdf",
       "fileUrl": "https://ghfast.top/https://github.com/Jianmlin/Papercraft/releases/download/v1.0/PM-102-Reg-Fixed-HL8092.pdf",
@@ -2721,7 +2926,9 @@
         "A220",
         "1:120",
         "原创涂装"
-      ]
+      ],
+      "designer": "谁说这豆老啊（原创）",
+      "coverType": "real"
     },
     {
       "id": "PM-103",
@@ -2745,7 +2952,9 @@
       "tags": [
         "A220",
         "1:120"
-      ]
+      ],
+      "designer": "LiveryCraft / 社区重绘",
+      "coverType": "blueprint"
     },
     {
       "id": "PM-104",
@@ -2769,7 +2978,9 @@
       "tags": [
         "A220",
         "1:120"
-      ]
+      ],
+      "designer": "LiveryCraft / Jeferson Buitrago",
+      "coverType": "blueprint"
     },
     {
       "id": "PM-105",
@@ -2793,7 +3004,9 @@
       "tags": [
         "A220",
         "1:120"
-      ]
+      ],
+      "designer": "LiveryCraft / Jeferson Buitrago",
+      "coverType": "blueprint"
     },
     {
       "id": "PM-106",
@@ -2817,7 +3030,9 @@
       "tags": [
         "A220",
         "1:120"
-      ]
+      ],
+      "designer": "LiveryCraft / Jeferson Buitrago",
+      "coverType": "blueprint"
     },
     {
       "id": "PM-107",
@@ -2841,7 +3056,9 @@
       "tags": [
         "A220",
         "1:120"
-      ]
+      ],
+      "designer": "LiveryCraft / 社区重绘",
+      "coverType": "blueprint"
     },
     {
       "id": "PM-108",
@@ -2865,7 +3082,9 @@
       "tags": [
         "A220",
         "1:120"
-      ]
+      ],
+      "designer": "LiveryCraft / 社区重绘",
+      "coverType": "blueprint"
     },
     {
       "id": "PM-109",
@@ -2889,7 +3108,9 @@
       "tags": [
         "A220",
         "1:120"
-      ]
+      ],
+      "designer": "LiveryCraft / 社区重绘",
+      "coverType": "blueprint"
     },
     {
       "id": "PM-110",
@@ -2913,7 +3134,9 @@
       "tags": [
         "A220",
         "1:120"
-      ]
+      ],
+      "designer": "LiveryCraft / Jeferson Buitrago",
+      "coverType": "blueprint"
     },
     {
       "id": "PM-111",
@@ -2937,7 +3160,9 @@
       "tags": [
         "A220",
         "1:120"
-      ]
+      ],
+      "designer": "LiveryCraft / 社区重绘",
+      "coverType": "blueprint"
     },
     {
       "id": "PM-112",
@@ -2961,7 +3186,9 @@
       "tags": [
         "A220",
         "1:120"
-      ]
+      ],
+      "designer": "LiveryCraft / 社区重绘",
+      "coverType": "blueprint"
     },
     {
       "id": "PM-113",
@@ -2985,7 +3212,9 @@
       "tags": [
         "A220",
         "1:120"
-      ]
+      ],
+      "designer": "LiveryCraft / 社区重绘",
+      "coverType": "blueprint"
     },
     {
       "id": "PM-114",
@@ -3009,7 +3238,9 @@
       "tags": [
         "A220",
         "1:120"
-      ]
+      ],
+      "designer": "LiveryCraft / 社区重绘",
+      "coverType": "blueprint"
     },
     {
       "id": "PM-115",
@@ -3033,7 +3264,9 @@
       "tags": [
         "A220",
         "1:120"
-      ]
+      ],
+      "designer": "LiveryCraft / Jeferson Buitrago",
+      "coverType": "blueprint"
     },
     {
       "id": "PM-116",
@@ -3057,7 +3290,9 @@
       "tags": [
         "A220",
         "1:120"
-      ]
+      ],
+      "designer": "LiveryCraft / 社区重绘",
+      "coverType": "blueprint"
     },
     {
       "id": "PM-117",
@@ -3081,7 +3316,9 @@
       "tags": [
         "A220",
         "1:120"
-      ]
+      ],
+      "designer": "LiveryCraft / 社区重绘",
+      "coverType": "blueprint"
     },
     {
       "id": "PM-118",
@@ -3105,7 +3342,9 @@
       "tags": [
         "A220",
         "1:120"
-      ]
+      ],
+      "designer": "LiveryCraft / Jeferson Buitrago",
+      "coverType": "blueprint"
     },
     {
       "id": "PM-119",
@@ -3129,7 +3368,9 @@
       "tags": [
         "A220",
         "1:120"
-      ]
+      ],
+      "designer": "LiveryCraft / Jeferson Buitrago",
+      "coverType": "blueprint"
     },
     {
       "id": "PM-120",
@@ -3153,7 +3394,9 @@
       "tags": [
         "A220",
         "1:120"
-      ]
+      ],
+      "designer": "LiveryCraft / 社区重绘",
+      "coverType": "blueprint"
     },
     {
       "id": "PM-121",
@@ -3177,7 +3420,9 @@
       "tags": [
         "A320",
         "1:100"
-      ]
+      ],
+      "designer": "社区设计者",
+      "coverType": "blueprint"
     },
     {
       "id": "PM-122",
@@ -3201,7 +3446,9 @@
       "tags": [
         "A320",
         "1:120"
-      ]
+      ],
+      "designer": "社区设计者",
+      "coverType": "blueprint"
     },
     {
       "id": "PM-123",
@@ -3225,7 +3472,9 @@
       "tags": [
         "A320",
         "1:120"
-      ]
+      ],
+      "designer": "CityCraft / Mario Solorzano",
+      "coverType": "blueprint"
     },
     {
       "id": "PM-124",
@@ -3249,7 +3498,9 @@
       "tags": [
         "A320",
         "1:72"
-      ]
+      ],
+      "designer": "Papercraft Nony",
+      "coverType": "blueprint"
     },
     {
       "id": "PM-125",
@@ -3273,7 +3524,9 @@
       "tags": [
         "A320",
         "1:72"
-      ]
+      ],
+      "designer": "社区设计者",
+      "coverType": "blueprint"
     },
     {
       "id": "PM-126",
@@ -3297,7 +3550,9 @@
       "tags": [
         "A320",
         "1:100"
-      ]
+      ],
+      "designer": "社区设计者",
+      "coverType": "blueprint"
     },
     {
       "id": "PM-127",
@@ -3321,7 +3576,9 @@
       "tags": [
         "A320",
         "1:100"
-      ]
+      ],
+      "designer": "CityCraft / Mario Solorzano",
+      "coverType": "blueprint"
     },
     {
       "id": "PM-128",
@@ -3345,7 +3602,9 @@
       "tags": [
         "A320",
         "1:120"
-      ]
+      ],
+      "designer": "社区设计者",
+      "coverType": "blueprint"
     },
     {
       "id": "PM-129",
@@ -3369,7 +3628,9 @@
       "tags": [
         "A320",
         "1:100"
-      ]
+      ],
+      "designer": "CityCraft / Mario Solorzano",
+      "coverType": "blueprint"
     },
     {
       "id": "PM-130",
@@ -3393,7 +3654,9 @@
       "tags": [
         "A320",
         "1:72"
-      ]
+      ],
+      "designer": "Canon Creative Park",
+      "coverType": "blueprint"
     },
     {
       "id": "PM-131",
@@ -3417,7 +3680,9 @@
       "tags": [
         "A330",
         "1:100"
-      ]
+      ],
+      "designer": "社区设计者",
+      "coverType": "blueprint"
     },
     {
       "id": "PM-132",
@@ -3441,7 +3706,9 @@
       "tags": [
         "A330",
         "1:120"
-      ]
+      ],
+      "designer": "社区设计者",
+      "coverType": "blueprint"
     },
     {
       "id": "PM-133",
@@ -3465,7 +3732,9 @@
       "tags": [
         "A350",
         "1:120"
-      ]
+      ],
+      "designer": "HermerCraft / 社区重绘",
+      "coverType": "blueprint"
     },
     {
       "id": "PM-134",
@@ -3489,7 +3758,9 @@
       "tags": [
         "A350",
         "1:120"
-      ]
+      ],
+      "designer": "HermerCraft / Edwin Rodríguez",
+      "coverType": "blueprint"
     },
     {
       "id": "PM-135",
@@ -3513,7 +3784,9 @@
       "tags": [
         "A350",
         "1:120"
-      ]
+      ],
+      "designer": "HermerCraft / Edwin Rodríguez",
+      "coverType": "blueprint"
     },
     {
       "id": "PM-136",
@@ -3537,7 +3810,9 @@
       "tags": [
         "A350",
         "1:120"
-      ]
+      ],
+      "designer": "HermerCraft / Edwin Rodríguez",
+      "coverType": "blueprint"
     },
     {
       "id": "PM-137",
@@ -3561,7 +3836,9 @@
       "tags": [
         "A350",
         "1:120"
-      ]
+      ],
+      "designer": "HermerCraft / Edwin Rodríguez",
+      "coverType": "blueprint"
     },
     {
       "id": "PM-138",
@@ -3585,7 +3862,9 @@
       "tags": [
         "A350",
         "1:120"
-      ]
+      ],
+      "designer": "HermerCraft / Edwin Rodríguez",
+      "coverType": "blueprint"
     },
     {
       "id": "PM-139",
@@ -3609,7 +3888,9 @@
       "tags": [
         "A350",
         "1:120"
-      ]
+      ],
+      "designer": "HermerCraft / Edwin Rodríguez",
+      "coverType": "blueprint"
     },
     {
       "id": "PM-140",
@@ -3633,7 +3914,9 @@
       "tags": [
         "A350",
         "1:120"
-      ]
+      ],
+      "designer": "HermerCraft / Edwin Rodríguez",
+      "coverType": "blueprint"
     },
     {
       "id": "PM-141",
@@ -3657,7 +3940,9 @@
       "tags": [
         "A350",
         "1:120"
-      ]
+      ],
+      "designer": "HermerCraft / Edwin Rodríguez",
+      "coverType": "blueprint"
     },
     {
       "id": "PM-142",
@@ -3681,7 +3966,9 @@
       "tags": [
         "A350",
         "1:120"
-      ]
+      ],
+      "designer": "HermerCraft / Edwin Rodríguez",
+      "coverType": "blueprint"
     },
     {
       "id": "PM-143",
@@ -3705,7 +3992,9 @@
       "tags": [
         "A350",
         "1:120"
-      ]
+      ],
+      "designer": "HermerCraft / Edwin Rodríguez",
+      "coverType": "blueprint"
     },
     {
       "id": "PM-144",
@@ -3729,7 +4018,9 @@
       "tags": [
         "A350",
         "1:120"
-      ]
+      ],
+      "designer": "HermerCraft / Edwin Rodríguez",
+      "coverType": "blueprint"
     },
     {
       "id": "PM-145",
@@ -3753,7 +4044,9 @@
       "tags": [
         "A350",
         "1:120"
-      ]
+      ],
+      "designer": "HermerCraft / Edwin Rodríguez",
+      "coverType": "blueprint"
     },
     {
       "id": "PM-146",
@@ -3777,7 +4070,9 @@
       "tags": [
         "A350",
         "1:120"
-      ]
+      ],
+      "designer": "HermerCraft / Edwin Rodríguez",
+      "coverType": "blueprint"
     },
     {
       "id": "PM-147",
@@ -3801,7 +4096,9 @@
       "tags": [
         "A350",
         "1:120"
-      ]
+      ],
+      "designer": "HermerCraft / Edwin Rodríguez",
+      "coverType": "blueprint"
     },
     {
       "id": "PM-148",
@@ -3825,7 +4122,9 @@
       "tags": [
         "A350",
         "1:120"
-      ]
+      ],
+      "designer": "HermerCraft / Edwin Rodríguez",
+      "coverType": "blueprint"
     },
     {
       "id": "PM-149",
@@ -3849,7 +4148,9 @@
       "tags": [
         "A350",
         "1:120"
-      ]
+      ],
+      "designer": "HermerCraft / Edwin Rodríguez",
+      "coverType": "blueprint"
     },
     {
       "id": "PM-150",
@@ -3873,7 +4174,9 @@
       "tags": [
         "A350",
         "1:120"
-      ]
+      ],
+      "designer": "HermerCraft / Edwin Rodríguez",
+      "coverType": "blueprint"
     },
     {
       "id": "PM-151",
@@ -3897,7 +4200,9 @@
       "tags": [
         "A350",
         "1:120"
-      ]
+      ],
+      "designer": "HermerCraft / Edwin Rodríguez",
+      "coverType": "blueprint"
     },
     {
       "id": "PM-152",
@@ -3921,7 +4226,9 @@
       "tags": [
         "A350",
         "1:120"
-      ]
+      ],
+      "designer": "HermerCraft / Edwin Rodríguez",
+      "coverType": "blueprint"
     },
     {
       "id": "PM-153",
@@ -3945,7 +4252,9 @@
       "tags": [
         "A350",
         "1:120"
-      ]
+      ],
+      "designer": "HermerCraft / Edwin Rodríguez",
+      "coverType": "blueprint"
     },
     {
       "id": "PM-154",
@@ -3969,7 +4278,9 @@
       "tags": [
         "A350",
         "1:120"
-      ]
+      ],
+      "designer": "HermerCraft / Edwin Rodríguez",
+      "coverType": "blueprint"
     },
     {
       "id": "PM-155",
@@ -3993,7 +4304,9 @@
       "tags": [
         "A350",
         "1:120"
-      ]
+      ],
+      "designer": "HermerCraft / Edwin Rodríguez",
+      "coverType": "blueprint"
     },
     {
       "id": "PM-156",
@@ -4017,7 +4330,9 @@
       "tags": [
         "A350",
         "1:120"
-      ]
+      ],
+      "designer": "HermerCraft / Edwin Rodríguez",
+      "coverType": "blueprint"
     },
     {
       "id": "PM-157",
@@ -4041,7 +4356,9 @@
       "tags": [
         "A350",
         "1:120"
-      ]
+      ],
+      "designer": "HermerCraft / Edwin Rodríguez",
+      "coverType": "blueprint"
     },
     {
       "id": "PM-158",
@@ -4065,7 +4382,9 @@
       "tags": [
         "A350",
         "1:120"
-      ]
+      ],
+      "designer": "HermerCraft / Edwin Rodríguez",
+      "coverType": "blueprint"
     },
     {
       "id": "PM-159",
@@ -4089,7 +4408,9 @@
       "tags": [
         "A350",
         "1:120"
-      ]
+      ],
+      "designer": "HermerCraft / Edwin Rodríguez",
+      "coverType": "blueprint"
     },
     {
       "id": "PM-160",
@@ -4113,7 +4434,9 @@
       "tags": [
         "A350",
         "1:120"
-      ]
+      ],
+      "designer": "HermerCraft / Edwin Rodríguez",
+      "coverType": "blueprint"
     },
     {
       "id": "PM-161",
@@ -4137,7 +4460,9 @@
       "tags": [
         "A350",
         "1:120"
-      ]
+      ],
+      "designer": "HermerCraft / Edwin Rodríguez",
+      "coverType": "blueprint"
     },
     {
       "id": "PM-162",
@@ -4161,7 +4486,9 @@
       "tags": [
         "A350",
         "1:120"
-      ]
+      ],
+      "designer": "HermerCraft / Edwin Rodríguez",
+      "coverType": "blueprint"
     },
     {
       "id": "PM-163",
@@ -4185,7 +4512,9 @@
       "tags": [
         "A350",
         "1:120"
-      ]
+      ],
+      "designer": "HermerCraft / Edwin Rodríguez",
+      "coverType": "blueprint"
     },
     {
       "id": "PM-164",
@@ -4209,7 +4538,9 @@
       "tags": [
         "A350",
         "1:120"
-      ]
+      ],
+      "designer": "HermerCraft / Edwin Rodríguez",
+      "coverType": "blueprint"
     },
     {
       "id": "PM-165",
@@ -4233,7 +4564,9 @@
       "tags": [
         "A350",
         "1:120"
-      ]
+      ],
+      "designer": "HermerCraft / Edwin Rodríguez",
+      "coverType": "blueprint"
     },
     {
       "id": "PM-166",
@@ -4257,7 +4590,9 @@
       "tags": [
         "A350",
         "1:120"
-      ]
+      ],
+      "designer": "HermerCraft / 社区重绘",
+      "coverType": "blueprint"
     },
     {
       "id": "PM-167",
@@ -4281,7 +4616,9 @@
       "tags": [
         "A350",
         "1:120"
-      ]
+      ],
+      "designer": "HermerCraft / Edwin Rodríguez",
+      "coverType": "blueprint"
     },
     {
       "id": "PM-168",
@@ -4305,7 +4642,9 @@
       "tags": [
         "A350",
         "1:120"
-      ]
+      ],
+      "designer": "HermerCraft / Edwin Rodríguez",
+      "coverType": "blueprint"
     },
     {
       "id": "PM-169",
@@ -4329,7 +4668,9 @@
       "tags": [
         "A350",
         "1:120"
-      ]
+      ],
+      "designer": "HermerCraft / Edwin Rodríguez",
+      "coverType": "blueprint"
     },
     {
       "id": "PM-170",
@@ -4353,7 +4694,9 @@
       "tags": [
         "A380",
         "1:120"
-      ]
+      ],
+      "designer": "HermerCraft / Edwin Rodríguez",
+      "coverType": "blueprint"
     },
     {
       "id": "PM-171",
@@ -4377,7 +4720,9 @@
       "tags": [
         "A380",
         "1:120"
-      ]
+      ],
+      "designer": "HermerCraft / Edwin Rodríguez",
+      "coverType": "blueprint"
     },
     {
       "id": "PM-172",
@@ -4401,7 +4746,9 @@
       "tags": [
         "A380",
         "1:120"
-      ]
+      ],
+      "designer": "HermerCraft / 社区重绘",
+      "coverType": "blueprint"
     },
     {
       "id": "PM-173",
@@ -4425,7 +4772,9 @@
       "tags": [
         "A380",
         "1:120"
-      ]
+      ],
+      "designer": "HermerCraft / Edwin Rodríguez",
+      "coverType": "blueprint"
     },
     {
       "id": "PM-174",
@@ -4449,7 +4798,9 @@
       "tags": [
         "A380",
         "1:120"
-      ]
+      ],
+      "designer": "CityCraft / Mario Solorzano",
+      "coverType": "blueprint"
     },
     {
       "id": "PM-175",
@@ -4473,7 +4824,9 @@
       "tags": [
         "A380",
         "1:120"
-      ]
+      ],
+      "designer": "CityCraft / Mario Solorzano",
+      "coverType": "blueprint"
     },
     {
       "id": "PM-176",
@@ -4497,7 +4850,9 @@
       "tags": [
         "A380",
         "1:120"
-      ]
+      ],
+      "designer": "HermerCraft / 社区重绘",
+      "coverType": "blueprint"
     },
     {
       "id": "PM-177",
@@ -4521,7 +4876,9 @@
       "tags": [
         "A380",
         "1:120"
-      ]
+      ],
+      "designer": "HermerCraft / Edwin Rodríguez",
+      "coverType": "blueprint"
     },
     {
       "id": "PM-178",
@@ -4546,7 +4903,9 @@
         "A380",
         "1:120",
         "重复副本"
-      ]
+      ],
+      "designer": "HermerCraft / Edwin Rodríguez",
+      "coverType": "blueprint"
     },
     {
       "id": "PM-179",
@@ -4570,7 +4929,9 @@
       "tags": [
         "A380",
         "1:120"
-      ]
+      ],
+      "designer": "HermerCraft / 社区重绘",
+      "coverType": "blueprint"
     },
     {
       "id": "PM-180",
@@ -4594,7 +4955,9 @@
       "tags": [
         "A380",
         "1:120"
-      ]
+      ],
+      "designer": "HermerCraft / 社区重绘",
+      "coverType": "blueprint"
     },
     {
       "id": "PM-181",
@@ -4618,7 +4981,9 @@
       "tags": [
         "A380",
         "1:120"
-      ]
+      ],
+      "designer": "HermerCraft / Edwin Rodríguez",
+      "coverType": "blueprint"
     },
     {
       "id": "PM-182",
@@ -4642,7 +5007,9 @@
       "tags": [
         "A380",
         "1:120"
-      ]
+      ],
+      "designer": "CityCraft / Mario Solorzano",
+      "coverType": "blueprint"
     },
     {
       "id": "PM-183",
@@ -4666,7 +5033,9 @@
       "tags": [
         "A380",
         "1:120"
-      ]
+      ],
+      "designer": "HermerCraft / 社区重绘",
+      "coverType": "blueprint"
     },
     {
       "id": "PM-184",
@@ -4690,7 +5059,9 @@
       "tags": [
         "A380",
         "1:120"
-      ]
+      ],
+      "designer": "HermerCraft / Edwin Rodríguez",
+      "coverType": "blueprint"
     },
     {
       "id": "PM-185",
@@ -4714,7 +5085,9 @@
       "tags": [
         "B737",
         "1:100"
-      ]
+      ],
+      "designer": "社区设计者",
+      "coverType": "blueprint"
     },
     {
       "id": "PM-186",
@@ -4738,7 +5111,9 @@
       "tags": [
         "B737",
         "1:120"
-      ]
+      ],
+      "designer": "CityCraft / Mario Solorzano",
+      "coverType": "blueprint"
     },
     {
       "id": "PM-187",
@@ -4762,7 +5137,9 @@
       "tags": [
         "B737",
         "1:100"
-      ]
+      ],
+      "designer": "社区设计者",
+      "coverType": "blueprint"
     },
     {
       "id": "PM-188",
@@ -4786,7 +5163,9 @@
       "tags": [
         "B737",
         "1:100"
-      ]
+      ],
+      "designer": "CityCraft / Mario Solorzano",
+      "coverType": "blueprint"
     },
     {
       "id": "PM-189",
@@ -4810,7 +5189,9 @@
       "tags": [
         "B737",
         "1:100"
-      ]
+      ],
+      "designer": "社区设计者",
+      "coverType": "blueprint"
     },
     {
       "id": "PM-190",
@@ -4834,7 +5215,9 @@
       "tags": [
         "B747",
         "1:120"
-      ]
+      ],
+      "designer": "Canon Creative Park",
+      "coverType": "blueprint"
     },
     {
       "id": "PM-191",
@@ -4858,7 +5241,9 @@
       "tags": [
         "B747",
         "1:144"
-      ]
+      ],
+      "designer": "社区设计者",
+      "coverType": "blueprint"
     },
     {
       "id": "PM-192",
@@ -4882,7 +5267,9 @@
       "tags": [
         "B747",
         "1:144"
-      ]
+      ],
+      "designer": "Canon Creative Park",
+      "coverType": "blueprint"
     },
     {
       "id": "PM-193",
@@ -4906,7 +5293,9 @@
       "tags": [
         "B747",
         "1:120"
-      ]
+      ],
+      "designer": "Canon Creative Park",
+      "coverType": "blueprint"
     },
     {
       "id": "PM-194",
@@ -4930,7 +5319,9 @@
       "tags": [
         "B747",
         "1:120"
-      ]
+      ],
+      "designer": "Canon Creative Park",
+      "coverType": "blueprint"
     },
     {
       "id": "PM-195",
@@ -4954,7 +5345,9 @@
       "tags": [
         "B747",
         "1:50"
-      ]
+      ],
+      "designer": "社区设计者",
+      "coverType": "blueprint"
     },
     {
       "id": "PM-196",
@@ -4978,7 +5371,9 @@
       "tags": [
         "B747",
         "1:120"
-      ]
+      ],
+      "designer": "Canon Creative Park",
+      "coverType": "blueprint"
     },
     {
       "id": "PM-197",
@@ -5002,7 +5397,9 @@
       "tags": [
         "B747",
         "1:120"
-      ]
+      ],
+      "designer": "社区设计者",
+      "coverType": "blueprint"
     },
     {
       "id": "PM-198",
@@ -5026,7 +5423,9 @@
       "tags": [
         "B747",
         "1:120"
-      ]
+      ],
+      "designer": "Canon Creative Park",
+      "coverType": "blueprint"
     },
     {
       "id": "PM-199",
@@ -5050,7 +5449,9 @@
       "tags": [
         "B747",
         "1:120"
-      ]
+      ],
+      "designer": "社区设计者",
+      "coverType": "blueprint"
     },
     {
       "id": "PM-200",
@@ -5074,7 +5475,9 @@
       "tags": [
         "B747",
         "1:120"
-      ]
+      ],
+      "designer": "Canon Creative Park",
+      "coverType": "blueprint"
     },
     {
       "id": "PM-201",
@@ -5098,7 +5501,9 @@
       "tags": [
         "B747",
         "1:120"
-      ]
+      ],
+      "designer": "Papercraft Nony",
+      "coverType": "placeholder"
     },
     {
       "id": "PM-202",
@@ -5122,7 +5527,9 @@
       "tags": [
         "B757",
         "1:120"
-      ]
+      ],
+      "designer": "HermerCraft / Edwin Rodríguez",
+      "coverType": "blueprint"
     },
     {
       "id": "PM-203",
@@ -5146,7 +5553,9 @@
       "tags": [
         "B757",
         "1:120"
-      ]
+      ],
+      "designer": "CityCraft / Mario Solorzano",
+      "coverType": "blueprint"
     },
     {
       "id": "PM-204",
@@ -5170,7 +5579,9 @@
       "tags": [
         "B757",
         "1:120"
-      ]
+      ],
+      "designer": "HermerCraft / Edwin Rodríguez",
+      "coverType": "blueprint"
     },
     {
       "id": "PM-205",
@@ -5194,7 +5605,9 @@
       "tags": [
         "B757",
         "1:120"
-      ]
+      ],
+      "designer": "HermerCraft / Edwin Rodríguez",
+      "coverType": "blueprint"
     },
     {
       "id": "PM-206",
@@ -5218,7 +5631,9 @@
       "tags": [
         "B757",
         "1:120"
-      ]
+      ],
+      "designer": "HermerCraft / Edwin Rodríguez",
+      "coverType": "blueprint"
     },
     {
       "id": "PM-207",
@@ -5242,7 +5657,9 @@
       "tags": [
         "B757",
         "1:120"
-      ]
+      ],
+      "designer": "HermerCraft / Edwin Rodríguez",
+      "coverType": "blueprint"
     },
     {
       "id": "PM-208",
@@ -5266,7 +5683,9 @@
       "tags": [
         "B757",
         "1:120"
-      ]
+      ],
+      "designer": "CityCraft / Mario Solorzano",
+      "coverType": "blueprint"
     },
     {
       "id": "PM-209",
@@ -5290,7 +5709,9 @@
       "tags": [
         "B757",
         "1:120"
-      ]
+      ],
+      "designer": "CityCraft / Mario Solorzano",
+      "coverType": "blueprint"
     },
     {
       "id": "PM-210",
@@ -5314,7 +5735,9 @@
       "tags": [
         "B757",
         "1:120"
-      ]
+      ],
+      "designer": "CityCraft / Mario Solorzano",
+      "coverType": "blueprint"
     },
     {
       "id": "PM-211",
@@ -5338,7 +5761,9 @@
       "tags": [
         "B757",
         "1:120"
-      ]
+      ],
+      "designer": "HermerCraft / Edwin Rodríguez",
+      "coverType": "blueprint"
     },
     {
       "id": "PM-212",
@@ -5362,7 +5787,9 @@
       "tags": [
         "B757",
         "1:120"
-      ]
+      ],
+      "designer": "HermerCraft / Edwin Rodríguez",
+      "coverType": "blueprint"
     },
     {
       "id": "PM-213",
@@ -5386,7 +5813,9 @@
       "tags": [
         "B757",
         "1:120"
-      ]
+      ],
+      "designer": "CityCraft / Mario Solorzano",
+      "coverType": "blueprint"
     },
     {
       "id": "PM-214",
@@ -5410,7 +5839,9 @@
       "tags": [
         "B757",
         "1:120"
-      ]
+      ],
+      "designer": "HermerCraft / Edwin Rodríguez",
+      "coverType": "blueprint"
     },
     {
       "id": "PM-215",
@@ -5434,7 +5865,9 @@
       "tags": [
         "B767",
         "1:72"
-      ]
+      ],
+      "designer": "社区设计者",
+      "coverType": "blueprint"
     },
     {
       "id": "PM-216",
@@ -5458,7 +5891,9 @@
       "tags": [
         "B767",
         "1:72"
-      ]
+      ],
+      "designer": "社区设计者",
+      "coverType": "blueprint"
     },
     {
       "id": "PM-217",
@@ -5482,7 +5917,9 @@
       "tags": [
         "B767",
         "1:120"
-      ]
+      ],
+      "designer": "Bagas Ramadhani",
+      "coverType": "blueprint"
     },
     {
       "id": "PM-218",
@@ -5507,7 +5944,9 @@
         "B767",
         "1:72",
         "重复副本"
-      ]
+      ],
+      "designer": "社区设计者",
+      "coverType": "blueprint"
     },
     {
       "id": "PM-219",
@@ -5531,7 +5970,9 @@
       "tags": [
         "B777",
         "1:120"
-      ]
+      ],
+      "designer": "HermerCraft / Edwin Rodríguez",
+      "coverType": "blueprint"
     },
     {
       "id": "PM-220",
@@ -5555,7 +5996,9 @@
       "tags": [
         "B777",
         "1:120"
-      ]
+      ],
+      "designer": "HermerCraft / Edwin Rodríguez",
+      "coverType": "blueprint"
     },
     {
       "id": "PM-221",
@@ -5579,7 +6022,9 @@
       "tags": [
         "B777",
         "1:120"
-      ]
+      ],
+      "designer": "HermerCraft / Edwin Rodríguez",
+      "coverType": "blueprint"
     },
     {
       "id": "PM-222",
@@ -5603,7 +6048,9 @@
       "tags": [
         "B777",
         "1:120"
-      ]
+      ],
+      "designer": "HermerCraft / Edwin Rodríguez",
+      "coverType": "blueprint"
     },
     {
       "id": "PM-223",
@@ -5627,7 +6074,9 @@
       "tags": [
         "B777",
         "1:120"
-      ]
+      ],
+      "designer": "HermerCraft / Edwin Rodríguez",
+      "coverType": "blueprint"
     },
     {
       "id": "PM-224",
@@ -5651,7 +6100,9 @@
       "tags": [
         "B777",
         "1:120"
-      ]
+      ],
+      "designer": "HermerCraft / Edwin Rodríguez",
+      "coverType": "blueprint"
     },
     {
       "id": "PM-225",
@@ -5675,7 +6126,9 @@
       "tags": [
         "B777",
         "1:120"
-      ]
+      ],
+      "designer": "HermerCraft / 社区重绘",
+      "coverType": "blueprint"
     },
     {
       "id": "PM-226",
@@ -5699,7 +6152,9 @@
       "tags": [
         "B777",
         "1:120"
-      ]
+      ],
+      "designer": "HermerCraft / Edwin Rodríguez",
+      "coverType": "blueprint"
     },
     {
       "id": "PM-227",
@@ -5723,7 +6178,9 @@
       "tags": [
         "B777",
         "1:120"
-      ]
+      ],
+      "designer": "HermerCraft / Edwin Rodríguez",
+      "coverType": "blueprint"
     },
     {
       "id": "PM-228",
@@ -5747,7 +6204,9 @@
       "tags": [
         "B777",
         "1:120"
-      ]
+      ],
+      "designer": "HermerCraft / Edwin Rodríguez",
+      "coverType": "blueprint"
     },
     {
       "id": "PM-229",
@@ -5771,7 +6230,9 @@
       "tags": [
         "B777",
         "1:120"
-      ]
+      ],
+      "designer": "HermerCraft / Edwin Rodríguez",
+      "coverType": "blueprint"
     },
     {
       "id": "PM-230",
@@ -5795,7 +6256,9 @@
       "tags": [
         "B777",
         "1:120"
-      ]
+      ],
+      "designer": "HermerCraft / Edwin Rodríguez",
+      "coverType": "blueprint"
     },
     {
       "id": "PM-231",
@@ -5819,7 +6282,9 @@
       "tags": [
         "B777",
         "1:120"
-      ]
+      ],
+      "designer": "HermerCraft / Edwin Rodríguez",
+      "coverType": "blueprint"
     },
     {
       "id": "PM-232",
@@ -5843,7 +6308,9 @@
       "tags": [
         "B777",
         "1:120"
-      ]
+      ],
+      "designer": "HermerCraft / Edwin Rodríguez",
+      "coverType": "blueprint"
     },
     {
       "id": "PM-233",
@@ -5867,7 +6334,9 @@
       "tags": [
         "B777",
         "1:120"
-      ]
+      ],
+      "designer": "HermerCraft / Edwin Rodríguez",
+      "coverType": "blueprint"
     },
     {
       "id": "PM-234",
@@ -5891,7 +6360,9 @@
       "tags": [
         "B777",
         "1:120"
-      ]
+      ],
+      "designer": "HermerCraft / Edwin Rodríguez",
+      "coverType": "blueprint"
     },
     {
       "id": "PM-235",
@@ -5915,7 +6386,9 @@
       "tags": [
         "B777",
         "1:120"
-      ]
+      ],
+      "designer": "HermerCraft / Edwin Rodríguez",
+      "coverType": "blueprint"
     },
     {
       "id": "PM-236",
@@ -5939,7 +6412,9 @@
       "tags": [
         "B777",
         "1:120"
-      ]
+      ],
+      "designer": "HermerCraft / Edwin Rodríguez",
+      "coverType": "blueprint"
     },
     {
       "id": "PM-237",
@@ -5963,7 +6438,9 @@
       "tags": [
         "B777",
         "1:120"
-      ]
+      ],
+      "designer": "HermerCraft / Edwin Rodríguez",
+      "coverType": "blueprint"
     },
     {
       "id": "PM-238",
@@ -5987,7 +6464,9 @@
       "tags": [
         "B777",
         "1:120"
-      ]
+      ],
+      "designer": "HermerCraft / Edwin Rodríguez",
+      "coverType": "blueprint"
     },
     {
       "id": "PM-239",
@@ -6011,7 +6490,9 @@
       "tags": [
         "B777",
         "1:120"
-      ]
+      ],
+      "designer": "HermerCraft / Edwin Rodríguez",
+      "coverType": "blueprint"
     },
     {
       "id": "PM-240",
@@ -6035,7 +6516,9 @@
       "tags": [
         "B777",
         "1:120"
-      ]
+      ],
+      "designer": "HermerCraft / Edwin Rodríguez",
+      "coverType": "blueprint"
     },
     {
       "id": "PM-241",
@@ -6059,7 +6542,9 @@
       "tags": [
         "B777",
         "1:120"
-      ]
+      ],
+      "designer": "HermerCraft / Edwin Rodríguez",
+      "coverType": "blueprint"
     },
     {
       "id": "PM-242",
@@ -6083,7 +6568,9 @@
       "tags": [
         "B777",
         "1:120"
-      ]
+      ],
+      "designer": "HermerCraft / Edwin Rodríguez",
+      "coverType": "blueprint"
     },
     {
       "id": "PM-243",
@@ -6107,7 +6594,9 @@
       "tags": [
         "B777",
         "1:120"
-      ]
+      ],
+      "designer": "HermerCraft / Edwin Rodríguez",
+      "coverType": "blueprint"
     },
     {
       "id": "PM-244",
@@ -6131,7 +6620,9 @@
       "tags": [
         "B777",
         "1:120"
-      ]
+      ],
+      "designer": "HermerCraft / Edwin Rodríguez",
+      "coverType": "blueprint"
     },
     {
       "id": "PM-245",
@@ -6155,7 +6646,9 @@
       "tags": [
         "B777",
         "1:120"
-      ]
+      ],
+      "designer": "HermerCraft / Edwin Rodríguez",
+      "coverType": "blueprint"
     },
     {
       "id": "PM-246",
@@ -6179,7 +6672,9 @@
       "tags": [
         "B777",
         "1:120"
-      ]
+      ],
+      "designer": "CityCraft / Mario Solorzano",
+      "coverType": "blueprint"
     },
     {
       "id": "PM-247",
@@ -6203,7 +6698,9 @@
       "tags": [
         "B777",
         "1:120"
-      ]
+      ],
+      "designer": "HermerCraft / Edwin Rodríguez",
+      "coverType": "blueprint"
     },
     {
       "id": "PM-248",
@@ -6227,7 +6724,9 @@
       "tags": [
         "B777",
         "1:120"
-      ]
+      ],
+      "designer": "HermerCraft / Edwin Rodríguez",
+      "coverType": "blueprint"
     },
     {
       "id": "PM-249",
@@ -6251,7 +6750,9 @@
       "tags": [
         "B777",
         "1:120"
-      ]
+      ],
+      "designer": "HermerCraft / Edwin Rodríguez",
+      "coverType": "blueprint"
     },
     {
       "id": "PM-250",
@@ -6275,7 +6776,9 @@
       "tags": [
         "B777",
         "1:120"
-      ]
+      ],
+      "designer": "HermerCraft / Edwin Rodríguez",
+      "coverType": "blueprint"
     },
     {
       "id": "PM-251",
@@ -6299,7 +6802,9 @@
       "tags": [
         "B777",
         "1:120"
-      ]
+      ],
+      "designer": "CityCraft / Mario Solorzano",
+      "coverType": "blueprint"
     },
     {
       "id": "PM-252",
@@ -6323,7 +6828,9 @@
       "tags": [
         "B777",
         "1:120"
-      ]
+      ],
+      "designer": "HermerCraft / 社区重绘",
+      "coverType": "blueprint"
     },
     {
       "id": "PM-253",
@@ -6347,7 +6854,9 @@
       "tags": [
         "B777",
         "1:120"
-      ]
+      ],
+      "designer": "HermerCraft / Edwin Rodríguez",
+      "coverType": "blueprint"
     },
     {
       "id": "PM-254",
@@ -6371,7 +6880,9 @@
       "tags": [
         "B777",
         "1:120"
-      ]
+      ],
+      "designer": "HermerCraft / Edwin Rodríguez",
+      "coverType": "blueprint"
     },
     {
       "id": "PM-255",
@@ -6395,7 +6906,9 @@
       "tags": [
         "B777",
         "1:120"
-      ]
+      ],
+      "designer": "HermerCraft / Edwin Rodríguez",
+      "coverType": "blueprint"
     },
     {
       "id": "PM-256",
@@ -6419,7 +6932,9 @@
       "tags": [
         "B777",
         "1:120"
-      ]
+      ],
+      "designer": "HermerCraft / Edwin Rodríguez",
+      "coverType": "blueprint"
     },
     {
       "id": "PM-257",
@@ -6443,7 +6958,9 @@
       "tags": [
         "B777",
         "1:120"
-      ]
+      ],
+      "designer": "HermerCraft / Edwin Rodríguez",
+      "coverType": "blueprint"
     },
     {
       "id": "PM-258",
@@ -6467,7 +6984,9 @@
       "tags": [
         "B777",
         "1:120"
-      ]
+      ],
+      "designer": "HermerCraft / Edwin Rodríguez",
+      "coverType": "blueprint"
     },
     {
       "id": "PM-259",
@@ -6491,7 +7010,9 @@
       "tags": [
         "B777",
         "1:120"
-      ]
+      ],
+      "designer": "HermerCraft / Edwin Rodríguez",
+      "coverType": "blueprint"
     },
     {
       "id": "PM-260",
@@ -6515,7 +7036,9 @@
       "tags": [
         "B777",
         "1:120"
-      ]
+      ],
+      "designer": "HermerCraft / Edwin Rodríguez",
+      "coverType": "blueprint"
     },
     {
       "id": "PM-261",
@@ -6539,7 +7062,9 @@
       "tags": [
         "B777",
         "1:120"
-      ]
+      ],
+      "designer": "HermerCraft / 社区重绘",
+      "coverType": "blueprint"
     },
     {
       "id": "PM-262",
@@ -6563,7 +7088,9 @@
       "tags": [
         "B777",
         "1:120"
-      ]
+      ],
+      "designer": "HermerCraft / Edwin Rodríguez",
+      "coverType": "blueprint"
     },
     {
       "id": "PM-263",
@@ -6587,7 +7114,9 @@
       "tags": [
         "B777",
         "1:120"
-      ]
+      ],
+      "designer": "HermerCraft / 社区重绘",
+      "coverType": "blueprint"
     },
     {
       "id": "PM-264",
@@ -6611,7 +7140,9 @@
       "tags": [
         "B777",
         "1:120"
-      ]
+      ],
+      "designer": "HermerCraft / Edwin Rodríguez",
+      "coverType": "blueprint"
     },
     {
       "id": "PM-265",
@@ -6635,7 +7166,9 @@
       "tags": [
         "B787",
         "1:120"
-      ]
+      ],
+      "designer": "HermerCraft / Edwin Rodríguez",
+      "coverType": "blueprint"
     },
     {
       "id": "PM-266",
@@ -6659,7 +7192,9 @@
       "tags": [
         "B787",
         "1:120"
-      ]
+      ],
+      "designer": "HermerCraft / Edwin Rodríguez",
+      "coverType": "blueprint"
     },
     {
       "id": "PM-267",
@@ -6683,7 +7218,9 @@
       "tags": [
         "B787",
         "1:120"
-      ]
+      ],
+      "designer": "HermerCraft / Edwin Rodríguez",
+      "coverType": "blueprint"
     },
     {
       "id": "PM-268",
@@ -6707,7 +7244,9 @@
       "tags": [
         "B787",
         "1:120"
-      ]
+      ],
+      "designer": "HermerCraft / 社区重绘",
+      "coverType": "blueprint"
     },
     {
       "id": "PM-269",
@@ -6731,7 +7270,9 @@
       "tags": [
         "B787",
         "1:120"
-      ]
+      ],
+      "designer": "CityCraft / Mario Solorzano",
+      "coverType": "blueprint"
     },
     {
       "id": "PM-270",
@@ -6755,7 +7296,9 @@
       "tags": [
         "B787",
         "1:120"
-      ]
+      ],
+      "designer": "HermerCraft / Edwin Rodríguez",
+      "coverType": "blueprint"
     },
     {
       "id": "PM-271",
@@ -6779,7 +7322,9 @@
       "tags": [
         "B787",
         "1:120"
-      ]
+      ],
+      "designer": "HermerCraft / 社区重绘",
+      "coverType": "blueprint"
     },
     {
       "id": "PM-272",
@@ -6803,7 +7348,9 @@
       "tags": [
         "B787",
         "1:120"
-      ]
+      ],
+      "designer": "HermerCraft / Edwin Rodríguez",
+      "coverType": "blueprint"
     },
     {
       "id": "PM-273",
@@ -6827,7 +7374,9 @@
       "tags": [
         "B787",
         "1:120"
-      ]
+      ],
+      "designer": "HermerCraft / Edwin Rodríguez",
+      "coverType": "blueprint"
     },
     {
       "id": "PM-274",
@@ -6851,7 +7400,9 @@
       "tags": [
         "B787",
         "1:120"
-      ]
+      ],
+      "designer": "HermerCraft / Edwin Rodríguez",
+      "coverType": "blueprint"
     },
     {
       "id": "PM-275",
@@ -6875,7 +7426,9 @@
       "tags": [
         "B787",
         "1:120"
-      ]
+      ],
+      "designer": "HermerCraft / Edwin Rodríguez",
+      "coverType": "blueprint"
     },
     {
       "id": "PM-276",
@@ -6899,7 +7452,9 @@
       "tags": [
         "B787",
         "1:120"
-      ]
+      ],
+      "designer": "HermerCraft / Edwin Rodríguez",
+      "coverType": "blueprint"
     },
     {
       "id": "PM-277",
@@ -6923,7 +7478,9 @@
       "tags": [
         "B787",
         "1:120"
-      ]
+      ],
+      "designer": "HermerCraft / Edwin Rodríguez",
+      "coverType": "blueprint"
     },
     {
       "id": "PM-278",
@@ -6947,7 +7504,9 @@
       "tags": [
         "B787",
         "1:120"
-      ]
+      ],
+      "designer": "HermerCraft / Edwin Rodríguez",
+      "coverType": "blueprint"
     },
     {
       "id": "PM-279",
@@ -6971,7 +7530,9 @@
       "tags": [
         "B787",
         "1:120"
-      ]
+      ],
+      "designer": "HermerCraft / Edwin Rodríguez",
+      "coverType": "blueprint"
     },
     {
       "id": "PM-280",
@@ -6995,7 +7556,9 @@
       "tags": [
         "B787",
         "1:120"
-      ]
+      ],
+      "designer": "HermerCraft / 社区重绘",
+      "coverType": "blueprint"
     },
     {
       "id": "PM-281",
@@ -7019,7 +7582,9 @@
       "tags": [
         "B787",
         "1:120"
-      ]
+      ],
+      "designer": "HermerCraft / 社区重绘",
+      "coverType": "blueprint"
     },
     {
       "id": "PM-282",
@@ -7043,7 +7608,9 @@
       "tags": [
         "B787",
         "1:120"
-      ]
+      ],
+      "designer": "HermerCraft / Edwin Rodríguez",
+      "coverType": "blueprint"
     },
     {
       "id": "PM-283",
@@ -7067,7 +7634,9 @@
       "tags": [
         "B787",
         "1:120"
-      ]
+      ],
+      "designer": "HermerCraft / Edwin Rodríguez",
+      "coverType": "blueprint"
     },
     {
       "id": "PM-284",
@@ -7091,7 +7660,9 @@
       "tags": [
         "B787",
         "1:120"
-      ]
+      ],
+      "designer": "HermerCraft / Edwin Rodríguez",
+      "coverType": "blueprint"
     },
     {
       "id": "PM-285",
@@ -7115,7 +7686,9 @@
       "tags": [
         "B787",
         "1:120"
-      ]
+      ],
+      "designer": "HermerCraft / Edwin Rodríguez",
+      "coverType": "blueprint"
     },
     {
       "id": "PM-286",
@@ -7139,7 +7712,9 @@
       "tags": [
         "B787",
         "1:120"
-      ]
+      ],
+      "designer": "HermerCraft / Edwin Rodríguez",
+      "coverType": "blueprint"
     },
     {
       "id": "PM-287",
@@ -7163,7 +7738,9 @@
       "tags": [
         "B787",
         "1:120"
-      ]
+      ],
+      "designer": "HermerCraft / Edwin Rodríguez",
+      "coverType": "blueprint"
     },
     {
       "id": "PM-288",
@@ -7187,7 +7764,9 @@
       "tags": [
         "B787",
         "1:120"
-      ]
+      ],
+      "designer": "HermerCraft / 社区重绘",
+      "coverType": "blueprint"
     },
     {
       "id": "PM-289",
@@ -7211,7 +7790,9 @@
       "tags": [
         "B787",
         "1:120"
-      ]
+      ],
+      "designer": "HermerCraft / Edwin Rodríguez",
+      "coverType": "blueprint"
     },
     {
       "id": "PM-290",
@@ -7235,7 +7816,9 @@
       "tags": [
         "B787",
         "1:120"
-      ]
+      ],
+      "designer": "HermerCraft / Edwin Rodríguez",
+      "coverType": "blueprint"
     },
     {
       "id": "PM-291",
@@ -7259,7 +7842,9 @@
       "tags": [
         "B787",
         "1:120"
-      ]
+      ],
+      "designer": "HermerCraft / Edwin Rodríguez",
+      "coverType": "blueprint"
     },
     {
       "id": "PM-292",
@@ -7283,7 +7868,9 @@
       "tags": [
         "B787",
         "1:120"
-      ]
+      ],
+      "designer": "HermerCraft / Edwin Rodríguez",
+      "coverType": "blueprint"
     },
     {
       "id": "PM-293",
@@ -7307,7 +7894,9 @@
       "tags": [
         "B787",
         "1:120"
-      ]
+      ],
+      "designer": "HermerCraft / Edwin Rodríguez",
+      "coverType": "blueprint"
     },
     {
       "id": "PM-294",
@@ -7331,7 +7920,9 @@
       "tags": [
         "B787",
         "1:120"
-      ]
+      ],
+      "designer": "HermerCraft / Edwin Rodríguez",
+      "coverType": "blueprint"
     },
     {
       "id": "PM-295",
@@ -7355,7 +7946,9 @@
       "tags": [
         "B787",
         "1:120"
-      ]
+      ],
+      "designer": "HermerCraft / Edwin Rodríguez",
+      "coverType": "blueprint"
     },
     {
       "id": "PM-296",
@@ -7379,7 +7972,9 @@
       "tags": [
         "B787",
         "1:120"
-      ]
+      ],
+      "designer": "HermerCraft / Edwin Rodríguez",
+      "coverType": "blueprint"
     },
     {
       "id": "PM-297",
@@ -7403,7 +7998,9 @@
       "tags": [
         "B787",
         "1:120"
-      ]
+      ],
+      "designer": "HermerCraft / Edwin Rodríguez",
+      "coverType": "blueprint"
     },
     {
       "id": "PM-298",
@@ -7427,7 +8024,9 @@
       "tags": [
         "B787",
         "1:120"
-      ]
+      ],
+      "designer": "HermerCraft / Edwin Rodríguez",
+      "coverType": "blueprint"
     },
     {
       "id": "PM-299",
@@ -7451,7 +8050,9 @@
       "tags": [
         "B787",
         "1:120"
-      ]
+      ],
+      "designer": "HermerCraft / Edwin Rodríguez",
+      "coverType": "blueprint"
     },
     {
       "id": "PM-300",
@@ -7475,7 +8076,9 @@
       "tags": [
         "B787",
         "1:120"
-      ]
+      ],
+      "designer": "HermerCraft / Edwin Rodríguez",
+      "coverType": "blueprint"
     },
     {
       "id": "PM-301",
@@ -7499,7 +8102,9 @@
       "tags": [
         "B787",
         "1:120"
-      ]
+      ],
+      "designer": "HermerCraft / Edwin Rodríguez",
+      "coverType": "blueprint"
     },
     {
       "id": "PM-302",
@@ -7523,7 +8128,9 @@
       "tags": [
         "B787",
         "1:120"
-      ]
+      ],
+      "designer": "HermerCraft / Edwin Rodríguez",
+      "coverType": "blueprint"
     },
     {
       "id": "PM-303",
@@ -7547,7 +8154,9 @@
       "tags": [
         "B787",
         "1:120"
-      ]
+      ],
+      "designer": "HermerCraft / Edwin Rodríguez",
+      "coverType": "blueprint"
     },
     {
       "id": "PM-304",
@@ -7571,7 +8180,9 @@
       "tags": [
         "B787",
         "1:120"
-      ]
+      ],
+      "designer": "HermerCraft / 社区重绘",
+      "coverType": "blueprint"
     },
     {
       "id": "PM-305",
@@ -7595,7 +8206,9 @@
       "tags": [
         "B787",
         "1:120"
-      ]
+      ],
+      "designer": "HermerCraft / Edwin Rodríguez",
+      "coverType": "blueprint"
     },
     {
       "id": "PM-306",
@@ -7619,7 +8232,9 @@
       "tags": [
         "B787",
         "1:120"
-      ]
+      ],
+      "designer": "HermerCraft / Edwin Rodríguez",
+      "coverType": "blueprint"
     },
     {
       "id": "PM-307",
@@ -7643,7 +8258,9 @@
       "tags": [
         "B787",
         "1:120"
-      ]
+      ],
+      "designer": "HermerCraft / Edwin Rodríguez",
+      "coverType": "blueprint"
     },
     {
       "id": "PM-308",
@@ -7667,7 +8284,9 @@
       "tags": [
         "B787",
         "1:120"
-      ]
+      ],
+      "designer": "HermerCraft / Edwin Rodríguez",
+      "coverType": "blueprint"
     },
     {
       "id": "PM-309",
@@ -7691,7 +8310,9 @@
       "tags": [
         "B787",
         "1:120"
-      ]
+      ],
+      "designer": "HermerCraft / Edwin Rodríguez",
+      "coverType": "blueprint"
     },
     {
       "id": "PM-310",
@@ -7715,7 +8336,9 @@
       "tags": [
         "B787",
         "1:120"
-      ]
+      ],
+      "designer": "HermerCraft / 社区重绘",
+      "coverType": "blueprint"
     },
     {
       "id": "PM-311",
@@ -7739,7 +8362,9 @@
       "tags": [
         "B787",
         "1:120"
-      ]
+      ],
+      "designer": "HermerCraft / 社区重绘",
+      "coverType": "blueprint"
     },
     {
       "id": "PM-312",
@@ -7763,7 +8388,9 @@
       "tags": [
         "B787",
         "1:120"
-      ]
+      ],
+      "designer": "HermerCraft / Edwin Rodríguez",
+      "coverType": "blueprint"
     },
     {
       "id": "PM-313",
@@ -7787,7 +8414,9 @@
       "tags": [
         "B787",
         "1:120"
-      ]
+      ],
+      "designer": "HermerCraft / Edwin Rodríguez",
+      "coverType": "blueprint"
     },
     {
       "id": "PM-314",
@@ -7811,7 +8440,9 @@
       "tags": [
         "B787",
         "1:120"
-      ]
+      ],
+      "designer": "HermerCraft / Edwin Rodríguez",
+      "coverType": "blueprint"
     },
     {
       "id": "PM-315",
@@ -7835,7 +8466,9 @@
       "tags": [
         "B787",
         "1:120"
-      ]
+      ],
+      "designer": "CityCraft / Mario Solorzano",
+      "coverType": "blueprint"
     },
     {
       "id": "PM-316",
@@ -7859,7 +8492,9 @@
       "tags": [
         "B787",
         "1:120"
-      ]
+      ],
+      "designer": "CityCraft / Mario Solorzano",
+      "coverType": "blueprint"
     },
     {
       "id": "PM-317",
@@ -7883,7 +8518,9 @@
       "tags": [
         "B787",
         "1:120"
-      ]
+      ],
+      "designer": "HermerCraft / Edwin Rodríguez",
+      "coverType": "blueprint"
     },
     {
       "id": "PM-318",
@@ -7907,7 +8544,9 @@
       "tags": [
         "B787",
         "1:120"
-      ]
+      ],
+      "designer": "HermerCraft / Edwin Rodríguez",
+      "coverType": "blueprint"
     },
     {
       "id": "PM-319",
@@ -7931,7 +8570,9 @@
       "tags": [
         "B787",
         "1:120"
-      ]
+      ],
+      "designer": "HermerCraft / Edwin Rodríguez",
+      "coverType": "blueprint"
     },
     {
       "id": "PM-320",
@@ -7955,7 +8596,9 @@
       "tags": [
         "B787",
         "1:120"
-      ]
+      ],
+      "designer": "HermerCraft / Edwin Rodríguez",
+      "coverType": "blueprint"
     },
     {
       "id": "PM-321",
@@ -7979,7 +8622,9 @@
       "tags": [
         "B787",
         "1:120"
-      ]
+      ],
+      "designer": "HermerCraft / Edwin Rodríguez",
+      "coverType": "blueprint"
     },
     {
       "id": "PM-322",
@@ -8003,7 +8648,9 @@
       "tags": [
         "B787",
         "1:120"
-      ]
+      ],
+      "designer": "HermerCraft / Edwin Rodríguez",
+      "coverType": "blueprint"
     },
     {
       "id": "PM-323",
@@ -8027,7 +8674,9 @@
       "tags": [
         "B787",
         "1:120"
-      ]
+      ],
+      "designer": "HermerCraft / Edwin Rodríguez",
+      "coverType": "blueprint"
     },
     {
       "id": "PM-324",
@@ -8051,7 +8700,9 @@
       "tags": [
         "B787",
         "1:120"
-      ]
+      ],
+      "designer": "HermerCraft / Edwin Rodríguez",
+      "coverType": "blueprint"
     },
     {
       "id": "PM-325",
@@ -8075,7 +8726,9 @@
       "tags": [
         "B787",
         "1:120"
-      ]
+      ],
+      "designer": "HermerCraft / Edwin Rodríguez",
+      "coverType": "blueprint"
     },
     {
       "id": "PM-326",
@@ -8099,7 +8752,9 @@
       "tags": [
         "B787",
         "1:120"
-      ]
+      ],
+      "designer": "HermerCraft / Edwin Rodríguez",
+      "coverType": "blueprint"
     },
     {
       "id": "PM-327",
@@ -8123,7 +8778,9 @@
       "tags": [
         "B787",
         "1:120"
-      ]
+      ],
+      "designer": "HermerCraft / Edwin Rodríguez",
+      "coverType": "blueprint"
     },
     {
       "id": "PM-328",
@@ -8147,7 +8804,9 @@
       "tags": [
         "B787",
         "1:120"
-      ]
+      ],
+      "designer": "HermerCraft / Edwin Rodríguez",
+      "coverType": "blueprint"
     },
     {
       "id": "PM-329",
@@ -8171,7 +8830,9 @@
       "tags": [
         "B787",
         "1:120"
-      ]
+      ],
+      "designer": "HermerCraft / Edwin Rodríguez",
+      "coverType": "blueprint"
     },
     {
       "id": "PM-330",
@@ -8195,7 +8856,9 @@
       "tags": [
         "B787",
         "1:120"
-      ]
+      ],
+      "designer": "HermerCraft / Edwin Rodríguez",
+      "coverType": "blueprint"
     },
     {
       "id": "PM-331",
@@ -8219,7 +8882,9 @@
       "tags": [
         "ERJ",
         "1:100"
-      ]
+      ],
+      "designer": "Everton Ribeiro",
+      "coverType": "blueprint"
     },
     {
       "id": "PM-332",
@@ -8243,7 +8908,9 @@
       "tags": [
         "ERJ",
         "1:100"
-      ]
+      ],
+      "designer": "Everton Ribeiro",
+      "coverType": "blueprint"
     },
     {
       "id": "PM-333",
@@ -8267,7 +8934,9 @@
       "tags": [
         "ERJ",
         "1:100"
-      ]
+      ],
+      "designer": "Everton Ribeiro",
+      "coverType": "blueprint"
     },
     {
       "id": "PM-334",
@@ -8291,7 +8960,9 @@
       "tags": [
         "ERJ",
         "1:100"
-      ]
+      ],
+      "designer": "Everton Ribeiro",
+      "coverType": "blueprint"
     },
     {
       "id": "PM-335",
@@ -8315,7 +8986,9 @@
       "tags": [
         "ERJ",
         "1:100"
-      ]
+      ],
+      "designer": "Everton Ribeiro",
+      "coverType": "blueprint"
     },
     {
       "id": "PM-336",
@@ -8339,7 +9012,9 @@
       "tags": [
         "ERJ",
         "1:100"
-      ]
+      ],
+      "designer": "Everton Ribeiro",
+      "coverType": "blueprint"
     },
     {
       "id": "PM-337",
@@ -8363,7 +9038,9 @@
       "tags": [
         "ERJ",
         "1:100"
-      ]
+      ],
+      "designer": "Everton Ribeiro",
+      "coverType": "blueprint"
     },
     {
       "id": "PM-338",
@@ -8387,7 +9064,9 @@
       "tags": [
         "ERJ",
         "1:100"
-      ]
+      ],
+      "designer": "Everton Ribeiro",
+      "coverType": "blueprint"
     },
     {
       "id": "PM-339",
@@ -8411,7 +9090,9 @@
       "tags": [
         "ERJ",
         "1:100"
-      ]
+      ],
+      "designer": "Everton Ribeiro",
+      "coverType": "blueprint"
     },
     {
       "id": "PM-340",
@@ -8435,7 +9116,9 @@
       "tags": [
         "ERJ",
         "1:100"
-      ]
+      ],
+      "designer": "Everton Ribeiro",
+      "coverType": "blueprint"
     },
     {
       "id": "PM-341",
@@ -8459,7 +9142,9 @@
       "tags": [
         "ERJ",
         "1:100"
-      ]
+      ],
+      "designer": "Everton Ribeiro",
+      "coverType": "blueprint"
     },
     {
       "id": "PM-342",
@@ -8483,7 +9168,9 @@
       "tags": [
         "Tu-204",
         "1:120"
-      ]
+      ],
+      "designer": "HermerCraft / Edwin Rodríguez",
+      "coverType": "blueprint"
     },
     {
       "id": "PM-343",
@@ -8507,7 +9194,9 @@
       "tags": [
         "Tu-204",
         "1:120"
-      ]
+      ],
+      "designer": "HermerCraft / Edwin Rodríguez",
+      "coverType": "blueprint"
     }
   ]
 }
