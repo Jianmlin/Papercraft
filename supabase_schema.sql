@@ -314,3 +314,6 @@ create policy posts_update_admin on public.moments_posts
 drop policy if exists comments_update_admin on public.moments_comments;
 create policy comments_update_admin on public.moments_comments
   for update to authenticated using (is_admin()) with check (is_admin());
+
+-- Chat & Friendships schema (2026-12-24) — Realtime enabled
+-- See friendships, chat_messages, are_friends, search_public_users, get_public_profiles in Supabase.

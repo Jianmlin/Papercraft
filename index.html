@@ -86,6 +86,68 @@
       .prof-stats { width: 100%; justify-content: space-around; padding-top: 14px; border-top: 1px solid var(--line); }
       .prof-info-grid { grid-template-columns: 1fr; }
     }
+    /* WeChat-style Chat & Friends */
+    .chat-shell { display: grid; grid-template-columns: 300px minmax(0, 1fr); background: var(--surface); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; height: min(72vh, 660px); min-height: 480px; }
+    .chat-side { border-right: 1px solid var(--line); display: flex; flex-direction: column; min-height: 0; background: #fbfbfa; }
+    .chat-side-tabs { display: grid; grid-template-columns: repeat(3, 1fr); border-bottom: 1px solid var(--line); background: var(--surface); }
+    .chat-side-tabs button { position: relative; border: 0; background: transparent; padding: 11px 6px; font-size: 12.5px; color: var(--ink-2); border-bottom: 2px solid transparent; display: inline-flex; align-items: center; justify-content: center; gap: 4px; }
+    .chat-side-tabs button.active { color: var(--ink); font-weight: 600; border-bottom-color: var(--ink); }
+    .chat-badge { display: inline-grid; place-items: center; min-width: 16px; height: 16px; padding: 0 4px; border-radius: 999px; background: var(--danger); color: #fff; font-size: 10px; font-family: var(--mono); font-weight: 600; line-height: 1; }
+    .chat-search-box { padding: 10px; border-bottom: 1px solid var(--line); display: flex; gap: 6px; }
+    .chat-search-box input { flex: 1; min-width: 0; height: 32px; border: 1px solid var(--line-2); border-radius: 999px; padding: 0 11px; font-size: 12.5px; background: var(--surface); outline: none; }
+    .chat-search-box input:focus { border-color: var(--ink); }
+    .chat-side-list { flex: 1; overflow-y: auto; }
+    .chat-item { display: flex; align-items: center; gap: 10px; padding: 11px 12px; border-bottom: 1px solid #f0f0ec; cursor: pointer; transition: background .12s; }
+    .chat-item:hover { background: var(--soft); }
+    .chat-item.active { background: #ecece6; }
+    .chat-av { width: 36px; height: 36px; border-radius: 9px; background: var(--ink); color: #fff; display: grid; place-items: center; font-size: 14px; font-weight: 600; flex-shrink: 0; }
+    .chat-av.round { border-radius: 50%; }
+    .chat-item-body { flex: 1; min-width: 0; }
+    .chat-item-top { display: flex; align-items: baseline; justify-content: space-between; gap: 6px; }
+    .chat-item-name { font-size: 13px; font-weight: 600; color: var(--ink); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .chat-item-time { font-family: var(--mono); font-size: 10.5px; color: var(--ink-3); flex-shrink: 0; }
+    .chat-item-sub { font-size: 11.5px; color: var(--ink-3); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; margin-top: 2px; }
+    .chat-sec-lbl { font-size: 11px; font-weight: 600; color: var(--ink-3); padding: 9px 12px 5px; letter-spacing: 0.02em; }
+    .chat-main { display: flex; flex-direction: column; min-height: 0; background: var(--bg); }
+    .chat-hd { padding: 12px 16px; border-bottom: 1px solid var(--line); background: var(--surface); display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .chat-hd-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .chat-back { display: none; border: 1px solid var(--line-2); background: var(--surface); border-radius: 999px; height: 30px; padding: 0 10px; font-size: 12px; color: var(--ink); flex-shrink: 0; }
+    .chat-hd-title { font-size: 14.5px; font-weight: 600; color: var(--ink); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .chat-hd-sub { font-size: 11.5px; color: var(--ink-3); }
+    .chat-hd-acts { display: flex; gap: 6px; flex-shrink: 0; }
+    .chat-msgs { flex: 1; overflow-y: auto; padding: 16px; display: flex; flex-direction: column; gap: 12px; }
+    .chat-time-div { text-align: center; font-family: var(--mono); font-size: 10.5px; color: var(--ink-3); margin: 4px 0; }
+    .cmsg { display: flex; align-items: flex-start; gap: 9px; max-width: 82%; }
+    .cmsg.self { align-self: flex-end; flex-direction: row-reverse; }
+    .cmsg-av { width: 32px; height: 32px; border-radius: 7px; color: #fff; font-size: 12.5px; font-weight: 600; display: grid; place-items: center; flex-shrink: 0; border: 0; padding: 0; cursor: pointer; }
+    .cmsg-body { display: flex; flex-direction: column; min-width: 0; }
+    .cmsg.self .cmsg-body { align-items: flex-end; }
+    .cmsg-meta { font-size: 11px; color: var(--ink-3); margin-bottom: 3px; display: flex; align-items: center; gap: 6px; }
+    .cmsg-bubble { background: var(--surface); border: 1px solid var(--line); color: var(--ink); padding: 9px 12px; border-radius: 4px 12px 12px 12px; font-size: 13.5px; line-height: 1.55; white-space: pre-wrap; word-break: break-word; }
+    .cmsg.self .cmsg-bubble { background: var(--ink); border-color: var(--ink); color: #fff; border-radius: 12px 4px 12px 12px; }
+    .cmsg-model { display: inline-flex; align-items: center; gap: 5px; margin-top: 6px; font-family: var(--mono); font-size: 11px; padding: 3px 8px; border-radius: 6px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); cursor: pointer; }
+    .cmsg.self .cmsg-model { background: rgba(255,255,255,0.12); border-color: rgba(255,255,255,0.22); color: #fff; }
+    .cmsg-del { border: 0; background: transparent; color: var(--ink-3); font-size: 10.5px; padding: 0 3px; margin-top: 3px; opacity: 0.7; }
+    .cmsg-del:hover { color: var(--danger); opacity: 1; }
+    .chat-compose { padding: 12px 14px; border-top: 1px solid var(--line); background: var(--surface); display: flex; flex-direction: column; gap: 8px; }
+    .chat-compose textarea { width: 100%; border: 1px solid var(--line); border-radius: 10px; padding: 8px 11px; font-size: 13.5px; resize: none; min-height: 44px; max-height: 120px; background: var(--bg); outline: none; }
+    .chat-compose textarea:focus { border-color: var(--ink); background: #fff; }
+    .chat-compose-foot { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+    .chat-guest { padding: 14px; border-top: 1px solid var(--line); background: var(--surface); display: flex; align-items: center; justify-content: space-between; gap: 10px; font-size: 13px; color: var(--ink-2); flex-wrap: wrap; }
+    .chat-empty-side { padding: 28px 14px; text-align: center; font-size: 12.5px; color: var(--ink-3); }
+    .mini-btn { border: 1px solid var(--line-2); background: var(--surface); color: var(--ink); border-radius: 999px; font-size: 11px; padding: 3px 9px; white-space: nowrap; flex-shrink: 0; }
+    .mini-btn.ink { background: var(--ink); border-color: var(--ink); color: #fff; }
+    .mini-btn.del { color: var(--danger); border-color: #e4c5c5; }
+    .mini-btn:hover { opacity: 0.85; }
+    @media (max-width: 820px) {
+      .chat-shell { grid-template-columns: 1fr; height: calc(100dvh - 150px); min-height: 460px; }
+      .chat-side { border-right: 0; }
+      .chat-shell .chat-main { display: none; }
+      .chat-shell.show-room .chat-side { display: none; }
+      .chat-shell.show-room .chat-main { display: flex; }
+      .chat-back { display: inline-flex; align-items: center; }
+      .cmsg { max-width: 90%; }
+    }
     .nav-toggle { display: none; width: 38px; height: 38px; border: 0; border-radius: 50%; background: rgba(255, 255, 255, 0.1); color: #fff; align-items: center; justify-content: center; padding: 0; flex-shrink: 0; transition: background .14s; }
     .nav-toggle:hover { background: rgba(255, 255, 255, 0.18); }
     .nav-drawer { display: none; position: absolute; top: calc(100% + 10px); left: 0; right: 0; background: var(--ink); color: #fff; border-radius: 26px; padding: 16px 14px; box-shadow: 0 18px 42px rgba(20, 20, 19, 0.24); flex-direction: column; align-items: stretch; gap: 4px; z-index: 45; opacity: 0; transform: translateY(-8px); pointer-events: none; transition: opacity .18s ease, transform .18s ease; }
@@ -433,6 +495,7 @@
       <nav class="nav" aria-label="主导航">
         <button class="nav-btn active" data-tab="archive">档案库</button>
         <button class="nav-btn" data-tab="moments">留言板</button>
+        <button class="nav-btn" data-tab="chat">聊天</button>
         <button class="nav-btn" data-tab="wish">许愿池</button>
         <button class="nav-btn" data-tab="custom">定制</button>
         <button class="nav-btn" data-tab="guide">指南</button>
@@ -451,6 +514,7 @@
       <nav class="nav-drawer" id="nav-drawer" aria-label="移动端菜单">
         <button class="nav-btn active" data-tab="archive">档案库</button>
         <button class="nav-btn" data-tab="moments">留言板</button>
+        <button class="nav-btn" data-tab="chat">聊天</button>
         <button class="nav-btn" data-tab="wish">许愿池</button>
         <button class="nav-btn" data-tab="custom">定制</button>
         <button class="nav-btn" data-tab="guide">指南</button>
@@ -555,6 +619,63 @@
         </div>
 
         <div class="feed" id="moments-feed"></div>
+      </div>
+    </section>
+
+    <!-- ========== 飞友聊天与好友（类微信） ========== -->
+    <section class="view" id="view-chat">
+      <div style="display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:14px;flex-wrap:wrap;">
+        <div>
+          <h2 class="page-title" style="margin:0 0 2px;">飞友聊天</h2>
+          <p class="page-sub" style="margin:0;">公共大厅实时畅聊，搜索 NetID / 昵称添加好友私聊。</p>
+        </div>
+      </div>
+
+      <div class="chat-shell" id="chat-shell">
+        <aside class="chat-side">
+          <div class="chat-side-tabs" id="chat-side-tabs">
+            <button type="button" class="active" data-ctab="chats">会话</button>
+            <button type="button" data-ctab="friends">好友 <span class="chat-badge" id="chat-req-badge" style="display:none;">0</span></button>
+            <button type="button" data-ctab="add">加好友</button>
+          </div>
+          <div class="chat-search-box" id="chat-add-bar" style="display:none;">
+            <input id="chat-user-q" placeholder="输入 NetID 或昵称搜索" />
+            <button type="button" class="mini-btn ink" id="chat-user-btn" style="height:32px;padding:0 12px;">搜索</button>
+          </div>
+          <div class="chat-side-list" id="chat-side-list"></div>
+        </aside>
+
+        <div class="chat-main">
+          <div class="chat-hd">
+            <div class="chat-hd-left">
+              <button type="button" class="chat-back" id="chat-back">← 返回</button>
+              <div class="chat-av round" id="chat-hd-av">厅</div>
+              <div style="min-width:0;">
+                <div class="chat-hd-title" id="chat-hd-title">公共飞友大厅</div>
+                <div class="chat-hd-sub" id="chat-hd-sub">全站实时群聊</div>
+              </div>
+            </div>
+            <div class="chat-hd-acts" id="chat-hd-acts"></div>
+          </div>
+
+          <div class="chat-msgs" id="chat-msgs"></div>
+
+          <div id="chat-compose-wrap">
+            <div class="chat-compose" id="chat-compose" style="display:none;">
+              <textarea id="chat-input" maxlength="1000" placeholder="输入消息...（Enter 发送，Shift+Enter 换行）"></textarea>
+              <div class="chat-compose-foot">
+                <select class="sel" id="chat-model-sel" style="height:30px;font-size:12px;max-width:210px;">
+                  <option value="">关联图纸（可选）</option>
+                </select>
+                <button type="button" class="btn-ink" id="chat-send-btn" style="height:32px;padding:0 18px;">发送</button>
+              </div>
+            </div>
+            <div class="chat-guest" id="chat-guest">
+              <span>登录后可发言、添加好友及一对一私聊（不会公开邮箱或 IP）。</span>
+              <button type="button" class="btn-ink" id="chat-login-cta" style="height:32px;">登录 / 注册</button>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -800,6 +921,14 @@
     </div>
   </div>
 
+  <!-- 公开用户名片弹窗（仅展示公开资料，不含邮箱/IP） -->
+  <div class="backdrop" id="user-card-modal">
+    <div class="modal sm">
+      <div class="modal-hd"><h3>飞友名片</h3><button class="modal-x" data-close="user-card-modal">×</button></div>
+      <div class="modal-bd" id="user-card-body"></div>
+    </div>
+  </div>
+
   <!-- 打赏支持弹窗（默认微信支付，如后续配置支付宝则自动显示切换） -->
   <div class="backdrop" id="tip-modal">
     <div class="modal sm">
@@ -932,6 +1061,7 @@
       setNavDrawer(false);
       if (history.replaceState) history.replaceState(null, "", "#" + t);
       if (t === "moments" && S.sbReady) loadMoments();
+      if (t === "chat" && S.sbReady) enterChatTab();
       if (t === "wish" && S.sbReady) loadWishes();
       if (t === "profile") renderProfilePage();
       window.scrollTo({ top: 0, behavior: "instant" });
@@ -1115,8 +1245,15 @@
           S.user = session?.user || null; S.profile = null;
           if (S.user) await loadProfile();
           renderAuthArea(); renderMoments(); loadWishes();
+          resetChatStateForAuth();
+          if ($("#view-chat")?.classList.contains("active")) enterChatTab();
+          else if (S.user) loadFriendships();
+          subscribeChatRealtime();
         });
         await Promise.all([loadMoments(), loadWishes()]);
+        if (S.user) loadFriendships();
+        if ($("#view-chat")?.classList.contains("active")) enterChatTab();
+        subscribeChatRealtime();
       } catch {
         S.sbReady = false;
         renderMoments(); renderWishes();
@@ -1421,6 +1558,520 @@
       }
     }
 
+    // ========== 飞友聊天与好友（Realtime + RLS） ==========
+    const C = {
+      sideTab: "chats",   // "chats" | "friends" | "add"
+      roomType: "lobby",  // "lobby" | "dm"
+      peerId: null,
+      friendships: [],
+      profilesMap: {},    // id -> { id, net_id, display_name, avatar_color, bio, role, created_at }
+      messages: [],
+      searchResults: [],
+      searchLoaded: false,
+      rtChannel: null,
+    };
+
+    function resetChatStateForAuth() {
+      C.friendships = [];
+      C.searchResults = [];
+      C.searchLoaded = false;
+      if (!S.user && C.roomType === "dm") {
+        C.roomType = "lobby";
+        C.peerId = null;
+      }
+      renderChatComposeVisibility();
+      renderChatSidebar();
+      renderChatHeader();
+      renderChatMessages();
+    }
+
+    async function ensurePublicProfiles(ids) {
+      if (!S.sb) return;
+      const missing = [...new Set((ids || []).filter(Boolean).filter(id => !C.profilesMap[id]))];
+      if (!missing.length) return;
+      try {
+        const { data } = await S.sb.rpc("get_public_profiles", { p_ids: missing.slice(0, 200) });
+        (data || []).forEach(p => { C.profilesMap[p.id] = p; });
+      } catch {}
+    }
+
+    function getFriendShipWith(uid) {
+      if (!S.user || !uid) return null;
+      return C.friendships.find(f =>
+        (f.requester_id === S.user.id && f.addressee_id === uid) ||
+        (f.addressee_id === S.user.id && f.requester_id === uid)
+      ) || null;
+    }
+
+    function getAcceptedFriends() {
+      if (!S.user) return [];
+      return C.friendships
+        .filter(f => f.status === "accepted")
+        .map(f => ({ friendship: f, peerId: f.requester_id === S.user.id ? f.addressee_id : f.requester_id }));
+    }
+
+    function getIncomingRequests() {
+      if (!S.user) return [];
+      return C.friendships.filter(f => f.status === "pending" && f.addressee_id === S.user.id);
+    }
+
+    function getOutgoingRequests() {
+      if (!S.user) return [];
+      return C.friendships.filter(f => f.status === "pending" && f.requester_id === S.user.id);
+    }
+
+    function updateReqBadge() {
+      const b = $("#chat-req-badge");
+      if (!b) return;
+      const cnt = getIncomingRequests().length;
+      b.textContent = String(cnt);
+      b.style.display = cnt > 0 ? "inline-grid" : "none";
+    }
+
+    function renderChatComposeVisibility() {
+      const comp = $("#chat-compose"), guest = $("#chat-guest");
+      if (!comp || !guest) return;
+      if (!S.user) {
+        comp.style.display = "none";
+        guest.style.display = "flex";
+        guest.querySelector("span").textContent = "登录后可发言、添加好友及一对一私聊（不会公开邮箱或 IP）。";
+        return;
+      }
+      if (C.roomType === "dm") {
+        const fs = getFriendShipWith(C.peerId);
+        const isAdm = S.profile?.role === "admin";
+        if (!(fs && fs.status === "accepted") && !isAdm) {
+          comp.style.display = "none";
+          guest.style.display = "flex";
+          guest.querySelector("span").textContent = "双方成为好友后才能发送私聊消息。";
+          return;
+        }
+      }
+      comp.style.display = "flex";
+      guest.style.display = "none";
+    }
+
+    async function loadFriendships() {
+      if (!S.sb || !S.user) { C.friendships = []; updateReqBadge(); return; }
+      const { data, error } = await S.sb.from("friendships").select("*").order("updated_at", { ascending: false });
+      if (error) return;
+      C.friendships = data || [];
+      const pids = [];
+      C.friendships.forEach(f => { pids.push(f.requester_id, f.addressee_id); });
+      await ensurePublicProfiles(pids);
+      updateReqBadge();
+      if ($("#view-chat")?.classList.contains("active")) {
+        renderChatSidebar();
+        renderChatHeader();
+        renderChatComposeVisibility();
+      }
+    }
+
+    async function loadChatMessages() {
+      if (!S.sb) return;
+      let q = S.sb.from("chat_messages").select("*").order("created_at", { ascending: false }).limit(80);
+      if (C.roomType === "lobby") {
+        q = q.eq("room_type", "lobby");
+      } else if (C.peerId && S.user) {
+        const me = S.user.id, peer = C.peerId;
+        q = q.eq("room_type", "dm").or(`and(sender_id.eq.${me},recipient_id.eq.${peer}),and(sender_id.eq.${peer},recipient_id.eq.${me})`);
+      } else {
+        C.messages = []; renderChatMessages(); return;
+      }
+      const { data, error } = await q;
+      if (error) { $("#chat-msgs").innerHTML = `<div class="chat-empty-side">消息加载失败：${esc(error.message)}</div>`; return; }
+      C.messages = (data || []).reverse();
+      await ensurePublicProfiles(C.messages.map(m => m.sender_id));
+      renderChatMessages(true);
+    }
+
+    function openChatRoom(roomType, peerId, showOnMobile) {
+      C.roomType = roomType;
+      C.peerId = roomType === "dm" ? peerId : null;
+      const shell = $("#chat-shell");
+      if (shell && showOnMobile) shell.classList.add("show-room");
+      renderChatSidebar();
+      renderChatHeader();
+      renderChatComposeVisibility();
+      loadChatMessages();
+    }
+
+    function renderChatHeader() {
+      const av = $("#chat-hd-av"), ti = $("#chat-hd-title"), sub = $("#chat-hd-sub"), acts = $("#chat-hd-acts");
+      if (!av || !ti || !sub || !acts) return;
+      if (C.roomType === "lobby") {
+        av.textContent = "厅";
+        av.style.background = "#141413";
+        ti.textContent = "公共飞友大厅";
+        sub.textContent = "全站实时群聊 · 点击头像可加好友";
+        acts.innerHTML = `<button type="button" class="mini-btn" id="chat-refresh-btn">刷新</button>`;
+        $("#chat-refresh-btn")?.addEventListener("click", () => { loadChatMessages(); toast("已刷新"); });
+      } else {
+        const p = C.profilesMap[C.peerId] || {};
+        const nm = p.display_name || "飞友";
+        av.textContent = nm.slice(0, 1).toUpperCase();
+        av.style.background = p.avatar_color || "#141413";
+        ti.textContent = nm;
+        sub.textContent = (p.net_id ? `@${p.net_id} · ` : "") + "好友一对一私聊";
+        acts.innerHTML = `
+          <button type="button" class="mini-btn" id="chat-peer-card">名片</button>
+          <button type="button" class="mini-btn del" id="chat-peer-del">删好友</button>
+        `;
+        $("#chat-peer-card")?.addEventListener("click", () => openUserCard(C.peerId));
+        $("#chat-peer-del")?.addEventListener("click", () => deleteFriendConfirm(C.peerId));
+      }
+    }
+
+    function renderChatSidebar() {
+      const list = $("#chat-side-list"), addBar = $("#chat-add-bar");
+      if (!list) return;
+      $$("#chat-side-tabs button").forEach(b => b.classList.toggle("active", b.dataset.ctab === C.sideTab));
+      if (addBar) addBar.style.display = C.sideTab === "add" ? "flex" : "none";
+
+      if (C.sideTab === "chats") {
+        const friends = getAcceptedFriends();
+        const lobbyActive = C.roomType === "lobby" ? "active" : "";
+        let html = `<div class="chat-item ${lobbyActive}" data-open-room="lobby">
+          <div class="chat-av round" style="background:#141413;">厅</div>
+          <div class="chat-item-body">
+            <div class="chat-item-top"><span class="chat-item-name">公共飞友大厅</span></div>
+            <div class="chat-item-sub">所有飞友实时交流</div>
+          </div>
+        </div>`;
+        if (S.user && friends.length) {
+          html += `<div class="chat-sec-lbl">好友私聊（${friends.length}）</div>`;
+          html += friends.map(({ peerId }) => {
+            const p = C.profilesMap[peerId] || {};
+            const nm = p.display_name || "飞友";
+            const active = C.roomType === "dm" && C.peerId === peerId ? "active" : "";
+            return `<div class="chat-item ${active}" data-open-room="dm" data-peer="${esc(peerId)}">
+              <div class="chat-av" style="background:${esc(p.avatar_color || "#141413")}">${esc(nm.slice(0,1).toUpperCase())}</div>
+              <div class="chat-item-body">
+                <div class="chat-item-top"><span class="chat-item-name">${esc(nm)}</span></div>
+                <div class="chat-item-sub">${esc(p.net_id ? "@" + p.net_id : "点击发送私聊")}</div>
+              </div>
+            </div>`;
+          }).join("");
+        } else if (!S.user) {
+          html += `<div class="chat-empty-side">登录后可添加好友并开启私聊</div>`;
+        } else {
+          html += `<div class="chat-empty-side">还没有好友，去「加好友」搜 NetID 或昵称添加吧。</div>`;
+        }
+        list.innerHTML = html;
+        $$("[data-open-room]", list).forEach(el => el.addEventListener("click", () => {
+          openChatRoom(el.dataset.openRoom, el.dataset.peer || null, true);
+        }));
+        return;
+      }
+
+      if (C.sideTab === "friends") {
+        if (!S.user) { list.innerHTML = `<div class="chat-empty-side">请先登录后查看好友列表与申请。</div>`; return; }
+        const inc = getIncomingRequests(), out = getOutgoingRequests(), acc = getAcceptedFriends();
+        let html = "";
+        if (inc.length) {
+          html += `<div class="chat-sec-lbl">收到的好友申请（${inc.length}）</div>`;
+          html += inc.map(f => {
+            const p = C.profilesMap[f.requester_id] || {};
+            const nm = p.display_name || "飞友";
+            return `<div class="chat-item" style="cursor:default;">
+              <button type="button" class="cmsg-av" data-view-user="${esc(f.requester_id)}" style="background:${esc(p.avatar_color || "#141413")}">${esc(nm.slice(0,1).toUpperCase())}</button>
+              <div class="chat-item-body">
+                <div class="chat-item-name">${esc(nm)}</div>
+                <div class="chat-item-sub">${esc(p.net_id ? "@" + p.net_id : "请求添加好友")}</div>
+              </div>
+              <div style="display:flex;gap:4px;">
+                <button type="button" class="mini-btn ink" data-f-accept="${esc(f.id)}">同意</button>
+                <button type="button" class="mini-btn del" data-f-del="${esc(f.id)}">拒绝</button>
+              </div>
+            </div>`;
+          }).join("");
+        }
+        if (out.length) {
+          html += `<div class="chat-sec-lbl">等待对方通过（${out.length}）</div>`;
+          html += out.map(f => {
+            const p = C.profilesMap[f.addressee_id] || {};
+            const nm = p.display_name || "飞友";
+            return `<div class="chat-item" style="cursor:default;">
+              <button type="button" class="cmsg-av" data-view-user="${esc(f.addressee_id)}" style="background:${esc(p.avatar_color || "#141413")}">${esc(nm.slice(0,1).toUpperCase())}</button>
+              <div class="chat-item-body">
+                <div class="chat-item-name">${esc(nm)}</div>
+                <div class="chat-item-sub">已发送申请</div>
+              </div>
+              <button type="button" class="mini-btn" data-f-del="${esc(f.id)}">撤回</button>
+            </div>`;
+          }).join("");
+        }
+        html += `<div class="chat-sec-lbl">我的好友（${acc.length}）</div>`;
+        html += acc.length ? acc.map(({ friendship, peerId }) => {
+          const p = C.profilesMap[peerId] || {};
+          const nm = p.display_name || "飞友";
+          return `<div class="chat-item" style="cursor:default;">
+            <button type="button" class="cmsg-av" data-view-user="${esc(peerId)}" style="background:${esc(p.avatar_color || "#141413")}">${esc(nm.slice(0,1).toUpperCase())}</button>
+            <div class="chat-item-body">
+              <div class="chat-item-name">${esc(nm)}</div>
+              <div class="chat-item-sub">${esc(p.net_id ? "@" + p.net_id : "好友")}</div>
+            </div>
+            <div style="display:flex;gap:4px;">
+              <button type="button" class="mini-btn ink" data-f-chat="${esc(peerId)}">私聊</button>
+              <button type="button" class="mini-btn del" data-f-del="${esc(friendship.id)}">删除</button>
+            </div>
+          </div>`;
+        }).join("") : `<div class="chat-empty-side">暂无好友，切换到「加好友」搜索添加。</div>`;
+        list.innerHTML = html;
+        bindChatSideActions(list);
+        return;
+      }
+
+      // Add Friend tab
+      if (!S.user) { list.innerHTML = `<div class="chat-empty-side">请先登录后搜索并添加好友。</div>`; return; }
+      if (!C.searchLoaded) {
+        list.innerHTML = `<div class="chat-empty-side">点击「搜索」可浏览近期飞友或按 NetID / 昵称精准查找。</div>`;
+        return;
+      }
+      if (!C.searchResults.length) {
+        list.innerHTML = `<div class="chat-empty-side">没有找到匹配的飞友。</div>`;
+        return;
+      }
+      list.innerHTML = C.searchResults.map(u => {
+        const fs = getFriendShipWith(u.id);
+        let btnHtml = `<button type="button" class="mini-btn ink" data-f-add="${esc(u.id)}">加好友</button>`;
+        if (fs?.status === "accepted") btnHtml = `<button type="button" class="mini-btn" data-f-chat="${esc(u.id)}">发消息</button>`;
+        else if (fs?.status === "pending" && fs.addressee_id === S.user.id) btnHtml = `<button type="button" class="mini-btn ink" data-f-accept="${esc(fs.id)}">同意</button>`;
+        else if (fs?.status === "pending") btnHtml = `<button type="button" class="mini-btn" data-f-del="${esc(fs.id)}">已申请</button>`;
+        const nm = u.display_name || "飞友";
+        return `<div class="chat-item" style="cursor:default;">
+          <button type="button" class="cmsg-av" data-view-user="${esc(u.id)}" style="background:${esc(u.avatar_color || "#141413")}">${esc(nm.slice(0,1).toUpperCase())}</button>
+          <div class="chat-item-body">
+            <div class="chat-item-name">${esc(nm)}${u.role === "admin" ? ` <span style="font-size:10px;color:var(--ink-3);">管理员</span>` : ""}</div>
+            <div class="chat-item-sub">${esc(u.net_id ? "@" + u.net_id : "")}${u.bio ? (u.net_id ? " · " : "") + esc(u.bio) : ""}</div>
+          </div>
+          ${btnHtml}
+        </div>`;
+      }).join("");
+      bindChatSideActions(list);
+    }
+
+    function bindChatSideActions(container) {
+      $$("[data-view-user]", container).forEach(b => b.addEventListener("click", () => openUserCard(b.dataset.viewUser)));
+      $$("[data-f-chat]", container).forEach(b => b.addEventListener("click", () => { C.sideTab = "chats"; openChatRoom("dm", b.dataset.fChat, true); }));
+      $$("[data-f-add]", container).forEach(b => b.addEventListener("click", () => addFriend(b.dataset.fAdd)));
+      $$("[data-f-accept]", container).forEach(b => b.addEventListener("click", () => acceptFriend(b.dataset.fAccept)));
+      $$("[data-f-del]", container).forEach(b => b.addEventListener("click", async () => {
+        const fid = b.dataset.fDel;
+        const fs = C.friendships.find(x => x.id === fid);
+        const msg = fs?.status === "accepted" ? "确定删除该好友吗？" : "确定取消/拒绝该好友申请吗？";
+        if (!confirm(msg)) return;
+        await removeFriendshipById(fid);
+      }));
+    }
+
+    function renderChatMessages(scrollBottom) {
+      const box = $("#chat-msgs");
+      if (!box) return;
+      if (!C.messages.length) {
+        box.innerHTML = `<div class="chat-empty-side" style="margin:auto;">${C.roomType === "lobby" ? "还没有聊天消息，来打个招呼吧。" : "你们已经是好友了，发第一条私聊吧。"}</div>`;
+        return;
+      }
+      let prevTime = 0;
+      const isAdm = S.profile?.role === "admin";
+      box.innerHTML = C.messages.map(m => {
+        const isSelf = S.user && m.sender_id === S.user.id;
+        const p = C.profilesMap[m.sender_id] || {};
+        const nm = isSelf ? (S.profile?.display_name || p.display_name || "我") : (p.display_name || "飞友");
+        const col = isSelf ? (S.profile?.avatar_color || "#141413") : (p.avatar_color || "#3a4a5e");
+        const ts = new Date(m.created_at).getTime();
+        const showTime = !prevTime || (ts - prevTime) > 5 * 60 * 1000;
+        prevTime = ts;
+        const linked = m.model_id ? S.models.find(x => x.id === m.model_id) : null;
+        const canDel = isSelf || isAdm;
+        return `${showTime ? `<div class="chat-time-div">${esc(fmtDateTime(m.created_at))}</div>` : ""}
+          <div class="cmsg ${isSelf ? "self" : ""}">
+            <button type="button" class="cmsg-av" data-view-user="${esc(m.sender_id)}" style="background:${esc(col)}" title="${esc(nm)}">${esc(nm.slice(0,1).toUpperCase())}</button>
+            <div class="cmsg-body">
+              ${C.roomType === "lobby" && !isSelf ? `<div class="cmsg-meta"><span>${esc(nm)}</span>${p.role === "admin" ? `<span class="prof-badge admin" style="font-size:9px;padding:0 5px;">管理员</span>` : ""}</div>` : ""}
+              <div class="cmsg-bubble">${esc(m.content)}${linked ? `<div><button type="button" class="cmsg-model" data-open-model="${esc(linked.id)}">${esc(linked.id)} · ${esc(linked.name)}</button></div>` : ""}</div>
+              ${canDel ? `<button type="button" class="cmsg-del" data-cmsg-del="${esc(m.id)}">撤回</button>` : ""}
+            </div>
+          </div>`;
+      }).join("");
+      $$("[data-view-user]", box).forEach(b => b.addEventListener("click", () => openUserCard(b.dataset.viewUser)));
+      $$("[data-open-model]", box).forEach(b => b.addEventListener("click", () => openDetail(b.dataset.openModel)));
+      $$("[data-cmsg-del]", box).forEach(b => b.addEventListener("click", async () => {
+        if (!confirm("确定撤回/删除这条消息吗？")) return;
+        const { error } = await S.sb.from("chat_messages").delete().eq("id", b.dataset.cmsgDel);
+        if (error) { toast("删除失败：" + error.message); return; }
+        C.messages = C.messages.filter(x => x.id !== b.dataset.cmsgDel);
+        renderChatMessages();
+      }));
+      if (scrollBottom) box.scrollTop = box.scrollHeight;
+    }
+
+    async function sendChatMessage() {
+      if (!S.sb || !S.user) { openModal("auth-modal"); return; }
+      const inp = $("#chat-input");
+      const content = (inp?.value || "").trim();
+      if (!content) return;
+      if (content.length > 1000) { toast("单条消息最多 1000 字"); return; }
+      const model_id = $("#chat-model-sel")?.value || null;
+      const payload = {
+        room_type: C.roomType,
+        sender_id: S.user.id,
+        recipient_id: C.roomType === "dm" ? C.peerId : null,
+        content,
+        model_id,
+      };
+      inp.value = "";
+      if ($("#chat-model-sel")) $("#chat-model-sel").value = "";
+      const { data, error } = await S.sb.from("chat_messages").insert(payload).select("*").maybeSingle();
+      if (error) {
+        toast("发送失败：" + error.message);
+        inp.value = content;
+        return;
+      }
+      if (data && !C.messages.some(m => m.id === data.id)) {
+        C.messages.push(data);
+        await ensurePublicProfiles([data.sender_id]);
+        renderChatMessages(true);
+      }
+    }
+
+    async function searchUsersForFriend() {
+      if (!S.sb || !S.user) { openModal("auth-modal"); return; }
+      const q = ($("#chat-user-q")?.value || "").trim();
+      const { data, error } = await S.sb.rpc("search_public_users", { p_query: q });
+      if (error) { toast("搜索失败：" + error.message); return; }
+      C.searchResults = data || [];
+      C.searchLoaded = true;
+      C.searchResults.forEach(p => { C.profilesMap[p.id] = p; });
+      renderChatSidebar();
+    }
+
+    async function addFriend(peerId) {
+      if (!S.sb || !S.user) { openModal("auth-modal"); return; }
+      if (peerId === S.user.id) { toast("不能添加自己为好友"); return; }
+      const { error } = await S.sb.from("friendships").insert({ requester_id: S.user.id, addressee_id: peerId, status: "pending" });
+      if (error) { toast(error.message.includes("duplicate") ? "已存在好友关系或申请" : "申请失败：" + error.message); return; }
+      toast("好友申请已发送");
+      await loadFriendships();
+      renderChatSidebar();
+    }
+
+    async function acceptFriend(fid) {
+      if (!S.sb || !S.user) return;
+      const { error } = await S.sb.from("friendships").update({ status: "accepted", updated_at: new Date().toISOString() }).eq("id", fid);
+      if (error) { toast("操作失败：" + error.message); return; }
+      toast("已同意好友申请");
+      await loadFriendships();
+      renderChatSidebar();
+    }
+
+    async function removeFriendshipById(fid) {
+      if (!S.sb || !S.user) return;
+      const fs = C.friendships.find(x => x.id === fid);
+      const { error } = await S.sb.from("friendships").delete().eq("id", fid);
+      if (error) { toast("操作失败：" + error.message); return; }
+      toast("已移除");
+      if (fs && C.roomType === "dm" && (fs.requester_id === C.peerId || fs.addressee_id === C.peerId)) {
+        openChatRoom("lobby", null, false);
+      }
+      await loadFriendships();
+      renderChatSidebar();
+    }
+
+    async function deleteFriendConfirm(peerId) {
+      const fs = getFriendShipWith(peerId);
+      if (!fs) return;
+      const p = C.profilesMap[peerId] || {};
+      if (!confirm(`确定删除好友「${p.display_name || "飞友"}」吗？`)) return;
+      await removeFriendshipById(fs.id);
+    }
+
+    async function openUserCard(uid) {
+      if (!uid) return;
+      if (S.user && uid === S.user.id) { switchTab("profile"); return; }
+      await ensurePublicProfiles([uid]);
+      const p = C.profilesMap[uid];
+      if (!p) { toast("未找到该用户公开资料"); return; }
+      const fs = getFriendShipWith(uid);
+      let actHtml = "";
+      if (!S.user) {
+        actHtml = `<button type="button" class="btn-ink" id="uc-login" style="height:34px;">登录后加好友</button>`;
+      } else if (fs?.status === "accepted") {
+        actHtml = `<button type="button" class="btn-ink" id="uc-chat" style="height:34px;">发私聊</button><button type="button" class="btn-line" id="uc-del" style="height:34px;color:var(--danger);">删除好友</button>`;
+      } else if (fs?.status === "pending" && fs.addressee_id === S.user.id) {
+        actHtml = `<button type="button" class="btn-ink" id="uc-accept" style="height:34px;">同意好友申请</button><button type="button" class="btn-line" id="uc-del" style="height:34px;">拒绝</button>`;
+      } else if (fs?.status === "pending") {
+        actHtml = `<button type="button" class="btn-line" id="uc-del" style="height:34px;">撤回好友申请</button>`;
+      } else {
+        actHtml = `<button type="button" class="btn-ink" id="uc-add" style="height:34px;">添加好友</button>`;
+      }
+      $("#user-card-body").innerHTML = `
+        <div style="display:flex;align-items:center;gap:14px;margin-bottom:14px;">
+          <div class="prof-av-lg" style="width:54px;height:54px;font-size:22px;background:${esc(p.avatar_color || "#141413")}">${esc((p.display_name || "飞").slice(0,1).toUpperCase())}</div>
+          <div>
+            <div class="prof-name-row">
+              <strong style="font-size:17px;">${esc(p.display_name || "飞友")}</strong>
+              <span class="prof-badge ${p.role === "admin" ? "admin" : ""}">${p.role === "admin" ? "管理员" : "飞友"}</span>
+            </div>
+            <div class="prof-meta-line">${p.net_id ? "@" + esc(p.net_id) + " · " : ""}加入于 ${String(p.created_at || "").slice(0, 10)}</div>
+          </div>
+        </div>
+        ${p.bio ? `<p style="font-size:13px;color:var(--ink-2);line-height:1.6;margin:0 0 16px;">${esc(p.bio)}</p>` : `<p style="font-size:12.5px;color:var(--ink-3);margin:0 0 16px;">这位飞友还没有填写简介。</p>`}
+        <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end;">${actHtml}</div>
+      `;
+      $("#uc-login")?.addEventListener("click", () => { closeModal("user-card-modal"); openModal("auth-modal"); });
+      $("#uc-add")?.addEventListener("click", async () => { await addFriend(uid); closeModal("user-card-modal"); });
+      $("#uc-accept")?.addEventListener("click", async () => { await acceptFriend(fs.id); closeModal("user-card-modal"); });
+      $("#uc-chat")?.addEventListener("click", () => { closeModal("user-card-modal"); switchTab("chat"); openChatRoom("dm", uid, true); });
+      $("#uc-del")?.addEventListener("click", async () => {
+        if (!confirm(fs?.status === "accepted" ? "确定删除该好友吗？" : "确定取消/拒绝该申请吗？")) return;
+        await removeFriendshipById(fs.id);
+        closeModal("user-card-modal");
+      });
+      openModal("user-card-modal");
+    }
+
+    async function enterChatTab() {
+      renderChatComposeVisibility();
+      await Promise.all([loadFriendships(), loadChatMessages()]);
+      renderChatSidebar();
+      renderChatHeader();
+    }
+
+    function subscribeChatRealtime() {
+      if (!S.sb) return;
+      if (C.rtChannel) {
+        try { S.sb.removeChannel(C.rtChannel); } catch {}
+        C.rtChannel = null;
+      }
+      const ch = S.sb.channel("pc-chat-rt");
+      ch.on("postgres_changes", { event: "INSERT", schema: "public", table: "chat_messages" }, async (payload) => {
+        const m = payload.new;
+        if (!m) return;
+        const inLobby = C.roomType === "lobby" && m.room_type === "lobby";
+        const inDm = C.roomType === "dm" && m.room_type === "dm" && S.user &&
+          ((m.sender_id === S.user.id && m.recipient_id === C.peerId) || (m.sender_id === C.peerId && m.recipient_id === S.user.id));
+        if ((inLobby || inDm) && !C.messages.some(x => x.id === m.id)) {
+          C.messages.push(m);
+          await ensurePublicProfiles([m.sender_id]);
+          if ($("#view-chat")?.classList.contains("active")) renderChatMessages(true);
+        }
+      });
+      ch.on("postgres_changes", { event: "DELETE", schema: "public", table: "chat_messages" }, (payload) => {
+        const oldId = payload.old?.id;
+        if (!oldId) return;
+        C.messages = C.messages.filter(x => x.id !== oldId);
+        if ($("#view-chat")?.classList.contains("active")) renderChatMessages();
+      });
+      if (S.user) {
+        ch.on("postgres_changes", { event: "*", schema: "public", table: "friendships" }, () => {
+          loadFriendships();
+        });
+      }
+      ch.subscribe();
+      C.rtChannel = ch;
+    }
+
     async function loadWishes() {
       if (!S.sbReady || !S.sb) { renderWishes(); return; }
       const { data, error } = await S.sb.from("wishes").select("*").order("votes_count", { ascending: false }).order("created_at", { ascending: false });
@@ -1568,7 +2219,9 @@
       $("#cnt-all").textContent = S.models.length;
       $("#cnt-orig").textContent = orig;
       $("#cnt-comm").textContent = comm;
-      $("#moment-model").innerHTML = `<option value="">关联图纸（可选）</option>` + S.models.map(m => `<option value="${esc(m.id)}">${esc(m.id)} · ${esc(m.name)}</option>`).join("");
+      const optHtml = `<option value="">关联图纸（可选）</option>` + S.models.map(m => `<option value="${esc(m.id)}">${esc(m.id)} · ${esc(m.name)}</option>`).join("");
+      $("#moment-model").innerHTML = optHtml;
+      if ($("#chat-model-sel")) $("#chat-model-sel").innerHTML = optHtml;
       renderSeriesChips(); renderFamilyChips(); renderCatalog();
     }
 
@@ -1733,7 +2386,21 @@
       document.addEventListener("click", e => { if (!e.target.closest(".hd")) setNavDrawer(false); });
       document.addEventListener("keydown", e => { if (e.key === "Escape") setNavDrawer(false); });
       const h = location.hash.replace("#", "");
-      if (["archive","moments","wish","custom","guide","profile"].includes(h)) switchTab(h);
+      if (["archive","moments","chat","wish","custom","guide","profile"].includes(h)) switchTab(h);
+
+      $$("#chat-side-tabs button").forEach(b => b.addEventListener("click", () => {
+        C.sideTab = b.dataset.ctab;
+        renderChatSidebar();
+        if (C.sideTab === "add" && S.user && !C.searchLoaded) searchUsersForFriend();
+      }));
+      $("#chat-user-btn")?.addEventListener("click", searchUsersForFriend);
+      $("#chat-user-q")?.addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); searchUsersForFriend(); } });
+      $("#chat-back")?.addEventListener("click", () => { $("#chat-shell")?.classList.remove("show-room"); });
+      $("#chat-send-btn")?.addEventListener("click", sendChatMessage);
+      $("#chat-input")?.addEventListener("keydown", e => {
+        if (e.key === "Enter" && !e.shiftKey && !e.isComposing) { e.preventDefault(); sendChatMessage(); }
+      });
+      $("#chat-login-cta")?.addEventListener("click", () => openModal("auth-modal"));
       $$("[data-copy]").forEach(b => b.addEventListener("click", () => copy(b.dataset.copy, `已复制：${b.dataset.copy}`)));
       $$("[data-close]").forEach(b => b.addEventListener("click", () => closeModal(b.dataset.close)));
       $$(".backdrop").forEach(bg => bg.addEventListener("click", e => { if (e.target === bg) closeModal(bg.id); }));
