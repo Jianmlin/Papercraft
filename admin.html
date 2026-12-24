@@ -287,22 +287,26 @@
       <!-- 3. 账号与权限 -->
       <section class="pane" id="pane-users">
         <div class="pane-head">
-          <div><h2>账号与权限</h2><p>修改任意注册账号的 NetID、昵称、头像底色与管理员角色。</p></div>
-          <button class="btn-line" id="u-refresh">刷新列表</button>
+          <div><h2>账号与权限</h2><p>完全掌控所有注册账号：编辑任意字段、重置密码、修改邮箱、封禁或彻底删除账号（含 Auth 登录凭据）。</p></div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+            <input id="u-search" placeholder="筛选 NetID / 昵称 / 邮箱 / IP" style="height:34px;border:1px solid var(--line-2);border-radius:999px;padding:0 12px;font-size:12.5px;background:#fff;width:210px;" />
+            <button class="btn-line" id="u-refresh">刷新列表</button>
+            <button class="btn-ink" id="u-create">+ 新建账号</button>
+          </div>
         </div>
         <div class="tbl-wrap">
           <table>
-            <thead><tr><th>NetID</th><th>昵称</th><th>邮箱</th><th>角色</th><th>注册 / 最近 IP</th><th>注册时间</th><th>操作</th></tr></thead>
+            <thead><tr><th>NetID</th><th>昵称</th><th>邮箱</th><th>角色 / 状态</th><th>注册 / 最近 IP & 设备</th><th>注册时间</th><th>操作</th></tr></thead>
             <tbody id="u-tbody"></tbody>
           </table>
         </div>
-        <p style="font-size:12px;color:var(--ink-3);margin-top:10px;">修改后点击该行「保存」即刻生效；如需彻底删除 Auth 登录凭据或重置密码，请在后台用户管理页操作。</p>
+        <p style="font-size:12px;color:var(--ink-3);margin-top:10px;">修改与删除通过服务端管理员接口安全执行（无 <code>service_role</code> 暴露在前端），删除账号将同步清除登录凭据及关联留言。</p>
       </section>
 
       <!-- 4. 许愿池管理 -->
       <section class="pane" id="pane-wishes">
         <div class="pane-head">
-          <div><h2>许愿池管理</h2><p>审核飞友许愿机型、修改备注与排期状态（待评估 / 排期中 / 已发布）或删除条目。</p></div>
+          <div><h2>许愿池管理</h2><p>审核、完整编辑或删除任意飞友许愿条目（含助力数与排期状态）。</p></div>
           <button class="btn-line" id="w-refresh">刷新</button>
         </div>
         <div class="tbl-wrap">
@@ -316,8 +320,11 @@
       <!-- 5. 朋友圈留言管理 -->
       <section class="pane" id="pane-moments">
         <div class="pane-head">
-          <div><h2>朋友圈留言管理</h2><p>查看与清理社区动态及单条评论。</p></div>
-          <button class="btn-line" id="p-refresh">刷新</button>
+          <div><h2>朋友圈留言管理</h2><p>发布、编辑或删除任意社区动态及单条评论。</p></div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button class="btn-line" id="p-refresh">刷新</button>
+            <button class="btn-ink" id="p-create">+ 发布动态</button>
+          </div>
         </div>
         <div class="tbl-wrap">
           <table>
@@ -450,6 +457,119 @@
     </main>
   </div>
 
+  <!-- 账号完全编辑 / 新建弹窗 -->
+  <div id="user-edit-modal" style="position:fixed;inset:0;background:rgba(20,20,19,.42);z-index:112;display:none;align-items:center;justify-content:center;padding:18px;">
+    <div style="background:#fff;border:1px solid #e8e8e3;border-radius:14px;width:100%;max-width:640px;max-height:92vh;overflow-y:auto;">
+      <div style="padding:14px 18px;border-bottom:1px solid #e8e8e3;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;background:#fff;z-index:2;">
+        <h3 id="ue-title" style="margin:0;font-size:15px;">编辑账号详情</h3>
+        <button type="button" data-close-adm="user-edit-modal" style="border:0;background:transparent;font-size:20px;color:#555550;cursor:pointer;">×</button>
+      </div>
+      <form id="user-edit-form" style="padding:18px;">
+        <input type="hidden" id="ue-id" />
+        <div class="fg">
+          <div class="fld"><label>NetID</label><input id="ue-netid" placeholder="唯一登录 ID（可选）" /></div>
+          <div class="fld"><label>昵称 *</label><input id="ue-nick" required /></div>
+          <div class="fld"><label>绑定邮箱 *</label><input id="ue-email" type="email" required /></div>
+          <div class="fld"><label id="ue-pwd-lbl">重置密码（留空则不修改）</label><input id="ue-pwd" type="password" minlength="6" placeholder="至少 6 位" /></div>
+          <div class="fld"><label>角色</label>
+            <select id="ue-role"><option value="user">普通用户</option><option value="admin">管理员</option></select>
+          </div>
+          <div class="fld"><label>账号状态</label>
+            <select id="ue-banned"><option value="false">正常允许登录</option><option value="true">已封禁（禁止登录）</option></select>
+          </div>
+          <div class="fld"><label>头像底色（十六进制）</label><input id="ue-color" placeholder="#141413" /></div>
+          <div class="fld"><label>访问设备</label><input id="ue-device" placeholder="iPhone · Safari" /></div>
+          <div class="fld"><label>注册 IP</label><input id="ue-sip" placeholder="未记录" /></div>
+          <div class="fld"><label>最近 IP</label><input id="ue-lip" placeholder="未记录" /></div>
+          <div class="fld full"><label>IP 归属地</label><input id="ue-region" placeholder="Country · Region · City" /></div>
+          <div class="fld"><label>注册时间（ISO / 可读时间）</label><input id="ue-created" placeholder="2026-12-24T12:00:00Z" /></div>
+          <div class="fld"><label>最近登录时间</label><input id="ue-lastlogin" placeholder="留空表示未记录" /></div>
+          <div class="fld full"><label>个人简介</label><textarea id="ue-bio" rows="2"></textarea></div>
+        </div>
+        <div id="ue-status" class="status" style="display:none;margin-top:12px;"></div>
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:16px;flex-wrap:wrap;">
+          <button type="button" class="btn-del" id="ue-del-btn" style="height:34px;padding:0 14px;">彻底删除账号</button>
+          <div style="display:flex;gap:8px;margin-left:auto;">
+            <button type="button" class="btn-line" data-close-adm="user-edit-modal" style="height:34px;">取消</button>
+            <button type="submit" class="btn-ink" id="ue-save-btn" style="height:34px;padding:0 18px;">保存全部修改</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 动态编辑 / 发布弹窗 -->
+  <div id="post-edit-modal" style="position:fixed;inset:0;background:rgba(20,20,19,.42);z-index:112;display:none;align-items:center;justify-content:center;padding:18px;">
+    <div style="background:#fff;border:1px solid #e8e8e3;border-radius:14px;width:100%;max-width:540px;max-height:92vh;overflow-y:auto;">
+      <div style="padding:14px 18px;border-bottom:1px solid #e8e8e3;display:flex;align-items:center;justify-content:space-between;">
+        <h3 id="pe-title" style="margin:0;font-size:15px;">编辑动态</h3>
+        <button type="button" data-close-adm="post-edit-modal" style="border:0;background:transparent;font-size:20px;color:#555550;cursor:pointer;">×</button>
+      </div>
+      <form id="post-edit-form" style="padding:18px;">
+        <input type="hidden" id="pe-id" />
+        <div class="fg">
+          <div class="fld"><label>作者显示名 *</label><input id="pe-author" required /></div>
+          <div class="fld"><label>头像底色</label><input id="pe-color" placeholder="#141413" /></div>
+          <div class="fld"><label>关联图纸编号（可选）</label><input id="pe-model" placeholder="如 PM-001" /></div>
+          <div class="fld"><label>发布时间（ISO，留空不变）</label><input id="pe-time" placeholder="2026-12-24T12:00:00Z" /></div>
+          <div class="fld full"><label>动态内容 *</label><textarea id="pe-content" rows="4" required></textarea></div>
+        </div>
+        <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:16px;">
+          <button type="button" class="btn-line" data-close-adm="post-edit-modal" style="height:34px;">取消</button>
+          <button type="submit" class="btn-ink" style="height:34px;padding:0 18px;">保存动态</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 评论编辑弹窗 -->
+  <div id="comment-edit-modal" style="position:fixed;inset:0;background:rgba(20,20,19,.42);z-index:112;display:none;align-items:center;justify-content:center;padding:18px;">
+    <div style="background:#fff;border:1px solid #e8e8e3;border-radius:14px;width:100%;max-width:460px;">
+      <div style="padding:14px 18px;border-bottom:1px solid #e8e8e3;display:flex;align-items:center;justify-content:space-between;">
+        <h3 style="margin:0;font-size:15px;">编辑评论</h3>
+        <button type="button" data-close-adm="comment-edit-modal" style="border:0;background:transparent;font-size:20px;color:#555550;cursor:pointer;">×</button>
+      </div>
+      <form id="comment-edit-form" style="padding:18px;">
+        <input type="hidden" id="ce-id" />
+        <div class="fg" style="grid-template-columns:1fr;">
+          <div class="fld"><label>评论作者 *</label><input id="ce-author" required /></div>
+          <div class="fld"><label>评论内容 *</label><textarea id="ce-content" rows="3" required></textarea></div>
+        </div>
+        <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:14px;">
+          <button type="button" class="btn-line" data-close-adm="comment-edit-modal" style="height:34px;">取消</button>
+          <button type="submit" class="btn-ink" style="height:34px;padding:0 18px;">保存评论</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 许愿编辑弹窗 -->
+  <div id="wish-edit-modal" style="position:fixed;inset:0;background:rgba(20,20,19,.42);z-index:112;display:none;align-items:center;justify-content:center;padding:18px;">
+    <div style="background:#fff;border:1px solid #e8e8e3;border-radius:14px;width:100%;max-width:520px;">
+      <div style="padding:14px 18px;border-bottom:1px solid #e8e8e3;display:flex;align-items:center;justify-content:space-between;">
+        <h3 style="margin:0;font-size:15px;">编辑许愿</h3>
+        <button type="button" data-close-adm="wish-edit-modal" style="border:0;background:transparent;font-size:20px;color:#555550;cursor:pointer;">×</button>
+      </div>
+      <form id="wish-edit-form" style="padding:18px;">
+        <input type="hidden" id="we-id" />
+        <div class="fg">
+          <div class="fld"><label>机型 *</label><input id="we-ac" required /></div>
+          <div class="fld"><label>航司 / 涂装 *</label><input id="we-liv" required /></div>
+          <div class="fld"><label>提交者 *</label><input id="we-author" required /></div>
+          <div class="fld"><label>助力数</label><input id="we-votes" type="number" min="0" /></div>
+          <div class="fld"><label>状态</label>
+            <select id="we-status"><option>待评估</option><option>排期中</option><option>已发布</option></select>
+          </div>
+          <div class="fld full"><label>备注</label><textarea id="we-note" rows="2"></textarea></div>
+        </div>
+        <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:16px;">
+          <button type="button" class="btn-line" data-close-adm="wish-edit-modal" style="height:34px;">取消</button>
+          <button type="submit" class="btn-ink" style="height:34px;padding:0 18px;">保存许愿</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
   <div id="admin-pop-preview" style="position:fixed;inset:0;background:rgba(20,20,19,.38);z-index:110;display:none;align-items:center;justify-content:center;padding:18px;">
     <div style="background:#fff;border:1px solid #e8e8e3;border-radius:14px;width:100%;max-width:440px;overflow:hidden;">
       <div style="padding:14px 18px;border-bottom:1px solid #e8e8e3;display:flex;align-items:center;justify-content:space-between;">
@@ -551,56 +671,127 @@
       await refreshSupabaseData();
     }
 
+    async function callAdminEdge(payload) {
+      if (!A.sb) throw new Error("数据库未连接");
+      const sbUrl = localStorage.getItem("pc_sb_url") || A.config?.supabase?.url || "";
+      const { data: sessData } = await A.sb.auth.getSession();
+      const token = sessData?.session?.access_token;
+      if (!sbUrl || !token) throw new Error("登录会话已过期，请重新登录");
+      const resp = await fetch(`${sbUrl.replace(/\/$/, "")}/functions/v1/admin-users`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "Authorization": `Bearer ${token}`,
+        },
+        body: JSON.stringify(payload),
+      });
+      const json = await resp.json().catch(() => ({}));
+      if (!resp.ok) throw new Error(json.error || `HTTP ${resp.status}`);
+      return json;
+    }
+
+    function openAdmModal(id) { const el = $("#" + id); if (el) el.style.display = "flex"; }
+    function closeAdmModal(id) { const el = $("#" + id); if (el) el.style.display = "none"; }
+
+    function renderUsersTable() {
+      const q = ($("#u-search")?.value || "").trim().toLowerCase();
+      const users = (A.users || []).filter(u => {
+        if (!q) return true;
+        return [u.net_id, u.display_name, u.email, u.signup_ip, u.last_ip, u.ip_region, u.bio].join(" ").toLowerCase().includes(q);
+      });
+      $("#u-tbody").innerHTML = users.map(u => {
+        const isBanned = u.banned_until && new Date(u.banned_until).getTime() > Date.now();
+        const isSelf = A.user && u.id === A.user.id;
+        return `<tr data-u-row="${esc(u.id)}">
+          <td class="mono">${esc(u.net_id || "—")}</td>
+          <td><strong>${esc(u.display_name || "—")}</strong>${u.bio ? `<div style="font-size:11px;color:var(--ink-3);max-width:160px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${esc(u.bio)}</div>` : ""}</td>
+          <td class="mono" style="font-size:12px;">${esc(u.email || "—")}</td>
+          <td>
+            <span class="tag ${u.role === "admin" ? "on" : ""}" style="${u.role === "admin" ? "background:#141413;color:#fff;border-color:#141413;" : ""}">${u.role === "admin" ? "管理员" : "普通用户"}</span>
+            ${isBanned ? `<span class="tag off" style="margin-left:4px;">已封禁</span>` : ""}
+            ${isSelf ? `<span style="font-size:11px;color:var(--ink-3);margin-left:4px;">(我)</span>` : ""}
+          </td>
+          <td class="mono" style="font-size:11.5px;line-height:1.45;">
+            <div>注：${esc(u.signup_ip || "—")}</div>
+            <div style="color:var(--ink-3);">近：${esc(u.last_ip || "—")}${u.ip_region ? " · " + esc(u.ip_region) : ""}</div>
+            ${u.last_device ? `<div style="color:var(--ink-3);">${esc(u.last_device)}</div>` : ""}
+          </td>
+          <td class="mono" style="font-size:11.5px;">${String(u.created_at || "").slice(0, 10)}</td>
+          <td style="white-space:nowrap;">
+            <button class="btn-edit" data-u-edit="${esc(u.id)}">编辑</button>
+            ${isSelf ? "" : `<button class="btn-del" data-u-del="${esc(u.id)}" style="margin-left:4px;">删除</button>`}
+          </td>
+        </tr>`;
+      }).join("") || `<tr><td colspan="7" style="color:var(--ink-3);">暂无匹配用户</td></tr>`;
+
+      $$("[data-u-edit]").forEach(btn => btn.addEventListener("click", () => {
+        const u = (A.users || []).find(x => x.id === btn.dataset.uEdit);
+        if (!u) return;
+        const isBanned = u.banned_until && new Date(u.banned_until).getTime() > Date.now();
+        $("#ue-title").textContent = `编辑账号：${u.display_name || u.email}`;
+        $("#ue-id").value = u.id;
+        $("#ue-netid").value = u.net_id || "";
+        $("#ue-nick").value = u.display_name || "";
+        $("#ue-email").value = u.email || "";
+        $("#ue-pwd").value = "";
+        $("#ue-pwd").required = false;
+        $("#ue-pwd-lbl").textContent = "重置密码（留空则不修改）";
+        $("#ue-role").value = u.role === "admin" ? "admin" : "user";
+        $("#ue-banned").value = isBanned ? "true" : "false";
+        $("#ue-color").value = u.avatar_color || "#141413";
+        $("#ue-device").value = u.last_device || "";
+        $("#ue-sip").value = u.signup_ip || "";
+        $("#ue-lip").value = u.last_ip || "";
+        $("#ue-region").value = u.ip_region || "";
+        $("#ue-created").value = u.created_at || "";
+        $("#ue-lastlogin").value = u.last_login_at || u.last_sign_in_at || "";
+        $("#ue-bio").value = u.bio || "";
+        $("#ue-del-btn").style.display = (A.user && u.id === A.user.id) ? "none" : "inline-flex";
+        $("#ue-status").style.display = "none";
+        openAdmModal("user-edit-modal");
+      }));
+
+      $$("[data-u-del]").forEach(btn => btn.addEventListener("click", async () => {
+        const u = (A.users || []).find(x => x.id === btn.dataset.uDel);
+        if (!u) return;
+        if (!confirm(`确定彻底删除账号「${u.display_name || u.email}」（${u.email}）吗？\n\n此操作将同时删除该用户的登录凭据、个人资料及留言评论，无法撤销。`)) return;
+        try {
+          await callAdminEdge({ action: "delete_user", userId: u.id, deleteWishes: false });
+          toast("账号已彻底删除");
+          refreshSupabaseData();
+        } catch (err) {
+          toast("删除失败：" + err.message);
+        }
+      }));
+    }
+
     async function refreshSupabaseData() {
       if (!A.sb) return;
-      const [uRes, wRes, pRes, cRes, lRes] = await Promise.all([
-        A.sb.from("profiles").select("*").order("created_at", { ascending: false }),
+      let users = [];
+      try {
+        const edgeRes = await callAdminEdge({ action: "list_users" });
+        users = edgeRes.users || [];
+      } catch {
+        const uRes = await A.sb.from("profiles").select("*").order("created_at", { ascending: false });
+        users = uRes.data || [];
+      }
+      const [wRes, pRes, cRes, lRes] = await Promise.all([
         A.sb.from("wishes").select("*").order("votes_count", { ascending: false }),
         A.sb.from("moments_posts").select("*").order("created_at", { ascending: false }),
         A.sb.from("moments_comments").select("*").order("created_at", { ascending: true }),
         A.sb.from("moments_likes").select("post_id"),
       ]);
-      const users = uRes.data || [];
       const wishes = wRes.data || [];
       const posts = pRes.data || [];
       const comments = cRes.data || [];
       const likes = lRes.data || [];
+      A.users = users; A.wishes = wishes; A.posts = posts; A.comments = comments;
       $("#ov-users").textContent = users.length;
       $("#ov-posts").textContent = posts.length;
 
-      // Users table (editable NetID, display_name, role)
-      $("#u-tbody").innerHTML = users.map(u => `<tr data-u-row="${esc(u.id)}">
-        <td><input class="inline-in mono" data-u-netid value="${esc(u.net_id || "")}" placeholder="NetID" /></td>
-        <td><input class="inline-in" data-u-nick value="${esc(u.display_name || "")}" placeholder="昵称" /></td>
-        <td class="mono">${esc(u.email || "—")}</td>
-        <td>
-          <select data-u-role style="border:1px solid var(--line);border-radius:6px;padding:4px 6px;background:var(--bg);font-size:12px;">
-            <option value="user" ${u.role !== "admin" ? "selected" : ""}>普通用户</option>
-            <option value="admin" ${u.role === "admin" ? "selected" : ""}>管理员</option>
-          </select>
-        </td>
-        <td class="mono" style="font-size:11.5px;line-height:1.45;">
-          <div>注：${esc(u.signup_ip || "—")}</div>
-          <div style="color:var(--ink-3);">近：${esc(u.last_ip || "—")}${u.ip_region ? " · " + esc(u.ip_region) : ""}</div>
-        </td>
-        <td class="mono">${String(u.created_at || "").slice(0, 10)}</td>
-        <td><button class="btn-edit" data-u-save="${esc(u.id)}">保存</button></td>
-      </tr>`).join("") || `<tr><td colspan="7" style="color:var(--ink-3);">暂无用户</td></tr>`;
-      $$("[data-u-save]").forEach(btn => btn.addEventListener("click", async () => {
-        const uid = btn.dataset.uSave;
-        const tr = btn.closest("tr");
-        const payload = {
-          net_id: tr.querySelector("[data-u-netid]").value.trim() || null,
-          display_name: tr.querySelector("[data-u-nick]").value.trim(),
-          role: tr.querySelector("[data-u-role]").value,
-        };
-        const { error } = await A.sb.from("profiles").update(payload).eq("id", uid);
-        if (error) { toast("保存失败：" + error.message); return; }
-        toast("账号信息已更新");
-        refreshSupabaseData();
-      }));
+      renderUsersTable();
 
-      // Wishes table
+      // Wishes table (full edit + quick status + delete)
       $("#w-tbody").innerHTML = wishes.map(w => `<tr>
         <td><strong>${esc(w.aircraft)}</strong></td>
         <td>${esc(w.livery)}${w.note ? `<div style="font-size:11.5px;color:var(--ink-3);">${esc(w.note)}</div>` : ""}</td>
@@ -611,40 +802,81 @@
             ${["待评估", "排期中", "已发布"].map(s => `<option ${w.status === s ? "selected" : ""}>${s}</option>`).join("")}
           </select>
         </td>
-        <td><button class="btn-del" data-w-del="${esc(w.id)}">删除</button></td>
+        <td style="white-space:nowrap;">
+          <button class="btn-edit" data-w-edit="${esc(w.id)}">编辑</button>
+          <button class="btn-del" data-w-del="${esc(w.id)}" style="margin-left:4px;">删除</button>
+        </td>
       </tr>`).join("") || `<tr><td colspan="6" style="color:var(--ink-3);">暂无许愿</td></tr>`;
       $$("[data-w-st]").forEach(sel => sel.addEventListener("change", async () => {
         const { error } = await A.sb.from("wishes").update({ status: sel.value }).eq("id", sel.dataset.wSt);
         toast(error ? error.message : "状态已更新");
       }));
+      $$("[data-w-edit]").forEach(btn => btn.addEventListener("click", () => {
+        const w = (A.wishes || []).find(x => x.id === btn.dataset.wEdit);
+        if (!w) return;
+        $("#we-id").value = w.id;
+        $("#we-ac").value = w.aircraft || "";
+        $("#we-liv").value = w.livery || "";
+        $("#we-author").value = w.author_name || "";
+        $("#we-votes").value = w.votes_count ?? 0;
+        $("#we-status").value = w.status || "待评估";
+        $("#we-note").value = w.note || "";
+        openAdmModal("wish-edit-modal");
+      }));
       $$("[data-w-del]").forEach(btn => btn.addEventListener("click", async () => {
-        await A.sb.from("wishes").delete().eq("id", btn.dataset.wDel);
-        toast("已删除");
+        if (!confirm("确定删除这条许愿吗？")) return;
+        const { error } = await A.sb.from("wishes").delete().eq("id", btn.dataset.wDel);
+        toast(error ? "删除失败：" + error.message : "已删除");
         refreshSupabaseData();
       }));
 
-      // Moments table (with nested comment deletion)
+      // Moments table (full edit + create + delete for posts & comments)
       $("#p-tbody").innerHTML = posts.map(p => {
         const pLikes = likes.filter(l => l.post_id === p.id).length;
         const pCmts = comments.filter(c => c.post_id === p.id);
-        const cmtHtml = pCmts.length ? `<div class="cmt-sub">${pCmts.map(c => `<div class="cmt-item"><span><strong>${esc(c.author_name)}</strong>：${esc(c.content)}</span><button class="btn-del" data-c-del="${esc(c.id)}">删评</button></div>`).join("")}</div>` : "";
+        const cmtHtml = pCmts.length ? `<div class="cmt-sub">${pCmts.map(c => `<div class="cmt-item"><span><strong>${esc(c.author_name)}</strong>：${esc(c.content)}</span><span style="white-space:nowrap;flex-shrink:0;"><button class="btn-edit" data-c-edit="${esc(c.id)}" style="margin-right:4px;">编辑</button><button class="btn-del" data-c-del="${esc(c.id)}">删评</button></span></div>`).join("")}</div>` : "";
         return `<tr>
           <td><strong>${esc(p.author_name)}</strong></td>
-          <td style="max-width:380px;">${esc(p.content)}${cmtHtml}</td>
+          <td style="max-width:380px;word-break:break-word;">${esc(p.content)}${cmtHtml}</td>
           <td class="mono">${esc(p.model_id || "—")}</td>
           <td class="mono">${pLikes} 赞 / ${pCmts.length} 评</td>
-          <td class="mono">${String(p.created_at || "").slice(0, 10)}</td>
-          <td><button class="btn-del" data-p-del="${esc(p.id)}">删除动态</button></td>
+          <td class="mono" style="font-size:11.5px;">${String(p.created_at || "").slice(0, 10)}</td>
+          <td style="white-space:nowrap;">
+            <button class="btn-edit" data-p-edit="${esc(p.id)}">编辑</button>
+            <button class="btn-del" data-p-del="${esc(p.id)}" style="margin-left:4px;">删除动态</button>
+          </td>
         </tr>`;
       }).join("") || `<tr><td colspan="6" style="color:var(--ink-3);">暂无动态</td></tr>`;
+      $$("[data-p-edit]").forEach(btn => btn.addEventListener("click", () => {
+        const p = (A.posts || []).find(x => x.id === btn.dataset.pEdit);
+        if (!p) return;
+        $("#pe-title").textContent = "编辑动态";
+        $("#pe-id").value = p.id;
+        $("#pe-author").value = p.author_name || "";
+        $("#pe-color").value = p.avatar_color || "#141413";
+        $("#pe-model").value = p.model_id || "";
+        $("#pe-time").value = p.created_at || "";
+        $("#pe-content").value = p.content || "";
+        openAdmModal("post-edit-modal");
+      }));
       $$("[data-p-del]").forEach(btn => btn.addEventListener("click", async () => {
-        await A.sb.from("moments_posts").delete().eq("id", btn.dataset.pDel);
-        toast("动态已删除");
+        if (!confirm("确定删除这条动态及下属所有评论与点赞吗？")) return;
+        const { error } = await A.sb.from("moments_posts").delete().eq("id", btn.dataset.pDel);
+        toast(error ? "删除失败：" + error.message : "动态已删除");
         refreshSupabaseData();
       }));
+      $$("[data-c-edit]").forEach(btn => btn.addEventListener("click", () => {
+        const c = (A.comments || []).find(x => x.id === btn.dataset.cEdit);
+        if (!c) return;
+        $("#ce-id").value = c.id;
+        $("#ce-author").value = c.author_name || "";
+        $("#ce-content").value = c.content || "";
+        openAdmModal("comment-edit-modal");
+      }));
       $$("[data-c-del]").forEach(btn => btn.addEventListener("click", async () => {
-        await A.sb.from("moments_comments").delete().eq("id", btn.dataset.cDel);
-        toast("评论已删除");
+        if (!confirm("确定删除这条评论吗？")) return;
+        const { error } = await A.sb.from("moments_comments").delete().eq("id", btn.dataset.cDel);
+        toast(error ? "删除失败：" + error.message : "评论已删除");
         refreshSupabaseData();
       }));
     }
@@ -1089,6 +1321,154 @@
       }
       $("#c-tip-wx-up").addEventListener("click", () => uploadQrPng("#c-tip-wx-file", "#c-tip-wx", "assets/tip-wechat.png").catch(e => setSt("cfg-status", e.message, "err")));
       $("#c-tip-ali-up").addEventListener("click", () => uploadQrPng("#c-tip-ali-file", "#c-tip-ali", "assets/tip-alipay.png").catch(e => setSt("cfg-status", e.message, "err")));
+
+      // Close modal helpers
+      $$("[data-close-adm]").forEach(btn => btn.addEventListener("click", () => closeAdmModal(btn.dataset.closeAdm)));
+      ["user-edit-modal", "post-edit-modal", "comment-edit-modal", "wish-edit-modal"].forEach(id => {
+        $("#" + id)?.addEventListener("click", e => { if (e.target.id === id) closeAdmModal(id); });
+      });
+
+      // Users search & create
+      $("#u-search")?.addEventListener("input", renderUsersTable);
+      $("#u-create")?.addEventListener("click", () => {
+        $("#ue-title").textContent = "新建账号";
+        $("#user-edit-form").reset();
+        $("#ue-id").value = "";
+        $("#ue-pwd").required = true;
+        $("#ue-pwd-lbl").textContent = "初始密码 *（至少 6 位）";
+        $("#ue-role").value = "user";
+        $("#ue-banned").value = "false";
+        $("#ue-color").value = "#141413";
+        $("#ue-del-btn").style.display = "none";
+        $("#ue-status").style.display = "none";
+        openAdmModal("user-edit-modal");
+      });
+
+      $("#user-edit-form")?.addEventListener("submit", async e => {
+        e.preventDefault();
+        const uid = $("#ue-id").value.trim();
+        const isNew = !uid;
+        setSt("ue-status", isNew ? "正在创建账号..." : "正在保存全部修改...");
+        try {
+          if (isNew) {
+            await callAdminEdge({
+              action: "create_user",
+              email: $("#ue-email").value.trim(),
+              password: $("#ue-pwd").value,
+              net_id: $("#ue-netid").value.trim() || null,
+              display_name: $("#ue-nick").value.trim(),
+              role: $("#ue-role").value,
+              avatar_color: $("#ue-color").value.trim() || "#141413",
+              bio: $("#ue-bio").value.trim() || null,
+            });
+            toast("账号已创建");
+          } else {
+            const payload = {
+              action: "update_user",
+              userId: uid,
+              net_id: $("#ue-netid").value.trim() || null,
+              display_name: $("#ue-nick").value.trim(),
+              email: $("#ue-email").value.trim(),
+              role: $("#ue-role").value,
+              banned: $("#ue-banned").value === "true",
+              avatar_color: $("#ue-color").value.trim() || "#141413",
+              last_device: $("#ue-device").value.trim() || null,
+              signup_ip: $("#ue-sip").value.trim() || null,
+              last_ip: $("#ue-lip").value.trim() || null,
+              ip_region: $("#ue-region").value.trim() || null,
+              bio: $("#ue-bio").value.trim() || null,
+            };
+            const pwd = $("#ue-pwd").value;
+            if (pwd) payload.password = pwd;
+            const ca = $("#ue-created").value.trim();
+            if (ca) payload.created_at = ca;
+            payload.last_login_at = $("#ue-lastlogin").value.trim() || null;
+            await callAdminEdge(payload);
+            toast("账号全部信息已更新");
+          }
+          closeAdmModal("user-edit-modal");
+          refreshSupabaseData();
+        } catch (err) {
+          setSt("ue-status", "保存失败：" + err.message, "err");
+        }
+      });
+
+      $("#ue-del-btn")?.addEventListener("click", async () => {
+        const uid = $("#ue-id").value.trim();
+        const u = (A.users || []).find(x => x.id === uid);
+        if (!uid) return;
+        if (!confirm(`确定彻底删除账号「${u?.display_name || u?.email || uid}」吗？\n\n此操作将清除登录凭据、个人资料及留言评论，无法撤销。`)) return;
+        try {
+          await callAdminEdge({ action: "delete_user", userId: uid, deleteWishes: false });
+          toast("账号已彻底删除");
+          closeAdmModal("user-edit-modal");
+          refreshSupabaseData();
+        } catch (err) {
+          setSt("ue-status", "删除失败：" + err.message, "err");
+        }
+      });
+
+      // Moments create & edit
+      $("#p-create")?.addEventListener("click", () => {
+        $("#pe-title").textContent = "发布新动态";
+        $("#post-edit-form").reset();
+        $("#pe-id").value = "";
+        $("#pe-author").value = A.profile?.display_name || "谁说这豆老啊";
+        $("#pe-color").value = A.profile?.avatar_color || "#141413";
+        $("#pe-time").value = new Date().toISOString();
+        openAdmModal("post-edit-modal");
+      });
+      $("#post-edit-form")?.addEventListener("submit", async e => {
+        e.preventDefault();
+        const id = $("#pe-id").value.trim();
+        const patch = {
+          author_name: $("#pe-author").value.trim(),
+          avatar_color: $("#pe-color").value.trim() || "#141413",
+          model_id: $("#pe-model").value.trim() || null,
+          content: $("#pe-content").value.trim(),
+        };
+        const t = $("#pe-time").value.trim();
+        if (t && !isNaN(new Date(t).getTime())) patch.created_at = new Date(t).toISOString();
+        const res = id
+          ? await A.sb.from("moments_posts").update(patch).eq("id", id)
+          : await A.sb.from("moments_posts").insert({ ...patch, user_id: A.user.id });
+        if (res.error) { toast("保存失败：" + res.error.message); return; }
+        toast(id ? "动态已更新" : "动态已发布");
+        closeAdmModal("post-edit-modal");
+        refreshSupabaseData();
+      });
+
+      // Comment edit
+      $("#comment-edit-form")?.addEventListener("submit", async e => {
+        e.preventDefault();
+        const id = $("#ce-id").value.trim();
+        const { error } = await A.sb.from("moments_comments").update({
+          author_name: $("#ce-author").value.trim(),
+          content: $("#ce-content").value.trim(),
+        }).eq("id", id);
+        if (error) { toast("保存失败：" + error.message); return; }
+        toast("评论已更新");
+        closeAdmModal("comment-edit-modal");
+        refreshSupabaseData();
+      });
+
+      // Wish edit
+      $("#wish-edit-form")?.addEventListener("submit", async e => {
+        e.preventDefault();
+        const id = $("#we-id").value.trim();
+        const { error } = await A.sb.from("wishes").update({
+          aircraft: $("#we-ac").value.trim(),
+          livery: $("#we-liv").value.trim(),
+          author_name: $("#we-author").value.trim(),
+          votes_count: Math.max(0, parseInt($("#we-votes").value, 10) || 0),
+          status: $("#we-status").value,
+          note: $("#we-note").value.trim() || null,
+        }).eq("id", id);
+        if (error) { toast("保存失败：" + error.message); return; }
+        toast("许愿已更新");
+        closeAdmModal("wish-edit-modal");
+        refreshSupabaseData();
+      });
     });
   </script>
 </body>

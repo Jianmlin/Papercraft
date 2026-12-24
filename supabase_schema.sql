@@ -303,3 +303,14 @@ alter table public.profiles
   add column if not exists ip_region text,
   add column if not exists last_device text,
   add column if not exists last_login_at timestamptz;
+
+-- Admin full edit policies & service_role grant (2026-12-24)
+grant select, insert, update, delete on all tables in schema public to service_role;
+
+drop policy if exists posts_update_admin on public.moments_posts;
+create policy posts_update_admin on public.moments_posts
+  for update to authenticated using (is_admin()) with check (is_admin());
+
+drop policy if exists comments_update_admin on public.moments_comments;
+create policy comments_update_admin on public.moments_comments
+  for update to authenticated using (is_admin()) with check (is_admin());
