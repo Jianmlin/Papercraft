@@ -40,9 +40,26 @@ as $$
   );
 $$;
 
+-- Helper: get current user's role without triggering RLS recursion
+create or replace function public.current_user_role()
+returns text
+language sql
+security definer
+stable
+set search_path = public
+as $$
+  select role from public.profiles where id = auth.uid() limit 1;
+$$;
+
+-- Case-insensitive unique NetID index
+create unique index if not exists idx_profiles_net_id_lower
+  on public.profiles (lower(net_id))
+  where net_id is not null;
+
 drop policy if exists "profiles_select_all" on public.profiles;
-create policy "profiles_select_all" on public.profiles
-  for select using (true);
+drop policy if exists "profiles_select_own_or_admin" on public.profiles;
+create policy "profiles_select_own_or_admin" on public.profiles
+  for select using (auth.uid() = id or public.is_admin());
 
 drop policy if exists "profiles_insert_own" on public.profiles;
 create policy "profiles_insert_own" on public.profiles
@@ -53,7 +70,7 @@ create policy "profiles_update_own_or_admin" on public.profiles
   for update using (auth.uid() = id or public.is_admin())
   with check (
     public.is_admin()
-    or (auth.uid() = id and role = (select p.role from public.profiles p where p.id = auth.uid()))
+    or (auth.uid() = id and role = coalesce(public.current_user_role(), 'user'))
   );
 
 drop policy if exists "profiles_delete_admin" on public.profiles;
@@ -258,11 +275,11 @@ create index if not exists idx_wishes_votes on public.wishes (votes_count desc, 
 create index if not exists idx_moments_posts_created on public.moments_posts (created_at desc);
 create index if not exists idx_moments_comments_post on public.moments_comments (post_id, created_at asc);
 
--- 4) Admin account promotion (run AFTER creating l.jianming0718@gmail.com in Authentication -> Users)
+-- 4) Admin account promotion (run AFTER creating your admin user in Authentication -> Users)
 --    Set your chosen password securely inside Supabase Dashboard -> Authentication -> Users -> Add user.
 --    Then run:
 --    update public.profiles
---      set net_id = 'Jianming',
+--      set net_id = '<YOUR_ADMIN_NET_ID>',
 --          display_name = '谁说这豆老啊',
 --          role = 'admin'
---    where lower(email) = 'l.jianming0718@gmail.com';
+--    where lower(email) = lower('<YOUR_ADMIN_EMAIL>');
