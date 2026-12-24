@@ -1,0 +1,2361 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>谁说这豆老啊 · 航空纸模图纸档案馆</title>
+  <meta name="description" content="谁说这豆老啊（小红书 9137830815 / 大号 @momo）免费航空纸模矢量 PDF 图纸库，国内免梯子直连下载，基础白模源自 CityCraft。" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23141413'/%3E%3Cpath d='M25 20v-2l-8-5V5.5a1.5 1.5 0 0 0-3 0V13l-8 5v2l8-2.5V23l-2 1.5V26l3.5-1 3.5 1v-1.5L17 23v-5.5l8 2.5z' fill='%23fff'/%3E%3C/svg%3E" />
+  <style>
+    :root {
+      --bg: #f6f6f4;
+      --surface: #ffffff;
+      --ink: #141413;
+      --ink-secondary: #595955;
+      --ink-muted: #8a8a84;
+      --border: #e6e6e2;
+      --border-strong: #cfcfca;
+      --chip-bg: #eeeeea;
+      --hover-bg: #efefe9;
+      --accent-soft: #141413;
+      --danger: #9e2a2b;
+      --ok: #255f38;
+      --radius: 12px;
+      --radius-sm: 8px;
+      --radius-pill: 999px;
+      --shadow-sm: 0 1px 2px rgba(20, 20, 19, 0.04);
+      --shadow-md: 0 8px 30px rgba(20, 20, 19, 0.08);
+      --max-w: 1280px;
+      --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+      --font-mono: "SF Mono", "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; -webkit-font-smoothing: antialiased; }
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.55;
+      font-size: 14px;
+    }
+    a { color: inherit; text-decoration: none; }
+    button, input, select, textarea { font-family: inherit; font-size: inherit; color: inherit; }
+    button { cursor: pointer; }
+    img { display: block; max-width: 100%; }
+
+    /* Top Header */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(246, 246, 244, 0.92);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .header-inner {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0 24px;
+      height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      background: var(--ink);
+      color: var(--surface);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.2;
+      min-width: 0;
+    }
+    .brand-name {
+      font-size: 15px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      white-space: nowrap;
+    }
+    .brand-sub {
+      font-size: 11.5px;
+      color: var(--ink-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .nav-tabs {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      background: var(--chip-bg);
+      padding: 3px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border);
+    }
+    .nav-tab {
+      border: 0;
+      background: transparent;
+      padding: 6px 14px;
+      border-radius: var(--radius-pill);
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--ink-secondary);
+      transition: background 0.16s ease, color 0.16s ease;
+      white-space: nowrap;
+    }
+    .nav-tab:hover { color: var(--ink); }
+    .nav-tab.active {
+      background: var(--surface);
+      color: var(--ink);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .btn-ghost {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      padding: 6px 12px;
+      border-radius: var(--radius-pill);
+      font-size: 12.5px;
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: border-color 0.15s ease, background 0.15s ease;
+      white-space: nowrap;
+    }
+    .btn-ghost:hover { border-color: var(--border-strong); background: var(--hover-bg); }
+    .btn-primary {
+      border: 1px solid var(--ink);
+      background: var(--ink);
+      color: var(--surface);
+      padding: 7px 14px;
+      border-radius: var(--radius-pill);
+      font-size: 12.5px;
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: opacity 0.15s ease;
+      white-space: nowrap;
+    }
+    .btn-primary:hover { opacity: 0.86; }
+    .btn-primary:disabled { opacity: 0.45; cursor: not-allowed; }
+
+    /* Container & Views */
+    .container {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 28px 24px 72px;
+    }
+    .view-panel { display: none; animation: fadeIn 0.2s ease; }
+    .view-panel.active { display: block; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+    /* Hero Band */
+    .hero {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 32px 36px;
+      margin-bottom: 24px;
+      display: grid;
+      grid-template-columns: 1.55fr 1fr;
+      gap: 32px;
+      align-items: end;
+    }
+    .hero-eyebrow {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--ink-muted);
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+    .hero h1 {
+      margin: 0 0 10px;
+      font-size: clamp(24px, 3vw, 34px);
+      font-weight: 600;
+      letter-spacing: -0.025em;
+      line-height: 1.18;
+    }
+    .hero-desc {
+      margin: 0;
+      color: var(--ink-secondary);
+      font-size: 14.5px;
+      max-width: 58ch;
+    }
+    .hero-credits {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 18px;
+    }
+    .credit-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 11px;
+      border-radius: var(--radius-pill);
+      background: var(--bg);
+      border: 1px solid var(--border);
+      font-size: 12px;
+      color: var(--ink-secondary);
+    }
+    .credit-chip strong { color: var(--ink); font-weight: 600; }
+    .copy-inline {
+      border: 0;
+      background: transparent;
+      padding: 0 2px;
+      color: var(--ink);
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+    .stat-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+    }
+    .stat-val {
+      font-family: var(--font-mono);
+      font-size: 22px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+    }
+    .stat-lbl {
+      font-size: 12px;
+      color: var(--ink-muted);
+      margin-top: 2px;
+    }
+
+    /* Filter Toolbar */
+    .toolbar {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px 20px;
+      margin-bottom: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .toolbar-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .filter-group {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .filter-pill {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink-secondary);
+      padding: 5px 12px;
+      border-radius: var(--radius-pill);
+      font-size: 12.5px;
+      font-weight: 500;
+      transition: all 0.14s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .filter-pill:hover { border-color: var(--border-strong); color: var(--ink); }
+    .filter-pill.active {
+      background: var(--ink);
+      border-color: var(--ink);
+      color: var(--surface);
+    }
+    .filter-pill .cnt {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      opacity: 0.72;
+    }
+
+    .family-bar {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+    }
+    .family-label {
+      font-size: 12px;
+      color: var(--ink-muted);
+      margin-right: 4px;
+    }
+    .fam-chip {
+      border: 1px solid transparent;
+      background: var(--bg);
+      color: var(--ink-secondary);
+      padding: 3px 10px;
+      border-radius: var(--radius-pill);
+      font-size: 12px;
+      font-family: var(--font-mono);
+      transition: all 0.14s ease;
+    }
+    .fam-chip:hover { border-color: var(--border-strong); color: var(--ink); }
+    .fam-chip.active {
+      background: var(--surface);
+      border-color: var(--ink);
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    .search-controls {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .search-box {
+      position: relative;
+      flex: 1;
+      min-width: 220px;
+      max-width: 360px;
+    }
+    .search-box svg {
+      position: absolute;
+      left: 11px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--ink-muted);
+      pointer-events: none;
+    }
+    .search-input {
+      width: 100%;
+      height: 36px;
+      padding: 0 32px 0 34px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-pill);
+      background: var(--bg);
+      font-size: 13px;
+      outline: none;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+    .search-input:focus { border-color: var(--ink); background: var(--surface); }
+    .search-clear {
+      position: absolute;
+      right: 8px;
+      top: 50%;
+      transform: translateY(-50%);
+      border: 0;
+      background: transparent;
+      color: var(--ink-muted);
+      font-size: 15px;
+      line-height: 1;
+      padding: 2px 5px;
+      display: none;
+    }
+    .search-clear.show { display: block; }
+
+    .select-control {
+      height: 36px;
+      padding: 0 12px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-pill);
+      background: var(--surface);
+      font-size: 12.5px;
+      outline: none;
+      cursor: pointer;
+    }
+    .select-control:focus { border-color: var(--ink); }
+
+    .toggle-check {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12.5px;
+      color: var(--ink-secondary);
+      cursor: pointer;
+      user-select: none;
+      padding: 0 4px;
+    }
+    .toggle-check input { accent-color: var(--ink); cursor: pointer; }
+
+    .view-switch {
+      display: inline-flex;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-pill);
+      padding: 2px;
+      background: var(--bg);
+    }
+    .view-btn {
+      border: 0;
+      background: transparent;
+      width: 32px;
+      height: 30px;
+      border-radius: var(--radius-pill);
+      display: grid;
+      place-items: center;
+      color: var(--ink-muted);
+    }
+    .view-btn.active {
+      background: var(--surface);
+      color: var(--ink);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .result-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+      font-size: 12.5px;
+      color: var(--ink-muted);
+      padding: 0 2px;
+    }
+    .result-meta strong { color: var(--ink); font-weight: 600; }
+
+    /* Cards Grid — pure white cover box, zero overlay tags */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 16px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: border-color 0.16s ease, transform 0.16s ease, box-shadow 0.16s ease;
+    }
+    .card:hover {
+      border-color: var(--border-strong);
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-sm);
+    }
+    .card-cover {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: #ffffff;
+      border-bottom: 1px solid #f0f0ec;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      cursor: pointer;
+    }
+    .card-cover img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      background: #ffffff;
+      transition: transform 0.22s ease;
+    }
+    .card:hover .card-cover img { transform: scale(1.025); }
+
+    .card-body {
+      padding: 14px 16px 15px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      flex: 1;
+    }
+    .card-meta-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .card-id {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--ink-muted);
+      letter-spacing: 0.02em;
+    }
+    .card-badges {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .badge {
+      font-size: 11px;
+      padding: 2px 7px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--ink-secondary);
+      white-space: nowrap;
+      line-height: 1.35;
+    }
+    .badge-ink {
+      background: var(--ink);
+      border-color: var(--ink);
+      color: var(--surface);
+    }
+    .badge-fine {
+      border-color: #c5c5bf;
+      color: var(--ink);
+      font-weight: 500;
+    }
+    .card-title {
+      margin: 0;
+      font-size: 14.5px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      line-height: 1.35;
+      color: var(--ink);
+      cursor: pointer;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      min-height: 2.7em;
+    }
+    .card-title:hover { text-decoration: underline; text-underline-offset: 3px; }
+    .card-spec {
+      font-size: 12px;
+      color: var(--ink-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .card-actions {
+      margin-top: auto;
+      padding-top: 8px;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 8px;
+      align-items: center;
+    }
+    .btn-card-detail {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink-secondary);
+      height: 32px;
+      border-radius: var(--radius-pill);
+      font-size: 12px;
+      font-weight: 500;
+      transition: all 0.14s ease;
+    }
+    .btn-card-detail:hover { border-color: var(--ink); color: var(--ink); }
+    .btn-card-dl {
+      border: 1px solid var(--ink);
+      background: var(--ink);
+      color: var(--surface);
+      height: 32px;
+      padding: 0 12px;
+      border-radius: var(--radius-pill);
+      font-size: 12px;
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: opacity 0.14s ease;
+    }
+    .btn-card-dl:hover { opacity: 0.85; }
+
+    /* List View */
+    .cards-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .list-row {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 16px 10px 10px;
+      display: grid;
+      grid-template-columns: 144px 1fr auto;
+      gap: 16px;
+      align-items: center;
+      transition: border-color 0.14s ease;
+    }
+    .list-row:hover { border-color: var(--border-strong); }
+    .list-thumb {
+      width: 144px;
+      aspect-ratio: 16 / 9;
+      background: #ffffff;
+      border: 1px solid #f0f0ec;
+      border-radius: 8px;
+      overflow: hidden;
+      cursor: pointer;
+    }
+    .list-thumb img { width: 100%; height: 100%; object-fit: contain; }
+    .list-info { min-width: 0; }
+    .list-title-line {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+    .list-title {
+      font-weight: 600;
+      font-size: 14.5px;
+      cursor: pointer;
+    }
+    .list-title:hover { text-decoration: underline; }
+    .list-sub {
+      font-size: 12.5px;
+      color: var(--ink-muted);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .list-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .load-more-wrap {
+      margin-top: 28px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+    .empty-state {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 56px 24px;
+      text-align: center;
+      color: var(--ink-secondary);
+    }
+    .empty-state h3 { margin: 0 0 8px; font-size: 16px; color: var(--ink); }
+    .empty-state p { margin: 0 0 18px; color: var(--ink-muted); }
+
+    /* Section Pages (Custom Studio, Guide, Wish Pool) */
+    .page-head {
+      margin-bottom: 22px;
+    }
+    .page-head h2 {
+      margin: 0 0 6px;
+      font-size: 26px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+    }
+    .page-head p {
+      margin: 0;
+      color: var(--ink-secondary);
+      font-size: 14.5px;
+    }
+    .two-col {
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      gap: 20px;
+      align-items: start;
+    }
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 24px;
+    }
+    .panel + .panel { margin-top: 16px; }
+    .panel-title {
+      margin: 0 0 14px;
+      font-size: 16px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+    }
+    .terms-list {
+      margin: 0;
+      padding-left: 18px;
+      color: var(--ink-secondary);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .terms-list strong { color: var(--ink); }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+    .field { display: flex; flex-direction: column; gap: 6px; }
+    .field.full { grid-column: 1 / -1; }
+    .field label { font-size: 12.5px; font-weight: 500; color: var(--ink-secondary); }
+    .field input, .field select, .field textarea {
+      border: 1px solid var(--border);
+      background: var(--bg);
+      border-radius: var(--radius-sm);
+      padding: 9px 12px;
+      outline: none;
+      transition: border-color 0.14s ease, background 0.14s ease;
+    }
+    .field input:focus, .field select:focus, .field textarea:focus {
+      border-color: var(--ink);
+      background: var(--surface);
+    }
+    .field textarea { resize: vertical; min-height: 76px; }
+
+    .quote-summary {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px;
+      margin-bottom: 16px;
+    }
+    .quote-price {
+      font-family: var(--font-mono);
+      font-size: 28px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+    }
+    .quote-meta {
+      font-size: 12.5px;
+      color: var(--ink-muted);
+      margin-top: 4px;
+    }
+    .quote-breakdown {
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 12.5px;
+      color: var(--ink-secondary);
+    }
+    .quote-row { display: flex; justify-content: space-between; }
+    .brief-box {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 12px 14px;
+      white-space: pre-wrap;
+      line-height: 1.6;
+      color: var(--ink);
+      margin-bottom: 12px;
+      max-height: 220px;
+      overflow: auto;
+    }
+
+    /* Guide Cards */
+    .guide-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+    .spec-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+    .spec-table th, .spec-table td {
+      text-align: left;
+      padding: 10px 8px;
+      border-bottom: 1px solid var(--border);
+    }
+    .spec-table th { color: var(--ink-muted); font-weight: 500; font-size: 12px; }
+    .spec-table tr:last-child td { border-bottom: 0; }
+    .step-list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .step-item {
+      display: grid;
+      grid-template-columns: 28px 1fr;
+      gap: 12px;
+      align-items: start;
+    }
+    .step-num {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: 1px solid var(--border-strong);
+      background: var(--bg);
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 600;
+      display: grid;
+      place-items: center;
+    }
+    .step-item strong { display: block; margin-bottom: 2px; }
+    .step-item span { color: var(--ink-secondary); font-size: 13px; }
+
+    /* Wish Pool */
+    .wish-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .wish-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px 18px;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 16px;
+      align-items: center;
+    }
+    .wish-title { font-weight: 600; font-size: 15px; margin-bottom: 3px; }
+    .wish-desc { font-size: 13px; color: var(--ink-secondary); margin-bottom: 6px; }
+    .wish-meta { font-size: 11.5px; color: var(--ink-muted); font-family: var(--font-mono); }
+    .vote-btn {
+      min-width: 68px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      border-radius: 10px;
+      padding: 8px 10px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      transition: all 0.14s ease;
+    }
+    .vote-btn:hover { border-color: var(--ink); }
+    .vote-btn.voted {
+      background: var(--ink);
+      border-color: var(--ink);
+      color: var(--surface);
+    }
+    .vote-num { font-family: var(--font-mono); font-size: 15px; font-weight: 600; line-height: 1.1; }
+    .vote-lbl { font-size: 10.5px; opacity: 0.78; }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(20, 20, 19, 0.42);
+      z-index: 90;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      width: 100%;
+      max-width: 780px;
+      max-height: 90vh;
+      overflow-y: auto;
+      box-shadow: var(--shadow-md);
+      animation: modalIn 0.18s ease;
+    }
+    .modal.modal-lg { max-width: 920px; }
+    @keyframes modalIn { from { opacity: 0; transform: scale(0.98) translateY(6px); } to { opacity: 1; transform: scale(1) translateY(0); } }
+    .modal-head {
+      padding: 18px 22px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      position: sticky;
+      top: 0;
+      background: var(--surface);
+      z-index: 2;
+    }
+    .modal-head h3 { margin: 0; font-size: 16px; font-weight: 600; }
+    .modal-close {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      font-size: 18px;
+      line-height: 1;
+      display: grid;
+      place-items: center;
+    }
+    .modal-close:hover { background: var(--bg); }
+    .modal-body { padding: 22px; }
+    .detail-cover {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      margin-bottom: 18px;
+    }
+    .detail-cover img { width: 100%; height: 100%; object-fit: contain; }
+    .detail-title { margin: 0 0 8px; font-size: 22px; font-weight: 600; letter-spacing: -0.02em; }
+    .detail-badges { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 16px; }
+    .detail-specs {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+    .dspec {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+    }
+    .dspec-k { font-size: 11px; color: var(--ink-muted); margin-bottom: 2px; }
+    .dspec-v { font-family: var(--font-mono); font-size: 13px; font-weight: 600; word-break: break-word; }
+    .detail-downloads {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+    }
+    .detail-note {
+      margin-top: 14px;
+      padding: 12px 14px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 12.5px;
+      color: var(--ink-secondary);
+      line-height: 1.55;
+    }
+    .detail-note code { font-family: var(--font-mono); font-size: 11.5px; word-break: break-all; }
+
+    /* Admin */
+    .admin-status {
+      font-size: 12.5px;
+      padding: 9px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--bg);
+      margin-top: 10px;
+      color: var(--ink-secondary);
+    }
+    .admin-status.ok { border-color: #b7d7c2; color: var(--ok); background: #f4faf6; }
+    .admin-status.err { border-color: #e6bfc0; color: var(--danger); background: #fdf4f4; }
+    .admin-table-wrap {
+      max-height: 280px;
+      overflow: auto;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      margin-top: 12px;
+    }
+    .admin-table { width: 100%; border-collapse: collapse; font-size: 12px; }
+    .admin-table th, .admin-table td { padding: 8px 10px; border-bottom: 1px solid var(--border); text-align: left; }
+    .admin-table th { position: sticky; top: 0; background: var(--bg); font-weight: 600; }
+
+    /* Footer */
+    .site-footer {
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+      padding: 28px 24px;
+      margin-top: 40px;
+    }
+    .footer-inner {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      font-size: 12.5px;
+      color: var(--ink-muted);
+    }
+    .footer-links { display: flex; flex-wrap: wrap; gap: 16px; align-items: center; }
+    .footer-links button {
+      border: 0;
+      background: transparent;
+      color: var(--ink-secondary);
+      padding: 0;
+      font-size: 12.5px;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(16px);
+      background: var(--ink);
+      color: var(--surface);
+      padding: 10px 18px;
+      border-radius: var(--radius-pill);
+      font-size: 13px;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.2s ease;
+      z-index: 120;
+      box-shadow: var(--shadow-md);
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    /* Responsive */
+    @media (max-width: 1120px) {
+      .cards-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+    @media (max-width: 900px) {
+      .hero { grid-template-columns: 1fr; padding: 24px; }
+      .two-col, .guide-grid { grid-template-columns: 1fr; }
+      .cards-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .detail-specs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .header-inner { height: auto; padding: 12px 16px; flex-wrap: wrap; }
+      .nav-tabs { order: 3; width: 100%; overflow-x: auto; justify-content: flex-start; }
+    }
+    @media (max-width: 580px) {
+      .container { padding: 18px 14px 56px; }
+      .cards-grid { grid-template-columns: 1fr; }
+      .list-row { grid-template-columns: 104px 1fr; }
+      .list-thumb { width: 104px; }
+      .list-actions { grid-column: 1 / -1; justify-content: flex-end; }
+      .form-grid { grid-template-columns: 1fr; }
+      .header-actions .hide-sm { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="#archive" data-nav="archive">
+        <div class="brand-mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <span class="brand-name">谁说这豆老啊</span>
+          <span class="brand-sub">航空纸模矢量 PDF 档案馆</span>
+        </div>
+      </a>
+
+      <nav class="nav-tabs" aria-label="主导航">
+        <button class="nav-tab active" data-tab="archive" id="tab-archive">图纸档案库</button>
+        <button class="nav-tab" data-tab="custom" id="tab-custom">涂装定制</button>
+        <button class="nav-tab" data-tab="guide" id="tab-guide">打印与拼装指南</button>
+        <button class="nav-tab" data-tab="wish" id="tab-wish">涂装许愿池</button>
+      </nav>
+
+      <div class="header-actions">
+        <button class="btn-ghost" id="btn-copy-xhs" title="复制小红书号">
+          <span>小红书</span>
+          <span style="font-family:var(--font-mono);font-size:11.5px;">9137830815</span>
+        </button>
+        <button class="btn-ghost hide-sm" id="btn-open-admin">管理端</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- ==================== 1. 图纸档案库 ==================== -->
+    <section class="view-panel active" id="view-archive">
+      <div class="hero">
+        <div>
+          <div class="hero-eyebrow">FREE VECTOR PDF · NO VPN REQUIRED · 100% A4 PRINT</div>
+          <h1>航空纸模免费图纸档案</h1>
+          <p class="hero-desc">
+            面向飞友、学生党与虚拟航空玩家整理的矢量 PDF 纸模目录，全部经纯 ASCII 文件名规范化并走国内加速直链分发，点击即可直接下载。
+          </p>
+          <div class="hero-credits">
+            <span class="credit-chip">创作者 <strong>谁说这豆老啊</strong></span>
+            <span class="credit-chip">小红书 <strong>9137830815</strong> <button class="copy-inline" data-copy="9137830815">复制</button></span>
+            <span class="credit-chip">大号 <strong>@momo</strong></span>
+            <span class="credit-chip">基础白模源自 <strong>CityCraft</strong> 等原作社区</span>
+          </div>
+        </div>
+        <div class="hero-stats">
+          <div class="stat-box">
+            <div class="stat-val" id="stat-total">—</div>
+            <div class="stat-lbl">收录图纸总数</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-val" id="stat-covers">—</div>
+            <div class="stat-lbl">实图侧视封面</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-val" id="stat-size">—</div>
+            <div class="stat-lbl">总矢量体积</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-val" id="stat-original">—</div>
+            <div class="stat-lbl">原创彩绘涂装</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="toolbar">
+        <div class="toolbar-row">
+          <div class="filter-group" id="series-filters" aria-label="系列筛选"></div>
+          <div class="filter-group" id="tier-filters" aria-label="规格筛选">
+            <button class="filter-pill active" data-tier="all">全部规格</button>
+            <button class="filter-pill" data-tier="简模">简模</button>
+            <button class="filter-pill" data-tier="精模">精模</button>
+          </div>
+        </div>
+
+        <div class="toolbar-row">
+          <div class="search-controls" style="flex:1;">
+            <div class="search-box">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+              <input class="search-input" id="search-input" type="search" placeholder="搜索编号、航司、机型或涂装（如 B777 / 国泰）" />
+              <button class="search-clear" id="search-clear" aria-label="清除搜索">×</button>
+            </div>
+            <label class="toggle-check">
+              <input type="checkbox" id="chk-real-only" />
+              <span>仅看实图侧视</span>
+            </label>
+          </div>
+          <div class="search-controls">
+            <select class="select-control" id="sort-select" aria-label="排序方式">
+              <option value="default">排序：默认推荐</option>
+              <option value="id-asc">编号：PM-001 → 末尾</option>
+              <option value="id-desc">编号：末尾 → PM-001</option>
+              <option value="pages-asc">页数：少 → 多</option>
+              <option value="pages-desc">页数：多 → 少</option>
+              <option value="size-asc">体积：小 → 大</option>
+              <option value="scale-asc">比例：大 → 小</option>
+            </select>
+            <div class="view-switch" role="group" aria-label="视图切换">
+              <button class="view-btn active" id="view-grid-btn" title="网格视图" aria-label="网格视图">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+              </button>
+              <button class="view-btn" id="view-list-btn" title="列表视图" aria-label="列表视图">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="family-bar" id="family-filters" aria-label="细分机型"></div>
+      </div>
+
+      <div class="result-meta">
+        <div>当前显示 <strong id="result-count">0</strong> 份图纸 <span id="result-hint"></span></div>
+        <div id="tier-rule-note" style="font-size:11.5px;">规格规则：≤12 页归为简模，≥13 页归为精模</div>
+      </div>
+
+      <div id="catalog-container" class="cards-grid"></div>
+      <div class="load-more-wrap" id="load-more-wrap" style="display:none;">
+        <button class="btn-ghost" id="btn-load-more">加载更多图纸</button>
+        <div style="font-size:12px;color:var(--ink-muted);" id="load-more-info"></div>
+      </div>
+    </section>
+
+    <!-- ==================== 2. 涂装定制工作室 ==================== -->
+    <section class="view-panel" id="view-custom">
+      <div class="page-head">
+        <h2>涂装定制工作室</h2>
+        <p>面向个人收藏纪念、虚拟航空（VA）机队、航司/校园文创与礼赠需求，提供一对一矢量涂装绘制与打印版 PDF 排版。</p>
+      </div>
+
+      <div class="two-col">
+        <div>
+          <div class="panel">
+            <h3 class="panel-title">在线报价与工期估算器</h3>
+            <div class="form-grid">
+              <div class="field">
+                <label for="q-body">机型体量</label>
+                <select id="q-body">
+                  <option value="narrow" data-price="69" data-days="3">窄体机 / 支线（A320 / B737 / E190 / A220）</option>
+                  <option value="wide" data-price="119" data-days="5">宽体机（B777 / B787 / A350 / A330 / B767）</option>
+                  <option value="jumbo" data-price="169" data-days="7">四发巨无霸（A380 / B747）</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="q-complexity">涂装复杂度</label>
+                <select id="q-complexity">
+                  <option value="std" data-price="0" data-days="0">标准航司涂装（常规线条 + Logo）</option>
+                  <option value="special" data-price="50" data-days="2">特别纪念 / 航展彩绘（多色块 + 徽标）</option>
+                  <option value="concept" data-price="120" data-days="4">原创概念全机身插画 / VA 定制</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="q-tier">图纸精度规格</label>
+                <select id="q-tier">
+                  <option value="简模" data-price="0" data-days="0">简模（适合新手/桌面快拼）</option>
+                  <option value="精模" data-price="40" data-days="2">精模（多段蒙皮/内部龙骨/起落架）</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="q-scale">打印比例</label>
+                <select id="q-scale">
+                  <option value="1:120">1:120（桌面收藏标准）</option>
+                  <option value="1:100">1:100（陈列推荐）</option>
+                  <option value="1:72">1:72（大比例镇宅）</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="q-rush">交付排期</label>
+                <select id="q-rush">
+                  <option value="normal" data-mult="1" data-days="0">常规排期</option>
+                  <option value="rush" data-mult="1.35" data-days="-1">加急插队（约缩减 1/3 工期）</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="q-addon">附加项</label>
+                <select id="q-addon">
+                  <option value="none" data-price="0">无额外附加</option>
+                  <option value="reg" data-price="15">自定义注册号 / 专属铭牌底座</option>
+                  <option value="both" data-price="35">多注册号套组 + 专属封面海报</option>
+                </select>
+              </div>
+            </div>
+
+            <div style="margin-top:20px;padding-top:18px;border-top:1px solid var(--border);">
+              <h4 style="margin:0 0 12px;font-size:14px;font-weight:600;">补充需求信息（生成可复制需求单）</h4>
+              <div class="form-grid">
+                <div class="field">
+                  <label for="q-aircraft">期望机型</label>
+                  <input id="q-aircraft" type="text" placeholder="如：Airbus A350-900 / C919" value="Airbus A320neo" />
+                </div>
+                <div class="field">
+                  <label for="q-livery">航司 / 涂装主题</label>
+                  <input id="q-livery" type="text" placeholder="如：某虚拟航空 / 校庆纪念涂装" />
+                </div>
+                <div class="field">
+                  <label for="q-reg">注册号（可选）</label>
+                  <input id="q-reg" type="text" placeholder="如：B-1234" />
+                </div>
+                <div class="field">
+                  <label for="q-nick">你的称呼 / 小红书 ID</label>
+                  <input id="q-nick" type="text" placeholder="方便私信核对" />
+                </div>
+                <div class="field full">
+                  <label for="q-notes">参考细节与用途备注</label>
+                  <textarea id="q-notes" placeholder="可描述机身主色、尾翼图案、文字位置或是否有现成参考图"></textarea>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="panel">
+            <h3 class="panel-title">服务条款与版权说明</h3>
+            <ul class="terms-list">
+              <li><strong>白模基础：</strong>定制基于现有开源/社区白模（主要来源 CityCraft 等），本工作室仅收取涂装重新绘制、校色、切缝对齐与排版工时费。</li>
+              <li><strong>交付内容：</strong>16:9 高清左右舷侧视预览图（PNG）+ 100% 原始比例矢量分页打印 PDF（可直接发打印店）。</li>
+              <li><strong>修改机制：</strong>初稿确认阶段包含 <strong>2 次</strong>免费细节微调（配色、文字位置、注册号）；大改涂装主题按工作量另计。</li>
+              <li><strong>商用与传播：</strong>默认报价为<strong>个人非商用</strong>使用；若用于社团文创售卖、航司/VA 官方公开派发或品牌活动，请在私信中提前说明。</li>
+              <li><strong>联系下单：</strong>复制右侧需求单后，小红书搜索 <strong>9137830815</strong>（创作者「谁说这豆老啊」，大号 @momo）私信发送即可。</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="panel" style="position:sticky;top:84px;">
+          <h3 class="panel-title">预估报价与需求单</h3>
+          <div class="quote-summary">
+            <div class="quote-price" id="quote-price">¥69 – ¥89</div>
+            <div class="quote-meta" id="quote-days">预计交付周期：约 3–4 个工作日</div>
+            <div class="quote-breakdown" id="quote-breakdown"></div>
+          </div>
+          <div class="brief-box" id="quote-brief"></div>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;">
+            <button class="btn-primary" id="btn-copy-brief" style="flex:1;height:38px;">一键复制定制需求单</button>
+            <button class="btn-ghost" data-copy="9137830815" style="height:38px;">复制小红书号</button>
+          </div>
+          <p style="margin:12px 0 0;font-size:12px;color:var(--ink-muted);">
+            * 以上为系统自动估算参考区间，最终价格与排期以双方确认参考图难度为准。
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 3. 打印与拼装指南 ==================== -->
+    <section class="view-panel" id="view-guide">
+      <div class="page-head">
+        <h2>打印与拼装指南</h2>
+        <p>打印比例差 1%，机身接缝就会错位 3 毫米。按照下面的标准设置，零基础也能一次印准、整齐成机。</p>
+      </div>
+
+      <div class="guide-grid">
+        <div class="panel">
+          <h3 class="panel-title">一、纸张克重与打印店选择</h3>
+          <table class="spec-table">
+            <thead>
+              <tr><th>比例 / 场景</th><th>推荐纸张</th><th>克重建议</th><th>说明</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>1:120 桌面小比例</td><td>A4 哑光卡纸</td><td><strong>160g</strong></td><td>小曲率鼻锥好卷，接缝不易崩白边</td></tr>
+              <tr><td>1:100 标准收藏</td><td>A4 哑光铜版/卡纸</td><td><strong>180g</strong></td><td>兼顾机身挺度与折弯顺滑，最稳妥</td></tr>
+              <tr><td>1:72 大比例陈列</td><td>A4 哑光卡纸</td><td><strong>200g</strong></td><td>机翼更挺直不塌陷，内骨务必垫厚</td></tr>
+              <tr><td>起落架 / 内部龙骨</td><td>普通卡纸裱厚</td><td>160g–200g</td><td>若 PDF 标注补厚，可用 0.5mm 灰板粘贴</td></tr>
+            </tbody>
+          </table>
+          <p style="margin:12px 0 0;font-size:12.5px;color:var(--ink-muted);">
+            提示：<strong>优先选哑光（亚光）纸</strong>，反光弱更接近真实蒙皮质感；激光彩印防水防洇墨，喷墨打印建议选用高克重哑光喷墨专用纸并自然晾干 10 分钟后再裁切。
+          </p>
+        </div>
+
+        <div class="panel">
+          <h3 class="panel-title">二、100% 原始比例打印（最关键）</h3>
+          <ol class="step-list">
+            <li class="step-item">
+              <div class="step-num">1</div>
+              <div><strong>不要用微信/手机直接打印</strong><span>请用电脑端 Adobe Acrobat Reader 或 Chrome/Edge 打开下载好的矢量 PDF，确保字体和虚线不被重排。</span></div>
+            </li>
+            <li class="step-item">
+              <div class="step-num">2</div>
+              <div><strong>缩放务必设为「实际大小 / 100%」</strong><span>关闭「适合纸张大小」「缩小超大页面」「无边距拉伸」等选项，否则整套模型比例会失真。</span></div>
+            </li>
+            <li class="step-item">
+              <div class="step-num">3</div>
+              <div><strong>单面彩色、高精度模式</strong><span>关闭双面打印；若去打印店，直接说「A4 单面、160–200g 哑光卡纸、100% 原大小不缩放」。</span></div>
+            </li>
+            <li class="step-item">
+              <div class="step-num">4</div>
+              <div><strong>纸张规格核对</strong><span>多数 CityCraft 原版为 Letter（215.9×279.4mm）版面，放在 A4（210×297mm）上以 100% 打印通常不会裁到零件，打印前快速预览边缘即可。</span></div>
+            </li>
+          </ol>
+        </div>
+
+        <div class="panel">
+          <h3 class="panel-title">三、必备工具清单</h3>
+          <ul class="terms-list">
+            <li><strong>笔刀 / 30° 美工刀 + 11# 备用刀片：</strong>裁切曲线与起落架小件的关键，变钝立刻换刀片避免毛边。</li>
+            <li><strong>钢尺 + A4 切割垫：</strong>裁直线必配钢尺，塑料尺容易被刀刃啃出缺口。</li>
+            <li><strong>压痕工具（没油的中性笔 / 划痕笔）：</strong>折线前先轻轻划压一道凹槽，折角锐利不爆纸。</li>
+            <li><strong>白乳胶（如 UHU / 万能胶 / 慢干白胶）+ 牙签：</strong>用牙签少量点涂粘合舌，避免胶水溢出污染涂装。</li>
+            <li><strong>弯头镊子：</strong>夹取雷达罩、翼梢小翼、皮托管及起落架轮胎必备。</li>
+            <li><strong>水彩笔/马克笔（可选）：</strong>按蒙皮底色给切口白边补色，成品精致度立刻翻倍。</li>
+          </ul>
+        </div>
+
+        <div class="panel">
+          <h3 class="panel-title">四、拼装顺序与避坑建议</h3>
+          <ol class="step-list">
+            <li class="step-item">
+              <div class="step-num">1</div>
+              <div><strong>先预卷再上胶</strong><span>机身圆筒、发动机短舱用圆杆/笔杆反复轻卷成自然弧度，让纸张失去回弹力再涂胶闭合。</span></div>
+            </li>
+            <li class="step-item">
+              <div class="step-num">2</div>
+              <div><strong>鼻锥与机腹顺序</strong><span>建议从机身中段（机翼盒位置）向前后分段延伸，便于控制整机水平轴线不扭曲。</span></div>
+            </li>
+            <li class="step-item">
+              <div class="step-num">3</div>
+              <div><strong>机翼防下垂技巧</strong><span>大展弦比客机务必粘好内部翼梁，待完全干透再插接机身，可适当留 1–2° 自然上反角。</span></div>
+            </li>
+            <li class="step-item">
+              <div class="step-num">4</div>
+              <div><strong>机头配重防翘头</strong><span>如果制作起落架落地形态，请在机头鼻锥内塞入少量橡皮泥或碎螺母配重，避免成品重心后移仰头。</span></div>
+            </li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 4. 涂装许愿池 ==================== -->
+    <section class="view-panel" id="view-wish">
+      <div class="page-head">
+        <h2>涂装许愿池</h2>
+        <p>想看哪个机型或哪家航司的特别彩绘？提交许愿或为已有机型助力投票，高票机型会优先排期绘制。</p>
+      </div>
+
+      <div class="two-col">
+        <div class="panel">
+          <h3 class="panel-title">提交新许愿</h3>
+          <form id="wish-form" class="form-grid" style="grid-template-columns:1fr;">
+            <div class="field">
+              <label for="w-aircraft">机型 *</label>
+              <input id="w-aircraft" type="text" required placeholder="如：COMAC C919 / Airbus A350-900 / B747-8I" />
+            </div>
+            <div class="field">
+              <label for="w-livery">航司与涂装名称 *</label>
+              <input id="w-livery" type="text" required placeholder="如：东方航空 · 闪耀中国红" />
+            </div>
+            <div class="field">
+              <label for="w-note">参考描述（可选）</label>
+              <textarea id="w-note" placeholder="注册号、比例偏好（1:100 / 1:120）或想补齐的涂装亮点"></textarea>
+            </div>
+            <div class="field">
+              <label for="w-author">你的昵称（可选）</label>
+              <input id="w-author" type="text" placeholder="匿名飞友" />
+            </div>
+            <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;">
+              <button type="submit" class="btn-primary" style="height:38px;padding:0 20px;">投递许愿</button>
+              <span style="font-size:12px;color:var(--ink-muted);">记录保存在当前浏览器本地；也可复制去小红书评论区 @momo 催更。</span>
+            </div>
+          </form>
+        </div>
+
+        <div>
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;">
+            <div style="font-size:13px;color:var(--ink-secondary);">共 <strong id="wish-count">0</strong> 条许愿</div>
+            <select class="select-control" id="wish-sort" style="height:32px;font-size:12px;">
+              <option value="votes">按助力数排序</option>
+              <option value="newest">按最新提交排序</option>
+            </select>
+          </div>
+          <div class="wish-list" id="wish-list"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div>
+        <strong>谁说这豆老啊</strong> · 小红书号 <span style="font-family:var(--font-mono);">9137830815</span>（大号 @momo）· 基础白模源自 CityCraft · 仅限个人学习交流与纸模爱好者免费下载
+      </div>
+      <div class="footer-links">
+        <a href="https://github.com/Jianmlin/Papercraft" target="_blank" rel="noopener">GitHub 仓库</a>
+        <a href="https://github.com/Jianmlin/Papercraft/releases/tag/v1.0" target="_blank" rel="noopener">PDF Releases v1.0</a>
+        <button id="footer-admin-btn">管理端（GitHub Token）</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== 详情弹窗 ==================== -->
+  <div class="modal-backdrop" id="detail-modal" aria-hidden="true">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="detail-modal-title">
+      <div class="modal-head">
+        <h3 id="detail-modal-title">图纸参数详情</h3>
+        <button class="modal-close" data-close="detail-modal" aria-label="关闭">×</button>
+      </div>
+      <div class="modal-body" id="detail-modal-body"></div>
+    </div>
+  </div>
+
+  <!-- ==================== 内置管理端弹窗 ==================== -->
+  <div class="modal-backdrop" id="admin-modal" aria-hidden="true">
+    <div class="modal modal-lg" role="dialog" aria-modal="true" aria-labelledby="admin-modal-title">
+      <div class="modal-head">
+        <h3 id="admin-modal-title">内置管理端 · GitHub API 维护 models.json</h3>
+        <button class="modal-close" data-close="admin-modal" aria-label="关闭">×</button>
+      </div>
+      <div class="modal-body">
+        <p style="margin:0 0 14px;font-size:13px;color:var(--ink-secondary);">
+          GitHub Personal Access Token（需 <code>repo</code> 或 Contents 读写权限）仅保存在<strong>当前浏览器 localStorage</strong>，不会发送给任何第三方服务器，仅直接请求 <code>api.github.com</code>。
+        </p>
+        <div class="form-grid" style="grid-template-columns:2fr 1fr 1fr;">
+          <div class="field">
+            <label for="adm-token">GitHub PAT 令牌</label>
+            <input id="adm-token" type="password" placeholder="ghp_xxxxxxxxxxxx 或 github_pat_xxxx" />
+          </div>
+          <div class="field">
+            <label for="adm-repo">仓库</label>
+            <input id="adm-repo" type="text" value="Jianmlin/Papercraft" />
+          </div>
+          <div class="field">
+            <label for="adm-branch">分支</label>
+            <input id="adm-branch" type="text" value="main" />
+          </div>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;">
+          <button class="btn-primary" id="adm-save-load">保存令牌并读取远程 models.json</button>
+          <button class="btn-ghost" id="adm-export-json">导出本地 models.json</button>
+          <button class="btn-ghost" id="adm-clear-token">清除本地令牌</button>
+        </div>
+        <div class="admin-status" id="adm-status">等待操作。也可以不填令牌直接导出修改后的 models.json 手动覆盖。</div>
+
+        <hr style="border:0;border-top:1px solid var(--border);margin:20px 0;" />
+
+        <h4 style="margin:0 0 10px;font-size:14px;">新增 / 更新图纸条目</h4>
+        <form id="adm-add-form" class="form-grid" style="grid-template-columns:repeat(3,minmax(0,1fr));">
+          <div class="field"><label>编号</label><input id="af-id" placeholder="PM-344" required /></div>
+          <div class="field"><label>名称 *</label><input id="af-name" placeholder="中国商飞 C919 东方航空" required /></div>
+          <div class="field"><label>机型</label><input id="af-aircraft" placeholder="COMAC C919" required /></div>
+          <div class="field"><label>航司</label><input id="af-airline" placeholder="中国东方航空" /></div>
+          <div class="field">
+            <label>系列</label>
+            <select id="af-series">
+              <option value="波音">波音</option>
+              <option value="空客">空客</option>
+              <option value="国产客机">国产客机</option>
+              <option value="其他">其他</option>
+            </select>
+          </div>
+          <div class="field"><label>细分机型</label><input id="af-family" placeholder="C919" /></div>
+          <div class="field">
+            <label>规格</label>
+            <select id="af-tier"><option value="简模">简模</option><option value="精模">精模</option></select>
+          </div>
+          <div class="field"><label>比例</label><input id="af-scale" value="1:100" /></div>
+          <div class="field"><label>页数</label><input id="af-pages" type="number" min="1" value="12" /></div>
+          <div class="field"><label>大小(MB)</label><input id="af-size" type="number" step="0.01" value="5.0" /></div>
+          <div class="field" style="grid-column:span 2;"><label>安全 PDF 文件名（Releases v1.0）</label><input id="af-file" placeholder="PM-344-COMAC-C919-MU.pdf" required /></div>
+        </form>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;">
+          <button class="btn-ghost" id="adm-add-local">加入当前列表</button>
+          <button class="btn-primary" id="adm-push-github">提交 models.json 到 GitHub</button>
+        </div>
+
+        <div class="admin-table-wrap">
+          <table class="admin-table">
+            <thead><tr><th>编号</th><th>名称</th><th>系列/规格</th><th>页数</th><th>实图</th><th>操作</th></tr></thead>
+            <tbody id="adm-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    const STATE = {
+      meta: {},
+      models: [],
+      series: "全部",
+      tier: "all",
+      family: "all",
+      realOnly: false,
+      query: "",
+      sort: "default",
+      view: "grid",
+      visibleCount: 24,
+      batchSize: 24,
+      remoteSha: null,
+    };
+
+    const CDN_PREFIX = "https://ghfast.top/https://github.com/Jianmlin/Papercraft/releases/download/v1.0/";
+    const GH_PREFIX = "https://github.com/Jianmlin/Papercraft/releases/download/v1.0/";
+
+    const DEFAULT_WISHES = [
+      { id: "w1", aircraft: "COMAC C919", livery: "中国东方航空 · 全球首架 B-919A", note: "希望出 1:100 精模，补充国产大飞机专区", author: "虹桥拍机佬", votes: 42, createdAt: "2026-12-20" },
+      { id: "w2", aircraft: "Airbus A350-900", livery: "国泰航空 · 80 周年复古绿", note: "CityCraft 风格或 1:120 原创精模均可", author: "HKG_Spotter", votes: 31, createdAt: "2026-12-18" },
+      { id: "w3", aircraft: "Boeing 747-8I", livery: "中国国际航空 · 蓝飘带 B-2485", note: "女王机镇宅必备，期待 1:120", author: "首都小飞友", votes: 27, createdAt: "2026-12-15" },
+      { id: "w4", aircraft: "COMAC C909 (ARJ21)", livery: "成都航空 · 中国红", note: "支线小可爱，1:100 打印张数少适合新手", author: "双流学生党", votes: 19, createdAt: "2026-12-12" }
+    ];
+
+    const $ = (sel, root = document) => root.querySelector(sel);
+    const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
+
+    function escapeHtml(str) {
+      return String(str ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = $("#toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove("show"), 2400);
+    }
+
+    async function copyText(text, okMsg = "已复制到剪贴板") {
+      try {
+        await navigator.clipboard.writeText(text);
+        showToast(okMsg);
+      } catch {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        document.body.removeChild(ta);
+        showToast(okMsg);
+      }
+    }
+
+    /* ---------------- Navigation ---------------- */
+    function switchTab(tabName) {
+      $$(".nav-tab").forEach(btn => btn.classList.toggle("active", btn.dataset.tab === tabName));
+      $$(".view-panel").forEach(p => p.classList.toggle("active", p.id === `view-${tabName}`));
+      if (history.replaceState) history.replaceState(null, "", `#${tabName}`);
+      window.scrollTo({ top: 0, behavior: "instant" });
+    }
+
+    /* ---------------- Load Catalog ---------------- */
+    async function loadCatalog() {
+      const container = $("#catalog-container");
+      container.innerHTML = `<div class="empty-state" style="grid-column:1/-1;"><p>正在加载图纸索引...</p></div>`;
+      try {
+        const res = await fetch("./models.json", { cache: "no-cache" });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const data = await res.json();
+        STATE.meta = data.meta || {};
+        STATE.models = Array.isArray(data.models) ? data.models : Array.isArray(data) ? data : [];
+        updateHeroStats();
+        renderSeriesFilters();
+        renderFamilyFilters();
+        renderCatalog();
+        renderAdminTable();
+      } catch (err) {
+        container.innerHTML = `<div class="empty-state" style="grid-column:1/-1;">
+          <h3>无法读取 models.json</h3>
+          <p>请通过 HTTP 服务（如 GitHub Pages 或本地服务器）打开此页面。错误：${escapeHtml(err.message)}</p>
+        </div>`;
+      }
+    }
+
+    function updateHeroStats() {
+      const total = STATE.models.length;
+      const realCovers = STATE.models.filter(m => m.hasRealCover).length;
+      const originals = STATE.models.filter(m => m.isOriginal).length;
+      const totalBytes = STATE.models.reduce((acc, m) => acc + (m.sizeBytes || (m.sizeMB || 0) * 1048576), 0);
+      const gb = (totalBytes / (1024 ** 3)).toFixed(2);
+      $("#stat-total").textContent = total;
+      $("#stat-covers").textContent = realCovers;
+      $("#stat-size").textContent = `${gb} GB`;
+      $("#stat-original").textContent = originals;
+    }
+
+    function renderSeriesFilters() {
+      const seriesList = ["全部", "原创涂装", "波音", "空客", "国产客机", "其他"];
+      const counts = {
+        "全部": STATE.models.length,
+        "原创涂装": STATE.models.filter(m => m.isOriginal).length,
+        "波音": STATE.models.filter(m => m.series === "波音").length,
+        "空客": STATE.models.filter(m => m.series === "空客").length,
+        "国产客机": STATE.models.filter(m => m.series === "国产客机").length,
+        "其他": STATE.models.filter(m => m.series === "其他").length,
+      };
+      const wrap = $("#series-filters");
+      wrap.innerHTML = seriesList.map(s => `
+        <button class="filter-pill ${STATE.series === s ? "active" : ""}" data-series="${escapeHtml(s)}">
+          <span>${escapeHtml(s)}</span>
+          <span class="cnt">${counts[s]}</span>
+        </button>
+      `).join("");
+      $$("[data-series]", wrap).forEach(btn => {
+        btn.addEventListener("click", () => {
+          STATE.series = btn.dataset.series;
+          STATE.family = "all";
+          STATE.visibleCount = STATE.batchSize;
+          renderSeriesFilters();
+          renderFamilyFilters();
+          renderCatalog();
+        });
+      });
+    }
+
+    function getSeriesFilteredBase() {
+      return STATE.models.filter(m => {
+        if (STATE.series === "原创涂装") return !!m.isOriginal;
+        if (STATE.series !== "全部") return m.series === STATE.series;
+        return true;
+      });
+    }
+
+    function renderFamilyFilters() {
+      const base = getSeriesFilteredBase();
+      const map = new Map();
+      base.forEach(m => {
+        const f = m.family || "Other";
+        map.set(f, (map.get(f) || 0) + 1);
+      });
+      const wrap = $("#family-filters");
+      if (map.size <= 1 && STATE.series !== "国产客机") {
+        wrap.style.display = "none";
+        return;
+      }
+      wrap.style.display = "flex";
+      const sorted = Array.from(map.entries()).sort((a, b) => a[0].localeCompare(b[0]));
+      wrap.innerHTML = `<span class="family-label">细分机型</span>` +
+        `<button class="fam-chip ${STATE.family === "all" ? "active" : ""}" data-fam="all">全部 (${base.length})</button>` +
+        sorted.map(([f, c]) => `<button class="fam-chip ${STATE.family === f ? "active" : ""}" data-fam="${escapeHtml(f)}">${escapeHtml(f)} (${c})</button>`).join("");
+      $$("[data-fam]", wrap).forEach(btn => {
+        btn.addEventListener("click", () => {
+          STATE.family = btn.dataset.fam;
+          STATE.visibleCount = STATE.batchSize;
+          renderFamilyFilters();
+          renderCatalog();
+        });
+      });
+    }
+
+    function scaleNum(scaleStr) {
+      const m = String(scaleStr || "").match(/1[:/](\d+)/);
+      return m ? parseInt(m[1], 10) : 999;
+    }
+
+    function getFilteredModels() {
+      const q = STATE.query.trim().toLowerCase();
+      let list = getSeriesFilteredBase().filter(m => {
+        if (STATE.tier !== "all" && m.tier !== STATE.tier) return false;
+        if (STATE.family !== "all" && m.family !== STATE.family) return false;
+        if (STATE.realOnly && !m.hasRealCover) return false;
+        if (q) {
+          const hay = [
+            m.id, m.name, m.aircraft, m.airline, m.series, m.family, m.scale,
+            m.originalName, m.fileName, ...(m.tags || [])
+          ].join(" ").toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      switch (STATE.sort) {
+        case "id-asc": list.sort((a, b) => a.id.localeCompare(b.id)); break;
+        case "id-desc": list.sort((a, b) => b.id.localeCompare(a.id)); break;
+        case "pages-asc": list.sort((a, b) => (a.pages || 0) - (b.pages || 0)); break;
+        case "pages-desc": list.sort((a, b) => (b.pages || 0) - (a.pages || 0)); break;
+        case "size-asc": list.sort((a, b) => (a.sizeMB || 0) - (b.sizeMB || 0)); break;
+        case "scale-asc": list.sort((a, b) => scaleNum(a.scale) - scaleNum(b.scale)); break;
+        default:
+          list.sort((a, b) => {
+            if (!!b.hasRealCover !== !!a.hasRealCover) return b.hasRealCover ? 1 : -1;
+            if (!!b.isOriginal !== !!a.isOriginal) return b.isOriginal ? 1 : -1;
+            return a.id.localeCompare(b.id);
+          });
+      }
+      return list;
+    }
+
+    function renderCatalog() {
+      const list = getFilteredModels();
+      const container = $("#catalog-container");
+      const wrapMore = $("#load-more-wrap");
+      $("#result-count").textContent = list.length;
+
+      const realCnt = list.filter(m => m.hasRealCover).length;
+      const silCnt = list.length - realCnt;
+      $("#result-hint").textContent = list.length
+        ? `（含 ${realCnt} 张实图侧视${silCnt ? `，${silCnt} 张极简剪影占位` : ""}）`
+        : "";
+
+      if (list.length === 0) {
+        container.className = "";
+        wrapMore.style.display = "none";
+        if (STATE.series === "国产客机" && !STATE.query) {
+          container.innerHTML = `<div class="empty-state">
+            <h3>国产客机图纸正在筹备中</h3>
+            <p>目前暂无 C919 / C909 (ARJ21) 矢量图纸，欢迎前往「涂装许愿池」为国产大飞机投票助力。</p>
+            <button class="btn-primary" onclick="switchTab('wish')">前往涂装许愿池</button>
+          </div>`;
+        } else {
+          container.innerHTML = `<div class="empty-state">
+            <h3>没有找到匹配的图纸</h3>
+            <p>试试清空搜索关键词或切换系列/规格筛选。</p>
+            <button class="btn-ghost" id="btn-reset-filters">重置全部筛选</button>
+          </div>`;
+          const rb = $("#btn-reset-filters");
+          if (rb) rb.addEventListener("click", resetFilters);
+        }
+        return;
+      }
+
+      const shown = list.slice(0, STATE.visibleCount);
+      if (STATE.view === "grid") {
+        container.className = "cards-grid";
+        container.innerHTML = shown.map(renderCard).join("");
+      } else {
+        container.className = "cards-list";
+        container.innerHTML = shown.map(renderListRow).join("");
+      }
+
+      // Bind detail opens
+      $$("[data-detail]", container).forEach(el => {
+        el.addEventListener("click", () => openDetail(el.dataset.detail));
+      });
+
+      if (list.length > STATE.visibleCount) {
+        wrapMore.style.display = "flex";
+        $("#load-more-info").textContent = `已显示 ${shown.length} / ${list.length}`;
+      } else {
+        wrapMore.style.display = "none";
+      }
+    }
+
+    function dlIcon() {
+      return `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>`;
+    }
+
+    /* STRICT: pure #ffffff cover box, ZERO overlay badges inside */
+    function renderCard(m) {
+      const origBadge = m.isOriginal ? `<span class="badge badge-ink">原创</span>` : "";
+      const tierBadge = `<span class="badge ${m.tier === "精模" ? "badge-fine" : ""}">${escapeHtml(m.tier)}</span>`;
+      const sizeText = m.sizeMB ? `${m.sizeMB.toFixed(1)} MB` : "";
+      return `
+        <article class="card">
+          <div class="card-cover" data-detail="${escapeHtml(m.id)}" role="button" tabindex="0" aria-label="查看 ${escapeHtml(m.name)} 详情">
+            <img src="./${escapeHtml(m.cover)}" alt="${escapeHtml(m.name)} 侧视图" loading="lazy" width="800" height="450" />
+          </div>
+          <div class="card-body">
+            <div class="card-meta-top">
+              <span class="card-id">${escapeHtml(m.id)}</span>
+              <span class="card-badges">${origBadge}${tierBadge}</span>
+            </div>
+            <h3 class="card-title" data-detail="${escapeHtml(m.id)}">${escapeHtml(m.name)}</h3>
+            <div class="card-spec">${escapeHtml(m.aircraft)} · ${escapeHtml(m.scale)} · ${m.pages} 页${sizeText ? ` · ${sizeText}` : ""}</div>
+            <div class="card-actions">
+              <button class="btn-card-detail" data-detail="${escapeHtml(m.id)}">参数详情</button>
+              <a class="btn-card-dl" href="${escapeHtml(m.fileUrl)}" target="_blank" rel="noopener" download="${escapeHtml(m.fileName)}">${dlIcon()}<span>下载</span></a>
+            </div>
+          </div>
+        </article>
+      `;
+    }
+
+    function renderListRow(m) {
+      const origBadge = m.isOriginal ? `<span class="badge badge-ink">原创</span>` : "";
+      const tierBadge = `<span class="badge ${m.tier === "精模" ? "badge-fine" : ""}">${escapeHtml(m.tier)}</span>`;
+      return `
+        <article class="list-row">
+          <div class="list-thumb" data-detail="${escapeHtml(m.id)}">
+            <img src="./${escapeHtml(m.cover)}" alt="${escapeHtml(m.name)} 侧视图" loading="lazy" />
+          </div>
+          <div class="list-info">
+            <div class="list-title-line">
+              <span class="card-id">${escapeHtml(m.id)}</span>
+              ${origBadge}${tierBadge}
+              <span class="list-title" data-detail="${escapeHtml(m.id)}">${escapeHtml(m.name)}</span>
+            </div>
+            <div class="list-sub">
+              <span>${escapeHtml(m.series)} / ${escapeHtml(m.family)}</span>
+              <span>${escapeHtml(m.aircraft)}</span>
+              <span>比例 ${escapeHtml(m.scale)}</span>
+              <span>${m.pages} 页</span>
+              <span>${(m.sizeMB || 0).toFixed(2)} MB</span>
+              <span>${escapeHtml(m.airline || "")}</span>
+            </div>
+          </div>
+          <div class="list-actions">
+            <button class="btn-ghost" data-detail="${escapeHtml(m.id)}">详情</button>
+            <a class="btn-primary" href="${escapeHtml(m.fileUrl)}" target="_blank" rel="noopener" download="${escapeHtml(m.fileName)}">${dlIcon()}<span>下载 PDF</span></a>
+          </div>
+        </article>
+      `;
+    }
+
+    function resetFilters() {
+      STATE.series = "全部";
+      STATE.tier = "all";
+      STATE.family = "all";
+      STATE.realOnly = false;
+      STATE.query = "";
+      STATE.visibleCount = STATE.batchSize;
+      $("#search-input").value = "";
+      $("#search-clear").classList.remove("show");
+      $("#chk-real-only").checked = false;
+      $$("#tier-filters .filter-pill").forEach(b => b.classList.toggle("active", b.dataset.tier === "all"));
+      renderSeriesFilters();
+      renderFamilyFilters();
+      renderCatalog();
+    }
+
+    /* ---------------- Detail Modal ---------------- */
+    function openDetail(id) {
+      const m = STATE.models.find(x => x.id === id);
+      if (!m) return;
+      const backupUrl = m.backupUrl || (GH_PREFIX + m.fileName);
+      const body = $("#detail-modal-body");
+      const specs = [
+        ["档案编号", m.id],
+        ["所属系列", `${m.series} / ${m.family}`],
+        ["机型版本", m.aircraft],
+        ["航司涂装", m.airline || "—"],
+        ["模型规格", m.tier],
+        ["打印比例", m.scale],
+        ["图纸页数", `${m.pages} 页 (矢量 PDF)`],
+        ["文件体积", `${(m.sizeMB || 0).toFixed(2)} MB`],
+      ];
+      if (m.lengthMm) specs.push(["成机长度", `${m.lengthMm} mm`]);
+      if (m.widthMm) specs.push(["成机翼展", `${m.widthMm} mm`]);
+      if (m.parts) specs.push(["零件总数", `约 ${m.parts} 件`]);
+      specs.push(["白模来源", m.isOriginal ? "CityCraft / 原创重绘" : "CityCraft 等原作社区"]);
+
+      body.innerHTML = `
+        <div class="detail-cover">
+          <img src="./${escapeHtml(m.cover)}" alt="${escapeHtml(m.name)} 侧视图" />
+        </div>
+        <h2 class="detail-title">${escapeHtml(m.name)}</h2>
+        <div class="detail-badges">
+          <span class="badge">${escapeHtml(m.id)}</span>
+          <span class="badge ${m.tier === "精模" ? "badge-fine" : ""}">${escapeHtml(m.tier)}</span>
+          ${m.isOriginal ? `<span class="badge badge-ink">谁说这豆老啊 原创涂装</span>` : ""}
+          ${!m.hasRealCover ? `<span class="badge">剪影占位封面（待补实图）</span>` : `<span class="badge">纯白底实图侧视</span>`}
+        </div>
+        <div class="detail-specs">
+          ${specs.map(([k, v]) => `<div class="dspec"><div class="dspec-k">${escapeHtml(k)}</div><div class="dspec-v">${escapeHtml(v)}</div></div>`).join("")}
+        </div>
+        <div class="detail-downloads">
+          <a class="btn-primary" style="height:40px;padding:0 20px;" href="${escapeHtml(m.fileUrl)}" target="_blank" rel="noopener" download="${escapeHtml(m.fileName)}">
+            ${dlIcon()}<span>国内高速直链下载</span>
+          </a>
+          <a class="btn-ghost" style="height:40px;padding:0 16px;" href="${escapeHtml(backupUrl)}" target="_blank" rel="noopener">
+            <span>备用直链（GitHub 原址）</span>
+          </a>
+          <button class="btn-ghost" style="height:40px;padding:0 16px;" id="detail-copy-url">复制加速直链</button>
+          <button class="btn-ghost" style="height:40px;padding:0 14px;" id="detail-go-guide">打印设置指南</button>
+        </div>
+        <div class="detail-note">
+          <div><strong>安全文件名：</strong><code>${escapeHtml(m.fileName)}</code></div>
+          ${m.originalName ? `<div style="margin-top:4px;"><strong>原始文件名：</strong><code>${escapeHtml(m.originalName)}</code></div>` : ""}
+          <div style="margin-top:6px;">打印提醒：请用 <strong>160g–200g A4 哑光卡纸</strong>，电脑端缩放设为 <strong>100% 实际大小</strong>单面打印。若高速节点偶发限速，请切换「备用直链」下载。</div>
+        </div>
+      `;
+      $("#detail-copy-url").addEventListener("click", () => copyText(m.fileUrl, "已复制下载直链"));
+      $("#detail-go-guide").addEventListener("click", () => {
+        closeModal("detail-modal");
+        switchTab("guide");
+      });
+      openModal("detail-modal");
+    }
+
+    function openModal(id) {
+      const el = $("#" + id);
+      el.classList.add("open");
+      el.setAttribute("aria-hidden", "false");
+      document.body.style.overflow = "hidden";
+    }
+    function closeModal(id) {
+      const el = $("#" + id);
+      el.classList.remove("open");
+      el.setAttribute("aria-hidden", "true");
+      document.body.style.overflow = "";
+    }
+
+    /* ---------------- Quote Estimator ---------------- */
+    function updateQuote() {
+      const bodySel = $("#q-body");
+      const compSel = $("#q-complexity");
+      const tierSel = $("#q-tier");
+      const scaleSel = $("#q-scale");
+      const rushSel = $("#q-rush");
+      const addonSel = $("#q-addon");
+
+      const base = +bodySel.selectedOptions[0].dataset.price;
+      const comp = +compSel.selectedOptions[0].dataset.price;
+      const tier = +tierSel.selectedOptions[0].dataset.price;
+      const addon = +addonSel.selectedOptions[0].dataset.price;
+      const mult = +rushSel.selectedOptions[0].dataset.mult;
+
+      const dBase = +bodySel.selectedOptions[0].dataset.days;
+      const dComp = +compSel.selectedOptions[0].dataset.days;
+      const dTier = +tierSel.selectedOptions[0].dataset.days;
+      const dRush = +rushSel.selectedOptions[0].dataset.days;
+
+      const sub = base + comp + tier + addon;
+      const low = Math.round(sub * mult);
+      const high = Math.round((sub + (comp >= 120 ? 50 : 25)) * mult);
+      const daysMin = Math.max(2, dBase + dComp + dTier + dRush);
+      const daysMax = daysMin + 2;
+
+      $("#quote-price").textContent = `¥${low} – ¥${high}`;
+      $("#quote-days").textContent = `预计交付周期：约 ${daysMin}–${daysMax} 个工作日`;
+
+      const rows = [
+        ["机型基础涂装绘制", `¥${base}`],
+        comp ? ["复杂度附加", `¥${comp}`] : null,
+        tier ? ["精模排版与校准", `¥${tier}`] : null,
+        addon ? ["附加定制项", `¥${addon}`] : null,
+        mult > 1 ? ["加急系数", `×${mult}`] : null,
+      ].filter(Boolean);
+      $("#quote-breakdown").innerHTML = rows.map(([k, v]) => `<div class="quote-row"><span>${k}</span><span style="font-family:var(--font-mono);color:var(--ink);">${v}</span></div>`).join("");
+
+      const aircraft = $("#q-aircraft").value.trim() || "待沟通";
+      const livery = $("#q-livery").value.trim() || "待沟通";
+      const reg = $("#q-reg").value.trim() || "无指定";
+      const nick = $("#q-nick").value.trim() || "未填";
+      const notes = $("#q-notes").value.trim() || "暂无";
+
+      const brief = [
+        "【航空纸模涂装定制需求单】",
+        "收件创作者：谁说这豆老啊（小红书 9137830815）",
+        "--------------------------------",
+        `期望机型：${aircraft}（${bodySel.selectedOptions[0].text.split("（")[0]}）`,
+        `航司/涂装：${livery}`,
+        `注册号：${reg}`,
+        `复杂度：${compSel.selectedOptions[0].text.split("（")[0]}`,
+        `规格/比例：${tierSel.value} / ${scaleSel.value}`,
+        `排期偏好：${rushSel.selectedOptions[0].text.split("（")[0]}`,
+        `附加需求：${addonSel.selectedOptions[0].text}`,
+        `系统估算：¥${low} – ¥${high}（约 ${daysMin}–${daysMax} 工作日）`,
+        `联系人：${nick}`,
+        `备注说明：${notes}`
+      ].join("\n");
+      $("#quote-brief").textContent = brief;
+    }
+
+    /* ---------------- Wish Pool ---------------- */
+    function loadWishes() {
+      try {
+        const raw = localStorage.getItem("papercraft_wishes_v1");
+        if (raw) return JSON.parse(raw);
+      } catch {}
+      return DEFAULT_WISHES.slice();
+    }
+    function loadVoted() {
+      try {
+        return new Set(JSON.parse(localStorage.getItem("papercraft_voted_v1") || "[]"));
+      } catch { return new Set(); }
+    }
+    function renderWishes() {
+      const wishes = loadWishes();
+      const voted = loadVoted();
+      const sortMode = $("#wish-sort").value;
+      wishes.sort((a, b) => sortMode === "newest" ? b.createdAt.localeCompare(a.createdAt) : (b.votes - a.votes));
+      $("#wish-count").textContent = wishes.length;
+      $("#wish-list").innerHTML = wishes.map(w => `
+        <div class="wish-card">
+          <div>
+            <div class="wish-title">${escapeHtml(w.aircraft)} · ${escapeHtml(w.livery)}</div>
+            ${w.note ? `<div class="wish-desc">${escapeHtml(w.note)}</div>` : ""}
+            <div class="wish-meta">${escapeHtml(w.author || "匿名飞友")} · ${escapeHtml(w.createdAt)}</div>
+          </div>
+          <button class="vote-btn ${voted.has(w.id) ? "voted" : ""}" data-vote="${escapeHtml(w.id)}">
+            <span class="vote-num">${w.votes}</span>
+            <span class="vote-lbl">${voted.has(w.id) ? "已助力" : "助力 +1"}</span>
+          </button>
+        </div>
+      `).join("");
+
+      $$("[data-vote]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const id = btn.dataset.vote;
+          const list = loadWishes();
+          const v = loadVoted();
+          const target = list.find(x => x.id === id);
+          if (!target) return;
+          if (v.has(id)) {
+            v.delete(id);
+            target.votes = Math.max(0, target.votes - 1);
+            showToast("已取消助力");
+          } else {
+            v.add(id);
+            target.votes += 1;
+            showToast("感谢助力！已记录在本地");
+          }
+          localStorage.setItem("papercraft_wishes_v1", JSON.stringify(list));
+          localStorage.setItem("papercraft_voted_v1", JSON.stringify(Array.from(v)));
+          renderWishes();
+        });
+      });
+    }
+
+    /* ---------------- Admin (GitHub PAT API) ---------------- */
+    function setAdmStatus(msg, cls = "") {
+      const el = $("#adm-status");
+      el.textContent = msg;
+      el.className = `admin-status ${cls}`.trim();
+    }
+    function renderAdminTable() {
+      const tbody = $("#adm-tbody");
+      if (!tbody) return;
+      tbody.innerHTML = STATE.models.slice(0, 120).map(m => `
+        <tr>
+          <td style="font-family:var(--font-mono);white-space:nowrap;">${escapeHtml(m.id)}</td>
+          <td>${escapeHtml(m.name)}</td>
+          <td style="white-space:nowrap;">${escapeHtml(m.series)} / ${escapeHtml(m.tier)}</td>
+          <td>${m.pages}</td>
+          <td>${m.hasRealCover ? "是" : "占位"}</td>
+          <td><button class="copy-inline" style="color:var(--danger);" data-del-id="${escapeHtml(m.id)}">删除</button></td>
+        </tr>
+      `).join("");
+      $$("[data-del-id]", tbody).forEach(btn => {
+        btn.addEventListener("click", () => {
+          const id = btn.dataset.delId;
+          STATE.models = STATE.models.filter(x => x.id !== id);
+          updateHeroStats();
+          renderSeriesFilters();
+          renderFamilyFilters();
+          renderCatalog();
+          renderAdminTable();
+          setAdmStatus(`已从本地列表移除 ${id}，点击「提交 models.json 到 GitHub」生效。`, "ok");
+        });
+      });
+    }
+
+    async function fetchRemoteModels() {
+      const token = $("#adm-token").value.trim();
+      const repo = $("#adm-repo").value.trim();
+      const branch = $("#adm-branch").value.trim() || "main";
+      if (!token) { setAdmStatus("请先填入 GitHub PAT 令牌。", "err"); return; }
+      localStorage.setItem("pc_gh_pat", token);
+      localStorage.setItem("pc_gh_repo", repo);
+      localStorage.setItem("pc_gh_branch", branch);
+      setAdmStatus("正在连接 GitHub API 读取 models.json...");
+      try {
+        const res = await fetch(`https://api.github.com/repos/${repo}/contents/models.json?ref=${encodeURIComponent(branch)}`, {
+          headers: { Authorization: `Bearer ${token}`, Accept: "application/vnd.github+json" }
+        });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const json = await res.json();
+        STATE.remoteSha = json.sha;
+        const decoded = decodeURIComponent(escape(atob(json.content.replace(/\n/g, ""))));
+        const parsed = JSON.parse(decoded);
+        STATE.meta = parsed.meta || STATE.meta;
+        STATE.models = Array.isArray(parsed.models) ? parsed.models : parsed;
+        updateHeroStats();
+        renderSeriesFilters();
+        renderFamilyFilters();
+        renderCatalog();
+        renderAdminTable();
+        setAdmStatus(`连接成功！已读取远程 ${STATE.models.length} 条记录（SHA: ${STATE.remoteSha.slice(0, 7)}）。`, "ok");
+      } catch (e) {
+        setAdmStatus(`读取失败：${e.message}。请检查令牌权限或仓库名称。`, "err");
+      }
+    }
+
+    async function pushRemoteModels() {
+      const token = $("#adm-token").value.trim() || localStorage.getItem("pc_gh_pat") || "";
+      const repo = $("#adm-repo").value.trim();
+      const branch = $("#adm-branch").value.trim() || "main";
+      if (!token) { setAdmStatus("请先填写并保存 GitHub PAT 令牌。", "err"); return; }
+      setAdmStatus("正在提交 models.json 到 GitHub...");
+      try {
+        if (!STATE.remoteSha) {
+          const check = await fetch(`https://api.github.com/repos/${repo}/contents/models.json?ref=${encodeURIComponent(branch)}`, {
+            headers: { Authorization: `Bearer ${token}`, Accept: "application/vnd.github+json" }
+          });
+          if (check.ok) {
+            const j = await check.json();
+            STATE.remoteSha = j.sha;
+          }
+        }
+        const payloadObj = {
+          meta: {
+            ...STATE.meta,
+            total: STATE.models.length,
+            realCovers: STATE.models.filter(m => m.hasRealCover).length,
+            placeholderCovers: STATE.models.filter(m => !m.hasRealCover).length,
+          },
+          models: STATE.models
+        };
+        const text = JSON.stringify(payloadObj, null, 2);
+        const contentB64 = btoa(unescape(encodeURIComponent(text)));
+        const body = {
+          message: `chore: update models.json (${STATE.models.length} items) via web admin`,
+          content: contentB64,
+          branch,
+        };
+        if (STATE.remoteSha) body.sha = STATE.remoteSha;
+        const res = await fetch(`https://api.github.com/repos/${repo}/contents/models.json`, {
+          method: "PUT",
+          headers: {
+            Authorization: `Bearer ${token}`,
+            Accept: "application/vnd.github+json",
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify(body),
+        });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const out = await res.json();
+        STATE.remoteSha = out.content?.sha || STATE.remoteSha;
+        setAdmStatus(`推送成功！Commit: ${(out.commit?.sha || "").slice(0, 7)}（Pages 约 1 分钟后刷新）`, "ok");
+      } catch (e) {
+        setAdmStatus(`推送失败：${e.message}`, "err");
+      }
+    }
+
+    function exportLocalJson() {
+      const payload = JSON.stringify({
+        meta: { ...STATE.meta, total: STATE.models.length },
+        models: STATE.models
+      }, null, 2);
+      const blob = new Blob([payload], { type: "application/json;charset=utf-8" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "models.json";
+      a.click();
+      URL.revokeObjectURL(a.href);
+      showToast("已导出 models.json");
+    }
+
+    /* ---------------- Init Events ---------------- */
+    document.addEventListener("DOMContentLoaded", () => {
+      // Nav tabs
+      $$(".nav-tab").forEach(btn => btn.addEventListener("click", () => switchTab(btn.dataset.tab)));
+      $$("[data-nav]").forEach(el => el.addEventListener("click", e => { e.preventDefault(); switchTab(el.dataset.nav); }));
+      const initHash = location.hash.replace("#", "");
+      if (["archive", "custom", "guide", "wish"].includes(initHash)) switchTab(initHash);
+
+      // Copy buttons
+      $("#btn-copy-xhs").addEventListener("click", () => copyText("9137830815", "已复制小红书号：9137830815"));
+      $$("[data-copy]").forEach(btn => btn.addEventListener("click", () => copyText(btn.dataset.copy, `已复制：${btn.dataset.copy}`)));
+
+      // Tier pills
+      $$("#tier-filters .filter-pill").forEach(btn => {
+        btn.addEventListener("click", () => {
+          STATE.tier = btn.dataset.tier;
+          STATE.visibleCount = STATE.batchSize;
+          $$("#tier-filters .filter-pill").forEach(b => b.classList.toggle("active", b === btn));
+          renderCatalog();
+        });
+      });
+
+      // Search
+      const sInput = $("#search-input");
+      const sClear = $("#search-clear");
+      sInput.addEventListener("input", () => {
+        STATE.query = sInput.value;
+        STATE.visibleCount = STATE.batchSize;
+        sClear.classList.toggle("show", !!sInput.value);
+        renderCatalog();
+      });
+      sClear.addEventListener("click", () => {
+        sInput.value = "";
+        STATE.query = "";
+        sClear.classList.remove("show");
+        renderCatalog();
+        sInput.focus();
+      });
+
+      // Real covers toggle
+      $("#chk-real-only").addEventListener("change", e => {
+        STATE.realOnly = e.target.checked;
+        STATE.visibleCount = STATE.batchSize;
+        renderCatalog();
+      });
+
+      // Sort
+      $("#sort-select").addEventListener("change", e => {
+        STATE.sort = e.target.value;
+        renderCatalog();
+      });
+
+      // View switch
+      $("#view-grid-btn").addEventListener("click", () => {
+        STATE.view = "grid";
+        $("#view-grid-btn").classList.add("active");
+        $("#view-list-btn").classList.remove("active");
+        renderCatalog();
+      });
+      $("#view-list-btn").addEventListener("click", () => {
+        STATE.view = "list";
+        $("#view-list-btn").classList.add("active");
+        $("#view-grid-btn").classList.remove("active");
+        renderCatalog();
+      });
+
+      // Load more
+      $("#btn-load-more").addEventListener("click", () => {
+        STATE.visibleCount += STATE.batchSize;
+        renderCatalog();
+      });
+
+      // Quote events
+      $$("#q-body,#q-complexity,#q-tier,#q-scale,#q-rush,#q-addon,#q-aircraft,#q-livery,#q-reg,#q-nick,#q-notes").forEach(el => {
+        el.addEventListener("input", updateQuote);
+        el.addEventListener("change", updateQuote);
+      });
+      $("#btn-copy-brief").addEventListener("click", () => copyText($("#quote-brief").textContent, "已复制定制需求单，可前往小红书私信发送"));
+      updateQuote();
+
+      // Wish pool
+      $("#wish-sort").addEventListener("change", renderWishes);
+      $("#wish-form").addEventListener("submit", e => {
+        e.preventDefault();
+        const aircraft = $("#w-aircraft").value.trim();
+        const livery = $("#w-livery").value.trim();
+        const note = $("#w-note").value.trim();
+        const author = $("#w-author").value.trim() || "匿名飞友";
+        if (!aircraft || !livery) return;
+        const list = loadWishes();
+        const d = new Date();
+        const dateStr = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+        list.unshift({ id: "w" + Date.now(), aircraft, livery, note, author, votes: 1, createdAt: dateStr });
+        localStorage.setItem("papercraft_wishes_v1", JSON.stringify(list));
+        e.target.reset();
+        renderWishes();
+        showToast("许愿已投递！（保存在本地）");
+      });
+      renderWishes();
+
+      // Modals
+      $$("[data-close]").forEach(btn => btn.addEventListener("click", () => closeModal(btn.dataset.close)));
+      $$(".modal-backdrop").forEach(bg => bg.addEventListener("click", e => { if (e.target === bg) closeModal(bg.id); }));
+      document.addEventListener("keydown", e => {
+        if (e.key === "Escape") {
+          closeModal("detail-modal");
+          closeModal("admin-modal");
+        }
+      });
+
+      // Admin
+      const openAdmin = () => {
+        $("#adm-token").value = localStorage.getItem("pc_gh_pat") || "";
+        $("#adm-repo").value = localStorage.getItem("pc_gh_repo") || "Jianmlin/Papercraft";
+        $("#adm-branch").value = localStorage.getItem("pc_gh_branch") || "main";
+        renderAdminTable();
+        openModal("admin-modal");
+      };
+      $("#btn-open-admin").addEventListener("click", openAdmin);
+      $("#footer-admin-btn").addEventListener("click", openAdmin);
+      $("#adm-save-load").addEventListener("click", fetchRemoteModels);
+      $("#adm-push-github").addEventListener("click", pushRemoteModels);
+      $("#adm-export-json").addEventListener("click", exportLocalJson);
+      $("#adm-clear-token").addEventListener("click", () => {
+        localStorage.removeItem("pc_gh_pat");
+        $("#adm-token").value = "";
+        setAdmStatus("已清除本地保存的令牌。");
+      });
+      $("#adm-add-local").addEventListener("click", () => {
+        const id = $("#af-id").value.trim();
+        const name = $("#af-name").value.trim();
+        const fileName = $("#af-file").value.trim();
+        if (!id || !name || !fileName) {
+          setAdmStatus("请完整填写编号、名称与安全 PDF 文件名。", "err");
+          return;
+        }
+        const entry = {
+          id,
+          name,
+          aircraft: $("#af-aircraft").value.trim() || "Unknown",
+          airline: $("#af-airline").value.trim() || "",
+          series: $("#af-series").value,
+          family: $("#af-family").value.trim() || $("#af-series").value,
+          tier: $("#af-tier").value,
+          scale: $("#af-scale").value.trim() || "1:100",
+          pages: parseInt($("#af-pages").value, 10) || 12,
+          sizeMB: parseFloat($("#af-size").value) || 0,
+          cover: `covers/${id}.png`,
+          hasRealCover: false,
+          isOriginal: false,
+          fileName,
+          fileUrl: CDN_PREFIX + fileName,
+          backupUrl: GH_PREFIX + fileName,
+        };
+        STATE.models.unshift(entry);
+        updateHeroStats();
+        renderSeriesFilters();
+        renderFamilyFilters();
+        renderCatalog();
+        renderAdminTable();
+        setAdmStatus(`已在本地列表添加 ${id}（记得上传对应 covers/${id}.png 和 Release PDF，再推送 models.json）。`, "ok");
+      });
+
+      loadCatalog();
+    });
+  </script>
+</body>
+</html>
