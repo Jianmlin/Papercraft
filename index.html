@@ -401,7 +401,6 @@
       </nav>
 
       <div class="hd-right">
-        <a class="hd-adm" href="./admin.html" id="hd-admin-link" style="display:none;">管理后台</a>
         <span id="auth-area">
           <button class="hd-cta" id="btn-auth-open">登录 / 注册</button>
         </span>
@@ -417,7 +416,6 @@
         <button class="nav-btn" data-tab="wish">许愿池</button>
         <button class="nav-btn" data-tab="custom">定制</button>
         <button class="nav-btn" data-tab="guide">指南</button>
-        <a class="drawer-admin" href="./admin.html" id="drawer-admin-link">管理后台</a>
       </nav>
     </header>
   </div>
@@ -1038,19 +1036,14 @@
     }
 
     function renderAuthArea() {
-      const box = $("#auth-area"), hint = $("#composer-hint"), admLink = $("#hd-admin-link"), drAdm = $("#drawer-admin-link");
+      const box = $("#auth-area"), hint = $("#composer-hint");
       if (S.user) {
         const name = S.profile?.display_name || S.user.email.split("@")[0];
         const col = S.profile?.avatar_color || "#141413";
-        const isAdm = S.profile?.role === "admin";
-        if (admLink) admLink.style.display = isAdm ? "inline-flex" : "none";
-        if (drAdm) drAdm.style.display = isAdm ? "block" : "none";
         box.innerHTML = `<span class="hd-user-pill"><span class="user-av" style="background:${esc(col)}">${esc(name.slice(0,1).toUpperCase())}</span><span style="max-width:86px;overflow:hidden;text-overflow:ellipsis;">${esc(name)}</span><button class="hd-logout" id="btn-logout">退出</button></span>`;
         $("#btn-logout").addEventListener("click", async () => { await S.sb?.auth.signOut(); toast("已退出登录"); });
         if (hint) hint.textContent = `当前身份：${name}`;
       } else {
-        if (admLink) admLink.style.display = "none";
-        if (drAdm) drAdm.style.display = "none";
         box.innerHTML = `<button class="hd-cta" id="btn-auth-open">登录 / 注册</button>`;
         $("#btn-auth-open").addEventListener("click", () => openModal("auth-modal"));
         if (hint) hint.textContent = "登录后可发布动态、点赞与评论";
