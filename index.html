@@ -23,7 +23,6 @@
       --sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
       --mono: "SF Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
     }
-
     *, *::before, *::after { box-sizing: border-box; }
     html { -webkit-font-smoothing: antialiased; }
     body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--sans); font-size: 14px; line-height: 1.55; }
@@ -32,26 +31,12 @@
     button { cursor: pointer; }
     img { display: block; max-width: 100%; }
 
-    /* Minimal Header */
-    .hd {
-      position: sticky; top: 0; z-index: 40;
-      background: rgba(246, 246, 244, 0.94);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
-      border-bottom: 1px solid var(--line);
-    }
-    .hd-in {
-      max-width: var(--max); margin: 0 auto; padding: 0 24px; height: 58px;
-      display: flex; align-items: center; justify-content: space-between; gap: 16px;
-    }
+    .hd { position: sticky; top: 0; z-index: 40; background: rgba(246, 246, 244, 0.94); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+    .hd-in { max-width: var(--max); margin: 0 auto; padding: 0 24px; height: 58px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
     .brand { display: flex; align-items: center; gap: 9px; font-weight: 600; font-size: 14.5px; letter-spacing: -0.01em; white-space: nowrap; }
     .brand-dot { width: 26px; height: 26px; border-radius: 7px; background: var(--ink); color: #fff; display: grid; place-items: center; flex-shrink: 0; }
-
     .nav { display: flex; align-items: center; gap: 22px; height: 100%; }
-    .nav-btn {
-      position: relative; height: 100%; border: 0; background: transparent; padding: 0 2px;
-      font-size: 13.5px; color: var(--ink-2); white-space: nowrap; transition: color 0.14s;
-    }
+    .nav-btn { position: relative; height: 100%; border: 0; background: transparent; padding: 0 2px; font-size: 13.5px; color: var(--ink-2); white-space: nowrap; transition: color 0.14s; }
     .nav-btn:hover { color: var(--ink); }
     .nav-btn.active { color: var(--ink); font-weight: 600; }
     .nav-btn.active::after { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; background: var(--ink); }
@@ -59,35 +44,21 @@
     .hd-right { display: flex; align-items: center; gap: 8px; }
     .btn-link { border: 0; background: transparent; padding: 5px 8px; font-size: 12.5px; color: var(--ink-2); border-radius: 6px; white-space: nowrap; }
     .btn-link:hover { color: var(--ink); background: var(--soft); }
-    .btn-ink {
-      border: 1px solid var(--ink); background: var(--ink); color: #fff; padding: 6px 14px;
-      border-radius: 999px; font-size: 12.5px; font-weight: 500;
-      display: inline-flex; align-items: center; justify-content: center; gap: 5px; white-space: nowrap;
-    }
+    .btn-ink { border: 1px solid var(--ink); background: var(--ink); color: #fff; padding: 6px 14px; border-radius: 999px; font-size: 12.5px; font-weight: 500; display: inline-flex; align-items: center; justify-content: center; gap: 5px; white-space: nowrap; }
     .btn-ink:hover { opacity: 0.86; }
-    .btn-line {
-      border: 1px solid var(--line-2); background: var(--surface); color: var(--ink); padding: 6px 13px;
-      border-radius: 999px; font-size: 12.5px; font-weight: 500;
-      display: inline-flex; align-items: center; justify-content: center; gap: 5px; white-space: nowrap;
-    }
+    .btn-ink:disabled { opacity: 0.4; cursor: not-allowed; }
+    .btn-line { border: 1px solid var(--line-2); background: var(--surface); color: var(--ink); padding: 6px 13px; border-radius: 999px; font-size: 12.5px; font-weight: 500; display: inline-flex; align-items: center; justify-content: center; gap: 5px; white-space: nowrap; }
     .btn-line:hover { border-color: var(--ink); }
-    .user-pill {
-      display: inline-flex; align-items: center; gap: 7px; border: 1px solid var(--line-2);
-      background: var(--surface); border-radius: 999px; padding: 3px 10px 3px 4px; font-size: 12.5px;
-    }
+    .btn-line:disabled { opacity: 0.45; cursor: not-allowed; }
+    .user-pill { display: inline-flex; align-items: center; gap: 7px; border: 1px solid var(--line-2); background: var(--surface); border-radius: 999px; padding: 3px 10px 3px 4px; font-size: 12.5px; }
     .user-av { width: 22px; height: 22px; border-radius: 5px; color: #fff; font-size: 11px; font-weight: 600; display: grid; place-items: center; }
 
-    /* Container */
     .wrap { max-width: var(--max); margin: 0 auto; padding: 36px 24px 80px; }
     .view { display: none; }
     .view.active { display: block; animation: fade .18s ease; }
     @keyframes fade { from { opacity: 0; } to { opacity: 1; } }
 
-    /* Open Hero */
-    .hero-open {
-      padding: 4px 0 28px; border-bottom: 1px solid var(--line); margin-bottom: 24px;
-      display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; flex-wrap: wrap;
-    }
+    .hero-open { padding: 4px 0 28px; border-bottom: 1px solid var(--line); margin-bottom: 24px; display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; flex-wrap: wrap; }
     .hero-open h1 { margin: 0 0 8px; font-size: clamp(26px, 3vw, 34px); font-weight: 600; letter-spacing: -0.03em; line-height: 1.15; }
     .hero-sub { margin: 0; font-size: 13.5px; color: var(--ink-2); }
     .hero-sub button { border: 0; background: transparent; padding: 0; font-family: var(--mono); font-size: 12.5px; color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
@@ -96,7 +67,9 @@
     .hn-val { font-size: 20px; font-weight: 600; letter-spacing: -0.02em; line-height: 1.2; }
     .hn-lbl { font-family: var(--sans); font-size: 11.5px; color: var(--ink-3); }
 
-    /* Controls */
+    .global-dl-note { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 10px 14px; font-size: 12.5px; color: var(--ink-2); margin-bottom: 18px; display: none; }
+    .global-dl-note.show { display: block; }
+
     .controls { display: flex; flex-direction: column; gap: 14px; margin-bottom: 24px; }
     .ctrl-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
     .seg { display: inline-flex; background: var(--soft); border: 1px solid var(--line); border-radius: 999px; padding: 3px; gap: 2px; }
@@ -122,13 +95,11 @@
     .vs button { border: 0; background: transparent; width: 28px; height: 28px; border-radius: 999px; display: grid; place-items: center; color: var(--ink-3); }
     .vs button.active { background: var(--soft); color: var(--ink); }
 
-    /* Section Split */
     .sec-head { display: flex; align-items: baseline; justify-content: space-between; margin: 28px 0 14px; padding-bottom: 8px; border-bottom: 1px solid var(--line); gap: 12px; }
     .sec-head:first-of-type { margin-top: 8px; }
     .sec-head h2 { margin: 0; font-size: 15px; font-weight: 600; letter-spacing: -0.01em; }
     .sec-head span { font-size: 12px; color: var(--ink-3); }
 
-    /* Pure-White Aircraft Cards */
     .grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px 16px; }
     .card { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; display: flex; flex-direction: column; cursor: pointer; transition: border-color 0.16s, transform 0.16s; }
     .card:hover { border-color: var(--ink); transform: translateY(-1px); }
@@ -138,11 +109,12 @@
     .card-txt { padding: 12px 14px 13px; display: flex; flex-direction: column; gap: 4px; }
     .card-top { display: flex; align-items: center; justify-content: space-between; font-family: var(--mono); font-size: 11px; color: var(--ink-3); gap: 6px; }
     .card-name { margin: 0; font-size: 13.5px; font-weight: 500; color: var(--ink); line-height: 1.38; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .card-foot { display: flex; align-items: center; justify-content: space-between; font-size: 11.5px; color: var(--ink-3); margin-top: 2px; }
-    .card-dl-link { color: var(--ink); font-weight: 500; border-bottom: 1px solid transparent; }
+    .card-foot { display: flex; align-items: center; justify-content: space-between; font-size: 11.5px; color: var(--ink-3); margin-top: 2px; gap: 8px; }
+    .card-foot-author { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .card-dl-link { color: var(--ink); font-weight: 500; border-bottom: 1px solid transparent; white-space: nowrap; flex-shrink: 0; }
     .card-dl-link:hover { border-bottom-color: var(--ink); }
+    .card-dl-off { color: var(--ink-3); font-size: 11.5px; white-space: nowrap; flex-shrink: 0; }
 
-    /* List View */
     .list { display: flex; flex-direction: column; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
     .lrow { display: grid; grid-template-columns: 116px 1fr auto; gap: 16px; align-items: center; padding: 10px 16px 10px 10px; border-bottom: 1px solid var(--line); cursor: pointer; }
     .lrow:last-child { border-bottom: 0; }
@@ -157,11 +129,6 @@
 
     /* WeChat Moments (朋友圈) */
     .moments-shell { max-width: 680px; margin: 0 auto; }
-    .sb-banner {
-      background: var(--surface); border: 1px solid var(--line); border-radius: 12px;
-      padding: 14px 18px; margin-bottom: 16px; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
-      font-size: 12.5px; color: var(--ink-2);
-    }
     .composer { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 16px; margin-bottom: 18px; }
     .composer textarea { width: 100%; border: 0; outline: none; resize: vertical; min-height: 68px; font-size: 14px; background: transparent; }
     .composer-foot { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding-top: 10px; border-top: 1px solid var(--line); flex-wrap: wrap; }
@@ -170,7 +137,6 @@
     .moment-item:last-child { border-bottom: 0; }
     .m-avatar { width: 42px; height: 42px; border-radius: 6px; color: #fff; font-weight: 600; font-size: 16px; display: grid; place-items: center; flex-shrink: 0; }
     .m-author { font-size: 14.5px; font-weight: 600; color: var(--ink); margin-bottom: 4px; display: flex; align-items: center; gap: 6px; }
-    .m-role { font-size: 10px; background: var(--ink); color: #fff; padding: 1px 5px; border-radius: 4px; font-weight: 500; }
     .m-text { margin: 0 0 10px; font-size: 14px; line-height: 1.55; white-space: pre-wrap; word-break: break-word; }
     .m-model-card { display: flex; align-items: center; gap: 10px; background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 6px 10px 6px 6px; margin-bottom: 10px; max-width: 340px; cursor: pointer; }
     .m-model-card:hover { border-color: var(--ink); }
@@ -182,11 +148,7 @@
     .m-del:hover { color: var(--danger); }
     .m-more-btn { width: 32px; height: 20px; border: 0; border-radius: 4px; background: var(--bg); color: var(--ink-2); font-size: 13px; font-weight: 700; line-height: 1; display: grid; place-items: center; }
     .m-more-btn:hover { background: var(--soft); color: var(--ink); }
-    .m-popover {
-      position: absolute; right: 40px; top: 50%; transform: translateY(-50%);
-      background: #2c2c2a; color: #fff; border-radius: 6px; display: none; align-items: center; overflow: hidden; z-index: 10;
-      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.16);
-    }
+    .m-popover { position: absolute; right: 40px; top: 50%; transform: translateY(-50%); background: #2c2c2a; color: #fff; border-radius: 6px; display: none; align-items: center; overflow: hidden; z-index: 10; box-shadow: 0 4px 14px rgba(0, 0, 0, 0.16); }
     .m-popover.open { display: flex; }
     .m-popover button { border: 0; background: transparent; color: #fff; padding: 6px 14px; font-size: 12.5px; white-space: nowrap; }
     .m-popover button:hover { background: rgba(255,255,255,0.12); }
@@ -231,23 +193,17 @@
     .vote-btn.voted { background: var(--ink); border-color: var(--ink); color: #fff; }
     .vote-btn.voted span { color: rgba(255,255,255,0.8); }
 
-    /* Social Media Footer */
+    /* Clean Social Media Footer */
     footer { border-top: 1px solid var(--line); padding: 28px 24px; background: var(--surface); margin-top: 40px; }
     .ft-in { max-width: var(--max); margin: 0 auto; display: flex; justify-content: space-between; gap: 20px; flex-wrap: wrap; align-items: center; font-size: 12.5px; color: var(--ink-3); }
-    .social-row { display: flex; align-items: center; flex-wrap: wrap; gap: 14px; }
-    .soc-item {
-      display: inline-flex; align-items: center; gap: 6px;
-      color: var(--ink-2); font-size: 12.5px; padding: 5px 10px;
-      border-radius: 999px; border: 1px solid var(--line); background: var(--bg);
-      transition: border-color .14s, color .14s;
-    }
+    .social-row { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; }
+    .soc-item { display: inline-flex; align-items: center; gap: 6px; color: var(--ink-2); font-size: 12.5px; padding: 5px 11px; border-radius: 999px; border: 1px solid var(--line); background: var(--bg); transition: border-color .14s, color .14s; }
     .soc-item:hover { border-color: var(--ink); color: var(--ink); }
     .soc-item svg { width: 15px; height: 15px; flex-shrink: 0; }
-    .ft-quiet { display: flex; align-items: center; gap: 14px; margin-top: 8px; font-size: 11.5px; color: var(--ink-3); }
-    .ft-quiet a:hover, .ft-quiet button:hover { color: var(--ink); text-decoration: underline; }
-    .ft-quiet button { border: 0; background: transparent; padding: 0; font-size: 11.5px; color: var(--ink-3); }
+    .ft-quiet { margin-top: 6px; font-size: 11.5px; color: var(--ink-3); }
+    .ft-quiet a:hover { color: var(--ink); text-decoration: underline; }
 
-    /* Modals (Detail, Auth, Supabase setup ONLY — Admin is separate admin.html!) */
+    /* Modals */
     .backdrop { position: fixed; inset: 0; background: rgba(20, 20, 19, 0.38); z-index: 90; display: none; align-items: center; justify-content: center; padding: 18px; }
     .backdrop.open { display: flex; }
     .modal { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; width: 100%; max-width: 720px; max-height: 90vh; overflow-y: auto; }
@@ -323,7 +279,7 @@
         <div>
           <h1 id="hero-title">航空纸模免费图纸</h1>
           <p class="hero-sub">
-            创作者「<span id="hero-brand">谁说这豆老啊</span>」（小红书 <button data-copy="9137830815" id="hero-xhs-btn">9137830815</button> · 大号 <span id="hero-main-acc">@momo</span>）· 原创涂装与社区精选分开陈列 · PDF 由 GitHub Releases 直链下载
+            创作者「<span id="hero-brand">谁说这豆老啊</span>」（小红书 <button data-copy="9137830815" id="hero-xhs-btn">9137830815</button> · 大号 <span id="hero-main-acc">@momo</span>）· 原创涂装与社区精选分开陈列
           </p>
         </div>
         <div class="hero-nums">
@@ -333,6 +289,8 @@
           <div class="hn-item"><span class="hn-val" id="st-size">—</span><span class="hn-lbl">总矢量体积</span></div>
         </div>
       </div>
+
+      <div class="global-dl-note" id="global-dl-note">当前全站图纸暂时停止下载，稍后恢复开放，敬请谅解。</div>
 
       <div class="controls">
         <div class="ctrl-row">
@@ -351,7 +309,7 @@
               <option value="default">推荐排序</option>
               <option value="id-asc">编号升序</option>
               <option value="pages-asc">页数少 → 多</option>
-              <option value="pages-desc">页数多 → 大</option>
+              <option value="pages-desc">页数多 → 少</option>
               <option value="size-asc">体积小 → 大</option>
             </select>
             <div class="vs">
@@ -385,17 +343,9 @@
     <!-- ========== 留言板（微信朋友圈样式） ========== -->
     <section class="view" id="view-moments">
       <div class="moments-shell">
-        <div style="margin-bottom:18px;display:flex;align-items:flex-end;justify-content:space-between;gap:12px;">
-          <div>
-            <h2 class="page-title" style="margin-bottom:2px;">飞友留言板</h2>
-            <p class="page-sub" style="margin:0;">像朋友圈一样晒成机进度、求涂装或交流折纸心得。</p>
-          </div>
-          <button class="btn-line" id="btn-sb-cfg-top" style="font-size:12px;">连接 Supabase</button>
-        </div>
-
-        <div class="sb-banner" id="sb-banner-m" style="display:none;">
-          <span>账号、许愿助力与留言板由 Supabase 托管；填入 Project URL 与 anon key 后立即启用（PDF 下载仍直连 GitHub）。</span>
-          <button class="btn-ink" id="btn-sb-cfg-m">立即连接</button>
+        <div style="margin-bottom:18px;">
+          <h2 class="page-title" style="margin-bottom:2px;">飞友留言板</h2>
+          <p class="page-sub" style="margin:0;">像朋友圈一样晒成机进度、求涂装或交流折纸心得。</p>
         </div>
 
         <div class="composer">
@@ -415,16 +365,10 @@
       </div>
     </section>
 
-    <!-- ========== 涂装许愿池（Supabase 真实数据） ========== -->
+    <!-- ========== 涂装许愿池 ========== -->
     <section class="view" id="view-wish">
       <h2 class="page-title">涂装许愿池</h2>
-      <p class="page-sub">许愿新机型或为已有机型助力投票，全部数据实时同步自 Supabase，高票涂装优先排期绘制。</p>
-
-      <div class="sb-banner" id="sb-banner-w" style="display:none;">
-        <span>许愿池助力投票已改为直连 Supabase，填入 Project URL 与 anon key 后即可同步全体飞友的真实许愿与助力数。</span>
-        <button class="btn-ink" id="btn-sb-cfg-w">立即连接</button>
-      </div>
-
+      <p class="page-sub">许愿新机型或为已有机型助力投票，高票涂装优先排期绘制。</p>
       <div class="two">
         <div class="panel">
           <h3>提交新许愿</h3>
@@ -437,7 +381,7 @@
         </div>
         <div>
           <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;font-size:12.5px;color:var(--ink-2);">
-            <span>共 <strong id="wish-count">0</strong> 条真实许愿</span>
+            <span>共 <strong id="wish-count">0</strong> 条许愿</span>
             <select class="sel" id="wish-sort" style="height:30px;font-size:12px;">
               <option value="votes">按助力数排序</option>
               <option value="newest">按最新提交</option>
@@ -472,10 +416,7 @@
                 <option value="art" data-p="120" data-d="4">原创概念全机身插画</option>
               </select>
             </div>
-            <div class="fld">
-              <label for="q-tier">规格</label>
-              <select id="q-tier"><option value="简模" data-p="0" data-d="0">简模</option><option value="精模" data-p="40" data-d="2">精模</option></select>
-            </div>
+            <div class="fld"><label for="q-tier">规格</label><select id="q-tier"><option value="简模" data-p="0" data-d="0">简模</option><option value="精模" data-p="40" data-d="2">精模</option></select></div>
             <div class="fld"><label for="q-scale">比例</label><select id="q-scale"><option>1:120</option><option>1:100</option><option>1:72</option></select></div>
             <div class="fld"><label for="q-ac">期望机型</label><input id="q-ac" value="Airbus A320neo" /></div>
             <div class="fld"><label for="q-liv">航司 / 主题</label><input id="q-liv" placeholder="如：某 VA 机队涂装" /></div>
@@ -535,23 +476,17 @@
     </section>
   </main>
 
-  <!-- Social Media Footer -->
+  <!-- Clean Social Media Footer -->
   <footer>
     <div class="ft-in">
       <div>
         <div><strong style="color:var(--ink);" id="ft-brand">谁说这豆老啊</strong> · 基础白模源自 CityCraft 等社区 · 仅限个人学习交流免费下载</div>
-        <div class="ft-quiet">
-          <a href="https://github.com/Jianmlin/Papercraft" target="_blank" rel="noopener">GitHub</a>
-          <a href="https://github.com/Jianmlin/Papercraft/releases/tag/v1.0" target="_blank" rel="noopener">PDF Releases v1.0</a>
-          <button id="ft-sb">Supabase 设置</button>
-          <a href="./admin.html">后台管理</a>
-        </div>
+        <div class="ft-quiet"><a href="./admin.html">后台管理</a></div>
       </div>
 
-      <div class="social-row" id="social-links" aria-label="社交媒体与联系">
-        <!-- Populated from site_config.json with defaults -->
+      <div class="social-row" aria-label="社交媒体与联系">
         <a class="soc-item" id="soc-xhs" href="https://www.rednote.com/user/profile/6564c1e3000000003c02225a?xsec_token=ABu0TJyXHru0oU8vNKS0pOgHPeF8E5WKThvlmnPNsUEVY%3D&xsec_source=pc_user" target="_blank" rel="noopener" title="小红书 / rednote">
-          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5" fill="#141413"/><text x="12" y="15.5" text-anchor="middle" fill="#fff" font-size="8.5" font-weight="700" font-family="sans-serif">红书</text></svg>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5" fill="#141413"/><text x="12" y="15.5" text-anchor="middle" fill="#fff" font-size="8.5" font-weight="700" font-family="sans-serif">红书</text></svg>
           <span>谁说这豆老啊？</span>
         </a>
         <a class="soc-item" id="soc-ig" href="https://www.instagram.com/L.x1027_/" target="_blank" rel="noopener" title="Instagram">
@@ -619,27 +554,6 @@
     </div>
   </div>
 
-  <!-- Supabase 连接配置弹窗 -->
-  <div class="backdrop" id="sb-modal">
-    <div class="modal sm">
-      <div class="modal-hd"><h3>Supabase 连接配置</h3><button class="modal-x" data-close="sb-modal">×</button></div>
-      <div class="modal-bd">
-        <p style="margin:0 0 14px;font-size:12.5px;color:var(--ink-2);">
-          填入 Supabase Project URL 与公开 <code>anon</code> / <code>publishable</code> Key，用于启用<strong>账号注册登录、许愿池助力投票、微信朋友圈留言板</strong>（PDF 下载直连 GitHub Releases，不经 Supabase）。
-        </p>
-        <div class="fg" style="grid-template-columns:1fr;">
-          <div class="fld"><label>Project URL</label><input id="sb-url" placeholder="https://xxxxxxxx.supabase.co" /></div>
-          <div class="fld"><label>Anon / Publishable Key</label><textarea id="sb-key" style="min-height:66px;font-family:var(--mono);font-size:11.5px;" placeholder="eyJhbGciOi... 或 sb_publishable_..."></textarea></div>
-          <div style="display:flex;gap:8px;">
-            <button class="btn-ink" id="sb-save" style="flex:1;height:36px;">保存并连接</button>
-            <button class="btn-line" id="sb-reset" style="height:36px;">清除</button>
-          </div>
-        </div>
-        <div class="status-note" id="sb-status" style="display:none;"></div>
-      </div>
-    </div>
-  </div>
-
   <div class="toast" id="toast"></div>
 
   <script>
@@ -647,6 +561,7 @@
       config: null,
       meta: {},
       models: [],
+      downloadsEnabled: true,
       scope: "all",
       series: "全部",
       tier: "all",
@@ -656,7 +571,7 @@
       view: "grid",
       limit: 24,
       sb: null,
-      sbConnected: false,
+      sbReady: false,
       user: null,
       profile: null,
       posts: [],
@@ -686,13 +601,14 @@
     }
     function openModal(id) { $("#" + id).classList.add("open"); document.body.style.overflow = "hidden"; }
     function closeModal(id) { $("#" + id).classList.remove("open"); document.body.style.overflow = ""; }
+    function canDownload(m) { return S.downloadsEnabled && m.downloadStatus !== "unavailable"; }
 
     function switchTab(t) {
       $$(".nav-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === t));
       $$(".view").forEach(v => v.classList.toggle("active", v.id === "view-" + t));
       if (history.replaceState) history.replaceState(null, "", "#" + t);
-      if (t === "moments" && S.sbConnected) loadMoments();
-      if (t === "wish" && S.sbConnected) loadWishes();
+      if (t === "moments" && S.sbReady) loadMoments();
+      if (t === "wish" && S.sbReady) loadWishes();
       window.scrollTo({ top: 0, behavior: "instant" });
     }
 
@@ -702,92 +618,63 @@
         if (!res.ok) return;
         const c = await res.json();
         S.config = c;
+        S.downloadsEnabled = c.downloadsEnabled !== false;
+        $("#global-dl-note").classList.toggle("show", !S.downloadsEnabled);
         if (c.siteTitle) document.title = c.siteTitle;
         if (c.heroTitle) $("#hero-title").textContent = c.heroTitle;
         if (c.brandName) { $("#hd-brand").textContent = c.brandName; $("#hero-brand").textContent = c.brandName; $("#ft-brand").textContent = c.brandName; }
         if (c.mainAccount) $("#hero-main-acc").textContent = c.mainAccount;
         const soc = c.social || {};
         if (soc.xhsId) { $("#hero-xhs-btn").textContent = soc.xhsId; $("#hero-xhs-btn").dataset.copy = soc.xhsId; }
-        if (soc.xhsUrl) { $("#soc-xhs").href = soc.xhsUrl; }
-        if (soc.xhsName) { $("span", $("#soc-xhs")).textContent = soc.xhsName; }
-        if (soc.instagramUrl) { $("#soc-ig").href = soc.instagramUrl; }
-        if (soc.instagramHandle) { $("span", $("#soc-ig")).textContent = "@" + soc.instagramHandle; }
+        if (soc.xhsUrl) $("#soc-xhs").href = soc.xhsUrl;
+        if (soc.xhsName) $("span", $("#soc-xhs")).textContent = soc.xhsName;
+        if (soc.instagramUrl) $("#soc-ig").href = soc.instagramUrl;
+        if (soc.instagramHandle) $("span", $("#soc-ig")).textContent = "@" + soc.instagramHandle;
         if (soc.emails?.[0]) { $("#soc-em1").href = "mailto:" + soc.emails[0]; $("span", $("#soc-em1")).textContent = soc.emails[0]; }
         if (soc.emails?.[1]) { $("#soc-em2").href = "mailto:" + soc.emails[1]; $("span", $("#soc-em2")).textContent = soc.emails[1]; }
       } catch {}
     }
 
-    /* ============ Supabase (Accounts, Wishes, Moments ONLY) ============ */
-    function getSbCreds() {
-      const url = (localStorage.getItem("pc_sb_url") || S.config?.supabase?.url || "").trim();
-      const key = (localStorage.getItem("pc_sb_key") || S.config?.supabase?.anonKey || "").trim();
-      return { url, key };
-    }
-
     async function initSupabase() {
-      const { url, key } = getSbCreds();
+      const url = (S.config?.supabase?.url || "").trim();
+      const key = (S.config?.supabase?.anonKey || "").trim();
       if (!url || !key || !window.supabase) {
-        S.sb = null; S.sbConnected = false;
-        $("#sb-banner-m").style.display = "flex";
-        $("#sb-banner-w").style.display = "flex";
-        renderAuthArea();
-        renderMoments();
-        renderWishes();
+        S.sb = null; S.sbReady = false;
+        renderAuthArea(); renderMoments(); renderWishes();
         return;
       }
       try {
         S.sb = window.supabase.createClient(url, key);
-        S.sbConnected = true;
-        $("#sb-banner-m").style.display = "none";
-        $("#sb-banner-w").style.display = "none";
-
+        S.sbReady = true;
         const { data: sess } = await S.sb.auth.getSession();
         S.user = sess?.session?.user || null;
         if (S.user) await loadProfile();
         renderAuthArea();
-
         S.sb.auth.onAuthStateChange(async (_ev, session) => {
-          S.user = session?.user || null;
-          S.profile = null;
+          S.user = session?.user || null; S.profile = null;
           if (S.user) await loadProfile();
-          renderAuthArea();
-          renderMoments();
-          loadWishes();
+          renderAuthArea(); renderMoments(); loadWishes();
         });
-
         await Promise.all([loadMoments(), loadWishes()]);
       } catch {
-        S.sbConnected = false;
-        $("#sb-banner-m").style.display = "flex";
-        $("#sb-banner-w").style.display = "flex";
-        renderMoments();
-        renderWishes();
+        S.sbReady = false;
+        renderMoments(); renderWishes();
       }
     }
 
     async function loadProfile() {
       if (!S.sb || !S.user) return;
       const { data } = await S.sb.from("profiles").select("net_id,display_name,role,avatar_color").eq("id", S.user.id).maybeSingle();
-      S.profile = data || {
-        display_name: S.user.user_metadata?.display_name || S.user.email.split("@")[0],
-        role: "user",
-        avatar_color: S.user.user_metadata?.avatar_color || "#141413",
-      };
+      S.profile = data || { display_name: S.user.user_metadata?.display_name || S.user.email.split("@")[0], role: "user", avatar_color: S.user.user_metadata?.avatar_color || "#141413" };
     }
 
     function renderAuthArea() {
-      const box = $("#auth-area");
-      const hint = $("#composer-hint");
-      const admLink = $("#hd-admin-link");
+      const box = $("#auth-area"), hint = $("#composer-hint"), admLink = $("#hd-admin-link");
       if (S.user) {
         const name = S.profile?.display_name || S.user.email.split("@")[0];
         const col = S.profile?.avatar_color || "#141413";
         if (admLink) admLink.style.display = S.profile?.role === "admin" ? "inline-flex" : "none";
-        box.innerHTML = `<span class="user-pill">
-          <span class="user-av" style="background:${esc(col)}">${esc(name.slice(0,1).toUpperCase())}</span>
-          <span>${esc(name)}</span>
-          <button class="btn-link" id="btn-logout" style="padding:1px 4px;font-size:11.5px;">退出</button>
-        </span>`;
+        box.innerHTML = `<span class="user-pill"><span class="user-av" style="background:${esc(col)}">${esc(name.slice(0,1).toUpperCase())}</span><span>${esc(name)}</span><button class="btn-link" id="btn-logout" style="padding:1px 4px;font-size:11.5px;">退出</button></span>`;
         $("#btn-logout").addEventListener("click", async () => { await S.sb?.auth.signOut(); toast("已退出登录"); });
         if (hint) hint.textContent = `当前身份：${name}`;
       } else {
@@ -798,16 +685,11 @@
       }
     }
 
-    /* ============ Wish Pool (Supabase) ============ */
     async function loadWishes() {
-      if (!S.sbConnected || !S.sb) { renderWishes(); return; }
+      if (!S.sbReady || !S.sb) { renderWishes(); return; }
       const { data, error } = await S.sb.from("wishes").select("*").order("votes_count", { ascending: false }).order("created_at", { ascending: false });
-      if (error) {
-        $("#wish-list").innerHTML = `<div class="empty">读取许愿池失败（请确认已在 Supabase 执行 supabase_schema.sql）：${esc(error.message)}</div>`;
-        return;
-      }
-      S.wishes = data || [];
-      S.wishVoted = new Set();
+      if (error) { $("#wish-list").innerHTML = `<div class="empty">许愿池暂时无法加载，请稍后再试。</div>`; return; }
+      S.wishes = data || []; S.wishVoted = new Set();
       if (S.user) {
         const { data: vr } = await S.sb.from("wish_votes").select("wish_id").eq("user_id", S.user.id);
         (vr || []).forEach(v => S.wishVoted.add(v.wish_id));
@@ -817,19 +699,16 @@
 
     function renderWishes() {
       const box = $("#wish-list");
-      if (!S.sbConnected) {
+      if (!S.sbReady) {
         $("#wish-count").textContent = "0";
-        box.innerHTML = `<div class="empty">连接 Supabase 后，这里将同步展示全体飞友的真实许愿与助力投票。</div>`;
+        box.innerHTML = `<div class="empty">许愿池即将开放，敬请期待。</div>`;
         return;
       }
       const list = S.wishes.slice();
       if ($("#wish-sort").value === "newest") list.sort((a, b) => String(b.created_at).localeCompare(String(a.created_at)));
       else list.sort((a, b) => (b.votes_count - a.votes_count));
       $("#wish-count").textContent = list.length;
-      if (!list.length) {
-        box.innerHTML = `<div class="empty">暂无许愿记录，来提交第一个吧。</div>`;
-        return;
-      }
+      if (!list.length) { box.innerHTML = `<div class="empty">暂无许愿记录，来提交第一个吧。</div>`; return; }
       box.innerHTML = list.map(w => {
         const voted = S.wishVoted.has(w.id);
         return `<div class="wish-row">
@@ -838,13 +717,9 @@
             ${w.note ? `<div style="font-size:12.5px;color:var(--ink-2);margin-top:3px;">${esc(w.note)}</div>` : ""}
             <div style="font-size:11.5px;color:var(--ink-3);font-family:var(--mono);margin-top:4px;">${esc(w.author_name || "飞友")} · ${String(w.created_at || "").slice(0, 10)}</div>
           </div>
-          <button class="vote-btn ${voted ? "voted" : ""}" data-wv="${esc(w.id)}">
-            <strong>${w.votes_count || 0}</strong>
-            <span>${voted ? "已助力" : "助力"}</span>
-          </button>
+          <button class="vote-btn ${voted ? "voted" : ""}" data-wv="${esc(w.id)}"><strong>${w.votes_count || 0}</strong><span>${voted ? "已助力" : "助力"}</span></button>
         </div>`;
       }).join("");
-
       $$("[data-wv]", box).forEach(btn => btn.addEventListener("click", async () => {
         if (!S.user) { openModal("auth-modal"); return; }
         const { error } = await S.sb.rpc("toggle_wish_vote", { p_wish_id: btn.dataset.wv });
@@ -853,14 +728,10 @@
       }));
     }
 
-    /* ============ Moments (WeChat 朋友圈) ============ */
     async function loadMoments() {
-      if (!S.sbConnected || !S.sb) { renderMoments(); return; }
+      if (!S.sbReady || !S.sb) { renderMoments(); return; }
       const { data: posts, error } = await S.sb.from("moments_posts").select("*").order("created_at", { ascending: false }).limit(60);
-      if (error) {
-        $("#moments-feed").innerHTML = `<div style="padding:36px;text-align:center;color:var(--ink-3);">读取留言失败（请确认已执行 supabase_schema.sql）：${esc(error.message)}</div>`;
-        return;
-      }
+      if (error) { $("#moments-feed").innerHTML = `<div style="padding:36px;text-align:center;color:var(--ink-3);">留言板暂时无法加载，请稍后再试。</div>`; return; }
       const ids = (posts || []).map(p => p.id);
       let likes = [], comments = [];
       if (ids.length) {
@@ -876,8 +747,8 @@
 
     function renderMoments() {
       const feed = $("#moments-feed");
-      if (!S.sbConnected) {
-        feed.innerHTML = `<div style="padding:48px 24px;text-align:center;color:var(--ink-3);font-size:13px;">连接 Supabase 后，这里将展示所有注册飞友的真实朋友圈动态、点赞与嵌套评论。<br/>建表脚本：<code style="font-family:var(--mono);">supabase_schema.sql</code></div>`;
+      if (!S.sbReady) {
+        feed.innerHTML = `<div style="padding:48px 24px;text-align:center;color:var(--ink-3);font-size:13px;">飞友留言板即将开放，敬请期待。</div>`;
         return;
       }
       if (!S.posts.length) {
@@ -896,25 +767,12 @@
             <p class="m-text">${esc(p.content)}</p>
             ${linked ? `<div class="m-model-card" data-open-model="${esc(linked.id)}"><img src="./${esc(linked.cover)}" alt="" loading="lazy" /><div>${esc(linked.id)} · ${esc(linked.name)}</div></div>` : ""}
             <div class="m-meta-bar">
-              <div class="m-time">
-                <span>${relTime(p.created_at)}</span>
-                ${canDel ? `<button class="m-del" data-del-post="${esc(p.id)}">删除</button>` : ""}
-              </div>
-              <div class="m-popover" id="pop-${esc(p.id)}">
-                <button data-like="${esc(p.id)}">${likedByMe ? "取消" : "赞"}</button>
-                <span class="sep"></span>
-                <button data-reply="${esc(p.id)}">评论</button>
-              </div>
+              <div class="m-time"><span>${relTime(p.created_at)}</span>${canDel ? `<button class="m-del" data-del-post="${esc(p.id)}">删除</button>` : ""}</div>
+              <div class="m-popover" id="pop-${esc(p.id)}"><button data-like="${esc(p.id)}">${likedByMe ? "取消" : "赞"}</button><span class="sep"></span><button data-reply="${esc(p.id)}">评论</button></div>
               <button class="m-more-btn" data-pop="${esc(p.id)}" aria-label="互动">··</button>
             </div>
-            ${hasReact ? `<div class="m-react-box">
-              ${p.likes.length ? `<div class="m-likes ${p.comments.length ? "with-comments" : ""}">♥ ${p.likes.map(l => esc(l.author_name)).join("，")}</div>` : ""}
-              ${p.comments.map(c => `<div class="m-comment" data-reply="${esc(p.id)}" data-reply-to="${esc(c.author_name)}"><strong>${esc(c.author_name)}</strong>${c.reply_to_name ? ` 回复 <strong>${esc(c.reply_to_name)}</strong>` : ""}：${esc(c.content)}</div>`).join("")}
-            </div>` : ""}
-            <div class="m-comment-input" id="ci-${esc(p.id)}">
-              <input placeholder="评论..." maxlength="400" />
-              <button class="btn-ink" style="padding:0 12px;height:32px;border-radius:6px;" data-send-c="${esc(p.id)}">发送</button>
-            </div>
+            ${hasReact ? `<div class="m-react-box">${p.likes.length ? `<div class="m-likes ${p.comments.length ? "with-comments" : ""}">♥ ${p.likes.map(l => esc(l.author_name)).join("，")}</div>` : ""}${p.comments.map(c => `<div class="m-comment" data-reply="${esc(p.id)}" data-reply-to="${esc(c.author_name)}"><strong>${esc(c.author_name)}</strong>${c.reply_to_name ? ` 回复 <strong>${esc(c.reply_to_name)}</strong>` : ""}：${esc(c.content)}</div>`).join("")}</div>` : ""}
+            <div class="m-comment-input" id="ci-${esc(p.id)}"><input placeholder="评论..." maxlength="400" /><button class="btn-ink" style="padding:0 12px;height:32px;border-radius:6px;" data-send-c="${esc(p.id)}">发送</button></div>
           </div>
         </article>`;
       }).join("");
@@ -944,15 +802,11 @@
         const inp = $("input", box); inp.placeholder = S.replyTarget.replyToName ? `回复 ${S.replyTarget.replyToName}：` : "写评论..."; inp.focus();
       }));
       $$("[data-send-c]", feed).forEach(btn => btn.addEventListener("click", async () => {
-        const pid = btn.dataset.sendC;
-        const inp = $("input", $("#ci-" + pid));
-        const content = inp.value.trim();
+        const pid = btn.dataset.sendC, inp = $("input", $("#ci-" + pid)), content = inp.value.trim();
         if (!content || !S.user) return;
         const { error } = await S.sb.from("moments_comments").insert({
-          post_id: pid, user_id: S.user.id,
-          author_name: S.profile?.display_name || S.user.email.split("@")[0],
-          reply_to_name: S.replyTarget?.postId === pid ? S.replyTarget.replyToName : null,
-          content,
+          post_id: pid, user_id: S.user.id, author_name: S.profile?.display_name || S.user.email.split("@")[0],
+          reply_to_name: S.replyTarget?.postId === pid ? S.replyTarget.replyToName : null, content,
         });
         if (error) { toast("评论失败：" + error.message); return; }
         inp.value = ""; S.replyTarget = null; loadMoments();
@@ -963,7 +817,6 @@
       }));
     }
 
-    /* ============ Catalog (Direct GitHub Downloads) ============ */
     async function loadCatalog() {
       const res = await fetch("./models.json", { cache: "no-cache" });
       const data = await res.json();
@@ -1030,26 +883,32 @@
     }
 
     function cardHTML(m) {
+      const ok = canDownload(m);
       return `<article class="card" data-detail="${esc(m.id)}">
         <div class="card-img"><img src="./${esc(m.cover)}" alt="${esc(m.name)}" loading="lazy" width="800" height="450" /></div>
         <div class="card-txt">
           <div class="card-top"><span>${esc(m.id)} · ${esc(m.scale)} · ${esc(m.tier)}</span><span>${m.pages}页</span></div>
           <h3 class="card-name">${esc(m.name)}</h3>
           <div class="card-foot">
-            <span>${esc(m.isOriginal ? "谁说这豆老啊（原创）" : (m.designer || "社区设计者"))}</span>
-            <a class="card-dl-link" href="${esc(m.fileUrl)}" target="_blank" rel="noopener" download="${esc(m.fileName)}">下载</a>
+            <span class="card-foot-author">${esc(m.isOriginal ? "谁说这豆老啊（原创）" : (m.designer || "社区设计者"))}</span>
+            ${ok
+              ? `<a class="card-dl-link" href="${esc(m.fileUrl)}" target="_blank" rel="noopener" download="${esc(m.fileName)}">下载</a>`
+              : `<span class="card-dl-off">暂时不可用</span>`}
           </div>
         </div>
       </article>`;
     }
     function listRowHTML(m) {
+      const ok = canDownload(m);
       return `<article class="lrow" data-detail="${esc(m.id)}">
         <div class="lthumb"><img src="./${esc(m.cover)}" alt="${esc(m.name)}" loading="lazy" /></div>
         <div style="min-width:0;">
           <div class="ltitle">${esc(m.name)}</div>
           <div class="lmeta"><span>${esc(m.id)}</span><span>${esc(m.isOriginal ? "原创" : (m.designer || "社区"))}</span><span>${esc(m.scale)}</span><span>${m.pages}页</span><span>${m.sizeMB.toFixed(1)}MB</span></div>
         </div>
-        <a class="btn-ink" href="${esc(m.fileUrl)}" target="_blank" rel="noopener" download="${esc(m.fileName)}">下载</a>
+        ${ok
+          ? `<a class="btn-ink" href="${esc(m.fileUrl)}" target="_blank" rel="noopener" download="${esc(m.fileName)}">下载</a>`
+          : `<button class="btn-line" disabled>暂时不可用</button>`}
       </article>`;
     }
     function renderGroup(items) { return S.view === "grid" ? `<div class="grid">${items.map(cardHTML).join("")}</div>` : `<div class="list">${items.map(listRowHTML).join("")}</div>`; }
@@ -1080,6 +939,7 @@
     function openDetail(id) {
       const m = S.models.find(x => x.id === id);
       if (!m) return;
+      const ok = canDownload(m);
       $("#dm-title").textContent = m.id + " · " + m.name;
       $("#dm-body").innerHTML = `
         <div class="d-img"><img src="./${esc(m.cover)}" alt="${esc(m.name)}" /></div>
@@ -1091,16 +951,17 @@
           <div class="d-cell"><span>页数</span><strong>${m.pages} 页</strong></div>
           <div class="d-cell"><span>文件体积</span><strong>${m.sizeMB.toFixed(2)} MB</strong></div>
           <div class="d-cell"><span>航司</span><strong>${esc(m.airline || "—")}</strong></div>
-          <div class="d-cell"><span>封面</span><strong>${m.coverType === "real" ? "实图侧视" : "构型涂装合成"}</strong></div>
+          <div class="d-cell"><span>下载状态</span><strong>${ok ? "允许下载" : "暂时不可用"}</strong></div>
         </div>
         <div style="display:flex;gap:10px;flex-wrap:wrap;">
-          <a class="btn-ink" style="height:38px;padding:0 20px;" href="${esc(m.fileUrl)}" target="_blank" rel="noopener" download="${esc(m.fileName)}">国内高速直链下载</a>
-          <a class="btn-line" style="height:38px;padding:0 16px;" href="${esc(m.backupUrl)}" target="_blank" rel="noopener">备用直链（GitHub 原址）</a>
-          <button class="btn-line" style="height:38px;padding:0 16px;" id="dm-copy">复制直链</button>
+          ${ok
+            ? `<a class="btn-ink" style="height:38px;padding:0 20px;" href="${esc(m.fileUrl)}" target="_blank" rel="noopener" download="${esc(m.fileName)}">国内高速直链下载</a>
+               <a class="btn-line" style="height:38px;padding:0 16px;" href="${esc(m.backupUrl)}" target="_blank" rel="noopener">备用直链（GitHub 原址）</a>
+               <button class="btn-line" style="height:38px;padding:0 16px;" id="dm-copy">复制直链</button>`
+            : `<button class="btn-line" style="height:38px;padding:0 20px;" disabled>暂时不可用（维护中）</button>`}
         </div>
-        <p style="margin:12px 0 0;font-size:12px;color:var(--ink-3);">安全文件名：<code style="font-family:var(--mono);">${esc(m.fileName)}</code> · 图纸直接从 GitHub Releases / ghfast.top 下载，160–200g A4 哑光卡纸 100% 原大小单面打印。</p>
       `;
-      $("#dm-copy").addEventListener("click", () => copy(m.fileUrl, "已复制加速直链"));
+      $("#dm-copy")?.addEventListener("click", () => copy(m.fileUrl, "已复制下载直链"));
       openModal("detail-modal");
     }
 
@@ -1141,7 +1002,6 @@
       $("#v-list").addEventListener("click", () => { S.view = "list"; $("#v-list").classList.add("active"); $("#v-grid").classList.remove("active"); renderCatalog(); });
       $("#btn-more").addEventListener("click", () => { S.limit += 24; renderCatalog(); });
 
-      // Auth modal (supports NetID or email)
       $("#btn-auth-open").addEventListener("click", () => openModal("auth-modal"));
       $("#at-login").addEventListener("click", () => {
         S.authMode = "login"; $("#at-login").classList.add("active"); $("#at-reg").classList.remove("active");
@@ -1159,9 +1019,8 @@
       $("#auth-form").addEventListener("submit", async e => {
         e.preventDefault();
         const st = $("#au-status");
-        if (!S.sbConnected || !S.sb) { st.style.display = "block"; st.className = "status-note err"; st.textContent = "请先点击「Supabase 设置」填入 Project URL 与 anon key。"; return; }
-        const ident = $("#au-email").value.trim();
-        const password = $("#au-pass").value;
+        if (!S.sbReady || !S.sb) { st.style.display = "block"; st.className = "status-note"; st.textContent = "账号系统正在初始化，请稍后重试。"; return; }
+        const ident = $("#au-email").value.trim(), password = $("#au-pass").value;
         st.style.display = "block"; st.className = "status-note"; st.textContent = "处理中...";
         try {
           if (S.authMode === "register") {
@@ -1170,14 +1029,14 @@
             const { data, error } = await S.sb.auth.signUp({ email: ident, password, options: { data: { net_id, display_name: nick, avatar_color: S.avatarColor } } });
             if (error) throw error;
             st.className = "status-note ok";
-            st.textContent = data.session ? "注册成功！" : "注册成功！若开启了邮箱验证，请查收确认邮件。";
+            st.textContent = data.session ? "注册成功！" : "注册成功！请查收确认邮件后登录。";
             if (data.session) setTimeout(() => closeModal("auth-modal"), 700);
           } else {
             let email = ident;
             if (!ident.includes("@")) {
               const { data: resolved } = await S.sb.rpc("resolve_login_email", { p_identifier: ident });
-              email = resolved || S.config?.adminEmailMap?.[ident.toLowerCase()] || "";
-              if (!email) throw new Error("未找到该 NetID 对应的邮箱，请直接用邮箱登录。");
+              email = resolved || "";
+              if (!email) throw new Error("未找到该 NetID 对应的账号，请直接输入邮箱登录。");
             }
             const { error } = await S.sb.auth.signInWithPassword({ email, password });
             if (error) throw error;
@@ -1187,9 +1046,8 @@
         } catch (err) { st.className = "status-note err"; st.textContent = err.message; }
       });
 
-      // Moments & Wish submit
       $("#btn-post-moment").addEventListener("click", async () => {
-        if (!S.sbConnected) { openModal("sb-modal"); return; }
+        if (!S.sbReady) { toast("留言板正在准备中"); return; }
         if (!S.user) { openModal("auth-modal"); return; }
         const content = $("#moment-text").value.trim();
         if (!content) { toast("请输入内容"); return; }
@@ -1203,7 +1061,7 @@
       $("#wish-sort").addEventListener("change", renderWishes);
       $("#wish-form").addEventListener("submit", async e => {
         e.preventDefault();
-        if (!S.sbConnected) { openModal("sb-modal"); return; }
+        if (!S.sbReady) { toast("许愿池正在准备中"); return; }
         if (!S.user) { openModal("auth-modal"); return; }
         const { error } = await S.sb.from("wishes").insert({
           user_id: S.user.id, author_name: S.profile?.display_name || S.user.email.split("@")[0],
@@ -1213,20 +1071,6 @@
         e.target.reset(); toast("许愿已提交"); loadWishes();
       });
 
-      // Supabase config modal
-      const openSb = () => { const { url, key } = getSbCreds(); $("#sb-url").value = url; $("#sb-key").value = key; $("#sb-status").style.display = "none"; openModal("sb-modal"); };
-      ["#btn-sb-cfg-top","#btn-sb-cfg-m","#btn-sb-cfg-w","#ft-sb"].forEach(id => $(id)?.addEventListener("click", openSb));
-      $("#sb-save").addEventListener("click", async () => {
-        localStorage.setItem("pc_sb_url", $("#sb-url").value.trim());
-        localStorage.setItem("pc_sb_key", $("#sb-key").value.trim());
-        await initSupabase();
-        const st = $("#sb-status"); st.style.display = "block";
-        st.className = S.sbConnected ? "status-note ok" : "status-note err";
-        st.textContent = S.sbConnected ? "已连接 Supabase！账号、许愿池与留言板已同步启用。" : "连接失败，请检查 URL 与 anon key。";
-      });
-      $("#sb-reset").addEventListener("click", async () => { localStorage.removeItem("pc_sb_url"); localStorage.removeItem("pc_sb_key"); $("#sb-url").value = ""; $("#sb-key").value = ""; await initSupabase(); });
-
-      // Quote
       $$("#q-body,#q-comp,#q-tier,#q-scale,#q-ac,#q-liv,#q-reg,#q-nick,#q-note").forEach(el => { el.addEventListener("input", updateQuote); el.addEventListener("change", updateQuote); });
       $("#btn-copy-brief").addEventListener("click", () => copy($("#q-brief").textContent, "已复制定制需求单"));
       updateQuote();

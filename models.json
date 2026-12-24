@@ -8,10 +8,10 @@
     "releaseTag": "v1.0",
     "cdnPrefix": "https://ghfast.top/https://github.com/Jianmlin/Papercraft/releases/download/v1.0/",
     "total": 343,
-    "realCovers": 102,
+    "realCovers": 113,
     "placeholderCovers": 1,
     "tierRule": "≤12 页归为简模，≥13 页归为精模",
-    "blueprintCovers": 240,
+    "blueprintCovers": 229,
     "originalCount": 19,
     "communityCount": 324
   },
@@ -371,7 +371,7 @@
       "id": "PM-014",
       "name": "大韩航空 · Bound for More (HL8041)",
       "aircraft": "Boeing 777-300ER",
-      "airline": "全日空",
+      "airline": "大韩航空",
       "series": "波音",
       "family": "B777",
       "tier": "精模",
@@ -1954,7 +1954,7 @@
       "id": "PM-069",
       "name": "B738 Mexicana de Aviacion",
       "aircraft": "Boeing 737-800",
-      "airline": "全日空",
+      "airline": "墨西哥老牌航空",
       "series": "波音",
       "family": "B737",
       "tier": "简模",
@@ -2360,7 +2360,7 @@
       "id": "PM-083",
       "name": "B7M8 Air Canada",
       "aircraft": "Boeing 737 MAX 8",
-      "airline": "全日空",
+      "airline": "加拿大航空",
       "series": "波音",
       "family": "B737",
       "tier": "简模",
@@ -2960,7 +2960,7 @@
       "id": "PM-104",
       "name": "A223 Air Canada (RetroJet)",
       "aircraft": "Airbus A220",
-      "airline": "全日空",
+      "airline": "加拿大航空",
       "series": "空客",
       "family": "A220",
       "tier": "简模",
@@ -2986,7 +2986,7 @@
       "id": "PM-105",
       "name": "A223 Air Canada",
       "aircraft": "Airbus A220",
-      "airline": "全日空",
+      "airline": "加拿大航空",
       "series": "空客",
       "family": "A220",
       "tier": "简模",
@@ -3792,7 +3792,7 @@
       "id": "PM-136",
       "name": "A359 Asiana Airlines",
       "aircraft": "Airbus A350-900",
-      "airline": "全日空",
+      "airline": "韩亚航空",
       "series": "空客",
       "family": "A350",
       "tier": "精模",
@@ -4685,7 +4685,7 @@
       "sizeMB": 17.62,
       "sizeBytes": 18473184,
       "cover": "covers/PM-170.png",
-      "hasRealCover": false,
+      "hasRealCover": true,
       "isOriginal": false,
       "fileName": "PM-170-A388-Lufthansa-Super-Crane-100-years-of-Lufthansa.pdf",
       "fileUrl": "https://ghfast.top/https://github.com/Jianmlin/Papercraft/releases/download/v1.0/PM-170-A388-Lufthansa-Super-Crane-100-years-of-Lufthansa.pdf",
@@ -4696,7 +4696,7 @@
         "1:120"
       ],
       "designer": "HermerCraft / Edwin Rodríguez",
-      "coverType": "blueprint"
+      "coverType": "real"
     },
     {
       "id": "PM-171",
@@ -4711,7 +4711,7 @@
       "sizeMB": 12.06,
       "sizeBytes": 12650642,
       "cover": "covers/PM-171.png",
-      "hasRealCover": false,
+      "hasRealCover": true,
       "isOriginal": false,
       "fileName": "PM-171-Airbus-A380-800-Airbus-Livery.pdf",
       "fileUrl": "https://ghfast.top/https://github.com/Jianmlin/Papercraft/releases/download/v1.0/PM-171-Airbus-A380-800-Airbus-Livery.pdf",
@@ -4722,13 +4722,13 @@
         "1:120"
       ],
       "designer": "HermerCraft / Edwin Rodríguez",
-      "coverType": "blueprint"
+      "coverType": "real"
     },
     {
       "id": "PM-172",
       "name": "Airbus A380-800 Asiana Airlines",
       "aircraft": "Airbus A380-800",
-      "airline": "全日空",
+      "airline": "韩亚航空",
       "series": "空客",
       "family": "A380",
       "tier": "精模",
@@ -4737,7 +4737,7 @@
       "sizeMB": 17.4,
       "sizeBytes": 18243189,
       "cover": "covers/PM-172.png",
-      "hasRealCover": false,
+      "hasRealCover": true,
       "isOriginal": false,
       "fileName": "PM-172-Airbus-A380-800-Asiana-Airlines.pdf",
       "fileUrl": "https://ghfast.top/https://github.com/Jianmlin/Papercraft/releases/download/v1.0/PM-172-Airbus-A380-800-Asiana-Airlines.pdf",
@@ -4748,7 +4748,7 @@
         "1:120"
       ],
       "designer": "HermerCraft / 社区重绘",
-      "coverType": "blueprint"
+      "coverType": "real"
     },
     {
       "id": "PM-173",
@@ -4763,7 +4763,7 @@
       "sizeMB": 13.3,
       "sizeBytes": 13947580,
       "cover": "covers/PM-173.png",
-      "hasRealCover": false,
+      "hasRealCover": true,
       "isOriginal": false,
       "fileName": "PM-173-Airbus-A380-800-British-Airways.pdf",
       "fileUrl": "https://ghfast.top/https://github.com/Jianmlin/Papercraft/releases/download/v1.0/PM-173-Airbus-A380-800-British-Airways.pdf",
@@ -4774,7 +4774,7 @@
         "1:120"
       ],
       "designer": "HermerCraft / Edwin Rodríguez",
-      "coverType": "blueprint"
+      "coverType": "real"
     },
     {
       "id": "PM-174",
@@ -4789,7 +4789,7 @@
       "sizeMB": 27.27,
       "sizeBytes": 28594100,
       "cover": "covers/PM-174.png",
-      "hasRealCover": false,
+      "hasRealCover": true,
       "isOriginal": false,
       "fileName": "PM-174-Airbus-A380-800-China-Southern.pdf",
       "fileUrl": "https://ghfast.top/https://github.com/Jianmlin/Papercraft/releases/download/v1.0/PM-174-Airbus-A380-800-China-Southern.pdf",
@@ -4800,7 +4800,7 @@
         "1:120"
       ],
       "designer": "CityCraft / Mario Solorzano",
-      "coverType": "blueprint"
+      "coverType": "real"
     },
     {
       "id": "PM-175",
@@ -4815,7 +4815,7 @@
       "sizeMB": 23.45,
       "sizeBytes": 24593812,
       "cover": "covers/PM-175.png",
-      "hasRealCover": false,
+      "hasRealCover": true,
       "isOriginal": false,
       "fileName": "PM-175-Airbus-A380-800-Etihad-Airways.pdf",
       "fileUrl": "https://ghfast.top/https://github.com/Jianmlin/Papercraft/releases/download/v1.0/PM-175-Airbus-A380-800-Etihad-Airways.pdf",
@@ -4826,7 +4826,7 @@
         "1:120"
       ],
       "designer": "CityCraft / Mario Solorzano",
-      "coverType": "blueprint"
+      "coverType": "real"
     },
     {
       "id": "PM-176",
@@ -4841,7 +4841,7 @@
       "sizeMB": 10.14,
       "sizeBytes": 10633142,
       "cover": "covers/PM-176.png",
-      "hasRealCover": false,
+      "hasRealCover": true,
       "isOriginal": false,
       "fileName": "PM-176-Airbus-A380-800-Korean-Air.pdf",
       "fileUrl": "https://ghfast.top/https://github.com/Jianmlin/Papercraft/releases/download/v1.0/PM-176-Airbus-A380-800-Korean-Air.pdf",
@@ -4852,7 +4852,7 @@
         "1:120"
       ],
       "designer": "HermerCraft / 社区重绘",
-      "coverType": "blueprint"
+      "coverType": "real"
     },
     {
       "id": "PM-177",
@@ -4867,7 +4867,7 @@
       "sizeMB": 6.8,
       "sizeBytes": 7129889,
       "cover": "covers/PM-177.png",
-      "hasRealCover": false,
+      "hasRealCover": true,
       "isOriginal": false,
       "fileName": "PM-177-Airbus-A380-800-Lufthansa-Old-Livery.pdf",
       "fileUrl": "https://ghfast.top/https://github.com/Jianmlin/Papercraft/releases/download/v1.0/PM-177-Airbus-A380-800-Lufthansa-Old-Livery.pdf",
@@ -4878,7 +4878,7 @@
         "1:120"
       ],
       "designer": "HermerCraft / Edwin Rodríguez",
-      "coverType": "blueprint"
+      "coverType": "real"
     },
     {
       "id": "PM-178",
@@ -4893,7 +4893,7 @@
       "sizeMB": 17.62,
       "sizeBytes": 18473184,
       "cover": "covers/PM-178.png",
-      "hasRealCover": false,
+      "hasRealCover": true,
       "isOriginal": false,
       "fileName": "PM-178-Airbus-A380-800-Lufthansa-Super-Crane-100-years-of-Lufthan.pdf",
       "fileUrl": "https://ghfast.top/https://github.com/Jianmlin/Papercraft/releases/download/v1.0/PM-178-Airbus-A380-800-Lufthansa-Super-Crane-100-years-of-Lufthan.pdf",
@@ -4905,7 +4905,7 @@
         "重复副本"
       ],
       "designer": "HermerCraft / Edwin Rodríguez",
-      "coverType": "blueprint"
+      "coverType": "real"
     },
     {
       "id": "PM-179",
@@ -4920,7 +4920,7 @@
       "sizeMB": 25.62,
       "sizeBytes": 26861276,
       "cover": "covers/PM-179.png",
-      "hasRealCover": false,
+      "hasRealCover": true,
       "isOriginal": false,
       "fileName": "PM-179-Airbus-A380-800-Malaysia-Airlines.pdf",
       "fileUrl": "https://ghfast.top/https://github.com/Jianmlin/Papercraft/releases/download/v1.0/PM-179-Airbus-A380-800-Malaysia-Airlines.pdf",
@@ -4931,7 +4931,7 @@
         "1:120"
       ],
       "designer": "HermerCraft / 社区重绘",
-      "coverType": "blueprint"
+      "coverType": "real"
     },
     {
       "id": "PM-180",
@@ -4946,7 +4946,7 @@
       "sizeMB": 3.64,
       "sizeBytes": 3820621,
       "cover": "covers/PM-180.png",
-      "hasRealCover": false,
+      "hasRealCover": true,
       "isOriginal": false,
       "fileName": "PM-180-Airbus-A380-800-Qantas-New-Livery.pdf",
       "fileUrl": "https://ghfast.top/https://github.com/Jianmlin/Papercraft/releases/download/v1.0/PM-180-Airbus-A380-800-Qantas-New-Livery.pdf",
@@ -4957,7 +4957,7 @@
         "1:120"
       ],
       "designer": "HermerCraft / 社区重绘",
-      "coverType": "blueprint"
+      "coverType": "real"
     },
     {
       "id": "PM-181",
@@ -6004,7 +6004,7 @@
       "id": "PM-221",
       "name": "B772ER Asiana Airlines",
       "aircraft": "Boeing 777-200ER",
-      "airline": "全日空",
+      "airline": "韩亚航空",
       "series": "波音",
       "family": "B777",
       "tier": "精模",
@@ -6134,7 +6134,7 @@
       "id": "PM-226",
       "name": "B772LR Air Canada (Old Livery)",
       "aircraft": "Boeing 777-200LR",
-      "airline": "全日空",
+      "airline": "加拿大航空",
       "series": "波音",
       "family": "B777",
       "tier": "精模",
@@ -6160,7 +6160,7 @@
       "id": "PM-227",
       "name": "B773ER Air Canada (New Livery)",
       "aircraft": "Boeing 777-300ER",
-      "airline": "全日空",
+      "airline": "加拿大航空",
       "series": "波音",
       "family": "B777",
       "tier": "精模",
@@ -7226,7 +7226,7 @@
       "id": "PM-268",
       "name": "B788 Air Canada (New Livery)",
       "aircraft": "Boeing 787-8",
-      "airline": "全日空",
+      "airline": "加拿大航空",
       "series": "波音",
       "family": "B787",
       "tier": "精模",
@@ -7460,7 +7460,7 @@
       "id": "PM-277",
       "name": "B788 Fuerza Aerea Mexicana",
       "aircraft": "Boeing 787-8",
-      "airline": "全日空",
+      "airline": "墨西哥空军",
       "series": "波音",
       "family": "B787",
       "tier": "精模",
@@ -7616,7 +7616,7 @@
       "id": "PM-283",
       "name": "B788 Panam",
       "aircraft": "Boeing 787-8",
-      "airline": "全日空",
+      "airline": "泛美航空",
       "series": "波音",
       "family": "B787",
       "tier": "精模",
@@ -7746,7 +7746,7 @@
       "id": "PM-288",
       "name": "B789 Air Canada (Old Livery)",
       "aircraft": "Boeing 787-9",
-      "airline": "全日空",
+      "airline": "加拿大航空",
       "series": "波音",
       "family": "B787",
       "tier": "精模",

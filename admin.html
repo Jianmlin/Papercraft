@@ -159,11 +159,11 @@
   <div class="gate" id="gate">
     <div class="gate-card">
       <h1>后台管理登录</h1>
-      <p>输入管理员 NetID（<code>Jianming</code>）或邮箱登录。认证与权限校验通过 Supabase Auth + RLS 完成，仓库不存储明文密码。</p>
+      <p>请输入管理员账号与密码登录。认证与权限校验通过 Supabase Auth 完成。</p>
       <form id="login-form" class="fg" style="grid-template-columns:1fr;">
         <div class="fld">
           <label for="l-id">NetID / 邮箱</label>
-          <input id="l-id" type="text" required placeholder="Jianming 或邮箱" value="Jianming" />
+          <input id="l-id" type="text" required autocomplete="username" placeholder="输入 NetID 或邮箱" />
         </div>
         <div class="fld">
           <label for="l-pw">密码</label>
@@ -245,8 +245,12 @@
       <!-- 2. 图纸与 PDF 管理 -->
       <section class="pane" id="pane-models">
         <div class="pane-head">
-          <div><h2>图纸与 PDF 管理</h2><p>修改元数据后可直接通过 GitHub API 提交 <code>models.json</code>，或导出本地覆盖。</p></div>
-          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <div><h2>图纸与 PDF 管理</h2><p>可一键控制全站或单份 PDF 是否允许下载；修改后提交 <code>models.json</code> / <code>site_config.json</code> 到 GitHub <code>main</code>。</p></div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+            <label style="display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border:1px solid var(--line-2);border-radius:999px;background:var(--surface);font-size:12.5px;cursor:pointer;">
+              <input type="checkbox" id="m-global-dl" checked style="accent-color:var(--ink);" />
+              <span id="m-global-dl-label">全站允许下载</span>
+            </label>
             <button class="btn-line" id="m-export">导出 models.json</button>
             <button class="btn-ink" id="m-push">提交到 GitHub main</button>
           </div>
@@ -273,7 +277,10 @@
             <div class="fld"><label>来源归属</label>
               <select id="mf-orig"><option value="true">原创设计（Self）</option><option value="false">其他设计者</option></select>
             </div>
-            <div class="fld full"><label>安全 PDF 文件名（GitHub Releases v1.0）*</label><input id="mf-file" required placeholder="PM-344-COMAC-C919-MU.pdf" /></div>
+            <div class="fld"><label>下载状态</label>
+              <select id="mf-dl-status"><option value="available">允许下载</option><option value="unavailable">暂时不可用</option></select>
+            </div>
+            <div class="fld" style="grid-column: span 2;"><label>安全 PDF 文件名（GitHub Releases v1.0）*</label><input id="mf-file" required placeholder="PM-344-COMAC-C919-MU.pdf" /></div>
             <div class="fld full" style="flex-direction:row;gap:8px;align-items:center;">
               <button class="btn-ink" type="submit">保存条目到列表</button>
               <button class="btn-line" type="button" id="mf-reset">清空表单</button>
@@ -289,7 +296,7 @@
           </div>
           <div class="tbl-wrap" style="max-height:460px;overflow:auto;">
             <table>
-              <thead><tr><th>编号</th><th>标题</th><th>来源 / 作者</th><th>系列 / 规格</th><th>页数</th><th>操作</th></tr></thead>
+              <thead><tr><th>编号</th><th>标题</th><th>来源 / 作者</th><th>系列 / 规格</th><th>页数</th><th>下载状态</th><th>操作</th></tr></thead>
               <tbody id="m-tbody"></tbody>
             </table>
           </div>
@@ -360,7 +367,10 @@
             <div class="fld"><label>Instagram 主页链接</label><input id="c-ig-url" /></div>
             <div class="fld"><label>邮箱 1</label><input id="c-em1" /></div>
             <div class="fld"><label>邮箱 2</label><input id="c-em2" /></div>
-            <div class="fld full"><label>PDF 国内加速前缀</label><input id="c-cdn" /></div>
+            <div class="fld"><label>全站下载总开关</label>
+              <select id="c-dl-enabled"><option value="true">允许下载</option><option value="false">暂时不可用（全站维护）</option></select>
+            </div>
+            <div class="fld"><label>PDF 国内加速前缀</label><input id="c-cdn" /></div>
             <div class="fld"><label>Supabase Project URL</label><input id="c-sb-url" /></div>
             <div class="fld"><label>Supabase Anon Key</label><input id="c-sb-key" /></div>
           </div>
@@ -536,22 +546,46 @@
       }));
     }
 
+    function syncGlobalDlUI() {
+      const enabled = A.config?.downloadsEnabled !== false;
+      const cb = $("#m-global-dl");
+      if (cb) cb.checked = enabled;
+      const lb = $("#m-global-dl-label");
+      if (lb) lb.textContent = enabled ? "全站允许下载" : "全站暂时不可用";
+      const sel = $("#c-dl-enabled");
+      if (sel) sel.value = enabled ? "true" : "false";
+    }
+
     /* Models table + form */
     function renderModelsTable() {
+      syncGlobalDlUI();
       const q = ($("#m-search").value || "").trim().toLowerCase();
       const filtered = A.models.filter(m => !q || [m.id, m.name, m.aircraft, m.designer, m.family].join(" ").toLowerCase().includes(q));
-      $("#m-count").textContent = `共 ${filtered.length} 条（显示前 150 条）`;
-      $("#m-tbody").innerHTML = filtered.slice(0, 150).map(m => `<tr>
-        <td class="mono">${esc(m.id)}</td>
-        <td>${esc(m.name)}</td>
-        <td>${m.isOriginal ? `<span class="pill admin">原创</span>` : `<span class="pill">社区</span>`} ${esc(m.designer || "")}</td>
-        <td>${esc(m.series)} / ${esc(m.tier)}</td>
-        <td class="mono">${m.pages}</td>
-        <td style="white-space:nowrap;">
-          <button class="btn-edit" data-m-edit="${esc(m.id)}">编辑</button>
-          <button class="btn-del" data-m-del="${esc(m.id)}">删除</button>
-        </td>
-      </tr>`).join("");
+      $("#m-count").textContent = `共 ${filtered.length} 条（显示前 200 条）`;
+      $("#m-tbody").innerHTML = filtered.slice(0, 200).map(m => {
+        const unavail = m.downloadStatus === "unavailable";
+        return `<tr>
+          <td class="mono">${esc(m.id)}</td>
+          <td>${esc(m.name)}</td>
+          <td>${m.isOriginal ? `<span class="pill admin">原创</span>` : `<span class="pill">社区</span>`} ${esc(m.designer || "")}</td>
+          <td>${esc(m.series)} / ${esc(m.tier)}</td>
+          <td class="mono">${m.pages}</td>
+          <td>
+            <button class="pill" data-m-dl="${esc(m.id)}" style="cursor:pointer;${unavail ? "color:var(--danger);border-color:#e5c5c5;background:#fdf4f4;" : "color:var(--ok);border-color:#c6decb;background:#f3faf5;"}" title="点击切换允许下载 / 暂时不可用">${unavail ? "暂时不可用" : "允许下载"}</button>
+          </td>
+          <td style="white-space:nowrap;">
+            <button class="btn-edit" data-m-edit="${esc(m.id)}">编辑</button>
+            <button class="btn-del" data-m-del="${esc(m.id)}">删除</button>
+          </td>
+        </tr>`;
+      }).join("");
+      $$("[data-m-dl]").forEach(btn => btn.addEventListener("click", () => {
+        const m = A.models.find(x => x.id === btn.dataset.mDl);
+        if (!m) return;
+        m.downloadStatus = m.downloadStatus === "unavailable" ? "available" : "unavailable";
+        renderModelsTable();
+        setSt("m-status", `已将 ${m.id} 设为「${m.downloadStatus === "unavailable" ? "暂时不可用" : "允许下载"}」，点击「提交到 GitHub main」生效。`, "ok");
+      }));
       $$("[data-m-edit]").forEach(btn => btn.addEventListener("click", () => {
         const m = A.models.find(x => x.id === btn.dataset.mEdit);
         if (!m) return;
@@ -567,6 +601,7 @@
         $("#mf-size").value = m.sizeMB || 0;
         $("#mf-designer").value = m.designer || "";
         $("#mf-orig").value = m.isOriginal ? "true" : "false";
+        $("#mf-dl-status").value = m.downloadStatus === "unavailable" ? "unavailable" : "available";
         $("#mf-file").value = m.fileName || "";
         $("#m-form-title").textContent = `编辑条目：${m.id}`;
         window.scrollTo({ top: 0, behavior: "smooth" });
@@ -591,18 +626,24 @@
       $("#c-em1").value = (s.emails && s.emails[0]) || "";
       $("#c-em2").value = (s.emails && s.emails[1]) || "";
       $("#c-cdn").value = c.cdnPrefix || "";
+      $("#c-dl-enabled").value = c.downloadsEnabled === false ? "false" : "true";
       $("#c-sb-url").value = localStorage.getItem("pc_sb_url") || (c.supabase && c.supabase.url) || "";
       $("#c-sb-key").value = localStorage.getItem("pc_sb_key") || (c.supabase && c.supabase.anonKey) || "";
       $("#gh-pat").value = localStorage.getItem("pc_gh_pat") || "";
+      syncGlobalDlUI();
     }
 
     function buildConfigObj() {
+      const base = { ...(A.config || {}) };
+      delete base.adminEmailMap;
+      delete base.adminNetIdHint;
       return {
-        ...(A.config || {}),
+        ...base,
         siteTitle: $("#c-title").value.trim(),
         heroTitle: $("#c-hero").value.trim(),
         brandName: $("#c-brand").value.trim(),
         cdnPrefix: $("#c-cdn").value.trim(),
+        downloadsEnabled: $("#c-dl-enabled").value !== "false",
         social: {
           xhsId: $("#c-xhs-id").value.trim(),
           xhsName: "谁说这豆老啊？",
@@ -686,7 +727,7 @@
           let email = ident;
           if (!ident.includes("@")) {
             const { data: resolved } = await A.sb.rpc("resolve_login_email", { p_identifier: ident });
-            email = resolved || (A.config?.adminEmailMap?.[ident.toLowerCase()]) || "";
+            email = resolved || "";
             if (!email) throw new Error("未找到该 NetID 对应的邮箱，请先在 Supabase 绑定或直接输入邮箱。");
           }
           const { data, error } = await A.sb.auth.signInWithPassword({ email, password });
@@ -704,6 +745,18 @@
       $("#btn-signout").addEventListener("click", async () => {
         await A.sb?.auth.signOut();
         location.reload();
+      });
+
+      $("#m-global-dl").addEventListener("change", () => {
+        if (!A.config) A.config = {};
+        A.config.downloadsEnabled = $("#m-global-dl").checked;
+        syncGlobalDlUI();
+        setSt("m-status", `全站下载已设为「${A.config.downloadsEnabled ? "允许下载" : "暂时不可用"}」，请前往「站点与社交信息」或导出 site_config.json 并提交到 GitHub main。`, "ok");
+      });
+      $("#c-dl-enabled").addEventListener("change", () => {
+        if (!A.config) A.config = {};
+        A.config.downloadsEnabled = $("#c-dl-enabled").value !== "false";
+        syncGlobalDlUI();
       });
 
       $("#btn-refresh-all").addEventListener("click", refreshSupabaseData);
@@ -731,6 +784,7 @@
           sizeMB: parseFloat($("#mf-size").value) || 0,
           designer: $("#mf-designer").value.trim(),
           isOriginal: $("#mf-orig").value === "true",
+          downloadStatus: $("#mf-dl-status").value === "unavailable" ? "unavailable" : "available",
           cover: `covers/${id}.png`,
           hasRealCover: false,
           coverType: "blueprint",

@@ -8,6 +8,7 @@
   "releaseTag": "v1.0",
   "cdnPrefix": "https://ghfast.top/https://github.com/Jianmlin/Papercraft/releases/download/v1.0/",
   "backupPrefix": "https://github.com/Jianmlin/Papercraft/releases/download/v1.0/",
+  "downloadsEnabled": true,
   "social": {
     "xhsId": "9137830815",
     "xhsName": "谁说这豆老啊？",
@@ -20,11 +21,7 @@
     ]
   },
   "supabase": {
-    "url": "",
+    "url": "https://aowkvmqryipbaqrwagmf.supabase.co",
     "anonKey": ""
-  },
-  "adminNetIdHint": "Jianming",
-  "adminEmailMap": {
-    "jianming": "l.jianming0718@gmail.com"
   }
 }
