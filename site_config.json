@@ -16,14 +16,14 @@
     "xhsUrl": "https://xhslink.com/m/1xY6H1yevjx",
     "instagramHandle": "L.x1027_",
     "instagramUrl": "https://www.instagram.com/L.x1027_/",
-    "emails": [
-      "l.jianming0718@gmail.com"
-    ],
     "discordUrl": "",
     "facebookUrl": "",
     "qqValue": "",
     "xUrl": "",
-    "lineUrl": ""
+    "lineUrl": "",
+    "emails": [
+      "l.jianming0718@gmail.com"
+    ]
   },
   "supabase": {
     "url": "https://aowkvmqryipbaqrwagmf.supabase.co",
@@ -31,19 +31,19 @@
   },
   "banner": {
     "enabled": false,
+    "theme": "dark",
     "text": "欢迎来到谁说这豆老啊 · 航空纸模免费图纸档案馆！持续更新中。",
     "link": "",
     "speed": 24,
-    "theme": "dark",
     "dismissible": true
   },
   "popups": [
     {
-      "enabled": false,
+      "enabled": true,
       "id": "notice-20261224",
-      "level": "maintenance",
-      "title": "站点维护公告",
-      "body": "本网站预计将于本周末进行短暂维护，期间部分图纸可能暂时无法下载。感谢各位飞友支持！",
+      "level": "info",
+      "title": "欢迎登机，飞友！",
+      "body": "一个属于航空与纸模爱好者的创意社区。在这里，让每一张图纸承载热爱，让每一架飞机从纸上起飞。\n\n尊重原创 · 文明分享 · 拒绝盗传",
       "buttonText": "我知道了",
       "linkText": "",
       "linkUrl": "",
