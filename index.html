@@ -438,6 +438,9 @@
     .d-img { width: 100%; aspect-ratio: 16/9; background: #fff; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; margin-bottom: 16px; }
     .d-img img { width: 100%; height: 100%; object-fit: contain; }
     .d-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin: 14px 0 18px; }
+    .dl-actions { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+    .dl-hint { margin-top: 10px; padding: 8px 11px; border: 1px solid var(--line); border-radius: var(--r-min); background: var(--bg); color: var(--ink-2); font-size: 11.5px; line-height: 1.5; }
+    .dl-hint-plain { margin-top: 8px; color: var(--ink-3); font-size: 11.5px; line-height: 1.45; }
     .d-cell { background: var(--bg); border-radius: var(--r-inner); padding: 9px 11px; }
     .d-cell span { display: block; font-size: 11px; color: var(--ink-3); }
     .d-cell strong { font-family: var(--mono); font-size: 12.5px; }
@@ -1084,6 +1087,50 @@
       }
     }
     function canDownload(m) { return S.downloadsEnabled && m.downloadStatus !== "unavailable"; }
+    function isInAppBrowser() {
+      const ua = navigator.userAgent || "";
+      return /MicroMessenger|QQ\/|Weibo|aweme|BytedanceWebview|discover|xhs|RedNote|Xiaohongshu/i.test(ua);
+    }
+    function normalizePrefix(p) {
+      const s = String(p || "").trim();
+      if (!s) return "";
+      return s.endsWith("/") ? s : s + "/";
+    }
+    function getBackupDownloadUrl(m) {
+      const bakPrefix = normalizePrefix(S.config?.backupPrefix);
+      if (m.fileName && bakPrefix) return bakPrefix + m.fileName;
+      return m.backupUrl || m.fileUrl || "";
+    }
+    function getDownloadMirrors(m) {
+      const fn = String(m.fileName || "").trim();
+      const bak = getBackupDownloadUrl(m);
+      const out = [];
+      const seen = new Set();
+      const pushMirror = (label, prefixOrUrl) => {
+        let url = String(prefixOrUrl || "").trim();
+        if (!url) return;
+        if (fn && url.endsWith("/")) url = url + fn;
+        else if (fn && !url.endsWith(".pdf")) url = normalizePrefix(url) + fn;
+        if (seen.has(url)) return;
+        seen.add(url);
+        out.push({ label, url });
+      };
+      const cfgPrimary = normalizePrefix(S.config?.cdnPrefix);
+      if (cfgPrimary && fn) pushMirror("国内线路 1", cfgPrimary);
+      const cfgMirrors = Array.isArray(S.config?.cdnMirrors) ? S.config.cdnMirrors : [];
+      cfgMirrors.forEach((item, idx) => {
+        if (!item) return;
+        if (typeof item === "string") pushMirror(`国内线路 ${idx + 1}`, item);
+        else pushMirror(item.label || `国内线路 ${idx + 1}`, item.prefix || item.url);
+      });
+      if (!out.length && m.fileUrl) pushMirror("国内线路 1", m.fileUrl);
+      if (!out.length && bak) pushMirror("GitHub 原址", bak);
+      return out;
+    }
+    function getPrimaryDownloadUrl(m) {
+      const mirrors = getDownloadMirrors(m);
+      return mirrors[0]?.url || m.fileUrl || m.backupUrl || "";
+    }
 
     function setNavDrawer(open) {
       const dr = $("#nav-drawer"), btn = $("#nav-toggle"), icO = $("#nav-ic-open"), icC = $("#nav-ic-close");
@@ -1244,6 +1291,7 @@
         S.downloadsEnabled = c.downloadsEnabled !== false;
         if (c.globalDisabledNotice) $("#global-dl-note").textContent = c.globalDisabledNotice;
         $("#global-dl-note").classList.toggle("show", !S.downloadsEnabled);
+        if (S.models.length) renderCatalog();
         if (c.siteTitle) document.title = c.siteTitle;
         if (c.heroTitle && $("#hero-title")) $("#hero-title").textContent = c.heroTitle;
         if (c.brandName) {
@@ -2396,6 +2444,7 @@
     }
     function cardHTML(m) {
       const ok = canDownload(m);
+      const primaryUrl = getPrimaryDownloadUrl(m);
       return `<article class="card" data-detail="${esc(m.id)}">
         <div class="card-img">${renderCoverHTML(m, { lazy: true, dims: true })}</div>
         <div class="card-txt">
@@ -2404,7 +2453,7 @@
           <div class="card-foot">
             <span class="card-foot-author">${esc(m.isOriginal ? "谁说这豆老啊（原创）" : (m.designer || "社区设计者"))}</span>
             ${ok
-              ? `<a class="dl-btn" href="${esc(m.fileUrl)}" target="_blank" rel="noopener" download="${esc(m.fileName)}">${DL_ICON}<span>下载</span></a>`
+              ? `<a class="dl-btn" href="${esc(primaryUrl)}" target="_blank" rel="noopener" download="${esc(m.fileName)}">${DL_ICON}<span>下载</span></a>`
               : `<span class="dl-btn-off">暂不可用</span>`}
           </div>
         </div>
@@ -2412,6 +2461,7 @@
     }
     function listRowHTML(m) {
       const ok = canDownload(m);
+      const primaryUrl = getPrimaryDownloadUrl(m);
       return `<article class="lrow" data-detail="${esc(m.id)}">
         <div class="lthumb">${renderCoverHTML(m, { lazy: true })}</div>
         <div style="min-width:0;">
@@ -2419,7 +2469,7 @@
           <div class="lmeta"><span>${esc(m.id)}</span><span>${esc(m.isOriginal ? "原创" : (m.designer || "社区"))}</span><span>${esc(m.scale)}</span><span>${m.pages}页</span><span>${m.sizeMB.toFixed(1)}MB</span></div>
         </div>
         ${ok
-          ? `<a class="dl-btn" style="height:30px;padding:0 13px;font-size:12px;" href="${esc(m.fileUrl)}" target="_blank" rel="noopener" download="${esc(m.fileName)}">${DL_ICON}<span>下载</span></a>`
+          ? `<a class="dl-btn" style="height:30px;padding:0 13px;font-size:12px;" href="${esc(primaryUrl)}" target="_blank" rel="noopener" download="${esc(m.fileName)}">${DL_ICON}<span>下载</span></a>`
           : `<button class="dl-btn-off" style="height:30px;padding:0 11px;" disabled>暂不可用</button>`}
       </article>`;
     }
@@ -2452,6 +2502,11 @@
       const m = S.models.find(x => x.id === id);
       if (!m) return;
       const ok = canDownload(m);
+      const mirrors = getDownloadMirrors(m);
+      const primary = mirrors[0] || { label: "国内高速下载", url: m.fileUrl || "" };
+      const extras = mirrors.slice(1);
+      const backupUrl = getBackupDownloadUrl(m);
+      const inApp = isInAppBrowser();
       $("#dm-title").textContent = m.id + " · " + m.name;
       $("#dm-body").innerHTML = `
         <div class="d-img">${renderCoverHTML(m, { detail: true })}</div>
@@ -2465,15 +2520,19 @@
           <div class="d-cell"><span>航司</span><strong>${esc(m.airline || "—")}</strong></div>
           <div class="d-cell"><span>下载状态</span><strong>${ok ? "允许下载" : "暂时不可用"}</strong></div>
         </div>
-        <div style="display:flex;gap:10px;flex-wrap:wrap;">
+        <div class="dl-actions">
           ${ok
-            ? `<a class="btn-ink" style="height:38px;padding:0 20px;" href="${esc(m.fileUrl)}" target="_blank" rel="noopener" download="${esc(m.fileName)}">国内高速直链下载</a>
-               <a class="btn-line" style="height:38px;padding:0 16px;" href="${esc(m.backupUrl)}" target="_blank" rel="noopener">备用直链（GitHub 原址）</a>
-               <button class="btn-line" style="height:38px;padding:0 16px;" id="dm-copy">复制直链</button>`
+            ? `<a class="btn-ink" style="height:38px;padding:0 18px;" href="${esc(primary.url)}" target="_blank" rel="noopener" download="${esc(m.fileName)}">国内高速下载</a>
+               ${extras.map((x, i) => `<a class="btn-line" style="height:38px;padding:0 14px;" href="${esc(x.url)}" target="_blank" rel="noopener" download="${esc(m.fileName)}">${esc(x.label || `备用线路 ${i + 2}`)}</a>`).join("")}
+               ${backupUrl && backupUrl !== primary.url ? `<a class="btn-line" style="height:38px;padding:0 14px;" href="${esc(backupUrl)}" target="_blank" rel="noopener">GitHub 原址</a>` : ""}
+               <button class="btn-line" style="height:38px;padding:0 14px;" id="dm-copy">复制直链</button>`
             : `<button class="btn-line" style="height:38px;padding:0 20px;" disabled>暂时不可用（维护中）</button>`}
         </div>
+        ${ok ? (inApp
+          ? `<div class="dl-hint">检测到当前在 App 内置浏览器中打开。如点击无反应，请点右上角 <strong>⋯</strong> 选择「在浏览器打开」，或点击「复制直链」粘贴到系统浏览器下载。</div>`
+          : `<div class="dl-hint-plain">如当前线路较慢或打不开，可切换「国内线路 2 / 3」或点「复制直链」。</div>`) : ""}
       `;
-      $("#dm-copy")?.addEventListener("click", () => copy(m.fileUrl, "已复制下载直链"));
+      $("#dm-copy")?.addEventListener("click", () => copy(primary.url, "已复制下载直链"));
       openModal("detail-modal");
     }
 

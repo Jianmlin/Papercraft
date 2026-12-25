@@ -384,6 +384,7 @@
             <div class="fld full"><label>全站暂停下载提示文案</label><input id="c-dl-note" placeholder="当前全站图纸暂时停止下载，稍后恢复开放，敬请谅解。" /></div>
             <div class="fld"><label>PDF 国内加速前缀</label><input id="c-cdn" /></div>
             <div class="fld"><label>备用直链前缀（GitHub Releases）</label><input id="c-bak" /></div>
+            <div class="fld full"><label>多线路加速前缀（每行一条，格式：名称|前缀 或仅填前缀）</label><textarea id="c-cdn-mirrors" rows="3" placeholder="国内线路 1|https://gh-proxy.com/https://github.com/Jianmlin/Papercraft/releases/download/v1.0/&#10;国内线路 2|https://ghproxy.net/https://github.com/Jianmlin/Papercraft/releases/download/v1.0/"></textarea></div>
           </div>
         </div>
         <div class="card">
@@ -1033,6 +1034,9 @@
       $("#c-dl-note").value = c.globalDisabledNotice || "当前全站图纸暂时停止下载，稍后恢复开放，敬请谅解。";
       $("#c-cdn").value = c.cdnPrefix || "";
       $("#c-bak").value = c.backupPrefix || "";
+      $("#c-cdn-mirrors").value = (Array.isArray(c.cdnMirrors) ? c.cdnMirrors : [])
+        .map(m => typeof m === "string" ? m : [m.label, m.prefix].filter(Boolean).join("|"))
+        .join("\n");
       $("#c-xhs-id").value = s.xhsId || "";
       $("#c-xhs-name").value = s.xhsName || "谁说这豆老啊？";
       $("#c-xhs-url").value = s.xhsUrl || "";
@@ -1227,6 +1231,13 @@
         globalDisabledNotice: $("#c-dl-note").value.trim(),
         cdnPrefix: $("#c-cdn").value.trim(),
         backupPrefix: $("#c-bak").value.trim(),
+        cdnMirrors: ($("#c-cdn-mirrors").value || "").split(/\r?\n/).map((line, i) => {
+          const s = line.trim();
+          if (!s) return null;
+          const sep = s.indexOf("|");
+          if (sep > 0) return { label: s.slice(0, sep).trim() || `国内线路 ${i + 1}`, prefix: s.slice(sep + 1).trim() };
+          return { label: `国内线路 ${i + 1}`, prefix: s };
+        }).filter(x => x && x.prefix),
         social: {
           xhsId: $("#c-xhs-id").value.trim(),
           xhsName: $("#c-xhs-name").value.trim() || "小红书",
@@ -1413,7 +1424,7 @@
         e.preventDefault();
         const id = $("#mf-id").value.trim();
         const fileName = $("#mf-file").value.trim();
-        const cdn = A.config?.cdnPrefix || "https://ghfast.top/https://github.com/Jianmlin/Papercraft/releases/download/v1.0/";
+        const cdn = A.config?.cdnPrefix || "https://gh-proxy.com/https://github.com/Jianmlin/Papercraft/releases/download/v1.0/";
         const bak = A.config?.backupPrefix || "https://github.com/Jianmlin/Papercraft/releases/download/v1.0/";
         const idx = A.models.findIndex(x => x.id === id);
         const prev = idx >= 0 ? A.models[idx] : {};

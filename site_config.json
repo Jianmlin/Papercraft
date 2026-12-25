@@ -6,7 +6,7 @@
   "baseSource": "CityCraft 等社区",
   "githubRepo": "Jianmlin/Papercraft",
   "releaseTag": "v1.0",
-  "cdnPrefix": "https://ghfast.top/https://github.com/Jianmlin/Papercraft/releases/download/v1.0/",
+  "cdnPrefix": "https://gh-proxy.com/https://github.com/Jianmlin/Papercraft/releases/download/v1.0/",
   "backupPrefix": "https://github.com/Jianmlin/Papercraft/releases/download/v1.0/",
   "downloadsEnabled": true,
   "globalDisabledNotice": "当前全站图纸暂时停止下载，稍后恢复开放，敬请谅解。",
@@ -58,5 +58,19 @@
     "subtitle": "所有免费图纸均为兴趣制作与整理，如果觉得好看或对你有所帮助，欢迎微信打赏支持更新（量力而行，未成年人请勿打赏）。",
     "wechatQr": "assets/tip-wechat.jpg",
     "alipayQr": ""
-  }
+  },
+  "cdnMirrors": [
+    {
+      "label": "国内线路 1",
+      "prefix": "https://gh-proxy.com/https://github.com/Jianmlin/Papercraft/releases/download/v1.0/"
+    },
+    {
+      "label": "国内线路 2",
+      "prefix": "https://ghproxy.net/https://github.com/Jianmlin/Papercraft/releases/download/v1.0/"
+    },
+    {
+      "label": "国内线路 3",
+      "prefix": "https://gh.monlor.com/https://github.com/Jianmlin/Papercraft/releases/download/v1.0/"
+    }
+  ]
 }
