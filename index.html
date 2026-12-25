@@ -454,7 +454,8 @@
     @media (max-width: 1024px) { .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
     @media (max-width: 820px) {
       .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .two, .d-grid, .std-grid { grid-template-columns: 1fr; }
+      .two, .std-grid { grid-template-columns: 1fr; }
+      .d-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .hd-shell { padding: 10px 12px 4px; }
       .hd { height: 52px; padding: 0 8px 0 8px; gap: 10px; }
       .brand-dot { width: 34px; height: 34px; }
@@ -1065,8 +1066,23 @@
       if (diff < 86400 * 30) return `${Math.floor(diff / 86400)}天前`;
       return String(iso || "").slice(0, 10);
     }
-    function openModal(id) { $("#" + id).classList.add("open"); document.body.style.overflow = "hidden"; }
-    function closeModal(id) { $("#" + id).classList.remove("open"); document.body.style.overflow = ""; }
+    function openModal(id) {
+      const m = $("#" + id);
+      if (!m) return;
+      m.classList.add("open");
+      const bd = m.querySelector(".modal-bd");
+      if (bd) bd.scrollTop = 0;
+      document.body.classList.add("modal-open");
+      document.body.style.overflow = "hidden";
+    }
+    function closeModal(id) {
+      const m = $("#" + id);
+      if (m) m.classList.remove("open");
+      if (!document.querySelector(".backdrop.open")) {
+        document.body.classList.remove("modal-open");
+        document.body.style.overflow = "";
+      }
+    }
     function canDownload(m) { return S.downloadsEnabled && m.downloadStatus !== "unavailable"; }
 
     function setNavDrawer(open) {
