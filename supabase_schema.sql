@@ -378,3 +378,37 @@ create policy "download_logs_delete_admin" on public.download_logs for delete to
 grant insert, select, delete on public.login_logs to authenticated;
 grant insert on public.download_logs to anon, authenticated;
 grant select, delete on public.download_logs to authenticated;
+
+-- ============================================================
+-- User Sessions (1-hour hard expiry, 30-min idle auto-logout)
+-- ============================================================
+create table if not exists public.user_sessions (
+  session_id uuid primary key default gen_random_uuid(),
+  user_id uuid not null references auth.users(id) on delete cascade,
+  net_id text,
+  display_name text,
+  email text,
+  ip text,
+  region text,
+  device text,
+  user_agent text,
+  host text,
+  status text not null default 'active' check (status in ('active','expired','idle_logout','manual_logout','revoked')),
+  created_at timestamptz not null default now(),
+  last_active_at timestamptz not null default now(),
+  expires_at timestamptz not null default (now() + interval '1 hour'),
+  ended_at timestamptz
+);
+create index if not exists idx_user_sessions_user_id on public.user_sessions (user_id);
+create index if not exists idx_user_sessions_status on public.user_sessions (status, expires_at desc);
+create index if not exists idx_user_sessions_created on public.user_sessions (created_at desc);
+alter table public.user_sessions enable row level security;
+drop policy if exists "user_sessions_insert_self" on public.user_sessions;
+create policy "user_sessions_insert_self" on public.user_sessions for insert to authenticated with check (auth.uid() = user_id);
+drop policy if exists "user_sessions_select_self_or_admin" on public.user_sessions;
+create policy "user_sessions_select_self_or_admin" on public.user_sessions for select to authenticated using (auth.uid() = user_id or public.is_admin());
+drop policy if exists "user_sessions_update_self_or_admin" on public.user_sessions;
+create policy "user_sessions_update_self_or_admin" on public.user_sessions for update to authenticated using (auth.uid() = user_id or public.is_admin()) with check (auth.uid() = user_id or public.is_admin());
+drop policy if exists "user_sessions_delete_admin" on public.user_sessions;
+create policy "user_sessions_delete_admin" on public.user_sessions for delete to authenticated using (public.is_admin());
+grant select, insert, update, delete on public.user_sessions to authenticated;

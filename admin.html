@@ -340,6 +340,18 @@
             </table>
           </div>
         </div>
+        <div class="card">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px;">
+            <h3 style="margin:0;">会话管理（Session · 1 小时过期 / 30 分钟闲置自动下线）</h3>
+            <span class="pill" id="ss-active-badge">活跃 0</span>
+          </div>
+          <div class="tbl-wrap" style="border:0;">
+            <table>
+              <thead><tr><th>Session ID</th><th>账号</th><th>状态</th><th>IP / 设备</th><th>登录 / 最近活跃</th><th>过期时间</th><th>操作</th></tr></thead>
+              <tbody id="ss-tbody"></tbody>
+            </table>
+          </div>
+        </div>
       </section>
 
       <!-- 3c. 下载记录 -->
@@ -1004,6 +1016,61 @@
       }));
     }
 
+    const SESS_ST_LABEL = { active: "活跃中", expired: "已过期(1h)", idle_logout: "闲置退出(30m)", manual_logout: "主动退出", revoked: "已被下线" };
+    function renderUserSessions() {
+      const rows = A.userSessions || [];
+      const now = Date.now();
+      const isLive = r => r.status === "active" && (!r.expires_at || new Date(r.expires_at).getTime() > now) && (!r.last_active_at || now - new Date(r.last_active_at).getTime() < 30 * 60 * 1000);
+      const activeCnt = rows.filter(isLive).length;
+      const badge = $("#ss-active-badge");
+      if (badge) badge.textContent = `活跃 ${activeCnt}`;
+      const tb = $("#ss-tbody");
+      if (!tb) return;
+      tb.innerHTML = rows.map(r => {
+        const live = isLive(r);
+        const dispStatus = r.status === "active" && !live
+          ? ((r.expires_at && new Date(r.expires_at).getTime() <= now) ? "已过期(1h)" : "闲置超时(30m)")
+          : (SESS_ST_LABEL[r.status] || r.status);
+        return `<tr>
+          <td class="mono" style="font-size:11px;white-space:nowrap;" title="${esc(r.session_id)}">${esc(String(r.session_id || "").slice(0, 8))}…</td>
+          <td>
+            <strong>${esc(r.display_name || "—")}</strong>
+            ${r.net_id ? `<span class="mono" style="font-size:11px;color:var(--ink-3);margin-left:4px;">@${esc(r.net_id)}</span>` : ""}
+            <div class="mono" style="font-size:11px;color:var(--ink-3);">${esc(r.email || "—")}</div>
+          </td>
+          <td><span class="pill" style="${live ? "background:#141413;color:#fff;border-color:#141413;" : ""}">${esc(dispStatus)}</span></td>
+          <td style="font-size:11.5px;">
+            <div class="mono">${esc(r.ip || "—")}</div>
+            <div style="color:var(--ink-3);">${esc(r.device || "—")}</div>
+          </td>
+          <td class="mono" style="font-size:11px;white-space:nowrap;">
+            <div>${fmtTimeShort(r.created_at)}</div>
+            <div style="color:var(--ink-3);">活跃 ${fmtTimeShort(r.last_active_at)}</div>
+          </td>
+          <td class="mono" style="font-size:11px;white-space:nowrap;">${fmtTimeShort(r.expires_at)}</td>
+          <td style="white-space:nowrap;">
+            ${r.status === "active" ? `<button class="btn-edit" data-ss-kick="${esc(r.session_id)}">强制下线</button>` : ""}
+            <button class="btn-del" data-ss-del="${esc(r.session_id)}" style="margin-left:4px;">删除</button>
+          </td>
+        </tr>`;
+      }).join("") || `<tr><td colspan="7" style="color:var(--ink-3);">暂无会话记录</td></tr>`;
+      $$("[data-ss-kick]").forEach(btn => btn.addEventListener("click", async () => {
+        const { error } = await A.sb.from("user_sessions").update({ status: "revoked", ended_at: new Date().toISOString() }).eq("session_id", btn.dataset.ssKick);
+        if (error) { toast("下线失败：" + error.message); return; }
+        const item = (A.userSessions || []).find(x => x.session_id === btn.dataset.ssKick);
+        if (item) item.status = "revoked";
+        renderUserSessions();
+        toast("会话已标记为强制下线");
+      }));
+      $$("[data-ss-del]").forEach(btn => btn.addEventListener("click", async () => {
+        const { error } = await A.sb.from("user_sessions").delete().eq("session_id", btn.dataset.ssDel);
+        if (error) { toast("删除失败：" + error.message); return; }
+        A.userSessions = (A.userSessions || []).filter(x => x.session_id !== btn.dataset.ssDel);
+        renderUserSessions();
+        toast("已删除会话记录");
+      }));
+    }
+
     async function refreshSupabaseData() {
       if (!A.sb) return;
       let users = [];
@@ -1014,7 +1081,7 @@
         const uRes = await A.sb.from("profiles").select("*").order("created_at", { ascending: false });
         users = uRes.data || [];
       }
-      const [wRes, pRes, cRes, lRes, chRes, frRes, llRes, dlRes] = await Promise.all([
+      const [wRes, pRes, cRes, lRes, chRes, frRes, llRes, dlRes, ssRes] = await Promise.all([
         A.sb.from("wishes").select("*").order("votes_count", { ascending: false }),
         A.sb.from("moments_posts").select("*").order("created_at", { ascending: false }),
         A.sb.from("moments_comments").select("*").order("created_at", { ascending: true }),
@@ -1023,6 +1090,7 @@
         A.sb.from("friendships").select("*").order("updated_at", { ascending: false }).limit(200),
         A.sb.from("login_logs").select("*").order("created_at", { ascending: false }).limit(500),
         A.sb.from("download_logs").select("*").order("created_at", { ascending: false }).limit(1000),
+        A.sb.from("user_sessions").select("*").order("created_at", { ascending: false }).limit(300),
       ]);
       const wishes = wRes.data || [];
       const posts = pRes.data || [];
@@ -1032,6 +1100,7 @@
       const friendships = frRes.data || [];
       A.loginLogs = llRes.data || [];
       A.downloadLogs = dlRes.data || [];
+      A.userSessions = ssRes.data || [];
       const userMap = Object.fromEntries(users.map(u => [u.id, u]));
       A.users = users; A.wishes = wishes; A.posts = posts; A.comments = comments;
       $("#ov-users").textContent = users.length;
@@ -1039,6 +1108,7 @@
 
       renderUsersTable();
       renderLoginLogs();
+      renderUserSessions();
       renderDownloadLogs();
 
       // Wishes table (full edit + quick status + delete)
