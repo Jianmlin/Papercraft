@@ -900,3 +900,224 @@ as $$
   limit 20;
 $$;
 grant execute on function public.search_public_users(text) to authenticated;
+
+-- ============================================================
+-- Access Control & Download Limits (Guests / Accounts / IP Bans)
+-- ============================================================
+
+-- 1) Global download policy singleton
+create table if not exists public.access_settings (
+  id integer primary key default 1 check (id = 1),
+  downloads_enabled boolean not null default true,
+  require_login_to_download boolean not null default false,
+  guest_daily_limit integer not null default 0 check (guest_daily_limit >= 0),
+  user_daily_limit integer not null default 0 check (user_daily_limit >= 0),
+  notice_text text,
+  updated_at timestamptz not null default now()
+);
+
+insert into public.access_settings (id, downloads_enabled, require_login_to_download, guest_daily_limit, user_daily_limit)
+values (1, true, false, 0, 0)
+on conflict (id) do nothing;
+
+alter table public.access_settings enable row level security;
+drop policy if exists "access_settings_select_all" on public.access_settings;
+create policy "access_settings_select_all" on public.access_settings
+  for select to anon, authenticated using (true);
+drop policy if exists "access_settings_update_admin" on public.access_settings;
+create policy "access_settings_update_admin" on public.access_settings
+  for update to authenticated using (public.is_admin()) with check (public.is_admin());
+drop policy if exists "access_settings_insert_admin" on public.access_settings;
+create policy "access_settings_insert_admin" on public.access_settings
+  for insert to authenticated with check (public.is_admin());
+
+grant select on public.access_settings to anon, authenticated;
+grant insert, update on public.access_settings to authenticated;
+
+-- 2) IP & Account restriction / ban rules (admin-only visibility)
+create table if not exists public.access_rules (
+  id uuid primary key default gen_random_uuid(),
+  target_type text not null check (target_type in ('ip', 'user')),
+  target_value text not null check (char_length(trim(target_value)) between 1 and 120),
+  target_label text,
+  scope text not null default 'download' check (scope in ('download', 'full_ban')),
+  daily_limit integer check (daily_limit is null or daily_limit >= 0),
+  reason text,
+  expires_at timestamptz,
+  active boolean not null default true,
+  created_by uuid references auth.users(id) on delete set null,
+  created_at timestamptz not null default now()
+);
+
+create index if not exists idx_access_rules_lookup on public.access_rules (active, target_type, target_value);
+create index if not exists idx_access_rules_created on public.access_rules (created_at desc);
+
+alter table public.access_rules enable row level security;
+drop policy if exists "access_rules_select_admin" on public.access_rules;
+create policy "access_rules_select_admin" on public.access_rules
+  for select to authenticated using (public.is_admin());
+drop policy if exists "access_rules_insert_admin" on public.access_rules;
+create policy "access_rules_insert_admin" on public.access_rules
+  for insert to authenticated with check (public.is_admin());
+drop policy if exists "access_rules_update_admin" on public.access_rules;
+create policy "access_rules_update_admin" on public.access_rules
+  for update to authenticated using (public.is_admin()) with check (public.is_admin());
+drop policy if exists "access_rules_delete_admin" on public.access_rules;
+create policy "access_rules_delete_admin" on public.access_rules
+  for delete to authenticated using (public.is_admin());
+
+revoke all on public.access_rules from anon;
+grant select, insert, update, delete on public.access_rules to authenticated;
+
+-- 3) RPC: check_access_status (returns ONLY caller's effective access & quota)
+create or replace function public.check_access_status(p_ip text default null)
+returns jsonb
+language plpgsql
+stable
+security definer
+set search_path = public
+as $$
+declare
+  v_uid uuid := auth.uid();
+  v_ip text := nullif(trim(coalesce(p_ip, '')), '');
+  v_is_adm boolean := false;
+  v_cfg public.access_settings%rowtype;
+  v_full_rule public.access_rules%rowtype;
+  v_dl_rule public.access_rules%rowtype;
+  v_day_start timestamptz;
+  v_today_cnt integer := 0;
+  v_eff_limit integer := 0;
+  v_can_dl boolean := true;
+  v_block_code text := '';
+  v_dl_reason text := null;
+  v_dl_exp timestamptz := null;
+begin
+  if v_uid is not null then
+    v_is_adm := public.is_admin();
+  end if;
+
+  select * into v_cfg from public.access_settings where id = 1;
+  if not found then
+    v_cfg.downloads_enabled := true;
+    v_cfg.require_login_to_download := false;
+    v_cfg.guest_daily_limit := 0;
+    v_cfg.user_daily_limit := 0;
+    v_cfg.notice_text := null;
+  end if;
+
+  -- Check full site ban (skip admins so they never lock themselves out)
+  if not v_is_adm then
+    select r.* into v_full_rule
+    from public.access_rules r
+    where r.active = true
+      and r.scope = 'full_ban'
+      and (r.expires_at is null or r.expires_at > now())
+      and (
+        (v_uid is not null and r.target_type = 'user' and lower(trim(r.target_value)) = lower(v_uid::text))
+        or (v_ip is not null and r.target_type = 'ip' and (
+          v_ip = trim(r.target_value)
+          or (right(trim(r.target_value), 1) = '.' and v_ip like trim(r.target_value) || '%')
+          or (right(trim(r.target_value), 1) = '*' and v_ip like replace(trim(r.target_value), '*', '%'))
+        ))
+      )
+    order by (case when r.target_type = 'user' then 0 else 1 end), r.created_at desc
+    limit 1;
+
+    if found then
+      return jsonb_build_object(
+        'site_blocked', true,
+        'site_reason', coalesce(nullif(trim(v_full_rule.reason), ''), '你的账号或当前 IP 已被管理员限制访问'),
+        'site_expires_at', v_full_rule.expires_at,
+        'can_download', false,
+        'dl_block_code', 'banned',
+        'dl_reason', coalesce(nullif(trim(v_full_rule.reason), ''), '你的账号或当前 IP 已被管理员封禁'),
+        'dl_expires_at', v_full_rule.expires_at,
+        'downloads_enabled', v_cfg.downloads_enabled,
+        'require_login', v_cfg.require_login_to_download,
+        'downloads_today', 0,
+        'daily_limit', 0,
+        'notice_text', v_cfg.notice_text
+      );
+    end if;
+  end if;
+
+  -- Compute today's download count (Asia/Shanghai midnight boundary)
+  v_day_start := (date_trunc('day', now() at time zone 'Asia/Shanghai') at time zone 'Asia/Shanghai');
+  if v_uid is not null then
+    select count(*) into v_today_cnt
+    from public.download_logs
+    where user_id = v_uid and created_at >= v_day_start;
+  elsif v_ip is not null then
+    select count(*) into v_today_cnt
+    from public.download_logs
+    where user_id is null and ip = v_ip and created_at >= v_day_start;
+  end if;
+
+  v_eff_limit := case when v_uid is not null then v_cfg.user_daily_limit else v_cfg.guest_daily_limit end;
+
+  -- Check download-scope rule (prefer block/limit=0 over positive override, user rule over IP rule)
+  if not v_is_adm then
+    select r.* into v_dl_rule
+    from public.access_rules r
+    where r.active = true
+      and r.scope = 'download'
+      and (r.expires_at is null or r.expires_at > now())
+      and (
+        (v_uid is not null and r.target_type = 'user' and lower(trim(r.target_value)) = lower(v_uid::text))
+        or (v_ip is not null and r.target_type = 'ip' and (
+          v_ip = trim(r.target_value)
+          or (right(trim(r.target_value), 1) = '.' and v_ip like trim(r.target_value) || '%')
+          or (right(trim(r.target_value), 1) = '*' and v_ip like replace(trim(r.target_value), '*', '%'))
+        ))
+      )
+    order by
+      (case when coalesce(r.daily_limit, 0) = 0 then 0 else 1 end),
+      (case when r.target_type = 'user' then 0 else 1 end),
+      r.created_at desc
+    limit 1;
+
+    if found then
+      if coalesce(v_dl_rule.daily_limit, 0) = 0 then
+        v_can_dl := false;
+        v_block_code := 'banned';
+        v_dl_reason := coalesce(nullif(trim(v_dl_rule.reason), ''), '你的账号或当前 IP 已被管理员限制下载');
+        v_dl_exp := v_dl_rule.expires_at;
+        v_eff_limit := 0;
+      else
+        v_eff_limit := v_dl_rule.daily_limit;
+      end if;
+    end if;
+  end if;
+
+  if v_can_dl and not v_cfg.downloads_enabled and not v_is_adm then
+    v_can_dl := false;
+    v_block_code := 'paused';
+    v_dl_reason := coalesce(nullif(trim(v_cfg.notice_text), ''), '管理员已暂停全站图纸下载，请稍后再试。');
+  elsif v_can_dl and v_cfg.require_login_to_download and v_uid is null then
+    v_can_dl := false;
+    v_block_code := 'login_required';
+    v_dl_reason := '管理员已开启登录下载限制，请先登录或注册账号后再下载图纸。';
+  elsif v_can_dl and not v_is_adm and v_eff_limit > 0 and v_today_cnt >= v_eff_limit then
+    v_can_dl := false;
+    v_block_code := 'quota_exceeded';
+    v_dl_reason := format('今日下载次数已达上限（%s / %s 次），次日 00:00（北京时间）自动恢复。', v_today_cnt, v_eff_limit);
+  end if;
+
+  return jsonb_build_object(
+    'site_blocked', false,
+    'site_reason', null,
+    'site_expires_at', null,
+    'can_download', v_can_dl,
+    'dl_block_code', v_block_code,
+    'dl_reason', v_dl_reason,
+    'dl_expires_at', v_dl_exp,
+    'downloads_enabled', v_cfg.downloads_enabled,
+    'require_login', v_cfg.require_login_to_download,
+    'downloads_today', v_today_cnt,
+    'daily_limit', v_eff_limit,
+    'notice_text', v_cfg.notice_text
+  );
+end;
+$$;
+
+grant execute on function public.check_access_status(text) to anon, authenticated;
