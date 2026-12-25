@@ -8,10 +8,10 @@
     "releaseTag": "v1.0",
     "cdnPrefix": "https://ghfast.top/https://github.com/Jianmlin/Papercraft/releases/download/v1.0/",
     "total": 343,
-    "realCovers": 310,
+    "realCovers": 317,
     "placeholderCovers": 1,
     "tierRule": "≤12 页归为简模，≥13 页归为精模",
-    "blueprintCovers": 32,
+    "blueprintCovers": 25,
     "originalCount": 19,
     "communityCount": 324
   },
@@ -8211,7 +8211,7 @@
       "sizeMB": 3.76,
       "sizeBytes": 3939665,
       "cover": "covers/PM-300.png",
-      "hasRealCover": false,
+      "hasRealCover": true,
       "isOriginal": false,
       "fileName": "PM-300-B789-Etihad-Airways-Grand-Prix-2021.pdf",
       "fileUrl": "https://ghfast.top/https://github.com/Jianmlin/Papercraft/releases/download/v1.0/PM-300-B789-Etihad-Airways-Grand-Prix-2021.pdf",
@@ -8222,7 +8222,7 @@
         "1:120"
       ],
       "designer": "HermerCraft / Edwin Rodríguez",
-      "coverType": "blueprint"
+      "coverType": "real"
     },
     {
       "id": "PM-301",
@@ -8341,7 +8341,7 @@
       "sizeMB": 5.94,
       "sizeBytes": 6229289,
       "cover": "covers/PM-305.png",
-      "hasRealCover": false,
+      "hasRealCover": true,
       "isOriginal": false,
       "fileName": "PM-305-B789-Juneyao-Air.pdf",
       "fileUrl": "https://ghfast.top/https://github.com/Jianmlin/Papercraft/releases/download/v1.0/PM-305-B789-Juneyao-Air.pdf",
@@ -8352,7 +8352,7 @@
         "1:120"
       ],
       "designer": "HermerCraft / Edwin Rodríguez",
-      "coverType": "blueprint"
+      "coverType": "real"
     },
     {
       "id": "PM-306",
@@ -8471,7 +8471,7 @@
       "sizeMB": 4.96,
       "sizeBytes": 5201483,
       "cover": "covers/PM-310.png",
-      "hasRealCover": false,
+      "hasRealCover": true,
       "isOriginal": false,
       "fileName": "PM-310-B789-LOT-Independence-livery.pdf",
       "fileUrl": "https://ghfast.top/https://github.com/Jianmlin/Papercraft/releases/download/v1.0/PM-310-B789-LOT-Independence-livery.pdf",
@@ -8482,7 +8482,7 @@
         "1:120"
       ],
       "designer": "HermerCraft / 社区重绘",
-      "coverType": "blueprint"
+      "coverType": "real"
     },
     {
       "id": "PM-311",
@@ -8705,7 +8705,7 @@
       "sizeMB": 2.37,
       "sizeBytes": 2483546,
       "cover": "covers/PM-319.png",
-      "hasRealCover": false,
+      "hasRealCover": true,
       "isOriginal": false,
       "fileName": "PM-319-B789-Turkish-Airlines.pdf",
       "fileUrl": "https://ghfast.top/https://github.com/Jianmlin/Papercraft/releases/download/v1.0/PM-319-B789-Turkish-Airlines.pdf",
@@ -8716,7 +8716,7 @@
         "1:120"
       ],
       "designer": "HermerCraft / Edwin Rodríguez",
-      "coverType": "blueprint"
+      "coverType": "real"
     },
     {
       "id": "PM-320",
@@ -8913,7 +8913,7 @@
       "sizeMB": 2.77,
       "sizeBytes": 2901229,
       "cover": "covers/PM-327.png",
-      "hasRealCover": false,
+      "hasRealCover": true,
       "isOriginal": false,
       "fileName": "PM-327-B78X-Saudia.pdf",
       "fileUrl": "https://ghfast.top/https://github.com/Jianmlin/Papercraft/releases/download/v1.0/PM-327-B78X-Saudia.pdf",
@@ -8924,7 +8924,7 @@
         "1:120"
       ],
       "designer": "HermerCraft / Edwin Rodríguez",
-      "coverType": "blueprint"
+      "coverType": "real"
     },
     {
       "id": "PM-328",
@@ -8939,7 +8939,7 @@
       "sizeMB": 1.52,
       "sizeBytes": 1593228,
       "cover": "covers/PM-328.png",
-      "hasRealCover": false,
+      "hasRealCover": true,
       "isOriginal": false,
       "fileName": "PM-328-B78X-Singapore-Airlines.pdf",
       "fileUrl": "https://ghfast.top/https://github.com/Jianmlin/Papercraft/releases/download/v1.0/PM-328-B78X-Singapore-Airlines.pdf",
@@ -8950,7 +8950,7 @@
         "1:120"
       ],
       "designer": "HermerCraft / Edwin Rodríguez",
-      "coverType": "blueprint"
+      "coverType": "real"
     },
     {
       "id": "PM-329",
@@ -8965,7 +8965,7 @@
       "sizeMB": 9.36,
       "sizeBytes": 9809443,
       "cover": "covers/PM-329.png",
-      "hasRealCover": false,
+      "hasRealCover": true,
       "isOriginal": false,
       "fileName": "PM-329-B78X-United-Airlines.pdf",
       "fileUrl": "https://ghfast.top/https://github.com/Jianmlin/Papercraft/releases/download/v1.0/PM-329-B78X-United-Airlines.pdf",
@@ -8976,7 +8976,7 @@
         "1:120"
       ],
       "designer": "HermerCraft / Edwin Rodríguez",
-      "coverType": "blueprint"
+      "coverType": "real"
     },
     {
       "id": "PM-330",
