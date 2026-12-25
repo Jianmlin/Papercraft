@@ -441,6 +441,23 @@
     .dl-actions { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
     .dl-hint { margin-top: 10px; padding: 8px 11px; border: 1px solid var(--line); border-radius: var(--r-min); background: var(--bg); color: var(--ink-2); font-size: 11.5px; line-height: 1.5; }
     .dl-hint-plain { margin-top: 8px; color: var(--ink-3); font-size: 11.5px; line-height: 1.45; }
+    .auth-links { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: -4px 0 2px; font-size: 12px; color: var(--ink-2); }
+    .auth-link { border: 0; background: transparent; padding: 2px 0; color: var(--ink-2); font-size: 12px; cursor: pointer; text-decoration: none; border-bottom: 1px dotted transparent; }
+    .auth-link:hover { color: var(--ink); border-bottom-color: var(--ink); }
+    .auth-back { display: inline-flex; align-items: center; gap: 4px; border: 0; background: transparent; padding: 0; margin-bottom: 12px; font-size: 12.5px; color: var(--ink-2); cursor: pointer; }
+    .auth-back:hover { color: var(--ink); }
+    .auth-sub { margin: 0 0 14px; font-size: 12.5px; line-height: 1.6; color: var(--ink-2); }
+    .auth-sub strong { color: var(--ink); word-break: break-all; }
+    .pin-row { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 8px; margin: 2px 0 4px; }
+    .pin-cell { width: 100%; height: 48px; border: 1px solid var(--line-2); border-radius: var(--r-inner); background: var(--bg); color: var(--ink); text-align: center; font-family: var(--mono); font-size: 21px; font-weight: 600; outline: none; transition: border-color 0.15s, background 0.15s; -webkit-appearance: none; appearance: none; }
+    .pin-cell:focus { border-color: var(--ink); background: var(--surface); }
+    .auth-resend-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 10px; font-size: 12px; color: var(--ink-3); }
+    .auth-resend-btn { border: 0; background: transparent; padding: 0; color: var(--ink); font-size: 12px; font-weight: 500; cursor: pointer; border-bottom: 1px dotted var(--ink-3); }
+    .auth-resend-btn:disabled { color: var(--ink-3); border-bottom-color: transparent; cursor: not-allowed; }
+    .auth-result-card { background: var(--bg); border: 1px solid var(--line); border-radius: var(--r-inner); padding: 16px; text-align: center; margin-bottom: 14px; }
+    .auth-result-card span { display: block; font-size: 11.5px; color: var(--ink-3); margin-bottom: 6px; }
+    .auth-result-card strong { display: block; font-family: var(--mono); font-size: 22px; font-weight: 700; color: var(--ink); letter-spacing: 0.4px; word-break: break-all; }
+    @media (max-width: 420px) { .pin-row { gap: 6px; } .pin-cell { height: 44px; font-size: 19px; } }
     .d-cell { background: var(--bg); border-radius: var(--r-inner); padding: 9px 11px; }
     .d-cell span { display: block; font-size: 11px; color: var(--ink-3); }
     .d-cell strong { font-family: var(--mono); font-size: 12.5px; }
@@ -983,19 +1000,21 @@
     </div>
   </div>
 
-  <!-- 登录 / 注册弹窗 -->
+  <!-- 登录 / 注册 / 找回密码 / 找回 NetID 弹窗 -->
   <div class="backdrop" id="auth-modal">
     <div class="modal sm">
       <div class="modal-hd"><h3 id="auth-title">登录账号</h3><button class="modal-x" data-close="auth-modal">×</button></div>
       <div class="modal-bd">
-        <div class="seg" style="width:100%;margin-bottom:16px;">
+        <div class="seg" id="auth-seg" style="width:100%;margin-bottom:16px;">
           <button type="button" class="active" id="at-login" style="flex:1;">登录</button>
           <button type="button" id="at-reg" style="flex:1;">注册新账号</button>
         </div>
+
+        <!-- 主表单：登录 / 注册 -->
         <form id="auth-form" class="fg" style="grid-template-columns:1fr;">
           <div class="fld" id="af-netid-wrap" style="display:none;">
             <label>NetID（用户名，可选）</label>
-            <input id="au-netid" placeholder="如：SpotterA350" maxlength="24" />
+            <input id="au-netid" placeholder="如：SpotterA350" maxlength="24" autocomplete="username" />
           </div>
           <div class="fld" id="af-nick-wrap" style="display:none;">
             <label>昵称 *</label>
@@ -1014,11 +1033,110 @@
           </div>
           <div class="fld">
             <label id="au-email-lbl">NetID 或邮箱 *</label>
-            <input id="au-email" type="text" required placeholder="输入 NetID 或邮箱" />
+            <input id="au-email" type="text" required placeholder="输入 NetID 或邮箱" autocomplete="username" />
           </div>
-          <div class="fld"><label>密码 *</label><input id="au-pass" type="password" required minlength="6" placeholder="至少 6 位" /></div>
+          <div class="fld"><label>密码 *</label><input id="au-pass" type="password" required minlength="6" placeholder="至少 6 位" autocomplete="current-password" /></div>
+          <div class="auth-links" id="auth-helper-links">
+            <button type="button" class="auth-link" id="go-forgot-netid">忘记 NetID？</button>
+            <button type="button" class="auth-link" id="go-forgot-pwd">忘记密码？</button>
+          </div>
           <button class="btn-ink" type="submit" id="au-submit" style="height:38px;">登录</button>
         </form>
+
+        <!-- 注册邮箱 6 位验证码验证 -->
+        <div id="auth-verify-panel" style="display:none;">
+          <button type="button" class="auth-back" data-auth-back="register">← 返回注册</button>
+          <p class="auth-sub">我们已向 <strong id="av-email-text"></strong> 发送 6 位数字验证码，请在下方输入完成邮箱验证。</p>
+          <form id="auth-verify-form" class="fg" style="grid-template-columns:1fr;">
+            <div class="fld">
+              <label>6 位验证码 *</label>
+              <div class="pin-row" id="pin-signup" data-pin-group="signup">
+                <input class="pin-cell" type="text" inputmode="numeric" maxlength="1" autocomplete="one-time-code" aria-label="第 1 位验证码" />
+                <input class="pin-cell" type="text" inputmode="numeric" maxlength="1" aria-label="第 2 位验证码" />
+                <input class="pin-cell" type="text" inputmode="numeric" maxlength="1" aria-label="第 3 位验证码" />
+                <input class="pin-cell" type="text" inputmode="numeric" maxlength="1" aria-label="第 4 位验证码" />
+                <input class="pin-cell" type="text" inputmode="numeric" maxlength="1" aria-label="第 5 位验证码" />
+                <input class="pin-cell" type="text" inputmode="numeric" maxlength="1" aria-label="第 6 位验证码" />
+              </div>
+            </div>
+            <button class="btn-ink" type="submit" style="height:38px;">验证并完成注册</button>
+          </form>
+          <div class="auth-resend-row">
+            <span>未收到？请检查垃圾邮件箱</span>
+            <button type="button" class="auth-resend-btn" id="av-resend">重新发送</button>
+          </div>
+        </div>
+
+        <!-- 忘记密码 -->
+        <div id="auth-fp-panel" style="display:none;">
+          <button type="button" class="auth-back" data-auth-back="login">← 返回登录</button>
+          <form id="fp-send-form" class="fg" style="grid-template-columns:1fr;">
+            <p class="auth-sub" style="margin:0;">输入你注册时绑定的邮箱，我们将发送 6 位数字验证码用于重置密码。</p>
+            <div class="fld"><label>绑定邮箱 *</label><input id="fp-email" type="email" required placeholder="you@example.com" autocomplete="email" /></div>
+            <button class="btn-ink" type="submit" id="fp-send-btn" style="height:38px;">发送 6 位验证码</button>
+          </form>
+          <form id="fp-reset-form" class="fg" style="grid-template-columns:1fr;display:none;">
+            <p class="auth-sub" style="margin:0;">已向 <strong id="fp-email-text"></strong> 发送 6 位验证码，请输入并设置新密码。</p>
+            <div class="fld">
+              <label>6 位验证码 *</label>
+              <div class="pin-row" id="pin-recovery" data-pin-group="recovery">
+                <input class="pin-cell" type="text" inputmode="numeric" maxlength="1" autocomplete="one-time-code" aria-label="第 1 位验证码" />
+                <input class="pin-cell" type="text" inputmode="numeric" maxlength="1" aria-label="第 2 位验证码" />
+                <input class="pin-cell" type="text" inputmode="numeric" maxlength="1" aria-label="第 3 位验证码" />
+                <input class="pin-cell" type="text" inputmode="numeric" maxlength="1" aria-label="第 4 位验证码" />
+                <input class="pin-cell" type="text" inputmode="numeric" maxlength="1" aria-label="第 5 位验证码" />
+                <input class="pin-cell" type="text" inputmode="numeric" maxlength="1" aria-label="第 6 位验证码" />
+              </div>
+            </div>
+            <div class="fld"><label>新密码 *</label><input id="fp-new-pass" type="password" required minlength="6" placeholder="至少 6 位" autocomplete="new-password" /></div>
+            <div class="fld"><label>确认新密码 *</label><input id="fp-new-pass2" type="password" required minlength="6" placeholder="再次输入新密码" autocomplete="new-password" /></div>
+            <button class="btn-ink" type="submit" style="height:38px;">验证并重置密码</button>
+            <div class="auth-resend-row" style="margin-top:2px;">
+              <span>未收到验证码？</span>
+              <button type="button" class="auth-resend-btn" id="fp-resend">重新发送</button>
+            </div>
+          </form>
+        </div>
+
+        <!-- 忘记 NetID（用户名） -->
+        <div id="auth-fn-panel" style="display:none;">
+          <button type="button" class="auth-back" data-auth-back="login">← 返回登录</button>
+          <form id="fn-send-form" class="fg" style="grid-template-columns:1fr;">
+            <p class="auth-sub" style="margin:0;">输入绑定邮箱，我们将发送 6 位验证码（邮件内也会直接附上你的 NetID），验证后可立即查看并登录。</p>
+            <div class="fld"><label>绑定邮箱 *</label><input id="fn-email" type="email" required placeholder="you@example.com" autocomplete="email" /></div>
+            <button class="btn-ink" type="submit" id="fn-send-btn" style="height:38px;">发送 6 位验证码</button>
+          </form>
+          <form id="fn-verify-form" class="fg" style="grid-template-columns:1fr;display:none;">
+            <p class="auth-sub" style="margin:0;">已向 <strong id="fn-email-text"></strong> 发送 6 位验证码，请输入以验证身份并查看 NetID。</p>
+            <div class="fld">
+              <label>6 位验证码 *</label>
+              <div class="pin-row" id="pin-netid" data-pin-group="netid">
+                <input class="pin-cell" type="text" inputmode="numeric" maxlength="1" autocomplete="one-time-code" aria-label="第 1 位验证码" />
+                <input class="pin-cell" type="text" inputmode="numeric" maxlength="1" aria-label="第 2 位验证码" />
+                <input class="pin-cell" type="text" inputmode="numeric" maxlength="1" aria-label="第 3 位验证码" />
+                <input class="pin-cell" type="text" inputmode="numeric" maxlength="1" aria-label="第 4 位验证码" />
+                <input class="pin-cell" type="text" inputmode="numeric" maxlength="1" aria-label="第 5 位验证码" />
+                <input class="pin-cell" type="text" inputmode="numeric" maxlength="1" aria-label="第 6 位验证码" />
+              </div>
+            </div>
+            <button class="btn-ink" type="submit" style="height:38px;">验证并查看 NetID</button>
+            <div class="auth-resend-row" style="margin-top:2px;">
+              <span>未收到验证码？</span>
+              <button type="button" class="auth-resend-btn" id="fn-resend">重新发送</button>
+            </div>
+          </form>
+          <div id="fn-result-wrap" style="display:none;">
+            <div class="auth-result-card">
+              <span>当前账号绑定的 NetID</span>
+              <strong id="fn-result-id">—</strong>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <button type="button" class="btn-ink" id="fn-copy-btn" style="flex:1;height:38px;">复制 NetID</button>
+              <button type="button" class="btn-line" id="fn-profile-btn" style="flex:1;height:38px;">进入个人主页</button>
+            </div>
+          </div>
+        </div>
+
         <div class="status-note" id="au-status" style="display:none;"></div>
       </div>
     </div>
@@ -2609,50 +2727,303 @@
       $("#v-list").addEventListener("click", () => { S.view = "list"; $("#v-list").classList.add("active"); $("#v-grid").classList.remove("active"); renderCatalog(); });
       $("#btn-more").addEventListener("click", () => { S.limit += 24; renderCatalog(); });
 
-      $("#btn-auth-open").addEventListener("click", () => openModal("auth-modal"));
-      $("#at-login").addEventListener("click", () => {
-        S.authMode = "login"; $("#at-login").classList.add("active"); $("#at-reg").classList.remove("active");
-        $("#af-netid-wrap").style.display = "none"; $("#af-nick-wrap").style.display = "none"; $("#af-color-wrap").style.display = "none";
-        $("#au-email-lbl").textContent = "NetID 或邮箱 *"; $("#au-email").type = "text"; $("#au-email").placeholder = "输入 NetID 或邮箱";
-        $("#auth-title").textContent = "登录账号"; $("#au-submit").textContent = "登录";
-      });
-      $("#at-reg").addEventListener("click", () => {
-        S.authMode = "register"; $("#at-reg").classList.add("active"); $("#at-login").classList.remove("active");
-        $("#af-netid-wrap").style.display = "flex"; $("#af-nick-wrap").style.display = "flex"; $("#af-color-wrap").style.display = "flex";
-        $("#au-email-lbl").textContent = "邮箱 *"; $("#au-email").type = "email"; $("#au-email").placeholder = "you@example.com";
-        $("#auth-title").textContent = "注册新账号"; $("#au-submit").textContent = "注册并登录";
-      });
+      const authState = { pendingEmail: "", timers: {} };
+      function setAuthStatus(msg, cls = "") {
+        const st = $("#au-status");
+        if (!st) return;
+        if (!msg) { st.style.display = "none"; st.textContent = ""; st.className = "status-note"; return; }
+        st.style.display = "block";
+        st.className = cls ? `status-note ${cls}` : "status-note";
+        st.textContent = msg;
+      }
+      function friendlyAuthErr(err) {
+        const msg = String(err?.message || err || "");
+        if (/over_email_send_rate_limit|rate limit/i.test(msg)) return "邮件发送过于频繁或已达发信上限，请稍后再试。";
+        if (/email address not authorized/i.test(msg)) return "当前邮件服务尚未绑定外部 SMTP，暂无法向该邮箱发送验证码，请联系站长完成 SMTP 配置。";
+        if (/signups not allowed for otp/i.test(msg)) return "未找到该邮箱对应的已注册账号，请核对邮箱或先注册。";
+        if (/token has expired|otp_expired|invalid otp|invalid.*token/i.test(msg)) return "验证码错误或已过期，请核对 6 位数字或点击重新发送。";
+        if (/user already registered|already been registered/i.test(msg)) return "该邮箱已注册，请直接登录或使用「忘记密码」。";
+        if (/invalid login credentials/i.test(msg)) return "账号或密码错误，如忘记可点击上方「忘记 NetID / 忘记密码」。";
+        if (/same_password|should be different/i.test(msg)) return "新密码不能与原密码相同，请换一个密码。";
+        return msg || "操作失败，请稍后重试。";
+      }
+      function getPinCells(groupId) { return $$(".pin-cell", $("#" + groupId)); }
+      function getPinValue(groupId) { return getPinCells(groupId).map(el => el.value.trim()).join(""); }
+      function clearPin(groupId, focusFirst = false) {
+        const cells = getPinCells(groupId);
+        cells.forEach(c => { c.value = ""; });
+        if (focusFirst && cells[0]) setTimeout(() => cells[0].focus(), 30);
+      }
+      function bindPinGroup(groupId) {
+        const cells = getPinCells(groupId);
+        cells.forEach((cell, idx) => {
+          cell.addEventListener("input", () => {
+            const digits = cell.value.replace(/\D/g, "");
+            if (digits.length > 1) {
+              digits.slice(0, cells.length).split("").forEach((ch, k) => { if (cells[k]) cells[k].value = ch; });
+              cells[Math.min(digits.length, cells.length) - 1].focus();
+              return;
+            }
+            cell.value = digits;
+            if (digits && cells[idx + 1]) cells[idx + 1].focus();
+          });
+          cell.addEventListener("keydown", e => {
+            if (e.key === "Backspace" && !cell.value && cells[idx - 1]) {
+              cells[idx - 1].value = "";
+              cells[idx - 1].focus();
+            } else if (e.key === "ArrowLeft" && cells[idx - 1]) {
+              cells[idx - 1].focus();
+            } else if (e.key === "ArrowRight" && cells[idx + 1]) {
+              cells[idx + 1].focus();
+            }
+          });
+          cell.addEventListener("paste", e => {
+            const pasted = (e.clipboardData?.getData("text") || "").replace(/\D/g, "");
+            if (!pasted) return;
+            e.preventDefault();
+            pasted.slice(0, cells.length).split("").forEach((ch, k) => { if (cells[k]) cells[k].value = ch; });
+            cells[Math.min(pasted.length, cells.length) - 1].focus();
+          });
+        });
+      }
+      ["pin-signup", "pin-recovery", "pin-netid"].forEach(bindPinGroup);
+
+      function startResendCooldown(btnId, seconds = 60) {
+        const btn = $("#" + btnId);
+        if (!btn) return;
+        clearInterval(authState.timers[btnId]);
+        let left = seconds;
+        const tick = () => {
+          if (left <= 0) {
+            clearInterval(authState.timers[btnId]);
+            btn.disabled = false;
+            btn.textContent = "重新发送";
+            return;
+          }
+          btn.disabled = true;
+          btn.textContent = `${left}s 后重发`;
+          left -= 1;
+        };
+        tick();
+        authState.timers[btnId] = setInterval(tick, 1000);
+      }
+
+      function setAuthMode(mode) {
+        S.authMode = mode;
+        setAuthStatus("");
+        $("#auth-seg").style.display = (mode === "login" || mode === "register") ? "flex" : "none";
+        $("#auth-form").style.display = (mode === "login" || mode === "register") ? "grid" : "none";
+        $("#auth-verify-panel").style.display = mode === "verify_signup" ? "block" : "none";
+        $("#auth-fp-panel").style.display = mode === "forgot_password" ? "block" : "none";
+        $("#auth-fn-panel").style.display = mode === "forgot_netid" ? "block" : "none";
+        $("#at-login").classList.toggle("active", mode === "login");
+        $("#at-reg").classList.toggle("active", mode === "register");
+        $("#auth-helper-links").style.display = mode === "login" ? "flex" : "none";
+        if (mode === "login") {
+          $("#af-netid-wrap").style.display = "none"; $("#af-nick-wrap").style.display = "none"; $("#af-color-wrap").style.display = "none";
+          $("#au-email-lbl").textContent = "NetID 或邮箱 *"; $("#au-email").type = "text"; $("#au-email").placeholder = "输入 NetID 或邮箱";
+          $("#au-pass").setAttribute("autocomplete", "current-password");
+          $("#auth-title").textContent = "登录账号"; $("#au-submit").textContent = "登录";
+        } else if (mode === "register") {
+          $("#af-netid-wrap").style.display = "flex"; $("#af-nick-wrap").style.display = "flex"; $("#af-color-wrap").style.display = "flex";
+          $("#au-email-lbl").textContent = "邮箱（接收 6 位验证码） *"; $("#au-email").type = "email"; $("#au-email").placeholder = "you@example.com";
+          $("#au-pass").setAttribute("autocomplete", "new-password");
+          $("#auth-title").textContent = "注册新账号"; $("#au-submit").textContent = "注册账号";
+        } else if (mode === "verify_signup") {
+          $("#auth-title").textContent = "验证邮箱";
+          $("#av-email-text").textContent = authState.pendingEmail;
+          clearPin("pin-signup", true);
+        } else if (mode === "forgot_password") {
+          $("#auth-title").textContent = "重置密码";
+          $("#fp-send-form").style.display = "grid";
+          $("#fp-reset-form").style.display = "none";
+          clearPin("pin-recovery", false);
+          if (!$("#fp-email").value && $("#au-email").value.includes("@")) $("#fp-email").value = $("#au-email").value.trim();
+        } else if (mode === "forgot_netid") {
+          $("#auth-title").textContent = "找回 NetID";
+          $("#fn-send-form").style.display = "grid";
+          $("#fn-verify-form").style.display = "none";
+          $("#fn-result-wrap").style.display = "none";
+          clearPin("pin-netid", false);
+          if (!$("#fn-email").value && $("#au-email").value.includes("@")) $("#fn-email").value = $("#au-email").value.trim();
+        }
+      }
+
+      $("#btn-auth-open").addEventListener("click", () => { setAuthMode("login"); openModal("auth-modal"); });
+      $("#at-login").addEventListener("click", () => setAuthMode("login"));
+      $("#at-reg").addEventListener("click", () => setAuthMode("register"));
+      $("#go-forgot-pwd").addEventListener("click", () => setAuthMode("forgot_password"));
+      $("#go-forgot-netid").addEventListener("click", () => setAuthMode("forgot_netid"));
+      $$("[data-auth-back]").forEach(b => b.addEventListener("click", () => setAuthMode(b.dataset.authBack)));
       $$("#au-swatches .swatch").forEach(sw => sw.addEventListener("click", () => { S.avatarColor = sw.dataset.c; $$("#au-swatches .swatch").forEach(x => x.classList.toggle("active", x === sw)); }));
+
       $("#auth-form").addEventListener("submit", async e => {
         e.preventDefault();
-        const st = $("#au-status");
-        if (!S.sbReady || !S.sb) { st.style.display = "block"; st.className = "status-note"; st.textContent = "账号系统正在初始化，请稍后重试。"; return; }
+        if (!S.sbReady || !S.sb) { setAuthStatus("账号系统正在初始化，请稍后重试。"); return; }
         const ident = $("#au-email").value.trim(), password = $("#au-pass").value;
-        st.style.display = "block"; st.className = "status-note"; st.textContent = "处理中...";
+        setAuthStatus("处理中...");
         try {
           if (S.authMode === "register") {
+            if (!ident.includes("@")) throw new Error("请输入有效的电子邮箱地址以接收验证码。");
             const nick = $("#au-nick").value.trim() || ident.split("@")[0];
             const net_id = $("#au-netid").value.trim() || null;
             const net = await detectClientNet();
             const dev = detectDevice();
             const { data, error } = await S.sb.auth.signUp({ email: ident, password, options: { data: { net_id, display_name: nick, avatar_color: S.avatarColor, signup_ip: net.ip || null, ip_region: net.region || null, last_device: dev } } });
             if (error) throw error;
-            st.className = "status-note ok";
-            st.textContent = data.session ? "注册成功！" : "注册成功！请查收确认邮件后登录。";
-            if (data.session) setTimeout(() => closeModal("auth-modal"), 700);
+            if (data.session) {
+              setAuthStatus("注册成功！", "ok");
+              setTimeout(() => closeModal("auth-modal"), 700);
+            } else {
+              authState.pendingEmail = ident;
+              setAuthMode("verify_signup");
+              startResendCooldown("av-resend", 60);
+              setAuthStatus("验证码已发送，请查收邮箱并输入 6 位数字。", "ok");
+            }
           } else {
             let email = ident;
             if (!ident.includes("@")) {
               const { data: resolved } = await S.sb.rpc("resolve_login_email", { p_identifier: ident });
               email = resolved || "";
-              if (!email) throw new Error("未找到该 NetID 对应的账号，请直接输入邮箱登录。");
+              if (!email) throw new Error("未找到该 NetID 对应的账号，请直接输入邮箱登录或点击「忘记 NetID」。");
             }
             const { error } = await S.sb.auth.signInWithPassword({ email, password });
-            if (error) throw error;
-            st.className = "status-note ok"; st.textContent = "登录成功！";
+            if (error) {
+              if (/email not confirmed/i.test(error.message || "")) {
+                authState.pendingEmail = email;
+                setAuthMode("verify_signup");
+                setAuthStatus("该邮箱尚未完成验证，请输入 6 位验证码或点击「重新发送」。", "err");
+                return;
+              }
+              throw error;
+            }
+            setAuthStatus("登录成功！", "ok");
             setTimeout(() => closeModal("auth-modal"), 600);
           }
-        } catch (err) { st.className = "status-note err"; st.textContent = err.message; }
+        } catch (err) { setAuthStatus(friendlyAuthErr(err), "err"); }
+      });
+
+      // 注册邮箱 6 位验证码提交 & 重发
+      $("#auth-verify-form").addEventListener("submit", async e => {
+        e.preventDefault();
+        if (!S.sbReady || !S.sb) { setAuthStatus("账号系统正在初始化，请稍后重试。"); return; }
+        const token = getPinValue("pin-signup");
+        if (token.length !== 6) { setAuthStatus("请输入完整的 6 位数字验证码。", "err"); return; }
+        setAuthStatus("正在验证...");
+        try {
+          const { error } = await S.sb.auth.verifyOtp({ email: authState.pendingEmail, token, type: "signup" });
+          if (error) throw error;
+          setAuthStatus("邮箱验证成功，已自动登录！", "ok");
+          setTimeout(() => closeModal("auth-modal"), 700);
+        } catch (err) { setAuthStatus(friendlyAuthErr(err), "err"); }
+      });
+      $("#av-resend").addEventListener("click", async () => {
+        if (!S.sb || !authState.pendingEmail) return;
+        setAuthStatus("正在重新发送验证码...");
+        try {
+          const { error } = await S.sb.auth.resend({ type: "signup", email: authState.pendingEmail });
+          if (error) throw error;
+          startResendCooldown("av-resend", 60);
+          setAuthStatus("新的 6 位验证码已发送，请查收邮箱。", "ok");
+        } catch (err) { setAuthStatus(friendlyAuthErr(err), "err"); }
+      });
+
+      // 忘记密码：发送验证码 → 校验 6 位 PIN 并设置新密码
+      async function sendRecoveryPin(email) {
+        const { error } = await S.sb.auth.resetPasswordForEmail(email);
+        if (error) throw error;
+        authState.pendingEmail = email;
+        $("#fp-email-text").textContent = email;
+        $("#fp-send-form").style.display = "none";
+        $("#fp-reset-form").style.display = "grid";
+        clearPin("pin-recovery", true);
+        startResendCooldown("fp-resend", 60);
+        setAuthStatus("6 位重置验证码已发送，请查收邮箱。", "ok");
+      }
+      $("#fp-send-form").addEventListener("submit", async e => {
+        e.preventDefault();
+        if (!S.sbReady || !S.sb) { setAuthStatus("账号系统正在初始化，请稍后重试。"); return; }
+        const email = $("#fp-email").value.trim();
+        setAuthStatus("正在发送验证码...");
+        try { await sendRecoveryPin(email); }
+        catch (err) { setAuthStatus(friendlyAuthErr(err), "err"); }
+      });
+      $("#fp-resend").addEventListener("click", async () => {
+        if (!S.sb || !authState.pendingEmail) return;
+        setAuthStatus("正在重新发送...");
+        try { await sendRecoveryPin(authState.pendingEmail); }
+        catch (err) { setAuthStatus(friendlyAuthErr(err), "err"); }
+      });
+      $("#fp-reset-form").addEventListener("submit", async e => {
+        e.preventDefault();
+        if (!S.sbReady || !S.sb) { setAuthStatus("账号系统正在初始化，请稍后重试。"); return; }
+        const token = getPinValue("pin-recovery");
+        const p1 = $("#fp-new-pass").value, p2 = $("#fp-new-pass2").value;
+        if (token.length !== 6) { setAuthStatus("请输入完整的 6 位数字验证码。", "err"); return; }
+        if (p1.length < 6) { setAuthStatus("新密码至少需要 6 位。", "err"); return; }
+        if (p1 !== p2) { setAuthStatus("两次输入的新密码不一致。", "err"); return; }
+        setAuthStatus("正在验证并更新密码...");
+        try {
+          const { error: vErr } = await S.sb.auth.verifyOtp({ email: authState.pendingEmail, token, type: "recovery" });
+          if (vErr) throw vErr;
+          const { error: uErr } = await S.sb.auth.updateUser({ password: p1 });
+          if (uErr) throw uErr;
+          $("#fp-new-pass").value = ""; $("#fp-new-pass2").value = "";
+          setAuthStatus("密码已重置并自动登录！", "ok");
+          setTimeout(() => closeModal("auth-modal"), 900);
+        } catch (err) { setAuthStatus(friendlyAuthErr(err), "err"); }
+      });
+
+      // 忘记 NetID：发送邮箱 OTP → 校验 6 位 PIN → 登录并展示绑定 NetID
+      async function sendNetIdPin(email) {
+        const { error } = await S.sb.auth.signInWithOtp({ email, options: { shouldCreateUser: false } });
+        if (error) throw error;
+        authState.pendingEmail = email;
+        $("#fn-email-text").textContent = email;
+        $("#fn-send-form").style.display = "none";
+        $("#fn-verify-form").style.display = "grid";
+        $("#fn-result-wrap").style.display = "none";
+        clearPin("pin-netid", true);
+        startResendCooldown("fn-resend", 60);
+        setAuthStatus("6 位验证码已发送（邮件内同时附有你的 NetID）。", "ok");
+      }
+      $("#fn-send-form").addEventListener("submit", async e => {
+        e.preventDefault();
+        if (!S.sbReady || !S.sb) { setAuthStatus("账号系统正在初始化，请稍后重试。"); return; }
+        const email = $("#fn-email").value.trim();
+        setAuthStatus("正在发送验证码...");
+        try { await sendNetIdPin(email); }
+        catch (err) { setAuthStatus(friendlyAuthErr(err), "err"); }
+      });
+      $("#fn-resend").addEventListener("click", async () => {
+        if (!S.sb || !authState.pendingEmail) return;
+        setAuthStatus("正在重新发送...");
+        try { await sendNetIdPin(authState.pendingEmail); }
+        catch (err) { setAuthStatus(friendlyAuthErr(err), "err"); }
+      });
+      $("#fn-verify-form").addEventListener("submit", async e => {
+        e.preventDefault();
+        if (!S.sbReady || !S.sb) { setAuthStatus("账号系统正在初始化，请稍后重试。"); return; }
+        const token = getPinValue("pin-netid");
+        if (token.length !== 6) { setAuthStatus("请输入完整的 6 位数字验证码。", "err"); return; }
+        setAuthStatus("正在验证身份...");
+        try {
+          const { data, error } = await S.sb.auth.verifyOtp({ email: authState.pendingEmail, token, type: "email" });
+          if (error) throw error;
+          if (data?.user) S.user = data.user;
+          await loadProfile();
+          const nid = S.profile?.net_id || S.user?.user_metadata?.net_id || "";
+          $("#fn-result-id").textContent = nid ? nid : "尚未设置 NetID";
+          $("#fn-copy-btn").style.display = nid ? "inline-flex" : "none";
+          $("#fn-copy-btn").onclick = () => copy(nid, `已复制 NetID：${nid}`);
+          $("#fn-verify-form").style.display = "none";
+          $("#fn-result-wrap").style.display = "block";
+          setAuthStatus(nid ? "验证成功，已为你找回 NetID 并登录！" : "验证成功！你暂未设置 NetID，可进入个人主页设置。", "ok");
+        } catch (err) { setAuthStatus(friendlyAuthErr(err), "err"); }
+      });
+      $("#fn-profile-btn").addEventListener("click", () => {
+        closeModal("auth-modal");
+        switchTab("profile");
       });
 
       $("#btn-post-moment").addEventListener("click", async () => {
