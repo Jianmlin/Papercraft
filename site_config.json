@@ -30,7 +30,7 @@
     "anonKey": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImFvd2t2bXFyeWlwYmFxcndhZ21mIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTgwNzEyNzUsImV4cCI6MjExMzY0NzI3NX0.uKiHzsA3svBRYamhPmGD35y5cVNcY5G3uhZVpiUJbCY"
   },
   "banner": {
-    "enabled": true,
+    "enabled": false,
     "theme": "dark",
     "text": "欢迎来到谁说这豆老啊 · 航空纸模免费图纸档案馆！持续更新中。",
     "link": "",
@@ -69,7 +69,7 @@
       "linkText": "打开小红书主页",
       "linkUrl": "https://xhslink.com/m/1xY6H1yevjx",
       "trigger": "delay",
-      "delaySec": 18,
+      "delaySec": 10,
       "scrollPct": 0,
       "freq": "session",
       "showOnce": true,
