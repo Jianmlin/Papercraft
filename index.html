@@ -690,6 +690,50 @@
       .toc-ft-actions { width: 100%; margin-left: 0; }
       .toc-ft-actions .btn-ink { flex: 1; }
     }
+
+    /* Guide tab — minimalist editorial layout */
+    .gd-two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; align-items: stretch; }
+    .gd-row { margin-top: 20px; }
+    .gd-note { margin-top: 12px; padding: 10px 12px; border-left: 2px solid var(--ink); background: var(--surface-2); font-size: 12.5px; line-height: 1.62; color: var(--ink-2); }
+    .gd-copy-bar { margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--line); display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+    .gd-copy-text { font-size: 12px; color: var(--ink-2); line-height: 1.5; flex: 1; min-width: 180px; }
+    .gd-copy-text strong { color: var(--ink); font-weight: 600; }
+    .gd-tbl-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    .gd-tbl td.gd-mono { font-family: var(--mono); white-space: nowrap; font-variant-numeric: tabular-nums; }
+    .gd-tbl .gd-desc-sub { display: none; font-size: 11px; color: var(--ink-3); font-weight: 400; margin-top: 2px; line-height: 1.4; }
+    .gd-tools-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 34px; }
+    .gd-list { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--line); }
+    .gd-item { display: grid; grid-template-columns: 62px minmax(0, 1fr); gap: 12px; padding: 11px 0; border-bottom: 1px solid var(--line); align-items: start; }
+    .gd-list .gd-item:last-child { border-bottom: 0; padding-bottom: 0; }
+    .gd-tag { font-size: 11px; font-weight: 600; padding: 2px 7px; border-radius: 999px; background: var(--bg); color: var(--ink-2); border: 1px solid var(--line); text-align: center; white-space: nowrap; margin-top: 1px; }
+    .gd-tag.core { background: var(--ink); color: #fff; border-color: var(--ink); }
+    .gd-tag.avoid { background: #fdf5f5; color: var(--danger); border-color: #ecd0d0; }
+    .gd-item strong { display: block; font-size: 13px; font-weight: 600; color: var(--ink); margin-bottom: 2px; }
+    .gd-item span { display: block; font-size: 12.5px; color: var(--ink-2); line-height: 1.58; }
+    .gd-steps { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--line); }
+    .gd-step { display: grid; grid-template-columns: 32px minmax(0, 1fr); gap: 10px; padding: 11px 0; border-bottom: 1px solid var(--line); align-items: baseline; }
+    .gd-step:last-child { border-bottom: 0; padding-bottom: 0; }
+    .gd-step-no { font-family: var(--mono); font-size: 11.5px; font-weight: 600; color: var(--ink-3); font-variant-numeric: tabular-nums; }
+    .gd-step strong { color: var(--ink); font-weight: 600; font-size: 13px; }
+    .gd-step p { margin: 2px 0 0; font-size: 12.5px; color: var(--ink-2); line-height: 1.58; }
+    .gd-faq { margin: 0; border-top: 1px solid var(--line); }
+    .gd-faq-row { padding: 11px 0; border-bottom: 1px solid var(--line); }
+    .gd-faq-row:last-child { border-bottom: 0; padding-bottom: 0; }
+    .gd-faq-row dt { font-size: 13px; font-weight: 600; color: var(--ink); margin: 0 0 3px; }
+    .gd-faq-row dd { margin: 0; font-size: 12.5px; color: var(--ink-2); line-height: 1.58; }
+    .gd-pick { margin-top: 20px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-card); padding: 16px 20px; display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap; }
+    .gd-pick strong { display: block; font-size: 13.5px; color: var(--ink); }
+    .gd-pick span { font-size: 12.5px; color: var(--ink-3); }
+    .gd-pick-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+    .gd-tip-tight { margin-top: 14px; }
+    @media (max-width: 780px) {
+      .gd-two, .gd-tools-grid { grid-template-columns: 1fr; }
+      .gd-tools-grid .gd-list:first-child .gd-item:last-child { border-bottom: 1px solid var(--line); padding-bottom: 11px; }
+      .gd-tools-grid .gd-list + .gd-list { border-top: 0; }
+      .gd-tbl .gd-col-note { display: none; }
+      .gd-tbl .gd-desc-sub { display: block; }
+      .gd-pick { padding: 14px 16px; }
+    }
     .swatches { display: flex; gap: 8px; }
     .swatch { width: 26px; height: 26px; border-radius: 6px; border: 2px solid transparent; padding: 0; }
     .swatch.active { border-color: var(--ink); outline: 1px solid #fff; outline-offset: -3px; }
@@ -1139,31 +1183,180 @@
       </div>
     </section>
 
-    <!-- ========== 打印指南 ========== -->
+    <!-- ========== 打印与拼装指南 ========== -->
     <section class="view" id="view-guide">
-      <div class="two">
+      <div class="gd-two">
         <div class="panel">
-          <h3>纸张克重建议</h3>
-          <table class="tbl">
-            <thead><tr><th>比例</th><th>纸张</th><th>克重</th></tr></thead>
-            <tbody>
-              <tr><td>1:120</td><td>A4 哑光卡纸</td><td><strong>160g</strong></td></tr>
-              <tr><td>1:100</td><td>A4 哑光卡纸</td><td><strong>180g</strong></td></tr>
-              <tr><td>1:72</td><td>A4 哑光卡纸</td><td><strong>200g</strong></td></tr>
-            </tbody>
-          </table>
+          <h3>纸张克重与材质建议</h3>
+          <div class="gd-tbl-wrap">
+            <table class="tbl gd-tbl">
+              <thead>
+                <tr><th>比例</th><th>推荐纸张</th><th>克重</th><th class="gd-col-note">适用说明</th></tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="gd-mono">1:120<span class="gd-desc-sub">最推荐，兼顾挺度与机头弯曲</span></td>
+                  <td>A4 哑光卡纸</td>
+                  <td class="gd-mono"><strong>160g</strong></td>
+                  <td class="gd-col-note">最推荐，兼顾挺度与机头弯曲</td>
+                </tr>
+                <tr>
+                  <td class="gd-mono">1:100<span class="gd-desc-sub">桌面展示尺寸，机身更结实</span></td>
+                  <td>A4 哑光卡纸</td>
+                  <td class="gd-mono"><strong>180g</strong></td>
+                  <td class="gd-col-note">桌面展示尺寸，机身更结实</td>
+                </tr>
+                <tr>
+                  <td class="gd-mono">1:72<span class="gd-desc-sub">大尺寸展示，建议加厚内衬肋骨</span></td>
+                  <td>A4 哑光卡纸</td>
+                  <td class="gd-mono"><strong>200g</strong></td>
+                  <td class="gd-col-note">大尺寸展示，建议加厚内衬肋骨</td>
+                </tr>
+                <tr>
+                  <td class="gd-mono">细小件<span class="gd-desc-sub">天线、起落架细杆、翼尖小翼更易折</span></td>
+                  <td>普通打印纸</td>
+                  <td class="gd-mono"><strong>80–120g</strong></td>
+                  <td class="gd-col-note">天线、起落架细杆、翼尖小翼更易折</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="gd-note">
+            优先选 <strong>哑光 / 不反光白卡纸</strong>（家用喷墨机建议选哑光彩喷纸）。光面铜版纸虽然鲜艳，但白乳胶干得慢、表面易留胶印，新手慎选。
+          </div>
         </div>
+
         <div class="panel">
-          <h3>打印设置（必看）</h3>
+          <h3>打印设置（必看避坑）</h3>
           <ul class="ul">
-            <li>电脑端用 Acrobat / Chrome / Edge 打开，<strong>不要用微信直接打</strong>。</li>
-            <li>缩放务必选 <strong>「实际大小 / 100%」</strong>，关闭「适合纸张」。</li>
-            <li>单面彩色高精度，打印前预览确认零件不被裁边。</li>
-            <li>工具：笔刀 + 11# 刀片、钢尺、切割垫、压痕笔、白乳胶、牙签、镊子。</li>
+            <li>电脑端用 Acrobat / Chrome / Edge 打开，<strong>不要用微信或 QQ 内置预览直接打</strong>（易被自动缩小或偏色）。</li>
+            <li>缩放务必选 <strong>「实际大小 / 100%」</strong>，关闭「适合纸张 / 缩放以适应页面」。</li>
+            <li><strong>单面彩色高精度</strong>打印（图文店优先选彩色激光，出墨不洇、不怕潮）。</li>
+            <li>打印前先看预览，确认四周零件与折边标记没有被裁切。</li>
+            <li>多页机型建议<strong>先打第 1 页核对比例</strong>，确认尺寸正常再一次打完剩余页面。</li>
+          </ul>
+          <div class="gd-copy-bar">
+            <div class="gd-copy-text">
+              <strong>图文店直接说：</strong>A4 160g 哑光白卡，单面彩色激光，100% 原比例不缩放。
+            </div>
+            <button type="button" class="btn-line" data-copy="你好，帮我打印这份 PDF，要求：A4 160g 哑光白卡纸，单面彩色激光，100% 实际大小不缩放，关闭适合纸张，谢谢。" style="height:30px;padding:0 12px;font-size:12px;flex-shrink:0;">复制话术</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel gd-row">
+        <h3>工具与耗材推荐</h3>
+        <div class="gd-tools-grid">
+          <ul class="gd-list">
+            <li class="gd-item">
+              <span class="gd-tag core">必备</span>
+              <div><strong>笔刀 + 11# 替刃</strong><span>比美工刀更适合切机头弧线、小舱门与圆角零件，刀钝了立刻换片。</span></div>
+            </li>
+            <li class="gd-item">
+              <span class="gd-tag core">必备</span>
+              <div><strong>不锈钢直尺 + 切割垫</strong><span>A4 或 A3 自愈垫垫底，机身长接缝贴钢尺一次下刀，边缘更笔直。</span></div>
+            </li>
+            <li class="gd-item">
+              <span class="gd-tag core">必备</span>
+              <div><strong>压痕笔 / 没水圆珠笔</strong><span>沿折线先压痕再裁切，折口利落平整、卡纸表面不容易爆边起白。</span></div>
+            </li>
+            <li class="gd-item">
+              <span class="gd-tag core">必备</span>
+              <div><strong>白乳胶 + 牙签</strong><span>挤少量白乳胶在废纸上，用牙签薄涂均匀；干后透明、容错率高。</span></div>
+            </li>
+          </ul>
+          <ul class="gd-list">
+            <li class="gd-item">
+              <span class="gd-tag">进阶</span>
+              <div><strong>圆棍 / 铅笔 / 毛衣针</strong><span>用来滚卷机身圆筒和发动机进气道，先塑成自然弧度再粘接，避免折成多边形。</span></div>
+            </li>
+            <li class="gd-item">
+              <span class="gd-tag">进阶</span>
+              <div><strong>尖头弯镊子</strong><span>夹持翼尖小翼、起落架和细小吊舱更稳，也能伸进机身内部按压粘舌。</span></div>
+            </li>
+            <li class="gd-item">
+              <span class="gd-tag">进阶</span>
+              <div><strong>同色系水彩笔 / 马克笔</strong><span>裁切完给白色纸边轻涂一圈「补色」，深色航司涂装的接缝质感提升最明显。</span></div>
+            </li>
+            <li class="gd-item">
+              <span class="gd-tag avoid">避坑</span>
+              <div><strong>尽量避开固体胶棒与 502</strong><span>固体胶棒粘力弱易弹开；502 会渗透纸纤维导致变脆、发白留印，一般不建议。</span></div>
+            </li>
           </ul>
         </div>
       </div>
-      <div class="tip-strip" id="guide-tip-strip">
+
+      <div class="gd-two gd-row">
+        <div class="panel">
+          <h3>推荐拼装顺序</h3>
+          <ol class="gd-steps">
+            <li class="gd-step">
+              <span class="gd-step-no">01</span>
+              <div><strong>通读图纸与分类</strong><p>先确认机头、中段机身、主翼、尾翼与发动机对应关系，按拼装阶段分批剪下，避免零件弄丢。</p></div>
+            </li>
+            <li class="gd-step">
+              <span class="gd-step-no">02</span>
+              <div><strong>先压痕，再裁切补边</strong><p>压好折痕后精准沿线裁下，用相近颜色彩笔轻轻扫一遍白色断面，注意不要蹭到印刷面。</p></div>
+            </li>
+            <li class="gd-step">
+              <span class="gd-step-no">03</span>
+              <div><strong>先卷弧，再薄涂粘合</strong><p>机身圆筒与发动机短舱先在桌边或圆棍上反复滚卷成自然弧度，再薄涂白乳胶对接合拢。</p></div>
+            </li>
+            <li class="gd-step">
+              <span class="gd-step-no">04</span>
+              <div><strong>机头提前配重（带起落架版）</strong><p>封闭机头前塞入一小团橡皮泥、螺母或硬币试摆重心，防止完工后机头翘起「坐尾」。</p></div>
+            </li>
+            <li class="gd-step">
+              <span class="gd-step-no">05</span>
+              <div><strong>主翼与尾翼对称校准</strong><p>等机身干透再装机翼和尾翼，从机头正视检查上反角对称，从正上方检查机翼与垂尾垂直。</p></div>
+            </li>
+            <li class="gd-step">
+              <span class="gd-step-no">06</span>
+              <div><strong>小件收尾与防潮保存</strong><p>最后装发动机、翼尖小翼、起落架与天线；成品避开潮湿和阳光直射，可薄喷哑光保护漆防褪色。</p></div>
+            </li>
+          </ol>
+        </div>
+
+        <div class="panel">
+          <h3>新手常见问题与排错</h3>
+          <dl class="gd-faq">
+            <div class="gd-faq-row">
+              <dt>为什么机身接缝对不齐、一头大一头小？</dt>
+              <dd>多数是打印时被自动「适合纸张」缩放了，或切边歪斜/没提前卷弧。建议用直尺对比两页边缘比例。</dd>
+            </div>
+            <div class="gd-faq-row">
+              <dt>涂胶后纸面起皱、发软怎么办？</dt>
+              <dd>白乳胶涂太厚、水分浸软卡纸所致。改用牙签薄刮一层，稍等几秒微干发黏再贴合压紧。</dd>
+            </div>
+            <div class="gd-faq-row">
+              <dt>粘完总往后翘（坐尾）怎么办？</dt>
+              <dd>带起落架机型重心偏后，在机头舱段合拢前补一点配重（橡皮泥/小螺母），并确认主起落架位置准确。</dd>
+            </div>
+            <div class="gd-faq-row">
+              <dt>接缝处露白边很明显怎么办？</dt>
+              <dd>裁完零件用同色马克笔或彩铅轻扫纸边断面，深蓝、红、黑等深色涂装补完后观感干净很多。</dd>
+            </div>
+            <div class="gd-faq-row">
+              <dt>第一架推荐挑哪类图纸练手？</dt>
+              <dd>建议从「简模」+ 白底常规涂装的窄体机（如 A320 / B737）开始，熟练弧形机头后再挑战宽体机与精模。</dd>
+            </div>
+          </dl>
+        </div>
+      </div>
+
+      <div class="gd-pick">
+        <div>
+          <strong>准备好开动了吗？</strong>
+          <span>直接按难度去档案库挑一架练手，遇到拼装问题也可以到留言板和飞友交流。</span>
+        </div>
+        <div class="gd-pick-actions">
+          <button type="button" class="btn-ink" data-guide-tier="简模" style="height:34px;padding:0 16px;">筛选简模练手</button>
+          <button type="button" class="btn-line" data-guide-tier="精模" style="height:34px;padding:0 14px;">看看精模进阶</button>
+          <button type="button" class="btn-line" data-tab="moments" style="height:34px;padding:0 14px;">去留言板交流</button>
+        </div>
+      </div>
+
+      <div class="tip-strip gd-tip-tight" id="guide-tip-strip">
         <div>
           <strong>觉得图纸好看？</strong>
           <span>所有公开图纸均免费分享，如果对你有所帮助，欢迎自愿打赏支持持续更新。</span>
@@ -3921,6 +4114,16 @@
 
       $$("#scope-seg button").forEach(b => b.addEventListener("click", () => { S.scope = b.dataset.scope; S.family = "all"; S.limit = 24; $$("#scope-seg button").forEach(x => x.classList.toggle("active", x === b)); renderFamilyChips(); renderCatalog(); }));
       $$("#tier-chips button").forEach(b => b.addEventListener("click", () => { S.tier = b.dataset.tier; S.limit = 24; $$("#tier-chips button").forEach(x => x.classList.toggle("active", x === b)); renderCatalog(); }));
+      $$("[data-guide-tier]").forEach(b => b.addEventListener("click", () => {
+        const tier = b.dataset.guideTier;
+        S.scope = "all"; S.family = "all"; S.tier = tier; S.limit = 24;
+        $$("#scope-seg button").forEach(x => x.classList.toggle("active", x.dataset.scope === "all"));
+        $$("#tier-chips button").forEach(x => x.classList.toggle("active", x.dataset.tier === tier));
+        renderFamilyChips();
+        renderCatalog();
+        switchTab("archive");
+        toast(`已筛选：${tier}图纸`);
+      }));
       $("#q-in").addEventListener("input", e => { S.q = e.target.value; S.limit = 24; renderCatalog(); });
       $("#sort-sel").addEventListener("change", e => { S.sort = e.target.value; renderCatalog(); });
       $("#v-grid").addEventListener("click", () => { S.view = "grid"; $("#v-grid").classList.add("active"); $("#v-list").classList.remove("active"); renderCatalog(); });
