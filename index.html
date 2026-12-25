@@ -354,9 +354,11 @@
     .ue-seg-labels span.on { color: var(--ink); font-weight: 600; }
     .ue-headline { margin: 0 0 6px; font-size: 17px; font-weight: 600; letter-spacing: -0.02em; line-height: 1.4; color: var(--ink); }
     .ue-subline { margin: 0; font-size: 13px; line-height: 1.55; color: var(--ink-2); }
-    .ue-art { display: flex; align-items: center; justify-content: center; padding: 34px 12px 30px; }
-    .ue-art svg { width: min(260px, 76%); height: auto; display: block; }
-    .ue-art.moving svg { animation: ueFloat 2.8s ease-in-out infinite; }
+    .ue-art { display: flex; align-items: center; justify-content: center; padding: 24px 4px 22px; }
+    .ue-art img { width: min(440px, 96%); height: auto; display: block; mix-blend-mode: multiply; user-select: none; -webkit-user-drag: none; }
+    .ue-art.sq img { width: min(230px, 66%); }
+    .ue-art.muted img { opacity: 0.32; filter: grayscale(1); }
+    .ue-art.moving img { animation: ueFloat 3.2s ease-in-out infinite; }
     .ue-sheet { background: var(--surface); border: 1px solid var(--line); border-radius: 26px 26px 20px 20px; padding: 12px 22px 22px; box-shadow: 0 6px 24px rgba(20, 20, 19, 0.04); }
     .ue-grab { width: 38px; height: 4px; border-radius: 999px; background: #deded7; margin: 0 auto 18px; }
     .ue-deliver-row { display: flex; align-items: center; gap: 14px; padding-bottom: 18px; border-bottom: 1px solid #f0f0eb; }
@@ -389,7 +391,7 @@
     .ord-mine-row:hover { opacity: 0.72; }
     .ord-mine-row:last-child { border-bottom: 0; }
     .ue-empty-hint { padding: 48px 16px; text-align: center; color: var(--ink-3); font-size: 13.5px; line-height: 1.7; }
-    @media (prefers-reduced-motion: reduce) { .ue-seg.active::after, .ue-art.moving svg { animation: none; } }
+    @media (prefers-reduced-motion: reduce) { .ue-seg.active::after, .ue-art.moving img { animation: none; } }
     @media (max-width: 540px) { .flow-strip { grid-template-columns: repeat(2, 1fr); } .ue-sheet { padding: 12px 16px 18px; border-radius: 22px 22px 18px 18px; } .ue-seg-labels span { font-size: 10px; } .ue-art { padding: 26px 8px 22px; } }
 
     .list { display: flex; flex-direction: column; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-card); overflow: hidden; box-shadow: 0 1px 2px rgba(20, 20, 19, 0.025); }
@@ -1042,13 +1044,16 @@
               </div>
             </div>
             <div class="panel">
-              <h3>定制须知</h3>
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px;flex-wrap:wrap;">
+                <h3 style="margin:0;">定制须知</h3>
+                <button type="button" class="btn-line" data-open-tip style="height:28px;padding:0 12px;font-size:12px;">查看付款码</button>
+              </div>
               <ul class="ul">
-                <li>仅接受已有白模的涂装设计，暂不提供机体结构开发。</li>
-                <li>默认包含两次小范围修改，绘制错误免费修正。</li>
-                <li>提交订单后请保留单号，并留意邮箱与小红书私信确认。</li>
-                <li>未成年人付费需取得监护人同意。</li>
-                <li>基础模板源于 CityCraft，定制及分享以相关模板与素材授权范围为限。</li>
+                <li><strong>及时付款与状态说明</strong>：与创作者沟通并成功下单后请及时付款；<strong>付款成功前，查询订单的状态将保持为「待确认」</strong>。付款码均可在网站内找到，付款后请及时联系确认。</li>
+                <li><strong>退款规则</strong>：<strong>订单完成后均不可退款</strong>；若订单状态为<strong>「制作中」</strong>申请退款，将扣除<strong>价格的 50%</strong> 作为手续费；若状态为<strong>「待验收」</strong>，<strong>不可退款</strong>。</li>
+                <li><strong>误差免费修改</strong>：所有纸膜若存在任何误差，均<strong>免费修改直到无误差为止</strong>。</li>
+                <li>仅接受已有白模的涂装设计，暂不提供机体结构开发；提交后请保留单号并留意邮箱通知。</li>
+                <li>未成年人付费需取得监护人同意；基础模板源于 CityCraft，定制及分享以相关授权范围为限。</li>
               </ul>
             </div>
           </div>
@@ -3521,60 +3526,18 @@
     }
     const ORD_SHORT_LABELS = ["待确认", "制作中", "待验收", "已交付"];
     const ORD_HEADLINES = {
-      "待确认": "正在确认需求与排期...",
+      "待确认": "等待确认付款与排期...",
       "制作中": "正在为您绘制矢量涂装与细节...",
       "待验收": "成品初稿已完成，等待您验收...",
       "已通过邮件交付": "已通过电子邮件投递高清 PDF",
       "已取消": "该定制订单已取消",
     };
-    function orderStageSVG(status) {
-      if (status === "已通过邮件交付") {
-        return `<svg viewBox="0 0 260 128" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-          <rect x="64" y="42" width="132" height="74" rx="12" fill="#fff" stroke="#141413" stroke-width="2"/>
-          <path d="M68 48L130 88L192 48" stroke="#141413" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-          <path d="M168 18L204 28L178 44L174 34L168 18Z" fill="#141413"/>
-          <path d="M140 36C148 31 157 28 164 26" stroke="#b6b6ae" stroke-width="1.8" stroke-dasharray="4 4" stroke-linecap="round"/>
-          <circle cx="196" cy="94" r="14" fill="#141413"/>
-          <path d="M190 94L194.2 98.2L202.5 90" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-        </svg>`;
-      }
-      if (status === "待验收") {
-        return `<svg viewBox="0 0 260 128" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-          <line x1="28" y1="98" x2="232" y2="98" stroke="#dfdfd7" stroke-width="1.5" stroke-dasharray="4 5"/>
-          <path d="M36 74C46 66 64 64 88 64H168L196 34H208L192 64H218C223 64 226 67 224 72C222 76 218 78 212 78H56C44 78 36 76 36 74Z" fill="#fff" stroke="#141413" stroke-width="2" stroke-linejoin="round"/>
-          <path d="M106 72L134 86H150L132 72" fill="#ecece6" stroke="#141413" stroke-width="1.8" stroke-linejoin="round"/>
-          <circle cx="62" cy="70" r="2.2" fill="#141413"/><circle cx="72" cy="70" r="2.2" fill="#141413"/>
-          <circle cx="192" cy="44" r="17" fill="#fff" stroke="#141413" stroke-width="2"/>
-          <path d="M185 44L190 49L199 39" stroke="#141413" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-        </svg>`;
-      }
-      if (status === "待确认") {
-        return `<svg viewBox="0 0 260 128" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-          <rect x="78" y="20" width="104" height="92" rx="12" fill="#fff" stroke="#141413" stroke-width="2"/>
-          <rect x="106" y="12" width="48" height="16" rx="6" fill="#ecece6" stroke="#141413" stroke-width="2"/>
-          <line x1="98" y1="48" x2="162" y2="48" stroke="#141413" stroke-width="2" stroke-linecap="round"/>
-          <line x1="98" y1="66" x2="152" y2="66" stroke="#b9b9b1" stroke-width="2" stroke-linecap="round"/>
-          <line x1="98" y1="84" x2="138" y2="84" stroke="#b9b9b1" stroke-width="2" stroke-linecap="round"/>
-          <path d="M168 78L200 66L182 96L179 84L168 78Z" fill="#141413"/>
-        </svg>`;
-      }
-      if (status === "已取消") {
-        return `<svg viewBox="0 0 260 128" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-          <line x1="40" y1="84" x2="220" y2="84" stroke="#d4d4cc" stroke-width="2" stroke-linecap="round"/>
-          <circle cx="130" cy="54" r="22" fill="#fff" stroke="#a6a69e" stroke-width="2"/>
-          <path d="M122 46L138 62M138 46L122 62" stroke="#a6a69e" stroke-width="2.2" stroke-linecap="round"/>
-        </svg>`;
-      }
-      // 制作中 (default): sleek right-to-left aircraft side profile with blueprint ticks
-      return `<svg viewBox="0 0 260 128" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-        <line x1="22" y1="100" x2="238" y2="100" stroke="#dfdfd7" stroke-width="1.5"/>
-        <path d="M40 100V94M64 100V96M88 100V94M112 100V96M136 100V94M160 100V96M184 100V94M208 100V96" stroke="#c8c8bf" stroke-width="1.4" stroke-linecap="round"/>
-        <path d="M26 68C38 56 58 53 84 53H172L204 20H220L202 53H226C231 53 234 57 232 63C230 69 224 72 216 72H48C34 72 26 70 26 68Z" fill="#fff" stroke="#141413" stroke-width="2" stroke-linejoin="round"/>
-        <path d="M102 63L138 82H158L134 63" fill="#141413"/>
-        <rect x="40" y="59" width="11" height="5" rx="2.5" fill="#141413"/>
-        <circle cx="64" cy="61" r="1.8" fill="#141413"/><circle cx="74" cy="61" r="1.8" fill="#141413"/><circle cx="84" cy="61" r="1.8" fill="#141413"/><circle cx="94" cy="61" r="1.8" fill="#141413"/><circle cx="152" cy="61" r="1.8" fill="#141413"/><circle cx="162" cy="61" r="1.8" fill="#141413"/><circle cx="172" cy="61" r="1.8" fill="#141413"/>
-        <path d="M188 53L209 28" stroke="#dfdfd7" stroke-width="1.6" stroke-linecap="round"/>
-      </svg>`;
+    function orderStageArt(status) {
+      if (status === "已通过邮件交付") return { src: "./assets/order-art/delivered.jpg?v=1", cls: "sq", alt: "PDF 邮件交付" };
+      if (status === "待验收") return { src: "./assets/order-art/review.jpg?v=1", cls: "", alt: "待验收白模侧视" };
+      if (status === "待确认") return { src: "./assets/order-art/confirm.jpg?v=1", cls: "", alt: "待确认线稿蓝图" };
+      if (status === "已取消") return { src: "./assets/order-art/confirm.jpg?v=1", cls: "muted", alt: "订单已取消" };
+      return { src: "./assets/order-art/making.jpg?v=1", cls: "moving", alt: "制作中 A320neo 技术三视图蓝图" };
     }
 
     function renderOrderCard(o) {
@@ -3615,9 +3578,10 @@
         ${isCancel ? "" : `<div class="ue-seg-labels">${segLabels}</div>`}
 
         <h3 class="ue-headline">${esc(ORD_HEADLINES[o.status] || o.status)}</h3>
-        <p class="ue-subline">${esc(o.status_note || `最近更新：${fmtDateTime(o.updated_at || o.created_at)}`)}</p>
+        <p class="ue-subline">${esc(o.status_note || (o.status === "待确认" ? "付款成功前状态将保持为「待确认」，付款码可在下方查看。" : `最近更新：${fmtDateTime(o.updated_at || o.created_at)}`))}</p>
+        ${o.status === "待确认" ? `<div style="margin-top:10px;"><button type="button" class="ue-chip" data-ue-pay>查看付款码（付款后请及时确认）</button></div>` : ""}
 
-        <div class="ue-art ${o.status === "制作中" ? "moving" : ""}">${orderStageSVG(o.status)}</div>
+        ${(() => { const art = orderStageArt(o.status); return `<div class="ue-art ${art.cls}"><img src="${art.src}" alt="${esc(art.alt)}" /></div>`; })()}
 
         <div class="ue-sheet">
           <div class="ue-grab" aria-hidden="true"></div>
@@ -3646,6 +3610,9 @@
             </div>`).join("")}</div>
           </div>` : ""}
 
+          <div style="margin-top:14px;padding-top:14px;border-top:1px solid #f0f0eb;font-size:11.5px;color:var(--ink-3);line-height:1.65;">
+            须知：付款前保持「待确认」；「制作中」退款扣 50% 手续费；「待验收」及完成后不可退款；纸膜若有误差免费修改直到无误差。
+          </div>
           <button type="button" class="ue-cta-soft" data-ue-copy="${esc(o.order_no)}">复制单号 · 联系创作者</button>
         </div>
       `;
@@ -3678,6 +3645,7 @@
       box.innerHTML = renderOrderCard(data);
       $$("[data-ue-copy]", box).forEach(b => b.addEventListener("click", () => copy(b.dataset.ueCopy, `已复制单号：${b.dataset.ueCopy}`)));
       $$("[data-ue-refresh]", box).forEach(b => b.addEventListener("click", () => runOrderLookup(b.dataset.ueRefresh)));
+      $$("[data-ue-pay]", box).forEach(b => b.addEventListener("click", () => { renderTipQR(tipChannel); openModal("tip-modal"); }));
     }
 
     function updateQuote() {
@@ -4478,8 +4446,10 @@
             <div style="display:flex;gap:8px;flex-wrap:wrap;">
               <button type="button" class="btn-ink" id="oc-copy" style="flex:1;height:34px;">复制单号</button>
               <button type="button" class="btn-line" id="oc-track" style="flex:1;height:34px;">查看进度</button>
+              <button type="button" class="btn-line" id="oc-pay" style="flex:1;height:34px;">查看付款码</button>
             </div>
           </div>`;
+          $("#oc-pay")?.addEventListener("click", () => { renderTipQR(tipChannel); openModal("tip-modal"); });
           $("#oc-copy")?.addEventListener("click", () => copy(no, `已复制单号：${no}`));
           $("#oc-track")?.addEventListener("click", () => {
             setCustomSub("track");
