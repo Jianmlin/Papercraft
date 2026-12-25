@@ -1121,3 +1121,240 @@ end;
 $$;
 
 grant execute on function public.check_access_status(text) to anon, authenticated;
+
+-- ============================================================
+-- Custom Commission Orders & Admin Custom Email Logs
+-- ============================================================
+
+-- 1) Custom orders table (PDF email delivery tracking)
+create table if not exists public.custom_orders (
+  order_no text primary key,
+  user_id uuid references auth.users(id) on delete set null,
+  contact_name text,
+  contact_email text not null check (char_length(trim(contact_email)) between 5 and 160),
+  contact_channel text,
+  tier text not null default '简模定制',
+  complexity text not null default '常规涂装',
+  exclusivity text not null default 'public',
+  scale text not null default '1:120',
+  aircraft text not null check (char_length(trim(aircraft)) between 1 and 120),
+  livery text not null check (char_length(trim(livery)) between 1 and 180),
+  registration text,
+  note text,
+  quoted_price text,
+  estimated_days text,
+  status text not null default '待确认' check (status in ('待确认','制作中','待验收','已通过邮件交付','已取消')),
+  progress_pct integer not null default 15 check (progress_pct between 0 and 100),
+  status_note text,
+  timeline jsonb not null default '[]'::jsonb,
+  delivered_at timestamptz,
+  created_at timestamptz not null default now(),
+  updated_at timestamptz not null default now()
+);
+
+create index if not exists idx_custom_orders_user on public.custom_orders (user_id, created_at desc);
+create index if not exists idx_custom_orders_status on public.custom_orders (status, updated_at desc);
+create index if not exists idx_custom_orders_created on public.custom_orders (created_at desc);
+
+alter table public.custom_orders enable row level security;
+drop policy if exists "custom_orders_select_own_or_admin" on public.custom_orders;
+create policy "custom_orders_select_own_or_admin" on public.custom_orders
+  for select to authenticated using (auth.uid() = user_id or public.is_admin());
+drop policy if exists "custom_orders_insert_admin" on public.custom_orders;
+create policy "custom_orders_insert_admin" on public.custom_orders
+  for insert to authenticated with check (public.is_admin());
+drop policy if exists "custom_orders_update_admin" on public.custom_orders;
+create policy "custom_orders_update_admin" on public.custom_orders
+  for update to authenticated using (public.is_admin()) with check (public.is_admin());
+drop policy if exists "custom_orders_delete_admin" on public.custom_orders;
+create policy "custom_orders_delete_admin" on public.custom_orders
+  for delete to authenticated using (public.is_admin());
+
+revoke all on public.custom_orders from anon;
+grant select, insert, update, delete on public.custom_orders to authenticated;
+
+-- Helper: mask email for public order status lookups
+create or replace function public.mask_email(p_email text)
+returns text
+language plpgsql
+immutable
+as $$
+declare
+  v_local text;
+  v_dom text;
+begin
+  if p_email is null or position('@' in p_email) = 0 then return '—'; end if;
+  v_local := split_part(p_email, '@', 1);
+  v_dom := split_part(p_email, '@', 2);
+  if char_length(v_local) <= 2 then
+    return left(v_local, 1) || '***@' || v_dom;
+  end if;
+  return left(v_local, 2) || '***' || '@' || v_dom;
+end;
+$$;
+
+-- RPC: Create a custom order (guest or logged-in user)
+create or replace function public.create_custom_order(
+  p_aircraft text,
+  p_livery text,
+  p_contact_email text,
+  p_contact_name text default null,
+  p_contact_channel text default null,
+  p_tier text default '简模定制',
+  p_complexity text default '常规涂装',
+  p_exclusivity text default 'public',
+  p_scale text default '1:120',
+  p_registration text default null,
+  p_note text default null,
+  p_quoted_price text default null
+)
+returns jsonb
+language plpgsql
+security definer
+set search_path = public
+as $$
+declare
+  v_email text := trim(coalesce(p_contact_email, ''));
+  v_ac text := trim(coalesce(p_aircraft, ''));
+  v_liv text := trim(coalesce(p_livery, ''));
+  v_no text;
+  v_tries integer := 0;
+  v_tl jsonb;
+  v_row public.custom_orders%rowtype;
+begin
+  if char_length(v_ac) < 1 or char_length(v_ac) > 120 then
+    raise exception '请填写期望机型（1–120 字）';
+  end if;
+  if char_length(v_liv) < 1 or char_length(v_liv) > 180 then
+    raise exception '请填写航司或涂装主题（1–180 字）';
+  end if;
+  if v_email !~ '^[^@\s]+@[^@\s]+\.[^@\s]+$' then
+    raise exception '请填写有效的接收邮箱，用于最终投递 PDF 图纸';
+  end if;
+
+  loop
+    v_tries := v_tries + 1;
+    v_no := 'OD-' || to_char(now() at time zone 'Asia/Shanghai', 'YYMMDD') || '-' || upper(substring(md5(gen_random_uuid()::text) from 1 for 4));
+    exit when not exists (select 1 from public.custom_orders where order_no = v_no);
+    if v_tries > 10 then raise exception '生成单号失败，请重试'; end if;
+  end loop;
+
+  v_tl := jsonb_build_array(
+    jsonb_build_object(
+      'time', to_char(now() at time zone 'UTC', 'YYYY-MM-DD"T"HH24:MI:SS"Z"'),
+      'status', '待确认',
+      'note', '定制需求已提交，等待创作者确认需求与报价。'
+    )
+  );
+
+  insert into public.custom_orders (
+    order_no, user_id, contact_name, contact_email, contact_channel,
+    tier, complexity, exclusivity, scale, aircraft, livery,
+    registration, note, quoted_price, status, progress_pct, status_note, timeline
+  ) values (
+    v_no, auth.uid(),
+    nullif(trim(coalesce(p_contact_name, '')), ''),
+    v_email,
+    nullif(trim(coalesce(p_contact_channel, '')), ''),
+    coalesce(nullif(trim(p_tier), ''), '简模定制'),
+    coalesce(nullif(trim(p_complexity), ''), '常规涂装'),
+    case when p_exclusivity = 'private' then 'private' else 'public' end,
+    coalesce(nullif(trim(p_scale), ''), '1:120'),
+    v_ac, v_liv,
+    nullif(trim(coalesce(p_registration, '')), ''),
+    nullif(trim(coalesce(p_note, '')), ''),
+    nullif(trim(coalesce(p_quoted_price, '')), ''),
+    '待确认', 15,
+    '需求已收到，请保留单号并留意小红书私信或邮箱通知。',
+    v_tl
+  ) returning * into v_row;
+
+  return jsonb_build_object(
+    'order_no', v_row.order_no,
+    'status', v_row.status,
+    'progress_pct', v_row.progress_pct,
+    'created_at', v_row.created_at
+  );
+end;
+$$;
+grant execute on function public.create_custom_order(text,text,text,text,text,text,text,text,text,text,text,text) to anon, authenticated;
+
+-- RPC: Public order status lookup by exact order_no (masks email for privacy)
+create or replace function public.lookup_custom_order(p_order_no text)
+returns jsonb
+language plpgsql
+stable
+security definer
+set search_path = public
+as $$
+declare
+  v_code text := upper(trim(coalesce(p_order_no, '')));
+  v_row public.custom_orders%rowtype;
+  v_show_email boolean := false;
+begin
+  if char_length(v_code) < 4 then
+    return jsonb_build_object('found', false, 'error', '请输入完整的定制单号（如 OD-261225-A3F8）');
+  end if;
+
+  select * into v_row from public.custom_orders where upper(order_no) = v_code limit 1;
+  if not found then
+    return jsonb_build_object('found', false, 'error', '未查到该单号，请核对是否输入有误。');
+  end if;
+
+  v_show_email := (auth.uid() is not null and (v_row.user_id = auth.uid() or public.is_admin()));
+
+  return jsonb_build_object(
+    'found', true,
+    'order_no', v_row.order_no,
+    'tier', v_row.tier,
+    'complexity', v_row.complexity,
+    'exclusivity', v_row.exclusivity,
+    'scale', v_row.scale,
+    'aircraft', v_row.aircraft,
+    'livery', v_row.livery,
+    'registration', v_row.registration,
+    'contact_name', v_row.contact_name,
+    'contact_email_masked', case when v_show_email then v_row.contact_email else public.mask_email(v_row.contact_email) end,
+    'quoted_price', v_row.quoted_price,
+    'estimated_days', v_row.estimated_days,
+    'status', v_row.status,
+    'progress_pct', v_row.progress_pct,
+    'status_note', v_row.status_note,
+    'timeline', v_row.timeline,
+    'delivered_at', v_row.delivered_at,
+    'created_at', v_row.created_at,
+    'updated_at', v_row.updated_at
+  );
+end;
+$$;
+grant execute on function public.lookup_custom_order(text) to anon, authenticated;
+
+-- 2) Admin custom email send logs
+create table if not exists public.email_logs (
+  id uuid primary key default gen_random_uuid(),
+  to_addrs text not null,
+  cc_addrs text,
+  subject text not null,
+  heading text,
+  body_preview text,
+  order_no text,
+  status text not null default 'sent' check (status in ('sent', 'failed')),
+  error_msg text,
+  sent_by uuid references auth.users(id) on delete set null,
+  created_at timestamptz not null default now()
+);
+create index if not exists idx_email_logs_created on public.email_logs (created_at desc);
+
+alter table public.email_logs enable row level security;
+drop policy if exists "email_logs_admin_select" on public.email_logs;
+create policy "email_logs_admin_select" on public.email_logs
+  for select to authenticated using (public.is_admin());
+drop policy if exists "email_logs_admin_insert" on public.email_logs;
+create policy "email_logs_admin_insert" on public.email_logs
+  for insert to authenticated with check (public.is_admin());
+drop policy if exists "email_logs_admin_delete" on public.email_logs;
+create policy "email_logs_admin_delete" on public.email_logs
+  for delete to authenticated using (public.is_admin());
+
+revoke all on public.email_logs from anon;
+grant select, insert, delete on public.email_logs to authenticated;

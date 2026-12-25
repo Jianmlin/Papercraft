@@ -323,6 +323,35 @@
     .ban-card h2 { margin: 0 0 8px; font-size: 20px; font-weight: 600; letter-spacing: -0.02em; }
     .ban-card p { margin: 0 0 10px; font-size: 13.5px; color: var(--ink-2); line-height: 1.6; word-break: break-word; }
     .ban-meta { font-family: var(--mono); font-size: 11.5px; color: var(--ink-3); margin-top: 8px; }
+    .ord-switch { display: inline-flex; background: var(--surface); border: 1px solid var(--line); border-radius: 999px; padding: 3px; gap: 3px; margin-bottom: 16px; }
+    .ord-switch button { border: 0; background: transparent; padding: 7px 16px; border-radius: 999px; font-size: 13px; color: var(--ink-2); cursor: pointer; transition: background .14s, color .14s; white-space: nowrap; }
+    .ord-switch button.active { background: var(--ink); color: #fff; font-weight: 500; }
+    .flow-strip { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin-top: 12px; }
+    .flow-step { background: var(--bg); border: 1px solid var(--line); border-radius: 12px; padding: 10px 8px; text-align: center; }
+    .flow-step span { display: block; font-family: var(--mono); font-size: 10px; color: var(--ink-3); margin-bottom: 3px; }
+    .flow-step strong { display: block; font-size: 12px; color: var(--ink); font-weight: 600; }
+    .ord-card { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 22px; margin-top: 14px; }
+    .ord-hd { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; flex-wrap: wrap; padding-bottom: 14px; border-bottom: 1px solid var(--line); }
+    .ord-no { font-family: var(--mono); font-size: 17px; font-weight: 700; color: var(--ink); }
+    .ord-badge { display: inline-flex; align-items: center; padding: 4px 11px; border-radius: 999px; font-size: 12px; font-weight: 600; background: var(--ink); color: #fff; }
+    .ord-badge.muted { background: var(--bg); color: var(--ink-2); border: 1px solid var(--line-2); }
+    .ord-bar-bg { height: 6px; border-radius: 999px; background: var(--bg); border: 1px solid var(--line); overflow: hidden; margin: 16px 0 14px; }
+    .ord-bar-fill { height: 100%; background: var(--ink); border-radius: 999px; transition: width .3s var(--ease); }
+    .ord-steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-bottom: 16px; }
+    .ord-st { text-align: center; font-size: 11.5px; color: var(--ink-3); }
+    .ord-st.done { color: var(--ink); font-weight: 600; }
+    .ord-st i { display: block; width: 10px; height: 10px; border-radius: 50%; border: 2px solid var(--line-2); background: var(--surface); margin: 0 auto 5px; }
+    .ord-st.done i { background: var(--ink); border-color: var(--ink); }
+    .ord-tl { border-left: 1px solid var(--line-2); margin: 14px 0 0 6px; padding-left: 14px; display: flex; flex-direction: column; gap: 12px; }
+    .ord-tl-item { position: relative; }
+    .ord-tl-item::before { content: ""; position: absolute; left: -18.5px; top: 5px; width: 8px; height: 8px; border-radius: 50%; background: var(--ink); }
+    .ord-tl-t { font-family: var(--mono); font-size: 11px; color: var(--ink-3); }
+    .ord-tl-s { font-size: 13px; font-weight: 600; color: var(--ink); margin-top: 1px; }
+    .ord-tl-n { font-size: 12.5px; color: var(--ink-2); margin-top: 2px; line-height: 1.5; }
+    .ord-created-box { margin-top: 12px; padding: 14px; border: 1px solid var(--ink); border-radius: 14px; background: var(--surface-2); }
+    .ord-mine-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 12px 0; border-bottom: 1px solid var(--line); cursor: pointer; }
+    .ord-mine-row:last-child { border-bottom: 0; padding-bottom: 0; }
+    @media (max-width: 540px) { .flow-strip { grid-template-columns: repeat(2, 1fr); } .ord-steps { font-size: 10.5px; } .ord-card { padding: 16px; } }
 
     .list { display: flex; flex-direction: column; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-card); overflow: hidden; box-shadow: 0 1px 2px rgba(20, 20, 19, 0.025); }
     .lrow { display: grid; grid-template-columns: 120px 1fr auto; gap: 16px; align-items: center; padding: 10px 16px 10px 10px; border-bottom: 1px solid var(--line); cursor: pointer; transition: background 0.14s; }
@@ -878,93 +907,129 @@
 
     <!-- ========== 涂装定制 ========== -->
     <section class="view" id="view-custom">
-      <div class="two">
-        <div>
-          <div class="panel">
-            <h3>关于付费定制</h3>
-            <p style="font-size:12.5px;color:var(--ink-2);margin:0 0 10px;">如有指定机型及涂装需求，可选择付费定制服务。确认接单后，将按照双方约定的需求及时间完成制作。</p>
-            <div class="price-grid">
-              <div class="price-card">
-                <div class="price-card-hd">简模定制</div>
-                <div class="price-row"><span>常规涂装</span><strong>¥9.9 起</strong></div>
-                <div class="price-row"><span>特殊彩绘</span><strong>¥15.9 起</strong></div>
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:4px;">
+        <div class="ord-switch" id="custom-sub-switch">
+          <button type="button" class="active" data-csub="order">提交定制 / 报价</button>
+          <button type="button" data-csub="track">查询订单进度</button>
+        </div>
+      </div>
+
+      <div id="custom-pane-order">
+        <div class="two">
+          <div>
+            <div class="panel">
+              <h3>关于付费定制</h3>
+              <p style="font-size:12.5px;color:var(--ink-2);margin:0 0 10px;">如有指定机型及涂装需求，可选择付费定制服务。确认接单后制作，成品最终通过 <strong>电子邮件投递高清矢量 PDF</strong>，并可随时凭单号查询制作进度。</p>
+              <div class="price-grid">
+                <div class="price-card">
+                  <div class="price-card-hd">简模定制</div>
+                  <div class="price-row"><span>常规涂装</span><strong>¥9.9 起</strong></div>
+                  <div class="price-row"><span>特殊彩绘</span><strong>¥15.9 起</strong></div>
+                </div>
+                <div class="price-card">
+                  <div class="price-card-hd">精模定制</div>
+                  <div class="price-row"><span>常规涂装</span><strong>¥19.9 起</strong></div>
+                  <div class="price-row"><span>特殊彩绘</span><strong>¥29.9 起</strong></div>
+                </div>
               </div>
-              <div class="price-card">
-                <div class="price-card-hd">精模定制</div>
-                <div class="price-row"><span>常规涂装</span><strong>¥19.9 起</strong></div>
-                <div class="price-row"><span>特殊彩绘</span><strong>¥29.9 起</strong></div>
+              <div class="price-note">
+                <strong>私人独家定制</strong>将在普通定制价格基础上额外收费，具体费用单独报价。<br />
+                最终价格根据涂装复杂程度及定制需求确定。
+              </div>
+              <div class="flow-strip">
+                <div class="flow-step"><span>01</span><strong>提交订单</strong></div>
+                <div class="flow-step"><span>02</span><strong>确认报价</strong></div>
+                <div class="flow-step"><span>03</span><strong>绘制验收</strong></div>
+                <div class="flow-step"><span>04</span><strong>邮件交 PDF</strong></div>
               </div>
             </div>
-            <div class="price-note">
-              <strong>私人独家定制</strong>将在普通定制价格基础上额外收费，具体费用单独报价。<br />
-              最终价格根据涂装复杂程度及定制需求确定。
+
+            <div class="panel">
+              <h3>报价与下单表单</h3>
+              <div class="fg">
+                <div class="fld">
+                  <label for="q-tier">模型规格</label>
+                  <select id="q-tier">
+                    <option value="简模定制" data-std="9.9" data-sp="15.9">简模定制</option>
+                    <option value="精模定制" data-std="19.9" data-sp="29.9">精模定制</option>
+                  </select>
+                </div>
+                <div class="fld">
+                  <label for="q-comp">涂装类型</label>
+                  <select id="q-comp">
+                    <option value="常规涂装">常规涂装</option>
+                    <option value="特殊彩绘">特殊彩绘</option>
+                  </select>
+                </div>
+                <div class="fld">
+                  <label for="q-excl">授权方式</label>
+                  <select id="q-excl">
+                    <option value="public">普通定制（后续可能公开分享）</option>
+                    <option value="private">私人独家定制（额外收费，单独报价）</option>
+                  </select>
+                </div>
+                <div class="fld"><label for="q-scale">比例偏好</label><select id="q-scale"><option>1:120</option><option>1:100</option><option>1:72</option></select></div>
+                <div class="fld"><label for="q-ac">期望机型 *</label><input id="q-ac" value="Airbus A320neo" /></div>
+                <div class="fld"><label for="q-liv">航司 / 主题 *</label><input id="q-liv" placeholder="如：某航司纪念彩绘 / VA 机队" /></div>
+                <div class="fld"><label for="q-reg">注册号（可选）</label><input id="q-reg" placeholder="如：B-1234" /></div>
+                <div class="fld"><label for="q-nick">称呼 / 小红书 ID</label><input id="q-nick" placeholder="方便私信核对需求" /></div>
+                <div class="fld full"><label for="q-email">接收 PDF 的邮箱 *（最终交付使用）</label><input id="q-email" type="email" placeholder="example@qq.com / gmail.com" /></div>
+                <div class="fld full"><label for="q-note">备注说明</label><textarea id="q-note" placeholder="参考图说明、期望交付时间等"></textarea></div>
+              </div>
             </div>
           </div>
-
-          <div class="panel">
-            <h3>报价与需求单生成</h3>
-            <div class="fg">
-              <div class="fld">
-                <label for="q-tier">模型规格</label>
-                <select id="q-tier">
-                  <option value="简模定制" data-std="9.9" data-sp="15.9">简模定制</option>
-                  <option value="精模定制" data-std="19.9" data-sp="29.9">精模定制</option>
-                </select>
+          <div>
+            <div class="panel">
+              <div style="font-family:var(--mono);font-size:28px;font-weight:600;" id="q-price">¥9.9 起</div>
+              <div style="font-size:12.5px;color:var(--ink-3);margin-top:2px;" id="q-days">具体报价及交付时间将在接单前确认</div>
+              <div class="brief" id="q-brief"></div>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
+                <button type="button" class="btn-ink" id="btn-submit-order" style="flex:1;height:38px;">提交订单并生成查询单号</button>
               </div>
-              <div class="fld">
-                <label for="q-comp">涂装类型</label>
-                <select id="q-comp">
-                  <option value="常规涂装">常规涂装</option>
-                  <option value="特殊彩绘">特殊彩绘</option>
-                </select>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                <button type="button" class="btn-line" id="btn-copy-brief" style="flex:1;height:34px;">复制需求单</button>
+                <button type="button" class="btn-line" data-copy="9137830815" style="height:34px;">复制小红书号</button>
               </div>
-              <div class="fld">
-                <label for="q-excl">授权方式</label>
-                <select id="q-excl">
-                  <option value="public">普通定制（后续可能公开分享）</option>
-                  <option value="private">私人独家定制（额外收费，单独报价）</option>
-                </select>
+              <div id="ord-created-wrap"></div>
+            </div>
+            <div class="panel">
+              <h3>设计与邮件交付标准</h3>
+              <div class="std-grid">
+                <div class="std-item"><strong>矢量化设计</strong><span>主要采用矢量图形完成涂装绘制与细节还原。</span></div>
+                <div class="std-item"><strong>高清可缩放</strong><span>矢量元素支持无损缩放，适用于不同尺寸打印。</span></div>
+                <div class="std-item"><strong>特殊图案处理</strong><span>部分特殊标识、复杂彩绘及纹理可能采用高分辨率位图素材。</span></div>
+                <div class="std-item"><strong>邮件投递 PDF</strong><span>成品验收确认后，统一通过官方邮箱发送 PDF 图纸。</span></div>
+                <div class="std-item full"><strong>不包含内容</strong><span>不提供实体模型，亦不提供可编辑的设计源文件（如 PSD / AI 等）。</span></div>
               </div>
-              <div class="fld"><label for="q-scale">比例偏好</label><select id="q-scale"><option>1:120</option><option>1:100</option><option>1:72</option></select></div>
-              <div class="fld"><label for="q-ac">期望机型</label><input id="q-ac" value="Airbus A320neo" /></div>
-              <div class="fld"><label for="q-liv">航司 / 主题</label><input id="q-liv" placeholder="如：某航司纪念彩绘 / VA 机队" /></div>
-              <div class="fld"><label for="q-reg">注册号（可选）</label><input id="q-reg" placeholder="如：B-1234" /></div>
-              <div class="fld"><label for="q-nick">称呼 / 小红书 ID</label><input id="q-nick" /></div>
-              <div class="fld full"><label for="q-note">备注说明</label><textarea id="q-note" placeholder="参考图说明、期望交付时间等"></textarea></div>
+            </div>
+            <div class="panel">
+              <h3>定制须知</h3>
+              <ul class="ul">
+                <li>仅接受已有白模的涂装设计，暂不提供机体结构开发。</li>
+                <li>默认包含两次小范围修改，绘制错误免费修正。</li>
+                <li>提交订单后请保留单号，并留意邮箱与小红书私信确认。</li>
+                <li>未成年人付费需取得监护人同意。</li>
+                <li>基础模板源于 CityCraft，定制及分享以相关模板与素材授权范围为限。</li>
+              </ul>
             </div>
           </div>
         </div>
-        <div>
-          <div class="panel">
-            <div style="font-family:var(--mono);font-size:28px;font-weight:600;" id="q-price">¥9.9 起</div>
-            <div style="font-size:12.5px;color:var(--ink-3);margin-top:2px;" id="q-days">具体报价及交付时间将在接单前确认</div>
-            <div class="brief" id="q-brief"></div>
-            <div style="display:flex;gap:8px;flex-wrap:wrap;">
-              <button class="btn-ink" id="btn-copy-brief" style="flex:1;height:36px;">复制需求单</button>
-              <button class="btn-line" data-copy="9137830815" style="height:36px;">复制小红书号</button>
-            </div>
-          </div>
-          <div class="panel">
-            <h3>04｜设计与交付标准</h3>
-            <div class="std-grid">
-              <div class="std-item"><strong>矢量化设计</strong><span>主要采用矢量图形完成涂装绘制与细节还原。</span></div>
-              <div class="std-item"><strong>高清可缩放</strong><span>矢量元素支持无损缩放，适用于不同尺寸打印。</span></div>
-              <div class="std-item"><strong>特殊图案处理</strong><span>部分特殊标识、复杂彩绘及纹理可能采用高分辨率位图素材。</span></div>
-              <div class="std-item"><strong>交付格式</strong><span>默认以电子版 PDF 格式交付，便于打印与使用。</span></div>
-              <div class="std-item full"><strong>不包含内容</strong><span>不提供实体模型，亦不提供可编辑的设计源文件（如 PSD / AI 等）。</span></div>
-            </div>
-          </div>
-          <div class="panel">
-            <h3>05｜定制须知</h3>
-            <ul class="ul">
-              <li>仅接受已有白模的涂装设计，暂不提供机体结构开发。</li>
-              <li>默认包含两次小范围修改，绘制错误免费修正。</li>
-              <li>具体报价及交付时间将在接单前确认。</li>
-              <li>未成年人付费需取得监护人同意。</li>
-              <li>免费分享与付费定制将同时进行，互不影响。</li>
-              <li>基础模板源于 CityCraft，定制及分享以相关模板与素材授权范围为限。</li>
-            </ul>
-          </div>
+      </div>
+
+      <div id="custom-pane-track" style="display:none;max-width:740px;margin:0 auto;">
+        <div class="panel">
+          <h3>查询定制订单进度</h3>
+          <p style="font-size:12.5px;color:var(--ink-2);margin:0 0 12px;">输入下单时获得的定制单号（如 <code style="font-family:var(--mono);">OD-261225-A3F8</code>），实时查看制作进度与邮件交付状态。</p>
+          <form id="ord-search-form" style="display:flex;gap:8px;flex-wrap:wrap;">
+            <input id="ord-search-inp" placeholder="输入定制单号，如 OD-261225-XXXX" style="flex:1;min-width:200px;height:40px;border:1px solid var(--line-2);border-radius:999px;padding:0 16px;font-family:var(--mono);font-size:13.5px;background:var(--bg);outline:none;" />
+            <button type="submit" class="btn-ink" style="height:40px;padding:0 22px;">查询进度</button>
+          </form>
+          <div id="ord-lookup-result"></div>
+        </div>
+
+        <div class="panel" id="ord-mine-panel" style="display:none;">
+          <h3>我的定制订单</h3>
+          <div id="ord-mine-list"></div>
         </div>
       </div>
     </section>
@@ -1392,6 +1457,20 @@
           <button type="submit" class="btn-ink" id="ppw-verify-btn" style="height:38px;">验证并更新密码</button>
         </form>
         <div class="status-note" id="ppw-status" style="display:none;"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="backdrop" id="dl-restrict-modal">
+    <div class="modal" style="max-width:420px;">
+      <div class="modal-hd"><h3 id="dlr-title">当前限制下载</h3><button class="modal-x" data-close="dl-restrict-modal" aria-label="关闭">×</button></div>
+      <div class="modal-bd">
+        <p id="dlr-reason" style="margin:0 0 12px;font-size:13.5px;line-height:1.65;color:var(--ink-2);word-break:break-word;"></p>
+        <div id="dlr-meta" style="display:none;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);font-family:var(--mono);font-size:11.5px;color:var(--ink-2);line-height:1.6;margin-bottom:16px;"></div>
+        <div style="display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;">
+          <button type="button" class="btn-line" data-close="dl-restrict-modal" style="height:36px;padding:0 16px;">我知道了</button>
+          <button type="button" class="btn-ink" id="dlr-login-btn" style="height:36px;padding:0 18px;display:none;">去登录 / 注册</button>
+        </div>
       </div>
     </div>
   </div>
@@ -3231,9 +3310,9 @@
       const primaryUrl = getPrimaryDownloadUrl(m);
       const btnHtml = gate.allowed
         ? `<a class="dl-btn" data-dl-id="${esc(m.id)}" data-dl-ch="国内高速下载" href="${esc(primaryUrl)}" target="_blank" rel="noopener" download="${esc(m.fileName)}">${DL_ICON}<span>下载</span></a>`
-        : (gate.code === "login_required"
-            ? `<button type="button" class="dl-btn-lock" data-dl-gate="login_required" data-gate-reason="${esc(gate.reason)}">登录后下载</button>`
-            : `<button type="button" class="dl-btn-off" data-dl-gate="${esc(gate.code)}" data-gate-reason="${esc(gate.reason)}">${esc(gate.label)}</button>`);
+        : (gate.code === "unavailable"
+            ? `<span class="dl-btn-off">暂不可用</span>`
+            : `<button type="button" class="dl-btn" data-dl-gate="${esc(gate.code)}" data-gate-reason="${esc(gate.reason)}" data-gate-exp="${esc(gate.expiresAt || "")}">${DL_ICON}<span>下载</span></button>`);
       return `<article class="card" data-detail="${esc(m.id)}">
         <div class="card-img">${renderCoverHTML(m, { lazy: true, dims: true })}</div>
         <div class="card-txt">
@@ -3251,9 +3330,9 @@
       const primaryUrl = getPrimaryDownloadUrl(m);
       const btnHtml = gate.allowed
         ? `<a class="dl-btn" data-dl-id="${esc(m.id)}" data-dl-ch="国内高速下载" style="height:30px;padding:0 13px;font-size:12px;" href="${esc(primaryUrl)}" target="_blank" rel="noopener" download="${esc(m.fileName)}">${DL_ICON}<span>下载</span></a>`
-        : (gate.code === "login_required"
-            ? `<button type="button" class="dl-btn-lock" style="height:30px;padding:0 11px;" data-dl-gate="login_required" data-gate-reason="${esc(gate.reason)}">登录后下载</button>`
-            : `<button type="button" class="dl-btn-off" style="height:30px;padding:0 11px;" data-dl-gate="${esc(gate.code)}" data-gate-reason="${esc(gate.reason)}">${esc(gate.label)}</button>`);
+        : (gate.code === "unavailable"
+            ? `<button class="dl-btn-off" style="height:30px;padding:0 11px;" disabled>暂不可用</button>`
+            : `<button type="button" class="dl-btn" style="height:30px;padding:0 13px;font-size:12px;" data-dl-gate="${esc(gate.code)}" data-gate-reason="${esc(gate.reason)}" data-gate-exp="${esc(gate.expiresAt || "")}">${DL_ICON}<span>下载</span></button>`);
       return `<article class="lrow" data-detail="${esc(m.id)}">
         <div class="lthumb">${renderCoverHTML(m, { lazy: true })}</div>
         <div style="min-width:0;">
@@ -3309,10 +3388,14 @@
       extras.forEach((x, i) => {
         const ch = x.label || `国内线路 ${i + 2}`;
         const shortLbl = ch.replace(/^国内/, "");
-        altBtns.push(`<a class="dd-alt-btn" data-dl-id="${esc(m.id)}" data-dl-ch="${esc(ch)}" href="${esc(x.url)}" target="_blank" rel="noopener" download="${esc(m.fileName)}">${esc(shortLbl)}</a>`);
+        altBtns.push(ok
+          ? `<a class="dd-alt-btn" data-dl-id="${esc(m.id)}" data-dl-ch="${esc(ch)}" href="${esc(x.url)}" target="_blank" rel="noopener" download="${esc(m.fileName)}">${esc(shortLbl)}</a>`
+          : `<button type="button" class="dd-alt-btn" data-dl-gate="${esc(gate.code)}" data-gate-reason="${esc(gate.reason)}" data-gate-exp="${esc(gate.expiresAt || "")}">${esc(shortLbl)}</button>`);
       });
       if (backupUrl && backupUrl !== primary.url) {
-        altBtns.push(`<a class="dd-alt-btn" data-dl-id="${esc(m.id)}" data-dl-ch="GitHub 原址" href="${esc(backupUrl)}" target="_blank" rel="noopener">GitHub</a>`);
+        altBtns.push(ok
+          ? `<a class="dd-alt-btn" data-dl-id="${esc(m.id)}" data-dl-ch="GitHub 原址" href="${esc(backupUrl)}" target="_blank" rel="noopener">GitHub</a>`
+          : `<button type="button" class="dd-alt-btn" data-dl-gate="${esc(gate.code)}" data-gate-reason="${esc(gate.reason)}" data-gate-exp="${esc(gate.expiresAt || "")}">GitHub</button>`);
       }
       $("#dm-body").innerHTML = `
         <div class="dd-stage">
@@ -3336,28 +3419,122 @@
           </div>
           <div class="dd-dl-box">
             <div class="dd-dl-hd"><span>矢量图纸 · PDF</span><strong>${m.sizeMB.toFixed(2)} MB</strong></div>
-            ${ok
-              ? `<a class="dd-btn-pri" data-dl-id="${esc(m.id)}" data-dl-ch="国内高速下载" href="${esc(primary.url)}" target="_blank" rel="noopener" download="${esc(m.fileName)}">
+            ${gate.code === "unavailable"
+              ? `<button class="dd-dl-off" disabled>暂时不可用（维护中）</button>
+                 <p class="dd-note">管理员已暂停该图纸下载，请稍后再来查看。</p>`
+              : `${ok
+                   ? `<a class="dd-btn-pri" data-dl-id="${esc(m.id)}" data-dl-ch="国内高速下载" href="${esc(primary.url)}" target="_blank" rel="noopener" download="${esc(m.fileName)}">`
+                   : `<button type="button" class="dd-btn-pri" data-dl-gate="${esc(gate.code)}" data-gate-reason="${esc(gate.reason)}" data-gate-exp="${esc(gate.expiresAt || "")}">`}
                    <span class="dd-btn-pri-l">${DL_ICON}<span>国内高速下载</span></span>
                    <span class="dd-btn-tag">推荐</span>
-                 </a>
-                 ${localDl.url ? `<a class="dd-btn-sec" data-dl-id="${esc(m.id)}" data-dl-ch="本地下载" href="${esc(localDl.url)}" ${localDl.sameOrigin ? "" : 'target="_blank" rel="noopener"'} download="${esc(m.fileName)}">
-                   <span class="dd-btn-pri-l">${DL_ICON}<span>本地下载</span></span>
-                   <span class="dd-btn-tag">站内直连</span>
-                 </a>` : ""}
+                 ${ok ? `</a>` : `</button>`}
+                 ${localDl.url ? (ok
+                   ? `<a class="dd-btn-sec" data-dl-id="${esc(m.id)}" data-dl-ch="本地下载" href="${esc(localDl.url)}" ${localDl.sameOrigin ? "" : 'target="_blank" rel="noopener"'} download="${esc(m.fileName)}">
+                        <span class="dd-btn-pri-l">${DL_ICON}<span>本地下载</span></span>
+                        <span class="dd-btn-tag">站内直连</span>
+                      </a>`
+                   : `<button type="button" class="dd-btn-sec" data-dl-gate="${esc(gate.code)}" data-gate-reason="${esc(gate.reason)}" data-gate-exp="${esc(gate.expiresAt || "")}">
+                        <span class="dd-btn-pri-l">${DL_ICON}<span>本地下载</span></span>
+                        <span class="dd-btn-tag">站内直连</span>
+                      </button>`) : ""}
                  ${altBtns.length ? `<div class="dd-alt-row" style="grid-template-columns:repeat(${Math.min(altBtns.length, 3)}, minmax(0, 1fr));">${altBtns.join("")}</div>` : ""}
                  ${inApp
                    ? `<div class="dd-inapp">当前在 App 内置浏览器中打开，如无法下载请点右上角 <strong>⋯</strong> 选择「在浏览器打开」。</div>`
-                   : `<p class="dd-note">${quotaHint ? esc(quotaHint) : "国内站内直连共享每月 100GB 流量，如线路较慢可切换备用线路。"}</p>`}`
-              : (gate.code === "login_required"
-                  ? `<button type="button" class="dd-btn-pri" data-dl-gate="login_required" data-gate-reason="${esc(gate.reason)}" style="justify-content:center;">登录 / 注册后下载图纸</button>
-                     <p class="dd-note">${esc(gate.reason)}</p>`
-                  : `<button class="dd-dl-off" disabled>${esc(gate.label)}${gate.code === "unavailable" ? "（维护中）" : ""}</button>
-                     <p class="dd-note">${esc(gate.reason)}${gate.expiresAt ? `<br/>预计解除：${esc(fmtDateTime(gate.expiresAt))}` : ""}</p>`)}
+                   : `<p class="dd-note">${quotaHint ? esc(quotaHint) : "国内站内直连共享每月 100GB 流量，如线路较慢可切换备用线路。"}</p>`}`}
           </div>
         </div>
       `;
       openModal("detail-modal");
+    }
+
+    function openDlRestrictModal(code, reason, expiresAt) {
+      const titles = {
+        login_required: "需要登录后下载",
+        quota_exceeded: "今日下载已达上限",
+        paused: "全站暂停下载",
+        banned: "当前已限制下载",
+      };
+      $("#dlr-title").textContent = titles[code] || "暂时无法下载";
+      $("#dlr-reason").textContent = reason || "管理员已对当前访问启用下载限制。";
+      const meta = [];
+      if (code === "quota_exceeded" && S.access?.daily_limit > 0) {
+        meta.push(`今日已用：${S.access.downloads_today || 0} / ${S.access.daily_limit} 次（北京时间 00:00 重置）`);
+      }
+      if (expiresAt) meta.push(`预计解除：${fmtDateTime(expiresAt)}`);
+      if (S.netInfo?.ip) meta.push(`当前 IP：${S.netInfo.ip}`);
+      const metaEl = $("#dlr-meta");
+      if (meta.length) { metaEl.innerHTML = meta.map(esc).join("<br/>"); metaEl.style.display = "block"; }
+      else metaEl.style.display = "none";
+      const loginBtn = $("#dlr-login-btn");
+      if (loginBtn) loginBtn.style.display = code === "login_required" ? "inline-flex" : "none";
+      openModal("dl-restrict-modal");
+    }
+
+    const ORD_STEPS = ["待确认", "制作中", "待验收", "已通过邮件交付"];
+    function setCustomSub(sub) {
+      $$("#custom-sub-switch button").forEach(b => b.classList.toggle("active", b.dataset.csub === sub));
+      $("#custom-pane-order").style.display = sub === "order" ? "block" : "none";
+      $("#custom-pane-track").style.display = sub === "track" ? "block" : "none";
+      if (sub === "order" && S.user && $("#q-email") && !$("#q-email").value.trim()) {
+        $("#q-email").value = S.user.email || "";
+      }
+      if (sub === "track") loadMyCustomOrders();
+    }
+    function renderOrderCard(o) {
+      if (!o || !o.found) {
+        return `<div class="empty" style="margin-top:14px;padding:24px;">${esc(o?.error || "未查到该订单。")}</div>`;
+      }
+      const isCancel = o.status === "已取消";
+      const idx = ORD_STEPS.indexOf(o.status);
+      const tl = Array.isArray(o.timeline) ? [...o.timeline].reverse() : [];
+      return `<div class="ord-card">
+        <div class="ord-hd">
+          <div>
+            <div style="font-size:11px;color:var(--ink-3);margin-bottom:2px;">定制单号</div>
+            <div class="ord-no">${esc(o.order_no)}</div>
+          </div>
+          <span class="ord-badge ${isCancel ? "muted" : ""}">${esc(o.status)}</span>
+        </div>
+        <div class="ord-bar-bg"><div class="ord-bar-fill" style="width:${Math.max(0, Math.min(100, Number(o.progress_pct || 0)))}%;"></div></div>
+        ${isCancel ? "" : `<div class="ord-steps">${ORD_STEPS.map((st, i) => `<div class="ord-st ${idx >= i ? "done" : ""}"><i></i>${st}</div>`).join("")}</div>`}
+        <div class="prof-info-grid">
+          <div class="prof-cell"><span>机型</span><strong>${esc(o.aircraft)}</strong></div>
+          <div class="prof-cell"><span>航司 / 涂装</span><strong>${esc(o.livery)}</strong></div>
+          <div class="prof-cell"><span>规格 / 比例</span><strong>${esc(o.tier)} · ${esc(o.scale)}</strong></div>
+          <div class="prof-cell"><span>接收 PDF 邮箱</span><strong>${esc(o.contact_email_masked || "—")}</strong></div>
+          <div class="prof-cell"><span>参考报价</span><strong>${esc(o.quoted_price || "待确认")}</strong></div>
+          <div class="prof-cell"><span>下单时间</span><strong>${esc(fmtDateTime(o.created_at))}</strong></div>
+        </div>
+        ${o.status_note ? `<div style="margin-top:12px;padding:11px 14px;background:var(--bg);border:1px solid var(--line);border-radius:12px;font-size:13px;color:var(--ink);line-height:1.55;"><strong>当前说明：</strong>${esc(o.status_note)}</div>` : ""}
+        ${tl.length ? `<div style="margin-top:16px;"><div style="font-size:12px;font-weight:600;color:var(--ink-2);">进度时间线</div><div class="ord-tl">${tl.map(item => `<div class="ord-tl-item"><div class="ord-tl-t">${esc(fmtDateTime(item.time))}</div><div class="ord-tl-s">${esc(item.status || "")}</div>${item.note ? `<div class="ord-tl-n">${esc(item.note)}</div>` : ""}</div>`).join("")}</div></div>` : ""}
+      </div>`;
+    }
+    async function loadMyCustomOrders() {
+      const panel = $("#ord-mine-panel"), list = $("#ord-mine-list");
+      if (!panel || !list || !S.sb || !S.user) { if (panel) panel.style.display = "none"; return; }
+      const { data } = await S.sb.from("custom_orders").select("order_no,aircraft,livery,status,progress_pct,created_at").eq("user_id", S.user.id).order("created_at", { ascending: false }).limit(20);
+      const rows = data || [];
+      if (!rows.length) { panel.style.display = "none"; return; }
+      panel.style.display = "block";
+      list.innerHTML = rows.map(r => `<div class="ord-mine-row" data-pick-ord="${esc(r.order_no)}">
+        <div style="min-width:0;">
+          <div class="mono" style="font-size:12.5px;font-weight:600;">${esc(r.order_no)}</div>
+          <div style="font-size:12.5px;color:var(--ink-2);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${esc(r.aircraft)} · ${esc(r.livery)}</div>
+        </div>
+        <span class="ord-badge ${r.status === "已取消" ? "muted" : ""}" style="font-size:11px;padding:3px 9px;flex-shrink:0;">${esc(r.status)}</span>
+      </div>`).join("");
+      $$("[data-pick-ord]", list).forEach(el => el.addEventListener("click", () => {
+        $("#ord-search-inp").value = el.dataset.pickOrd;
+        runOrderLookup(el.dataset.pickOrd);
+      }));
+    }
+    async function runOrderLookup(code) {
+      const box = $("#ord-lookup-result");
+      if (!S.sb) { box.innerHTML = `<div class="empty" style="margin-top:14px;">系统初始化中，请稍后重试。</div>`; return; }
+      box.innerHTML = `<div style="padding:18px 0;font-size:13px;color:var(--ink-3);">正在查询...</div>`;
+      const { data, error } = await S.sb.rpc("lookup_custom_order", { p_order_no: code });
+      if (error) { box.innerHTML = `<div class="empty" style="margin-top:14px;">查询失败：${esc(error.message)}</div>`; return; }
+      box.innerHTML = renderOrderCard(data);
     }
 
     function updateQuote() {
@@ -3381,6 +3558,7 @@
         `注册号：${$("#q-reg").value.trim() || "无"}`,
         `参考起步价：¥${base} 起${isPriv ? "（+独家费用另议）" : ""}`,
         `称呼：${$("#q-nick").value.trim() || "未填"}`,
+        `接收邮箱：${$("#q-email")?.value.trim() || "待填写"}`,
         `备注：${$("#q-note").value.trim() || "无"}`
       ].join("\n");
     }
@@ -3391,7 +3569,8 @@
       document.addEventListener("click", e => { if (!e.target.closest(".hd")) setNavDrawer(false); });
       document.addEventListener("keydown", e => { if (e.key === "Escape") setNavDrawer(false); });
       const h = location.hash.replace("#", "");
-      if (["archive","moments","chat","wish","custom","guide","profile"].includes(h)) switchTab(h);
+      if (h === "orders") { switchTab("custom"); setCustomSub("track"); }
+      else if (["archive","moments","chat","wish","custom","guide","profile"].includes(h)) switchTab(h);
 
       $$("#chat-side-tabs button").forEach(b => b.addEventListener("click", () => {
         C.sideTab = b.dataset.ctab;
@@ -4078,12 +4257,7 @@
         if (gb) {
           e.preventDefault();
           e.stopPropagation();
-          if (gb.dataset.dlGate === "login_required") {
-            toast(gb.dataset.gateReason || "请先登录后再下载图纸");
-            openModal("auth-modal");
-          } else {
-            toast(gb.dataset.gateReason || "当前已被限制下载");
-          }
+          openDlRestrictModal(gb.dataset.dlGate, gb.dataset.gateReason, gb.dataset.gateExp);
           return;
         }
         const a = e.target.closest("a[data-dl-id]");
@@ -4093,8 +4267,7 @@
         const gate = getDownloadGate(m);
         if (!gate.allowed) {
           e.preventDefault();
-          if (gate.code === "login_required") { toast(gate.reason); openModal("auth-modal"); }
-          else toast(gate.reason);
+          openDlRestrictModal(gate.code, gate.reason, gate.expiresAt);
           return;
         }
         logDownload(m, a.dataset.dlCh || "国内高速下载", a.href);
@@ -4131,6 +4304,55 @@
       $$("#tip-tabs button").forEach(b => b.addEventListener("click", () => renderTipQR(b.dataset.tip)));
 
       $$("#q-tier,#q-comp,#q-excl,#q-scale,#q-ac,#q-liv,#q-reg,#q-nick,#q-note").forEach(el => { el.addEventListener("input", updateQuote); el.addEventListener("change", updateQuote); });
+      $("#dlr-login-btn")?.addEventListener("click", () => { closeModal("dl-restrict-modal"); openModal("auth-modal"); });
+      $$("#custom-sub-switch button").forEach(b => b.addEventListener("click", () => setCustomSub(b.dataset.csub)));
+      $("#btn-submit-order")?.addEventListener("click", async () => {
+        if (!S.sb) { toast("订单系统初始化中，请稍后重试"); return; }
+        const ac = $("#q-ac").value.trim();
+        const liv = $("#q-liv").value.trim();
+        const email = $("#q-email").value.trim();
+        if (!ac) { toast("请填写期望机型"); $("#q-ac").focus(); return; }
+        if (!liv) { toast("请填写航司 / 涂装主题"); $("#q-liv").focus(); return; }
+        if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { toast("请填写有效的接收邮箱，用于交付 PDF"); $("#q-email").focus(); return; }
+        const btn = $("#btn-submit-order"); btn.disabled = true; btn.textContent = "正在提交...";
+        try {
+          const { data, error } = await S.sb.rpc("create_custom_order", {
+            p_aircraft: ac, p_livery: liv, p_contact_email: email,
+            p_contact_name: $("#q-nick").value.trim() || null,
+            p_contact_channel: "网站下单",
+            p_tier: $("#q-tier").value, p_complexity: $("#q-comp").value,
+            p_exclusivity: $("#q-excl").value, p_scale: $("#q-scale").value,
+            p_registration: $("#q-reg").value.trim() || null,
+            p_note: $("#q-note").value.trim() || null,
+            p_quoted_price: $("#q-price").textContent,
+          });
+          if (error) throw error;
+          const no = data.order_no;
+          $("#ord-created-wrap").innerHTML = `<div class="ord-created-box">
+            <div style="font-size:12px;color:var(--ink-3);margin-bottom:4px;">订单已提交，请保存你的查询单号：</div>
+            <div style="font-family:var(--mono);font-size:20px;font-weight:700;margin-bottom:10px;">${esc(no)}</div>
+            <div style="font-size:12px;color:var(--ink-2);margin-bottom:10px;line-height:1.5;">成品将通过邮件投递至 <strong>${esc(email)}</strong>，你可随时在「查询订单进度」查看状态。</div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <button type="button" class="btn-ink" id="oc-copy" style="flex:1;height:34px;">复制单号</button>
+              <button type="button" class="btn-line" id="oc-track" style="flex:1;height:34px;">查看进度</button>
+            </div>
+          </div>`;
+          $("#oc-copy")?.addEventListener("click", () => copy(no, `已复制单号：${no}`));
+          $("#oc-track")?.addEventListener("click", () => {
+            setCustomSub("track");
+            $("#ord-search-inp").value = no;
+            runOrderLookup(no);
+          });
+          toast(`定制单号已生成：${no}`);
+        } catch (err) { toast("提交失败：" + (err.message || err)); }
+        finally { btn.disabled = false; btn.textContent = "提交订单并生成查询单号"; }
+      });
+      $("#ord-search-form")?.addEventListener("submit", e => {
+        e.preventDefault();
+        const code = $("#ord-search-inp").value.trim();
+        if (!code) { toast("请输入定制单号"); return; }
+        runOrderLookup(code);
+      });
       $("#btn-copy-brief").addEventListener("click", () => copy($("#q-brief").textContent, "已复制定制需求单"));
       updateQuote();
 

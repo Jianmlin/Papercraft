@@ -54,6 +54,13 @@
     .main { padding: 32px 36px 64px; min-width: 0; }
     .pane { display: none; }
     .pane.active { display: block; }
+    .sub-nav { display: none; align-items: center; gap: 6px; flex-wrap: wrap; margin: 0 0 18px; padding: 4px; background: var(--surface); border: 1px solid var(--line); border-radius: 999px; width: fit-content; max-width: 100%; }
+    .sub-nav.show { display: inline-flex; }
+    .sub-nav button { border: 0; background: transparent; padding: 6px 14px; border-radius: 999px; font-size: 12.5px; color: var(--ink-2); cursor: pointer; white-space: nowrap; transition: background .12s, color .12s; }
+    .sub-nav button:hover { color: var(--ink); }
+    .sub-nav button.active { background: var(--ink); color: #fff; font-weight: 500; }
+    .em-grid { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(300px, 0.95fr); gap: 18px; align-items: start; }
+    @media (max-width: 980px) { .em-grid { grid-template-columns: 1fr; } }
     .pane-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; margin-bottom: 22px; flex-wrap: wrap; }
     .pane-head h2 { margin: 0 0 4px; font-size: 22px; font-weight: 600; letter-spacing: -0.02em; }
     .pane-head p { margin: 0; font-size: 12.5px; color: var(--ink-2); }
@@ -163,17 +170,12 @@
       </div>
 
       <nav class="side-nav">
-        <button class="sn-btn active" data-pane="overview">概览</button>
-        <button class="sn-btn" data-pane="models">图纸与 PDF 管理</button>
-        <button class="sn-btn" data-pane="users">账号与权限</button>
-        <button class="sn-btn" data-pane="profile-logs">资料变更记录</button>
-        <button class="sn-btn" data-pane="login-logs">登录记录</button>
-        <button class="sn-btn" data-pane="download-logs">下载记录</button>
-        <button class="sn-btn" data-pane="access-control">访问限制与封禁</button>
-        <button class="sn-btn" data-pane="wishes">许愿池管理</button>
-        <button class="sn-btn" data-pane="moments">朋友圈留言管理</button>
-        <button class="sn-btn" data-pane="chat">聊天与好友管理</button>
-        <button class="sn-btn" data-pane="settings">站点与社交信息</button>
+        <button class="sn-btn active" data-group="overview">概览</button>
+        <button class="sn-btn" data-group="catalog">图纸与订单</button>
+        <button class="sn-btn" data-group="users-sec">用户与安全</button>
+        <button class="sn-btn" data-group="logs">日志与会话</button>
+        <button class="sn-btn" data-group="community">社区互动</button>
+        <button class="sn-btn" data-group="site-mail">站点与邮件</button>
       </nav>
 
       <div class="side-foot">
@@ -186,6 +188,7 @@
     </aside>
 
     <main class="main">
+      <div class="sub-nav" id="sub-nav-bar" aria-label="子模块切换"></div>
       <!-- 1. 概览 -->
       <section class="pane active" id="pane-overview">
         <div class="pane-head">
@@ -204,6 +207,8 @@
           <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
             <button class="btn-ink" data-jump="models">管理图纸与下载状态</button>
             <button class="btn-line" data-jump="users">编辑注册账号</button>
+            <button class="btn-line" data-jump="orders">处理定制订单</button>
+            <button class="btn-line" data-jump="email-sender">发送模板邮件</button>
             <button class="btn-line" data-jump="settings">修改全站与社交信息</button>
             <span class="pill" id="ov-dl-badge">全站允许下载</span>
           </div>
@@ -553,6 +558,87 @@
             </table>
           </div>
           <p style="font-size:11.5px;color:var(--ink-3);margin:10px 0 0;line-height:1.5;">提示：IP 规则支持精确匹配（如 <code>1.2.3.4</code>）及前缀通配（如 <code>1.2.3.</code> 或 <code>1.2.3.*</code>）；管理员账号自身不会被全站封禁。因 PDF 托管在静态 CDN（GitHub Releases / Netlify），此处限制在前端与 Supabase 校验层即时生效（若需底层 CDN 节点硬封 IP，可后续接入 Cloudflare Worker 代理）。</p>
+        </div>
+      </section>
+
+      <!-- 2b. 定制订单管理 -->
+      <section class="pane" id="pane-orders">
+        <div class="pane-head">
+          <div><h2>定制订单管理</h2><p>管理所有定制纸膜订单状态与进度说明，用户可在前台凭单号查询，成品最终通过邮件投递 PDF。</p></div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+            <input id="ord-q" placeholder="搜索单号 / 机型 / 涂装 / 邮箱..." style="height:34px;border:1px solid var(--line-2);border-radius:999px;padding:0 12px;font-size:12.5px;background:#fff;width:220px;" />
+            <button class="btn-line" id="ord-refresh">刷新</button>
+          </div>
+        </div>
+        <div class="stats">
+          <div class="stat"><div class="stat-v" id="ord-total">0</div><div class="stat-k">订单总数</div></div>
+          <div class="stat"><div class="stat-v" id="ord-pending">0</div><div class="stat-k">待确认</div></div>
+          <div class="stat"><div class="stat-v" id="ord-wip">0</div><div class="stat-k">制作中 / 待验收</div></div>
+          <div class="stat"><div class="stat-v" id="ord-done">0</div><div class="stat-k">已邮件交付</div></div>
+        </div>
+        <div class="card">
+          <div class="tbl-wrap" style="border:0;">
+            <table>
+              <thead><tr><th>单号 / 时间</th><th>定制机型与涂装</th><th>客户 / 接收邮箱</th><th>报价</th><th>状态 / 进度</th><th>操作</th></tr></thead>
+              <tbody id="ord-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6a. 发送自定义模板邮件 -->
+      <section class="pane" id="pane-email-sender">
+        <div class="pane-head">
+          <div><h2>发送邮件（官方模板）</h2><p>沿用与验证码一致的 1:1 极简品牌页头与响应页脚，支持自定义标题、收件人、抄送与正文内容。</p></div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;">
+            <button type="button" class="btn-line" data-em-preset="deliver">套用：PDF 交付</button>
+            <button type="button" class="btn-line" data-em-preset="update">套用：进度更新</button>
+            <button type="button" class="btn-line" data-em-preset="notice">套用：一般通知</button>
+          </div>
+        </div>
+        <div class="em-grid">
+          <div class="card" style="margin:0;">
+            <form id="em-form" class="fg">
+              <div class="fld full"><label>收件人邮箱 To *（多个用逗号分隔）</label><input id="em-to" required placeholder="customer@example.com" /></div>
+              <div class="fld full"><label>抄送 Cc（可选，多个用逗号分隔）</label><input id="em-cc" placeholder="l.jianming0718@gmail.com" /></div>
+              <div class="fld full"><label>邮件主题 Subject / Title *</label><input id="em-subject" required placeholder="如：你的航空纸模定制图纸已交付 · OD-261225-XXXX" /></div>
+              <div class="fld"><label>页眉英文小徽章</label><input id="em-badge" value="DELIVERY" placeholder="DELIVERY / UPDATE" /></div>
+              <div class="fld"><label>关联定制单号（可选）</label><input id="em-order" placeholder="OD-261225-XXXX" /></div>
+              <div class="fld full"><label>正文大标题</label><input id="em-heading" placeholder="留空默认使用邮件主题" /></div>
+              <div class="fld full"><label>称呼语（可选）</label><input id="em-greeting" value="你好，飞友：" placeholder="你好，xxx：" /></div>
+              <div class="fld full"><label>正文内容 *（空一行自动分段）</label><textarea id="em-body" rows="6" required placeholder="输入自定义邮件正文，例如 PDF 下载链接、核对说明或交付致谢..."></textarea></div>
+              <div class="fld"><label>操作按钮文字（可选）</label><input id="em-cta-lbl" placeholder="如：查看订单进度" /></div>
+              <div class="fld"><label>操作按钮链接（可选）</label><input id="em-cta-url" placeholder="https://dou-papercraft.netlify.app/#orders" /></div>
+              <div class="fld full"><label>底部提示栏 Callout（可选）</label><textarea id="em-callout" rows="2" placeholder="如：如附件或链接打不开，请直接回复本邮件或小红书私信联系。"></textarea></div>
+              <div class="fld full" style="flex-direction:row;gap:8px;align-items:center;flex-wrap:wrap;">
+                <button type="submit" class="btn-ink" id="em-send-btn" style="height:38px;padding:0 20px;">发送邮件</button>
+                <button type="button" class="btn-line" id="em-dl-html" style="height:38px;">下载 HTML 模板</button>
+                <button type="button" class="btn-line" id="em-copy-html" style="height:38px;">复制 HTML</button>
+              </div>
+            </form>
+            <div class="status" id="em-status" style="display:none;"></div>
+          </div>
+
+          <div class="card" style="margin:0;padding:12px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin:0 4px 10px;">
+              <strong style="font-size:12.5px;">实时邮件预览（含统一页脚）</strong>
+              <span style="font-family:var(--mono);font-size:11px;color:var(--ink-3);">桌面 / 手机自适应</span>
+            </div>
+            <iframe id="em-preview" title="邮件实时预览" style="width:100%;height:620px;border:1px solid var(--line);border-radius:12px;background:#f6f6f4;"></iframe>
+          </div>
+        </div>
+
+        <div class="card" style="margin-top:16px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+            <h3 style="margin:0;">已发送邮件记录</h3>
+            <button type="button" class="btn-line" id="em-logs-refresh" style="height:30px;font-size:12px;">刷新</button>
+          </div>
+          <div class="tbl-wrap" style="border:0;">
+            <table>
+              <thead><tr><th>时间</th><th>收件人 / 抄送</th><th>主题</th><th>关联单号</th><th>状态</th><th>操作</th></tr></thead>
+              <tbody id="em-logs-tbody"></tbody>
+            </table>
+          </div>
         </div>
       </section>
 
@@ -1281,7 +1367,7 @@
     }
 
     function openQuickBan(type, value, label) {
-      document.querySelector('.sn-btn[data-pane="access-control"]')?.click();
+      switchPane("access-control");
       $("#ar-type").value = type;
       syncArTypeUI();
       $("#ar-val").value = value || "";
@@ -1374,6 +1460,129 @@
       }));
     }
 
+    const ORD_PCT_DEFAULT = { "待确认": 15, "制作中": 50, "待验收": 80, "已通过邮件交付": 100, "已取消": 0 };
+    function renderOrders() {
+      const q = ($("#ord-q")?.value || "").trim().toLowerCase();
+      const all = A.customOrders || [];
+      const rows = all.filter(r => !q || [r.order_no, r.aircraft, r.livery, r.contact_email, r.contact_name, r.registration, r.status].some(v => String(v || "").toLowerCase().includes(q)));
+      if ($("#ord-total")) $("#ord-total").textContent = all.length;
+      if ($("#ord-pending")) $("#ord-pending").textContent = all.filter(r => r.status === "待确认").length;
+      if ($("#ord-wip")) $("#ord-wip").textContent = all.filter(r => r.status === "制作中" || r.status === "待验收").length;
+      if ($("#ord-done")) $("#ord-done").textContent = all.filter(r => r.status === "已通过邮件交付").length;
+      const tb = $("#ord-tbody");
+      if (!tb) return;
+      tb.innerHTML = rows.map(r => `<tr>
+        <td>
+          <div class="mono" style="font-weight:700;font-size:12px;">${esc(r.order_no)}</div>
+          <div class="mono" style="font-size:11px;color:var(--ink-3);">${fmtTimeShort(r.created_at)}</div>
+        </td>
+        <td style="font-size:12px;">
+          <strong>${esc(r.aircraft)}</strong>
+          <div>${esc(r.livery)}${r.registration ? ` · ${esc(r.registration)}` : ""}</div>
+          <div style="color:var(--ink-3);">${esc(r.tier)} · ${esc(r.scale)} · ${esc(r.complexity)}</div>
+        </td>
+        <td style="font-size:12px;">
+          <div>${esc(r.contact_name || "未填称呼")}</div>
+          <div class="mono" style="font-size:11.5px;color:var(--ink-2);">${esc(r.contact_email)}</div>
+        </td>
+        <td class="mono" style="font-size:12px;">${esc(r.quoted_price || "—")}</td>
+        <td>
+          <span class="pill" style="${r.status === "已通过邮件交付" ? "background:#141413;color:#fff;border-color:#141413;" : ""}">${esc(r.status)}</span>
+          <div class="mono" style="font-size:11px;color:var(--ink-3);margin-top:3px;">${r.progress_pct ?? 0}%</div>
+        </td>
+        <td style="white-space:nowrap;">
+          <button class="btn-edit" data-ord-edit="${esc(r.order_no)}">更新</button>
+          <button class="btn-edit" data-ord-mail="${esc(r.order_no)}" style="margin-left:4px;">发邮件</button>
+          <button class="btn-del" data-ord-del="${esc(r.order_no)}" style="margin-left:4px;">删除</button>
+        </td>
+      </tr>`).join("") || `<tr><td colspan="6" style="color:var(--ink-3);">暂无定制订单</td></tr>`;
+      $$("[data-ord-edit]").forEach(b => b.addEventListener("click", () => {
+        const o = (A.customOrders || []).find(x => x.order_no === b.dataset.ordEdit);
+        if (!o) return;
+        $("#oe-title").textContent = `更新订单：${o.order_no}`;
+        $("#oe-no").value = o.order_no;
+        $("#oe-status").value = o.status || "待确认";
+        $("#oe-pct").value = String(o.progress_pct ?? 15);
+        $("#oe-price").value = o.quoted_price || "";
+        $("#oe-days").value = o.estimated_days || "";
+        $("#oe-note").value = "";
+        openAdmModal("ord-edit-modal");
+      }));
+      $$("[data-ord-mail]").forEach(b => b.addEventListener("click", () => {
+        const o = (A.customOrders || []).find(x => x.order_no === b.dataset.ordMail);
+        if (!o) return;
+        switchPane("email-sender");
+        $("#em-to").value = o.contact_email || "";
+        $("#em-order").value = o.order_no;
+        $("#em-badge").value = "DELIVERY";
+        $("#em-subject").value = `你的纸模定制图纸已交付 · ${o.order_no}`;
+        $("#em-heading").value = `${o.aircraft} 定制图纸交付`;
+        $("#em-greeting").value = `你好，${o.contact_name || "飞友"}：`;
+        $("#em-body").value = `你定制的「${o.aircraft} · ${o.livery}」矢量纸模图纸已制作完成！\n\n请在此处补充 PDF 下载链接或说明已随附件发送。如有任何拼装问题或细节核对，欢迎随时联系。`;
+        $("#em-cta-lbl").value = "查看订单进度";
+        $("#em-cta-url").value = "https://dou-papercraft.netlify.app/#orders";
+        $("#em-callout").value = "基础模板源于 CityCraft；成品仅供个人学习打印使用，请勿二次倒卖。";
+        renderEmailPreview();
+        toast("已预填定制交付邮件模板");
+      }));
+      $$("[data-ord-del]").forEach(b => b.addEventListener("click", async () => {
+        if (!confirm(`确定删除订单 ${b.dataset.ordDel} 吗？`)) return;
+        const { error } = await A.sb.from("custom_orders").delete().eq("order_no", b.dataset.ordDel);
+        if (error) { toast("删除失败：" + error.message); return; }
+        A.customOrders = (A.customOrders || []).filter(x => x.order_no !== b.dataset.ordDel);
+        renderOrders();
+        toast("订单已删除");
+      }));
+    }
+
+    function buildAdminEmailHtml() {
+      const subject = ($("#em-subject")?.value || "").trim() || "邮件标题预览";
+      const badge = ($("#em-badge")?.value || "NOTIFICATION").trim();
+      const heading = ($("#em-heading")?.value || "").trim() || subject;
+      const greeting = ($("#em-greeting")?.value || "").trim();
+      const bodyText = ($("#em-body")?.value || "").trim() || "在这里输入自定义正文内容，空一行自动分段。";
+      const callout = ($("#em-callout")?.value || "").trim();
+      const ctaLabel = ($("#em-cta-lbl")?.value || "").trim();
+      const ctaUrl = ($("#em-cta-url")?.value || "").trim();
+      const orderNo = ($("#em-order")?.value || "").trim();
+      const paras = bodyText.split(/\n{2,}/).map(x => x.trim()).filter(Boolean)
+        .map(x => `<p style="margin:0 0 14px 0;font-size:14px;line-height:1.75;color:#3d3d39;">${esc(x).replace(/\n/g, "<br/>")}</p>`).join("");
+      const orderBlock = orderNo
+        ? `<table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="background-color:#f6f6f4;border:1px solid #e8e8e3;border-radius:12px;margin:0 0 18px 0;"><tr><td style="padding:14px 18px;font-size:12.5px;color:#555550;">关联定制单号：<strong style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:#141413;font-size:14px;">${esc(orderNo)}</strong></td></tr></table>`
+        : "";
+      const ctaBlock = ctaLabel && /^https?:\/\//i.test(ctaUrl)
+        ? `<table role="presentation" cellspacing="0" cellpadding="0" border="0" style="margin:6px 0 20px 0;"><tr><td align="center" bgcolor="#141413" style="border-radius:999px;"><a href="${esc(ctaUrl)}" target="_blank" style="display:inline-block;padding:11px 24px;font-size:13.5px;font-weight:600;color:#ffffff;text-decoration:none;border-radius:999px;">${esc(ctaLabel)}</a></td></tr></table>`
+        : "";
+      const calloutBlock = callout
+        ? `<div style="margin:4px 0 0;padding:11px 14px;background-color:#fafaf8;border-left:2px solid #141413;border-radius:0 8px 8px 0;font-size:12px;line-height:1.65;color:#6c6c66;">${esc(callout).replace(/\n/g, "<br/>")}</div>`
+        : "";
+      return `<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/><title>${esc(subject)}</title><style>body{margin:0;padding:0;background:#f6f6f4}table{border-collapse:collapse}img{border:0;outline:none;text-decoration:none}@media only screen and (max-width:480px){.ft-stack{display:block!important;width:100%!important;padding-left:0!important;padding-right:0!important}.ft-col-gap{padding-top:16px!important;padding-left:48px!important}.ft-badge{display:none!important}.ft-icon-td{padding:0 7px!important}}</style></head><body style="margin:0;padding:0;background:#f6f6f4;color:#141413;font-family:-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',Arial,sans-serif;"><table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="background:#f6f6f4;"><tr><td align="center" style="padding:24px 12px;"><table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="max-width:560px;background:#fff;border:1px solid #e8e8e3;border-radius:18px;overflow:hidden;"><tr><td style="background:#141413;padding:16px 26px;"><table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0"><tr><td width="38"><img src="https://jianmlin.github.io/Papercraft/assets/logo.jpg" width="32" height="32" alt="豆" style="display:block;border-radius:999px;border:1px solid rgba(255,255,255,0.22);"/></td><td style="padding-left:6px;"><div style="font-size:14px;font-weight:600;color:#fff;">谁说这豆老啊</div><div style="font-size:11px;color:#b8b8b2;">航空纸模免费图纸档案馆</div></td><td align="right" class="ft-badge"><span style="display:inline-block;padding:3px 9px;border-radius:999px;border:1px solid rgba(255,255,255,0.2);font-size:10px;color:#e5e5e0;font-family:monospace;">${esc(badge)}</span></td></tr></table></td></tr><tr><td style="padding:28px 26px 24px;"><h1 style="margin:0 0 12px;font-size:20px;font-weight:600;color:#141413;">${esc(heading)}</h1>${greeting ? `<p style="margin:0 0 12px;font-size:14px;line-height:1.7;color:#32322f;">${esc(greeting)}</p>` : ""}${orderBlock}${paras}${ctaBlock}${calloutBlock}</td></tr><tr><td style="border-top:1px solid #e8e8e3;background:#fff;padding:28px 26px 24px;"><table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0"><tr><td class="ft-stack" valign="top" width="54%" style="padding-right:16px;"><table role="presentation" cellspacing="0" cellpadding="0" border="0"><tr><td width="34" valign="top"><img src="https://jianmlin.github.io/Papercraft/assets/logo.jpg" width="32" height="32" alt="豆" style="display:block;border-radius:999px;border:1px solid #e8e8e3;"/></td><td style="padding-left:12px;font-size:12.5px;line-height:1.65;color:#5c5c57;"><div style="font-weight:600;color:#141413;">谁说这豆老啊</div><div>航空纸模免费图纸档案馆</div><div>小红书 <span style="font-family:monospace;">9137830815</span> · 大号 @momo</div></td></tr></table></td><td class="ft-stack ft-col-gap" valign="top" width="46%" style="padding-left:12px;font-size:12.5px;line-height:1.65;color:#5c5c57;"><div style="font-weight:600;color:#141413;">基础白模来源</div><div>源自 CityCraft 等社区</div><div>仅供个人学习交流与免费下载</div></td></tr></table><table role="presentation" width="100%" style="margin-top:22px;"><tr><td align="center"><table role="presentation"><tr>${["xhs","ig","discord","fb","qq","x","line"].map(ic => `<td class="ft-icon-td" style="padding:0 10px;"><img src="https://jianmlin.github.io/Papercraft/assets/email-icons/${ic}.png" width="21" height="21" alt="${ic}" style="display:block;width:21px;height:21px;"/></td>`).join("")}</tr></table></td></tr></table><table role="presentation" width="100%" style="margin-top:14px;"><tr><td align="center" style="font-size:13px;color:#5c5c57;">l.jianming0718@gmail.com <span style="color:#a6a6a0;padding:0 6px;">:</span> <span style="font-family:monospace;">9137830815</span></td></tr></table><table role="presentation" width="100%" style="margin-top:20px;"><tr><td align="center" style="font-size:11px;color:#8f8f88;">© 2026 谁说这豆老啊 · 定制与邮件通知</td></tr></table></td></tr></table></td></tr></table></body></html>`;
+    }
+    function renderEmailPreview() {
+      const f = $("#em-preview");
+      if (f) f.srcdoc = buildAdminEmailHtml();
+    }
+    function renderEmailLogs() {
+      const tb = $("#em-logs-tbody");
+      if (!tb) return;
+      const rows = A.emailLogs || [];
+      tb.innerHTML = rows.map(r => `<tr>
+        <td class="mono" style="font-size:11.5px;white-space:nowrap;">${fmtTimeShort(r.created_at)}</td>
+        <td class="mono" style="font-size:11.5px;word-break:break-all;"><div>${esc(r.to_addrs)}</div>${r.cc_addrs ? `<div style="color:var(--ink-3);">Cc: ${esc(r.cc_addrs)}</div>` : ""}</td>
+        <td style="font-size:12px;"><strong>${esc(r.subject)}</strong></td>
+        <td class="mono" style="font-size:11.5px;">${esc(r.order_no || "—")}</td>
+        <td><span class="pill" style="${r.status === "sent" ? "background:#141413;color:#fff;border-color:#141413;" : ""}">${r.status === "sent" ? "已发送" : "失败"}</span>${r.error_msg ? `<div style="font-size:11px;color:var(--danger);margin-top:2px;">${esc(r.error_msg)}</div>` : ""}</td>
+        <td><button class="btn-del" data-eml-del="${esc(r.id)}">删除</button></td>
+      </tr>`).join("") || `<tr><td colspan="6" style="color:var(--ink-3);">暂无发信记录</td></tr>`;
+      $$("[data-eml-del]").forEach(btn => btn.addEventListener("click", async () => {
+        const { error } = await A.sb.from("email_logs").delete().eq("id", btn.dataset.emlDel);
+        if (error) { toast("删除失败：" + error.message); return; }
+        A.emailLogs = (A.emailLogs || []).filter(x => x.id !== btn.dataset.emlDel);
+        renderEmailLogs();
+        toast("已删除记录");
+      }));
+    }
+
     async function refreshSupabaseData() {
       if (!A.sb) return;
       let users = [];
@@ -1384,7 +1593,7 @@
         const uRes = await A.sb.from("profiles").select("*").order("created_at", { ascending: false });
         users = uRes.data || [];
       }
-      const [wRes, pRes, cRes, lRes, chRes, frRes, llRes, dlRes, ssRes, plRes, asRes, arRes] = await Promise.all([
+      const [wRes, pRes, cRes, lRes, chRes, frRes, llRes, dlRes, ssRes, plRes, asRes, arRes, ordRes, emRes] = await Promise.all([
         A.sb.from("wishes").select("*").order("votes_count", { ascending: false }),
         A.sb.from("moments_posts").select("*").order("created_at", { ascending: false }),
         A.sb.from("moments_comments").select("*").order("created_at", { ascending: true }),
@@ -1397,6 +1606,8 @@
         A.sb.from("profile_change_logs").select("*").order("created_at", { ascending: false }).limit(500),
         A.sb.from("access_settings").select("*").eq("id", 1).maybeSingle(),
         A.sb.from("access_rules").select("*").order("created_at", { ascending: false }).limit(300),
+        A.sb.from("custom_orders").select("*").order("created_at", { ascending: false }).limit(300),
+        A.sb.from("email_logs").select("*").order("created_at", { ascending: false }).limit(200),
       ]);
       const wishes = wRes.data || [];
       const posts = pRes.data || [];
@@ -1410,6 +1621,8 @@
       A.profileLogs = plRes.data || [];
       A.accessSettings = asRes.data || null;
       A.accessRules = arRes.data || [];
+      A.customOrders = ordRes.data || [];
+      A.emailLogs = emRes.data || [];
       const userMap = Object.fromEntries(users.map(u => [u.id, u]));
       A.users = users; A.wishes = wishes; A.posts = posts; A.comments = comments;
       $("#ov-users").textContent = users.length;
@@ -1421,6 +1634,8 @@
       renderDownloadLogs();
       renderProfileLogs();
       renderAccessControl();
+      renderOrders();
+      renderEmailLogs();
 
       // Wishes table (full edit + quick status + delete)
       $("#w-tbody").innerHTML = wishes.map(w => `<tr>
@@ -1923,9 +2138,35 @@
       a.download = name; a.click();
     }
 
+    const NAV_GROUPS = {
+      overview: { tabs: [["overview", "概览"]] },
+      catalog: { tabs: [["models", "图纸与 PDF"], ["orders", "定制订单"]] },
+      "users-sec": { tabs: [["users", "账号与权限"], ["access-control", "访问限制与封禁"], ["profile-logs", "资料变更记录"]] },
+      logs: { tabs: [["login-logs", "登录与会话"], ["download-logs", "下载记录"]] },
+      community: { tabs: [["wishes", "许愿池"], ["moments", "朋友圈留言"], ["chat", "聊天与好友"]] },
+      "site-mail": { tabs: [["email-sender", "发送邮件"], ["settings", "站点与社交信息"]] },
+    };
+    const PANE_TO_GROUP = {};
+    Object.entries(NAV_GROUPS).forEach(([g, info]) => info.tabs.forEach(([id]) => { PANE_TO_GROUP[id] = g; }));
+
     function switchPane(name) {
-      $$(".sn-btn").forEach(b => b.classList.toggle("active", b.dataset.pane === name));
-      $$(".pane").forEach(p => p.classList.toggle("active", p.id === "pane-" + name));
+      let group = NAV_GROUPS[name] ? name : (PANE_TO_GROUP[name] || "overview");
+      let leaf = NAV_GROUPS[name] ? NAV_GROUPS[name].tabs[0][0] : name;
+      $$(".sn-btn").forEach(b => b.classList.toggle("active", b.dataset.group === group));
+      $$(".pane").forEach(p => p.classList.toggle("active", p.id === "pane-" + leaf));
+      const bar = $("#sub-nav-bar");
+      if (bar) {
+        const tabs = NAV_GROUPS[group].tabs;
+        if (tabs.length > 1) {
+          bar.innerHTML = tabs.map(([id, lbl]) => `<button type="button" class="${id === leaf ? "active" : ""}" data-sub-pane="${id}">${lbl}</button>`).join("");
+          bar.classList.add("show");
+          $$("[data-sub-pane]", bar).forEach(b => b.addEventListener("click", () => switchPane(b.dataset.subPane)));
+        } else {
+          bar.classList.remove("show");
+          bar.innerHTML = "";
+        }
+      }
+      if (leaf === "email-sender") renderEmailPreview();
     }
 
     function fileTo800x450PngBase64(file) {
@@ -1952,7 +2193,7 @@
       await loadBaseFiles();
       checkSession();
 
-      $$(".sn-btn").forEach(b => b.addEventListener("click", () => switchPane(b.dataset.pane)));
+      $$(".sn-btn").forEach(b => b.addEventListener("click", () => switchPane(b.dataset.group)));
       $$("[data-jump]").forEach(b => b.addEventListener("click", () => switchPane(b.dataset.jump)));
       $$("#m-filter-row .f-chip").forEach(b => b.addEventListener("click", () => {
         A.modelFilter = b.dataset.mf;
@@ -2109,6 +2350,117 @@
         const uBtn = e.target.closest("[data-qban-user]");
         if (uBtn) { openQuickBan("user", uBtn.dataset.qbanUser, uBtn.dataset.qbanLabel || ""); return; }
       });
+      $("#ord-refresh")?.addEventListener("click", refreshSupabaseData);
+      $("#ord-q")?.addEventListener("input", renderOrders);
+      $("#oe-status")?.addEventListener("change", () => {
+        const st = $("#oe-status").value;
+        if (st in ORD_PCT_DEFAULT) $("#oe-pct").value = String(ORD_PCT_DEFAULT[st]);
+      });
+      $("#ord-edit-form")?.addEventListener("submit", async e => {
+        e.preventDefault();
+        const no = $("#oe-no").value;
+        const o = (A.customOrders || []).find(x => x.order_no === no);
+        if (!o) return;
+        const st = $("#oe-status").value;
+        const pct = Math.max(0, Math.min(100, parseInt($("#oe-pct").value || "0", 10) || 0));
+        const note = $("#oe-note").value.trim() || `状态更新为：${st}`;
+        const tl = Array.isArray(o.timeline) ? [...o.timeline] : [];
+        tl.push({ time: new Date().toISOString(), status: st, note });
+        const patch = {
+          status: st,
+          progress_pct: pct,
+          quoted_price: $("#oe-price").value.trim() || null,
+          estimated_days: $("#oe-days").value.trim() || null,
+          status_note: note,
+          timeline: tl,
+          updated_at: new Date().toISOString(),
+        };
+        if (st === "已通过邮件交付" && !o.delivered_at) patch.delivered_at = new Date().toISOString();
+        const { error } = await A.sb.from("custom_orders").update(patch).eq("order_no", no);
+        if (error) { toast("更新失败：" + error.message); return; }
+        Object.assign(o, patch);
+        closeAdmModal("ord-edit-modal");
+        renderOrders();
+        toast("订单进度已更新");
+      });
+      ["#em-to","#em-cc","#em-subject","#em-badge","#em-order","#em-heading","#em-greeting","#em-body","#em-cta-lbl","#em-cta-url","#em-callout"].forEach(sel => {
+        $(sel)?.addEventListener("input", renderEmailPreview);
+      });
+      $$("[data-em-preset]").forEach(btn => btn.addEventListener("click", () => {
+        const k = btn.dataset.emPreset;
+        if (k === "deliver") {
+          $("#em-badge").value = "DELIVERY";
+          $("#em-subject").value = "你的航空纸模定制图纸已交付";
+          $("#em-heading").value = "定制矢量 PDF 图纸已就绪";
+          $("#em-body").value = "你好！你定制的航空纸模图纸已完成最终校对与排版。\n\n请在此填写 PDF 下载直链，或说明图纸已随邮件附件发送。推荐使用 160–200g A4 哑光卡纸 100% 原始比例打印。";
+          $("#em-cta-lbl").value = "查询订单状态";
+          $("#em-cta-url").value = "https://dou-papercraft.netlify.app/#orders";
+          $("#em-callout").value = "如链接失效或有任何拼装问题，欢迎直接回复本邮件联系。";
+        } else if (k === "update") {
+          $("#em-badge").value = "UPDATE";
+          $("#em-subject").value = "定制纸模制作进度更新";
+          $("#em-heading").value = "你的定制图纸正在制作中";
+          $("#em-body").value = "你的涂装定制目前已完成线稿定位与主色铺设，正在进行细节核对。\n\n预计将在近期完成并发送验收预览。";
+          $("#em-cta-lbl").value = "查看实时进度";
+          $("#em-cta-url").value = "https://dou-papercraft.netlify.app/#orders";
+          $("#em-callout").value = "可在网站「定制 → 查询订单进度」凭单号随时查看最新时间线。";
+        } else {
+          $("#em-badge").value = "NOTICE";
+          $("#em-subject").value = "来自「谁说这豆老啊」的通知";
+          $("#em-heading").value = "站点通知";
+          $("#em-body").value = "在这里输入你想发送的通知内容。";
+          $("#em-cta-lbl").value = "访问档案库";
+          $("#em-cta-url").value = "https://dou-papercraft.netlify.app/";
+          $("#em-callout").value = "";
+        }
+        renderEmailPreview();
+      }));
+      $("#em-dl-html")?.addEventListener("click", () => {
+        const a = document.createElement("a");
+        a.href = URL.createObjectURL(new Blob([buildAdminEmailHtml()], { type: "text/html;charset=utf-8" }));
+        a.download = `email-template-${new Date().toISOString().slice(0,10)}.html`;
+        a.click();
+      });
+      $("#em-copy-html")?.addEventListener("click", async () => {
+        await navigator.clipboard.writeText(buildAdminEmailHtml());
+        toast("已复制完整 HTML 邮件模板");
+      });
+      $("#em-logs-refresh")?.addEventListener("click", refreshSupabaseData);
+      $("#em-form")?.addEventListener("submit", async e => {
+        e.preventDefault();
+        const btn = $("#em-send-btn"); btn.disabled = true; btn.textContent = "发送中...";
+        setSt("em-status", "正在调用 Gmail SMTP 投递...");
+        try {
+          const { data: sess } = await A.sb.auth.getSession();
+          const tok = sess?.session?.access_token;
+          if (!tok) throw new Error("登录会话已失效，请重新登录后台。");
+          const resp = await fetch("https://aowkvmqryipbaqrwagmf.supabase.co/functions/v1/send-custom-email", {
+            method: "POST",
+            headers: { "Content-Type": "application/json", "Authorization": `Bearer ${tok}` },
+            body: JSON.stringify({
+              to: $("#em-to").value.trim(),
+              cc: $("#em-cc").value.trim(),
+              subject: $("#em-subject").value.trim(),
+              badge: $("#em-badge").value.trim() || "NOTIFICATION",
+              orderNo: $("#em-order").value.trim(),
+              heading: $("#em-heading").value.trim(),
+              greeting: $("#em-greeting").value.trim(),
+              bodyText: $("#em-body").value.trim(),
+              ctaLabel: $("#em-cta-lbl").value.trim(),
+              ctaUrl: $("#em-cta-url").value.trim(),
+              callout: $("#em-callout").value.trim(),
+            }),
+          });
+          const res = await resp.json().catch(() => ({}));
+          if (!resp.ok) throw new Error(res.error || `HTTP ${resp.status}`);
+          setSt("em-status", "邮件已通过 Gmail 成功发出！", "ok");
+          toast("邮件发送成功");
+          refreshSupabaseData();
+        } catch (err) {
+          setSt("em-status", err.message || "发送失败", "err");
+        } finally { btn.disabled = false; btn.textContent = "发送邮件"; }
+      });
+      renderEmailPreview();
       $("#m-search").addEventListener("input", renderModelsTable);
 
       $("#mf-cover-upload").addEventListener("click", async () => {
@@ -2418,5 +2770,29 @@
       });
     });
   </script>
+  <div class="adm-modal" id="ord-edit-modal" style="display:none;">
+    <div class="adm-modal-box" style="max-width:480px;">
+      <div class="adm-modal-hd"><h3 id="oe-title">更新定制订单进度</h3><button class="adm-x" data-close-adm="ord-edit-modal">×</button></div>
+      <div class="adm-modal-bd">
+        <form id="ord-edit-form" class="fg">
+          <input type="hidden" id="oe-no" />
+          <div class="fld">
+            <label>订单状态</label>
+            <select id="oe-status">
+              <option>待确认</option><option>制作中</option><option>待验收</option><option>已通过邮件交付</option><option>已取消</option>
+            </select>
+          </div>
+          <div class="fld"><label>进度百分比（0–100）</label><input id="oe-pct" type="number" min="0" max="100" /></div>
+          <div class="fld"><label>确认报价</label><input id="oe-price" placeholder="如：¥19.9" /></div>
+          <div class="fld"><label>预计工期</label><input id="oe-days" placeholder="如：3–5 个工作日" /></div>
+          <div class="fld full"><label>最新进度说明（用户查询时可见，自动写入时间线）</label><textarea id="oe-note" rows="3" placeholder="如：涂装主色已完成，正在绘制垂尾细节..."></textarea></div>
+          <div class="fld full" style="flex-direction:row;gap:8px;justify-content:flex-end;">
+            <button type="button" class="btn-line" data-close-adm="ord-edit-modal">取消</button>
+            <button type="submit" class="btn-ink">保存并更新进度</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
 </body>
 </html>
