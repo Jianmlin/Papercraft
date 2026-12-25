@@ -3726,7 +3726,7 @@
       ],
       "designer": "社区设计者",
       "coverType": "real",
-      "downloadStatus": "available"
+      "downloadStatus": "unavailable"
     },
     {
       "id": "PM-129",
@@ -4638,7 +4638,8 @@
         "1:120"
       ],
       "designer": "HermerCraft / Edwin Rodríguez",
-      "coverType": "real"
+      "coverType": "real",
+      "downloadStatus": "unavailable"
     },
     {
       "id": "PM-164",
@@ -4794,7 +4795,8 @@
         "1:120"
       ],
       "designer": "HermerCraft / Edwin Rodríguez",
-      "coverType": "real"
+      "coverType": "real",
+      "downloadStatus": "unavailable"
     },
     {
       "id": "PM-170",
@@ -6011,7 +6013,8 @@
         "1:72"
       ],
       "designer": "社区设计者",
-      "coverType": "real"
+      "coverType": "real",
+      "downloadStatus": "unavailable"
     },
     {
       "id": "PM-216",
@@ -7234,7 +7237,8 @@
         "1:120"
       ],
       "designer": "HermerCraft / Edwin Rodríguez",
-      "coverType": "real"
+      "coverType": "real",
+      "downloadStatus": "unavailable"
     },
     {
       "id": "PM-263",
