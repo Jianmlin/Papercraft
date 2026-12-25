@@ -108,7 +108,7 @@
     .prof-row-ico svg { width: 15px; height: 15px; }
     .prof-row-title { font-size: 14px; font-weight: 500; color: var(--ink); white-space: nowrap; }
     .prof-row-r { display: flex; align-items: center; gap: 8px; min-width: 0; flex: 1; justify-content: flex-end; }
-    .prof-row-val { font-size: 13px; color: var(--ink-2); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 260px; text-align: right; }
+    .prof-row-val { font-size: 13px; color: var(--ink-2); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 340px; text-align: right; }
     .prof-row-val.mono { font-family: var(--mono); font-size: 12.5px; }
     .prof-row-val.muted { color: var(--ink-3); }
     .prof-quota-pill { font-family: var(--mono); font-size: 10.5px; font-weight: 500; padding: 2px 7px; border-radius: 999px; background: var(--bg); border: 1px solid var(--line); color: var(--ink-2); white-space: nowrap; flex-shrink: 0; }
@@ -2322,7 +2322,8 @@
           <div class="prof-row">
             <div class="prof-row-l"><span class="prof-row-ico">${PROF_ICONS.shield}</span><span class="prof-row-title">当前会话</span></div>
             <div class="prof-row-r">
-              <span class="prof-row-val mono" title="${esc(S.sessionMeta?.sessionId || "")}">${esc(sessShort)} · ${esc(formatSessionRemain(S.sessionMeta))}</span>
+              <span class="prof-quota-pill" title="${esc(formatSessionRemain(S.sessionMeta))}">${esc(S.sessionMeta?.expiresAt ? `剩 ${Math.max(0, Math.ceil(Math.min(S.sessionMeta.expiresAt - Date.now(), (S.sessionMeta.lastActiveAt || Date.now()) + SESSION_IDLE_MS - Date.now()) / 60000))}m` : "1h / 30m")}</span>
+              <span class="prof-row-val mono" title="${esc(S.sessionMeta?.sessionId || "")}">${esc(sessShort)}</span>
             </div>
           </div>
         </div>
