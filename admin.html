@@ -84,6 +84,17 @@
     .card + .card { margin-top: 14px; }
     .card h3 { margin: 0 0 14px; font-size: 14.5px; font-weight: 600; }
 
+    /* Collapsible popup editor cards */
+    .pop-item { border: 1px solid var(--line-2); border-radius: 12px; background: #fafaf8; overflow: hidden; transition: border-color .15s, background .15s; }
+    .pop-item.is-enabled { background: #fff; }
+    .pop-item.is-open { border-color: var(--ink); }
+    .pop-hd { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 11px 14px; flex-wrap: wrap; cursor: pointer; user-select: none; transition: background .12s; }
+    .pop-hd:hover { background: rgba(20, 20, 19, 0.025); }
+    .pop-chev { display: inline-grid; place-items: center; width: 18px; height: 18px; font-size: 12px; color: var(--ink-3); transition: transform .18s ease, color .18s ease; flex-shrink: 0; }
+    .pop-item.is-open .pop-chev { transform: rotate(90deg); color: var(--ink); }
+    .pop-body-wrap { display: none; padding: 14px; border-top: 1px solid var(--line); }
+    .pop-item.is-open .pop-body-wrap { display: block; }
+
     .fg { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
     .fg.three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
     .fld { display: flex; flex-direction: column; gap: 5px; }
@@ -2186,20 +2197,26 @@
     function renderPopupsEditor() {
       const box = $("#c-pop-list");
       if (!box) return;
+      if (!A.expandedPopups) A.expandedPopups = new Set();
       const list = A.popups || [];
       if (!list.length) {
         box.innerHTML = `<div style="border:1px dashed var(--line-2);border-radius:10px;padding:18px;text-align:center;font-size:12.5px;color:var(--ink-3);">暂无弹窗公告或推荐，点击右上角「+ 小红书群」「+ 微信打赏」或「+ 新增弹窗」创建。</div>`;
         return;
       }
-      box.innerHTML = list.map((p, i) => `
-        <div class="pop-item" data-idx="${i}" style="border:1px solid var(--line-2);border-radius:10px;padding:14px;background:${p.enabled ? '#fff' : '#fafaf8'};">
-          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px;flex-wrap:wrap;">
-            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+      box.innerHTML = list.map((p, i) => {
+        const pid = p.id || `idx-${i}`;
+        const isOpen = A.expandedPopups.has(pid);
+        return `
+        <div class="pop-item ${p.enabled ? 'is-enabled' : ''} ${isOpen ? 'is-open' : ''}" data-idx="${i}" data-pid="${esc(pid)}">
+          <div class="pop-hd" role="button" tabindex="0" aria-expanded="${isOpen ? 'true' : 'false'}">
+            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;min-width:0;">
+              <span class="pop-chev" aria-hidden="true">▸</span>
               <strong style="font-size:13px;">弹窗 #${i + 1}${p.title ? " · " + esc(p.title.slice(0, 14)) : ""}</strong>
               <button type="button" class="p-toggle" title="点击切换此弹窗的开启/关闭状态" style="font-size:11px;font-weight:600;padding:3px 10px;border-radius:999px;cursor:pointer;border:1px solid ${p.enabled ? '#a7d7b8' : '#d2d2cc'};background:${p.enabled ? '#eef9f2' : '#f6f6f4'};color:${p.enabled ? '#1f6f43' : '#666'};">${p.enabled ? '● 已开启' : '○ 已关闭'}</button>
               <span style="font-size:11px;padding:2px 8px;border-radius:999px;border:1px solid ${p.trigger && p.trigger !== 'load' ? '#141413' : '#d2d2cc'};background:${p.trigger && p.trigger !== 'load' ? '#141413' : '#f6f6f4'};color:${p.trigger && p.trigger !== 'load' ? '#fff' : '#555550'};">${esc(popupTriggerSummary(p))}</span>
             </div>
-            <div style="display:flex;gap:6px;flex-wrap:wrap;">
+            <div class="pop-acts" style="display:flex;gap:6px;flex-wrap:wrap;">
+              <button type="button" class="btn-line p-expand" style="height:26px;padding:0 10px;font-size:11px;">${isOpen ? "收起" : "展开编辑"}</button>
               <button type="button" class="btn-line p-up" style="height:26px;padding:0 8px;font-size:11px;" ${i === 0 ? "disabled" : ""}>上移</button>
               <button type="button" class="btn-line p-down" style="height:26px;padding:0 8px;font-size:11px;" ${i === list.length - 1 ? "disabled" : ""}>下移</button>
               <button type="button" class="btn-line p-bump" style="height:26px;padding:0 8px;font-size:11px;">刷新 ID</button>
@@ -2207,53 +2224,75 @@
               <button type="button" class="btn-line p-del" style="height:26px;padding:0 8px;font-size:11px;color:#9e2a2b;border-color:#dfb6b6;">删除</button>
             </div>
           </div>
-          <div class="fg">
-            <div class="fld"><label>状态</label>
-              <select class="p-enabled"><option value="false" ${!p.enabled ? "selected" : ""}>关闭</option><option value="true" ${p.enabled ? "selected" : ""}>开启弹窗</option></select>
+          <div class="pop-body-wrap">
+            <div class="fg">
+              <div class="fld"><label>状态</label>
+                <select class="p-enabled"><option value="false" ${!p.enabled ? "selected" : ""}>关闭</option><option value="true" ${p.enabled ? "selected" : ""}>开启弹窗</option></select>
+              </div>
+              <div class="fld"><label>类型</label>
+                <select class="p-level">
+                  <option value="promo" ${p.level === "promo" ? "selected" : ""}>精选推荐 / 活动（黑底徽标）</option>
+                  <option value="info" ${p.level === "info" ? "selected" : ""}>站点通知</option>
+                  <option value="maintenance" ${p.level === "maintenance" ? "selected" : ""}>维护公告</option>
+                  <option value="warning" ${p.level === "warning" ? "selected" : ""}>重要提醒</option>
+                </select>
+              </div>
+              <div class="fld"><label>弹窗标题</label><input class="p-title" value="${esc(p.title || "")}" placeholder="如：加入航空纸模交流群" /></div>
+              <div class="fld"><label>自定义徽标文字（可选，如 10% OFF / 小红书群）</label><input class="p-badge" value="${esc(p.badgeText || "")}" placeholder="留空按类型自动显示" /></div>
+              <div class="fld"><label>弹出时机</label>
+                <select class="p-trigger">
+                  <option value="load" ${(p.trigger || "load") === "load" ? "selected" : ""}>进入网站立即弹出</option>
+                  <option value="delay" ${p.trigger === "delay" ? "selected" : ""}>浏览延迟几秒后弹出</option>
+                  <option value="scroll" ${p.trigger === "scroll" ? "selected" : ""}>往下滚动浏览后弹出</option>
+                </select>
+              </div>
+              <div class="fld"><label>展示频率</label>
+                <select class="p-freq">
+                  <option value="session" ${(p.freq || "once") === "session" ? "selected" : ""}>每次访问会话弹一次（推荐用于推广）</option>
+                  <option value="once" ${(p.freq || "once") === "once" ? "selected" : ""}>每个弹窗 ID 仅弹一次</option>
+                  <option value="always" ${(p.freq || "once") === "always" ? "selected" : ""}>每次打开都弹</option>
+                </select>
+              </div>
+              <div class="fld p-delay-wrap" style="${p.trigger === "delay" ? "" : "opacity:.5;"}"><label>延迟秒数（延迟弹出时生效）</label><input class="p-delay" type="number" min="1" max="600" value="${Number(p.delaySec) || 18}" /></div>
+              <div class="fld p-scroll-wrap" style="${p.trigger === "scroll" ? "" : "opacity:.5;"}"><label>滚动百分比 %（滚动弹出时生效）</label><input class="p-scroll" type="number" min="5" max="95" value="${Number(p.scrollPct) || 45}" /></div>
+              <div class="fld full"><label>正文说明（支持换行）</label><textarea class="p-body" rows="3" placeholder="输入弹窗正文内容...">${esc(p.body || "")}</textarea></div>
+              <div class="fld"><label>弹窗图片 / 二维码路径（可选）</label><input class="p-img" value="${esc(p.imageUrl || "")}" placeholder="如：assets/xhs-group-qr.jpg" /></div>
+              <div class="fld"><label>直接上传图片 / 新二维码到 GitHub</label>
+                <div style="display:flex;gap:8px;align-items:center;"><input class="p-img-file" type="file" accept="image/png,image/jpeg,image/webp" /><button type="button" class="btn-line p-img-up" style="white-space:nowrap;">上传</button></div>
+              </div>
+              <div class="fld"><label>主按钮文案</label><input class="p-btn" value="${esc(p.buttonText || "我知道了")}" placeholder="我知道了 / 稍后再说 / 下次一定" /></div>
+              <div class="fld"><label>弹窗 ID（换新 ID 后旧访客会重新看到）</label><input class="p-id" value="${esc(p.id || "")}" placeholder="xhs-group-20261225" /></div>
+              <div class="fld"><label>附加按钮文字（可选）</label><input class="p-link-txt" value="${esc(p.linkText || "")}" placeholder="如：打开小红书主页 / 去定制" /></div>
+              <div class="fld"><label>附加按钮链接（支持 #tip / #custom / https://）</label><input class="p-link-url" value="${esc(p.linkUrl || "")}" placeholder="https://... 或 #tip / #custom" /></div>
+              <div class="fld"><label>生效开始时间（可选，留空立即生效）</label><input class="p-start" type="datetime-local" value="${esc((p.startAt || "").slice(0, 16))}" /></div>
+              <div class="fld"><label>自动结束时间（可选，过期自动停止）</label><input class="p-end" type="datetime-local" value="${esc((p.endAt || "").slice(0, 16))}" /></div>
             </div>
-            <div class="fld"><label>类型</label>
-              <select class="p-level">
-                <option value="promo" ${p.level === "promo" ? "selected" : ""}>精选推荐 / 活动（黑底徽标）</option>
-                <option value="info" ${p.level === "info" ? "selected" : ""}>站点通知</option>
-                <option value="maintenance" ${p.level === "maintenance" ? "selected" : ""}>维护公告</option>
-                <option value="warning" ${p.level === "warning" ? "selected" : ""}>重要提醒</option>
-              </select>
-            </div>
-            <div class="fld"><label>弹窗标题</label><input class="p-title" value="${esc(p.title || "")}" placeholder="如：加入航空纸模交流群" /></div>
-            <div class="fld"><label>自定义徽标文字（可选，如 10% OFF / 小红书群）</label><input class="p-badge" value="${esc(p.badgeText || "")}" placeholder="留空按类型自动显示" /></div>
-            <div class="fld"><label>弹出时机</label>
-              <select class="p-trigger">
-                <option value="load" ${(p.trigger || "load") === "load" ? "selected" : ""}>进入网站立即弹出</option>
-                <option value="delay" ${p.trigger === "delay" ? "selected" : ""}>浏览延迟几秒后弹出</option>
-                <option value="scroll" ${p.trigger === "scroll" ? "selected" : ""}>往下滚动浏览后弹出</option>
-              </select>
-            </div>
-            <div class="fld"><label>展示频率</label>
-              <select class="p-freq">
-                <option value="session" ${(p.freq || "once") === "session" ? "selected" : ""}>每次访问会话弹一次（推荐用于推广）</option>
-                <option value="once" ${(p.freq || "once") === "once" ? "selected" : ""}>每个弹窗 ID 仅弹一次</option>
-                <option value="always" ${(p.freq || "once") === "always" ? "selected" : ""}>每次打开都弹</option>
-              </select>
-            </div>
-            <div class="fld p-delay-wrap" style="${p.trigger === "delay" ? "" : "opacity:.5;"}"><label>延迟秒数（延迟弹出时生效）</label><input class="p-delay" type="number" min="1" max="600" value="${Number(p.delaySec) || 18}" /></div>
-            <div class="fld p-scroll-wrap" style="${p.trigger === "scroll" ? "" : "opacity:.5;"}"><label>滚动百分比 %（滚动弹出时生效）</label><input class="p-scroll" type="number" min="5" max="95" value="${Number(p.scrollPct) || 45}" /></div>
-            <div class="fld full"><label>正文说明（支持换行）</label><textarea class="p-body" rows="3" placeholder="输入弹窗正文内容...">${esc(p.body || "")}</textarea></div>
-            <div class="fld"><label>弹窗图片 / 二维码路径（可选）</label><input class="p-img" value="${esc(p.imageUrl || "")}" placeholder="如：assets/xhs-group-qr.jpg" /></div>
-            <div class="fld"><label>直接上传图片 / 新二维码到 GitHub</label>
-              <div style="display:flex;gap:8px;align-items:center;"><input class="p-img-file" type="file" accept="image/png,image/jpeg,image/webp" /><button type="button" class="btn-line p-img-up" style="white-space:nowrap;">上传</button></div>
-            </div>
-            <div class="fld"><label>主按钮文案</label><input class="p-btn" value="${esc(p.buttonText || "我知道了")}" placeholder="我知道了 / 稍后再说 / 下次一定" /></div>
-            <div class="fld"><label>弹窗 ID（换新 ID 后旧访客会重新看到）</label><input class="p-id" value="${esc(p.id || "")}" placeholder="xhs-group-20261225" /></div>
-            <div class="fld"><label>附加按钮文字（可选）</label><input class="p-link-txt" value="${esc(p.linkText || "")}" placeholder="如：打开小红书主页 / 去定制" /></div>
-            <div class="fld"><label>附加按钮链接（支持 #tip / #custom / https://）</label><input class="p-link-url" value="${esc(p.linkUrl || "")}" placeholder="https://... 或 #tip / #custom" /></div>
-            <div class="fld"><label>生效开始时间（可选，留空立即生效）</label><input class="p-start" type="datetime-local" value="${esc((p.startAt || "").slice(0, 16))}" /></div>
-            <div class="fld"><label>自动结束时间（可选，过期自动停止）</label><input class="p-end" type="datetime-local" value="${esc((p.endAt || "").slice(0, 16))}" /></div>
           </div>
-        </div>
-      `).join("");
+        </div>`;
+      }).join("");
 
       box.querySelectorAll(".pop-item").forEach((el, idx) => {
-        el.querySelector(".p-toggle")?.addEventListener("click", () => {
+        const pid = el.dataset.pid;
+        const hd = el.querySelector(".pop-hd");
+        const expBtn = el.querySelector(".p-expand");
+        const toggleOpen = () => {
+          const open = el.classList.toggle("is-open");
+          hd.setAttribute("aria-expanded", open ? "true" : "false");
+          if (expBtn) expBtn.textContent = open ? "收起" : "展开编辑";
+          if (open) A.expandedPopups.add(pid);
+          else A.expandedPopups.delete(pid);
+        };
+        hd.addEventListener("click", e => {
+          if (e.target.closest("button")) return;
+          toggleOpen();
+        });
+        hd.addEventListener("keydown", e => {
+          if (e.target !== hd) return;
+          if (e.key === "Enter" || e.key === " ") { e.preventDefault(); toggleOpen(); }
+        });
+        expBtn?.addEventListener("click", e => { e.stopPropagation(); toggleOpen(); });
+        el.querySelector(".p-toggle")?.addEventListener("click", e => {
+          e.stopPropagation();
           collectPopupsFromDom();
           if (!A.popups[idx]) return;
           A.popups[idx].enabled = !A.popups[idx].enabled;
@@ -2270,27 +2309,37 @@
           const rawId = (el.querySelector(".p-id").value.trim() || `popup-${idx + 1}`).replace(/[^a-zA-Z0-9_-]/g, "").slice(0, 32) || `popup-${idx + 1}`;
           window.__admUploadPopupImg(f, tgt, `assets/popup-${rawId}.png`).catch(e => setSt("cfg-status", e.message, "err"));
         });
-        el.querySelector(".p-up").addEventListener("click", () => {
+        el.querySelector(".p-up").addEventListener("click", e => {
+          e.stopPropagation();
           collectPopupsFromDom();
           if (idx > 0) { [A.popups[idx - 1], A.popups[idx]] = [A.popups[idx], A.popups[idx - 1]]; renderPopupsEditor(); scheduleSiteAutoSave(120); }
         });
-        el.querySelector(".p-down").addEventListener("click", () => {
+        el.querySelector(".p-down").addEventListener("click", e => {
+          e.stopPropagation();
           collectPopupsFromDom();
           if (idx < A.popups.length - 1) { [A.popups[idx + 1], A.popups[idx]] = [A.popups[idx], A.popups[idx + 1]]; renderPopupsEditor(); scheduleSiteAutoSave(120); }
         });
-        el.querySelector(".p-bump").addEventListener("click", () => {
-          el.querySelector(".p-id").value = genPopupId("popup");
+        el.querySelector(".p-bump").addEventListener("click", e => {
+          e.stopPropagation();
+          const oldId = pid;
+          const newId = genPopupId("popup");
+          el.querySelector(".p-id").value = newId;
+          if (A.expandedPopups.has(oldId)) { A.expandedPopups.delete(oldId); A.expandedPopups.add(newId); }
           collectPopupsFromDom();
+          renderPopupsEditor();
           scheduleSiteAutoSave(120);
           toast("已生成新弹窗 ID 并自动同步到云端");
         });
-        el.querySelector(".p-preview").addEventListener("click", () => {
+        el.querySelector(".p-preview").addEventListener("click", e => {
+          e.stopPropagation();
           const all = collectPopupsFromDom();
           adminPreviewQueue = [all[idx]];
           adminPreviewIdx = 0;
           showAdminPreviewStep();
         });
-        el.querySelector(".p-del").addEventListener("click", () => {
+        el.querySelector(".p-del").addEventListener("click", e => {
+          e.stopPropagation();
+          A.expandedPopups.delete(pid);
           collectPopupsFromDom();
           A.popups.splice(idx, 1);
           renderPopupsEditor();
@@ -2900,9 +2949,12 @@
 
       $("#c-pop-add").addEventListener("click", () => {
         collectPopupsFromDom();
+        if (!A.expandedPopups) A.expandedPopups = new Set();
+        const nid = genPopupId("popup");
+        A.expandedPopups.add(nid);
         A.popups.push({
           enabled: false,
-          id: genPopupId("popup"),
+          id: nid,
           level: "promo",
           badgeText: "",
           title: "",
@@ -2921,13 +2973,16 @@
         });
         renderPopupsEditor();
         scheduleSiteAutoSave(150);
-        toast("已新增一条弹窗（默认关闭，开启后自动同步到云端）");
+        toast("已新增一条弹窗（已自动展开，开启后自动同步）");
       });
       $("#c-pop-add-xhs")?.addEventListener("click", () => {
         collectPopupsFromDom();
+        if (!A.expandedPopups) A.expandedPopups = new Set();
+        const nid = genPopupId("xhs-group");
+        A.expandedPopups.add(nid);
         A.popups.push({
           enabled: true,
-          id: genPopupId("xhs-group"),
+          id: nid,
           level: "promo",
           badgeText: "小红书群",
           title: "加入航空纸模交流群",
@@ -2950,9 +3005,12 @@
       });
       $("#c-pop-add-tip")?.addEventListener("click", () => {
         collectPopupsFromDom();
+        if (!A.expandedPopups) A.expandedPopups = new Set();
+        const nid = genPopupId("tip-promo");
+        A.expandedPopups.add(nid);
         A.popups.push({
           enabled: true,
-          id: genPopupId("tip-promo"),
+          id: nid,
           level: "promo",
           badgeText: "支持创作",
           title: "觉得图纸好用？请豆子喝杯咖啡",
