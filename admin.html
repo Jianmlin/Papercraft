@@ -61,7 +61,8 @@
     .sub-nav button.active { background: var(--ink); color: #fff; font-weight: 500; }
     .em-grid { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(300px, 0.95fr); gap: 18px; align-items: start; }
     @media (max-width: 980px) { .em-grid { grid-template-columns: 1fr; } }
-    .pane-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; margin-bottom: 22px; flex-wrap: wrap; }
+    .pane-head { display: flex; align-items: center; justify-content: flex-end; gap: 10px; margin-bottom: 14px; flex-wrap: wrap; }
+    .pane-head:empty { display: none; }
     .pane-head h2 { margin: 0 0 4px; font-size: 22px; font-weight: 600; letter-spacing: -0.02em; }
     .pane-head p { margin: 0; font-size: 12.5px; color: var(--ink-2); }
 
@@ -100,7 +101,7 @@
     th { background: var(--bg); font-weight: 600; color: var(--ink-2); font-size: 11.5px; white-space: nowrap; }
     tr:last-child td { border-bottom: 0; }
     .mono { font-family: var(--mono); }
-    .pill { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 11px; border: 1px solid var(--line); background: var(--bg); color: var(--ink-2); }
+    .pill { display: inline-block; padding: 2px 9px; border-radius: 999px; font-size: 11px; border: 1px solid var(--line); background: var(--bg); color: var(--ink-2); white-space: nowrap; }
     .pill.admin { background: var(--ink); border-color: var(--ink); color: #fff; }
     .pill.ok { color: var(--ok); border-color: #c6decb; background: #f3faf5; }
     .pill.off { color: var(--danger); border-color: #e5c5c5; background: #fdf4f4; }
@@ -192,7 +193,6 @@
       <!-- 1. 概览 -->
       <section class="pane active" id="pane-overview">
         <div class="pane-head">
-          <div><h2>概览</h2><p>全站图纸状态、下载开关与社区动态汇总。</p></div>
           <button class="btn-line" id="btn-refresh-all">刷新全部数据</button>
         </div>
         <div class="stats">
@@ -218,7 +218,6 @@
       <!-- 2. 图纸与 PDF 管理 -->
       <section class="pane" id="pane-models">
         <div class="pane-head">
-          <div><h2>图纸与 PDF 管理</h2><p>可控制全站或单份 PDF 是否「允许下载 / 暂时不可用」、编辑全部元数据并上传替换封面图。</p></div>
           <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
             <label style="display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border:1px solid var(--line-2);border-radius:999px;background:var(--surface);font-size:12.5px;cursor:pointer;">
               <input type="checkbox" id="m-global-dl" checked style="accent-color:var(--ink);" />
@@ -297,7 +296,6 @@
       <!-- 3. 账号与权限 -->
       <section class="pane" id="pane-users">
         <div class="pane-head">
-          <div><h2>账号与权限</h2><p>完全掌控所有注册账号：编辑任意字段、重置密码、修改邮箱、封禁或彻底删除账号（含 Auth 登录凭据）。</p></div>
           <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
             <input id="u-search" placeholder="筛选 NetID / 昵称 / 邮箱 / IP" style="height:34px;border:1px solid var(--line-2);border-radius:999px;padding:0 12px;font-size:12.5px;background:#fff;width:210px;" />
             <button class="btn-line" id="u-refresh">刷新列表</button>
@@ -316,7 +314,6 @@
       <!-- 3b. 登录记录 -->
       <section class="pane" id="pane-login-logs">
         <div class="pane-head">
-          <div><h2>登录记录</h2><p>查看所有用户的登录、注册、验证码找回、密码重置与退出日志（仅管理员可见）。</p></div>
           <div style="display:flex;gap:8px;flex-wrap:wrap;">
             <button class="btn-line" id="ll-export">导出 CSV</button>
             <button class="btn-line" id="ll-refresh">刷新</button>
@@ -364,7 +361,6 @@
       <!-- 3c. 下载记录 -->
       <section class="pane" id="pane-download-logs">
         <div class="pane-head">
-          <div><h2>下载记录</h2><p>查看谁在何时、通过哪条线路下载了哪一份图纸（支持登录用户与游客记录，仅管理员可见）。</p></div>
           <div style="display:flex;gap:8px;flex-wrap:wrap;">
             <button class="btn-line" id="dl-export">导出 CSV</button>
             <button class="btn-line" id="dl-refresh">刷新</button>
@@ -409,7 +405,6 @@
       <!-- 3d. 资料变更记录 -->
       <section class="pane" id="pane-profile-logs">
         <div class="pane-head">
-          <div><h2>资料变更记录</h2><p>审计所有用户的昵称（7天3次）、NetID（1年1次·邮箱验证）、头像、个性签名及密码修改记录。</p></div>
           <div style="display:flex;gap:8px;flex-wrap:wrap;">
             <button class="btn-line" id="pl-export">导出 CSV</button>
             <button class="btn-line" id="pl-refresh">刷新</button>
@@ -451,7 +446,6 @@
       <!-- 3e. 访问限制与封禁 -->
       <section class="pane" id="pane-access-control">
         <div class="pane-head">
-          <div><h2>访问限制与封禁</h2><p>控制游客/登录下载权限、每日下载配额，以及按账号或 IP（支持 IP 段）禁止下载或全站封禁。即时生效，无需重新部署。</p></div>
           <button class="btn-line" id="ac-refresh">刷新</button>
         </div>
         <div class="stats">
@@ -564,10 +558,10 @@
       <!-- 2b. 定制订单管理 -->
       <section class="pane" id="pane-orders">
         <div class="pane-head">
-          <div><h2>定制订单管理</h2><p>管理所有定制纸膜订单状态与进度说明，用户可在前台凭单号查询，成品最终通过邮件投递 PDF。</p></div>
           <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
             <input id="ord-q" placeholder="搜索单号 / 机型 / 涂装 / 邮箱..." style="height:34px;border:1px solid var(--line-2);border-radius:999px;padding:0 12px;font-size:12.5px;background:#fff;width:220px;" />
             <button class="btn-line" id="ord-refresh">刷新</button>
+            <button class="btn-ink" id="ord-create-btn">+ 新建订单</button>
           </div>
         </div>
         <div class="stats">
@@ -589,7 +583,6 @@
       <!-- 6a. 发送自定义模板邮件 -->
       <section class="pane" id="pane-email-sender">
         <div class="pane-head">
-          <div><h2>发送邮件（官方模板）</h2><p>沿用与验证码一致的 1:1 极简品牌页头与响应页脚，支持自定义标题、收件人、抄送与正文内容。</p></div>
           <div style="display:flex;gap:6px;flex-wrap:wrap;">
             <button type="button" class="btn-line" data-em-preset="deliver">套用：PDF 交付</button>
             <button type="button" class="btn-line" data-em-preset="update">套用：进度更新</button>
@@ -645,7 +638,6 @@
       <!-- 4. 许愿池管理 -->
       <section class="pane" id="pane-wishes">
         <div class="pane-head">
-          <div><h2>许愿池管理</h2><p>审核、完整编辑或删除任意飞友许愿条目（含助力数与排期状态）。</p></div>
           <button class="btn-line" id="w-refresh">刷新</button>
         </div>
         <div class="tbl-wrap">
@@ -659,7 +651,6 @@
       <!-- 5. 朋友圈留言管理 -->
       <section class="pane" id="pane-moments">
         <div class="pane-head">
-          <div><h2>朋友圈留言管理</h2><p>发布、编辑或删除任意社区动态及单条评论。</p></div>
           <div style="display:flex;gap:8px;flex-wrap:wrap;">
             <button class="btn-line" id="p-refresh">刷新</button>
             <button class="btn-ink" id="p-create">+ 发布动态</button>
@@ -676,7 +667,6 @@
       <!-- 5b. 聊天与好友管理 -->
       <section class="pane" id="pane-chat">
         <div class="pane-head">
-          <div><h2>聊天与好友管理</h2><p>查看与清理公共大厅消息、私聊消息及任意好友关系。</p></div>
           <button class="btn-line" id="ch-refresh">刷新</button>
         </div>
         <div class="card">
@@ -702,7 +692,6 @@
       <!-- 6. 站点与社交信息 -->
       <section class="pane" id="pane-settings">
         <div class="pane-head">
-          <div><h2>站点与社交信息</h2><p>编辑全站文案、社交媒体链接与维护提示后提交 <code>site_config.json</code> 到 GitHub <code>main</code>。</p></div>
           <div style="display:flex;gap:8px;flex-wrap:wrap;">
             <button class="btn-line" id="cfg-export">导出 site_config.json</button>
             <button class="btn-ink" id="cfg-push">提交到 GitHub main</button>
@@ -1461,6 +1450,41 @@
     }
 
     const ORD_PCT_DEFAULT = { "待确认": 15, "制作中": 50, "待验收": 80, "已通过邮件交付": 100, "已取消": 0 };
+    function genOrderNo() {
+      const d = new Date(Date.now() + 8 * 3600 * 1000);
+      const p = n => String(n).padStart(2, "0");
+      const rnd = Math.random().toString(16).slice(2, 6).toUpperCase();
+      return `OD-${String(d.getUTCFullYear()).slice(-2)}${p(d.getUTCMonth()+1)}${p(d.getUTCDate())}-${rnd}`;
+    }
+    function openOrderModal(mode, o = null) {
+      $("#ord-edit-form").reset();
+      $("#oe-mode").value = mode;
+      const isCreate = mode === "create";
+      $("#oe-title").textContent = isCreate ? "新建定制订单" : `编辑 / 更新订单：${o.order_no}`;
+      $("#oe-no").value = isCreate ? "" : (o.order_no || "");
+      $("#oe-no").disabled = !isCreate;
+      $("#oe-no").placeholder = isCreate ? "留空自动生成 OD-YYMMDD-XXXX" : "";
+      $("#oe-name").value = isCreate ? "" : (o.contact_name || "");
+      $("#oe-email").value = isCreate ? "" : (o.contact_email || "");
+      $("#oe-channel").value = isCreate ? "小红书私信" : (o.contact_channel || "网站下单");
+      $("#oe-ac").value = isCreate ? "" : (o.aircraft || "");
+      $("#oe-liv").value = isCreate ? "" : (o.livery || "");
+      $("#oe-reg").value = isCreate ? "" : (o.registration || "");
+      $("#oe-tier").value = isCreate ? "简模定制" : (o.tier || "简模定制");
+      $("#oe-comp").value = isCreate ? "常规涂装" : (o.complexity || "常规涂装");
+      $("#oe-excl").value = isCreate ? "public" : (o.exclusivity || "public");
+      $("#oe-scale").value = isCreate ? "1:120" : (o.scale || "1:120");
+      $("#oe-price").value = isCreate ? "" : (o.quoted_price || "");
+      $("#oe-days").value = isCreate ? "" : (o.estimated_days || "");
+      $("#oe-status").value = isCreate ? "待确认" : (o.status || "待确认");
+      $("#oe-pct").value = isCreate ? "15" : String(o.progress_pct ?? 15);
+      $("#oe-cust-note").value = isCreate ? "" : (o.note || "");
+      $("#oe-note").value = "";
+      $("#oe-note").placeholder = isCreate ? "如：已通过小红书确认需求，进入排期" : "留空则保留原说明；填写新内容将追加至进度时间线";
+      $("#oe-submit-btn").textContent = isCreate ? "创建订单" : "保存并更新订单";
+      $("#oe-status-msg").style.display = "none";
+      openAdmModal("ord-edit-modal");
+    }
     function renderOrders() {
       const q = ($("#ord-q")?.value || "").trim().toLowerCase();
       const all = A.customOrders || [];
@@ -1491,7 +1515,7 @@
           <div class="mono" style="font-size:11px;color:var(--ink-3);margin-top:3px;">${r.progress_pct ?? 0}%</div>
         </td>
         <td style="white-space:nowrap;">
-          <button class="btn-edit" data-ord-edit="${esc(r.order_no)}">更新</button>
+          <button class="btn-edit" data-ord-edit="${esc(r.order_no)}">编辑 / 更新</button>
           <button class="btn-edit" data-ord-mail="${esc(r.order_no)}" style="margin-left:4px;">发邮件</button>
           <button class="btn-del" data-ord-del="${esc(r.order_no)}" style="margin-left:4px;">删除</button>
         </td>
@@ -1499,14 +1523,7 @@
       $$("[data-ord-edit]").forEach(b => b.addEventListener("click", () => {
         const o = (A.customOrders || []).find(x => x.order_no === b.dataset.ordEdit);
         if (!o) return;
-        $("#oe-title").textContent = `更新订单：${o.order_no}`;
-        $("#oe-no").value = o.order_no;
-        $("#oe-status").value = o.status || "待确认";
-        $("#oe-pct").value = String(o.progress_pct ?? 15);
-        $("#oe-price").value = o.quoted_price || "";
-        $("#oe-days").value = o.estimated_days || "";
-        $("#oe-note").value = "";
-        openAdmModal("ord-edit-modal");
+        openOrderModal("edit", o);
       }));
       $$("[data-ord-mail]").forEach(b => b.addEventListener("click", () => {
         const o = (A.customOrders || []).find(x => x.order_no === b.dataset.ordMail);
@@ -2351,37 +2368,87 @@
         if (uBtn) { openQuickBan("user", uBtn.dataset.qbanUser, uBtn.dataset.qbanLabel || ""); return; }
       });
       $("#ord-refresh")?.addEventListener("click", refreshSupabaseData);
+      $("#ord-create-btn")?.addEventListener("click", () => openOrderModal("create"));
       $("#ord-q")?.addEventListener("input", renderOrders);
       $("#oe-status")?.addEventListener("change", () => {
         const st = $("#oe-status").value;
         if (st in ORD_PCT_DEFAULT) $("#oe-pct").value = String(ORD_PCT_DEFAULT[st]);
       });
+      $("#ord-edit-modal")?.addEventListener("click", e => { if (e.target.id === "ord-edit-modal") closeAdmModal("ord-edit-modal"); });
       $("#ord-edit-form")?.addEventListener("submit", async e => {
         e.preventDefault();
-        const no = $("#oe-no").value;
-        const o = (A.customOrders || []).find(x => x.order_no === no);
-        if (!o) return;
+        const mode = $("#oe-mode").value;
+        const isCreate = mode === "create";
+        const email = $("#oe-email").value.trim();
+        const aircraft = $("#oe-ac").value.trim();
+        const livery = $("#oe-liv").value.trim();
+        if (!aircraft || !livery) { setSt("oe-status-msg", "请填写机型和航司 / 涂装主题", "err"); return; }
+        if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { setSt("oe-status-msg", "请填写有效的接收 PDF 邮箱", "err"); return; }
         const st = $("#oe-status").value;
         const pct = Math.max(0, Math.min(100, parseInt($("#oe-pct").value || "0", 10) || 0));
-        const note = $("#oe-note").value.trim() || `状态更新为：${st}`;
-        const tl = Array.isArray(o.timeline) ? [...o.timeline] : [];
-        tl.push({ time: new Date().toISOString(), status: st, note });
-        const patch = {
-          status: st,
-          progress_pct: pct,
+        const newNote = $("#oe-note").value.trim();
+        const nowIso = new Date().toISOString();
+        const common = {
+          contact_name: $("#oe-name").value.trim() || null,
+          contact_email: email,
+          contact_channel: $("#oe-channel").value.trim() || null,
+          aircraft,
+          livery,
+          registration: $("#oe-reg").value.trim() || null,
+          tier: $("#oe-tier").value,
+          complexity: $("#oe-comp").value,
+          exclusivity: $("#oe-excl").value,
+          scale: $("#oe-scale").value,
           quoted_price: $("#oe-price").value.trim() || null,
           estimated_days: $("#oe-days").value.trim() || null,
-          status_note: note,
-          timeline: tl,
-          updated_at: new Date().toISOString(),
+          note: $("#oe-cust-note").value.trim() || null,
+          status: st,
+          progress_pct: pct,
+          updated_at: nowIso,
         };
-        if (st === "已通过邮件交付" && !o.delivered_at) patch.delivered_at = new Date().toISOString();
-        const { error } = await A.sb.from("custom_orders").update(patch).eq("order_no", no);
-        if (error) { toast("更新失败：" + error.message); return; }
-        Object.assign(o, patch);
-        closeAdmModal("ord-edit-modal");
-        renderOrders();
-        toast("订单进度已更新");
+        const btn = $("#oe-submit-btn"); btn.disabled = true;
+        try {
+          if (isCreate) {
+            const customNo = ($("#oe-no").value.trim() || genOrderNo()).toUpperCase();
+            const initNote = newNote || `订单已创建，当前状态：${st}`;
+            const row = {
+              order_no: customNo,
+              ...common,
+              status_note: initNote,
+              timeline: [{ time: nowIso, status: st, note: initNote }],
+              delivered_at: st === "已通过邮件交付" ? nowIso : null,
+            };
+            const { data, error } = await A.sb.from("custom_orders").insert(row).select("*").maybeSingle();
+            if (error) throw error;
+            A.customOrders = [data || row, ...(A.customOrders || [])];
+            closeAdmModal("ord-edit-modal");
+            renderOrders();
+            toast(`已创建订单：${customNo}`);
+          } else {
+            const no = $("#oe-no").value;
+            const o = (A.customOrders || []).find(x => x.order_no === no);
+            if (!o) throw new Error("未找到对应订单");
+            const tl = Array.isArray(o.timeline) ? [...o.timeline] : [];
+            const statusChanged = o.status !== st;
+            if (newNote || statusChanged) {
+              tl.push({ time: nowIso, status: st, note: newNote || `状态更新为：${st}` });
+            }
+            const patch = {
+              ...common,
+              status_note: newNote || (statusChanged ? `状态更新为：${st}` : (o.status_note || null)),
+              timeline: tl,
+            };
+            if (st === "已通过邮件交付" && !o.delivered_at) patch.delivered_at = nowIso;
+            const { data, error } = await A.sb.from("custom_orders").update(patch).eq("order_no", no).select("*").maybeSingle();
+            if (error) throw error;
+            Object.assign(o, data || patch);
+            closeAdmModal("ord-edit-modal");
+            renderOrders();
+            toast("订单已保存并更新");
+          }
+        } catch (err) {
+          setSt("oe-status-msg", (isCreate ? "创建失败：" : "保存失败：") + (err.message || err), "err");
+        } finally { btn.disabled = false; }
       });
       ["#em-to","#em-cc","#em-subject","#em-badge","#em-order","#em-heading","#em-greeting","#em-body","#em-cta-lbl","#em-cta-url","#em-callout"].forEach(sel => {
         $(sel)?.addEventListener("input", renderEmailPreview);
@@ -2771,11 +2838,24 @@
     });
   </script>
   <div class="adm-modal" id="ord-edit-modal" style="display:none;">
-    <div class="adm-modal-box" style="max-width:480px;">
-      <div class="adm-modal-hd"><h3 id="oe-title">更新定制订单进度</h3><button class="adm-x" data-close-adm="ord-edit-modal">×</button></div>
+    <div class="adm-modal-box" style="max-width:600px;">
+      <div class="adm-modal-hd"><h3 id="oe-title">编辑 / 更新定制订单</h3><button class="adm-x" data-close-adm="ord-edit-modal">×</button></div>
       <div class="adm-modal-bd">
         <form id="ord-edit-form" class="fg">
-          <input type="hidden" id="oe-no" />
+          <input type="hidden" id="oe-mode" value="edit" />
+          <div class="fld"><label>定制单号</label><input id="oe-no" placeholder="留空自动生成 OD-YYMMDD-XXXX" /></div>
+          <div class="fld"><label>来源渠道</label><input id="oe-channel" placeholder="如：小红书私信 / 网站下单" /></div>
+          <div class="fld"><label>客户称呼 / 小红书 ID</label><input id="oe-name" placeholder="客户昵称或联系 ID" /></div>
+          <div class="fld"><label>接收 PDF 邮箱 *</label><input id="oe-email" type="email" required placeholder="customer@example.com" /></div>
+          <div class="fld"><label>期望机型 *</label><input id="oe-ac" required placeholder="如：Boeing 777-300ER" /></div>
+          <div class="fld"><label>航司 / 涂装主题 *</label><input id="oe-liv" required placeholder="如：国泰航空 80周年纪念" /></div>
+          <div class="fld"><label>注册号</label><input id="oe-reg" placeholder="如：B-KPA" /></div>
+          <div class="fld"><label>比例偏好</label><select id="oe-scale"><option>1:120</option><option>1:100</option><option>1:72</option></select></div>
+          <div class="fld"><label>模型规格</label><select id="oe-tier"><option>简模定制</option><option>精模定制</option></select></div>
+          <div class="fld"><label>涂装类型</label><select id="oe-comp"><option>常规涂装</option><option>特殊彩绘</option></select></div>
+          <div class="fld"><label>授权方式</label><select id="oe-excl"><option value="public">普通定制</option><option value="private">私人独家定制</option></select></div>
+          <div class="fld"><label>确认报价</label><input id="oe-price" placeholder="如：¥19.9" /></div>
+          <div class="fld"><label>预计工期</label><input id="oe-days" placeholder="如：3–5 个工作日" /></div>
           <div class="fld">
             <label>订单状态</label>
             <select id="oe-status">
@@ -2783,12 +2863,12 @@
             </select>
           </div>
           <div class="fld"><label>进度百分比（0–100）</label><input id="oe-pct" type="number" min="0" max="100" /></div>
-          <div class="fld"><label>确认报价</label><input id="oe-price" placeholder="如：¥19.9" /></div>
-          <div class="fld"><label>预计工期</label><input id="oe-days" placeholder="如：3–5 个工作日" /></div>
-          <div class="fld full"><label>最新进度说明（用户查询时可见，自动写入时间线）</label><textarea id="oe-note" rows="3" placeholder="如：涂装主色已完成，正在绘制垂尾细节..."></textarea></div>
-          <div class="fld full" style="flex-direction:row;gap:8px;justify-content:flex-end;">
+          <div class="fld full"><label>客户原始需求备注</label><textarea id="oe-cust-note" rows="2" placeholder="客户提交的细节说明..."></textarea></div>
+          <div class="fld full"><label>最新进度说明（用户查询时可见，自动写入时间线）</label><textarea id="oe-note" rows="2" placeholder="留空保留原说明；填写则追加至进度时间线"></textarea></div>
+          <div class="fld full" style="flex-direction:row;gap:8px;justify-content:flex-end;align-items:center;">
+            <span id="oe-status-msg" class="status" style="display:none;margin:0 auto 0 0;"></span>
             <button type="button" class="btn-line" data-close-adm="ord-edit-modal">取消</button>
-            <button type="submit" class="btn-ink">保存并更新进度</button>
+            <button type="submit" class="btn-ink" id="oe-submit-btn">保存并更新订单</button>
           </div>
         </form>
       </div>
