@@ -176,11 +176,25 @@
     .view.active { display: block; animation: fade .18s ease; }
     @keyframes fade { from { opacity: 0; } to { opacity: 1; } }
 
-    .hero-open { padding: 2px 0 22px; border-bottom: 1px solid var(--line); margin-bottom: 22px; }
-    .hero-nums { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; font-family: var(--mono); }
-    .hn-item { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 14px 18px; display: flex; flex-direction: column; gap: 2px; }
-    .hn-val { font-size: clamp(22px, 2.8vw, 30px); font-weight: 600; letter-spacing: -0.03em; line-height: 1.15; color: var(--ink); font-variant-numeric: tabular-nums; }
-    .hn-lbl { font-family: var(--sans); font-size: 12px; color: var(--ink-3); font-weight: 500; }
+    .hero-open { padding: 0 0 20px; border-bottom: 1px solid var(--line); margin-bottom: 20px; }
+    .hero-nums { display: grid; grid-template-columns: 1.15fr 1fr 1fr 1.15fr; background: var(--surface); border: 1px solid var(--line); border-radius: 16px; overflow: hidden; box-shadow: 0 1px 2px rgba(20, 20, 19, 0.04); }
+    .hn-item { padding: 18px 22px; display: flex; flex-direction: column; justify-content: space-between; gap: 6px; position: relative; border-left: 1px solid var(--line); min-width: 0; }
+    .hn-item:first-child { border-left: 0; }
+    .hn-item.hn-primary { background: var(--ink); color: #fff; }
+    .hn-kicker { font-family: var(--mono); font-size: 9.5px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-3); opacity: 0.85; line-height: 1; }
+    .hn-item.hn-primary .hn-kicker { color: rgba(255, 255, 255, 0.52); }
+    .hn-val { font-family: var(--mono); font-size: clamp(24px, 3vw, 34px); font-weight: 600; letter-spacing: -0.04em; line-height: 1.05; color: var(--ink); font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .hn-item.hn-primary .hn-val { color: #fff; }
+    .hn-lbl { font-family: var(--sans); font-size: 12px; color: var(--ink-2); font-weight: 500; line-height: 1.2; }
+    .hn-item.hn-primary .hn-lbl { color: rgba(255, 255, 255, 0.72); }
+
+    /* Missing cover empty state */
+    .cov-missing { width: 100%; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; background: #f3f3ef; color: var(--ink-3); font-size: 11.5px; font-weight: 500; user-select: none; }
+    .cov-missing svg { width: 20px; height: 20px; opacity: 0.55; }
+    .lthumb .cov-missing { gap: 2px; font-size: 9.5px; }
+    .lthumb .cov-missing svg { width: 14px; height: 14px; }
+    .d-img .cov-missing { font-size: 13px; gap: 8px; }
+    .d-img .cov-missing svg { width: 26px; height: 26px; }
 
     .global-dl-note { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 10px 14px; font-size: 12.5px; color: var(--ink-2); margin-bottom: 18px; display: none; }
     .global-dl-note.show { display: block; }
@@ -450,9 +464,13 @@
     @media (max-width: 540px) {
       .wrap { padding: 18px 12px 44px; }
       .hero-open { padding: 0 0 16px; margin-bottom: 16px; }
-      .hero-nums { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
-      .hn-item { padding: 11px 14px; border-radius: 10px; }
-      .hn-val { font-size: 21px; }
+      .hero-nums { grid-template-columns: repeat(2, minmax(0, 1fr)); border-radius: 14px; }
+      .hn-item { padding: 14px 15px; gap: 4px; border-left: 0; border-top: 1px solid var(--line); }
+      .hn-item:nth-child(1), .hn-item:nth-child(2) { border-top: 0; }
+      .hn-item:nth-child(even) { border-left: 1px solid var(--line); }
+      .hn-val { font-size: 24px; }
+      .hn-kicker { font-size: 8.5px; letter-spacing: 0.12em; }
+      .hn-lbl { font-size: 11px; }
       .seg { max-width: 100%; overflow-x: auto; scrollbar-width: none; }
       .seg::-webkit-scrollbar { display: none; }
       .seg button { padding: 5px 10px; font-size: 12px; }
@@ -530,10 +548,26 @@
     <section class="view active" id="view-archive">
       <div class="hero-open">
         <div class="hero-nums">
-          <div class="hn-item"><span class="hn-val" id="st-total">—</span><span class="hn-lbl">图纸</span></div>
-          <div class="hn-item"><span class="hn-val" id="st-orig">—</span><span class="hn-lbl">我的原创</span></div>
-          <div class="hn-item"><span class="hn-val" id="st-comm">—</span><span class="hn-lbl">其他设计者</span></div>
-          <div class="hn-item"><span class="hn-val" id="st-size">—</span><span class="hn-lbl">总矢量体积</span></div>
+          <div class="hn-item hn-primary">
+            <span class="hn-kicker">ARCHIVE</span>
+            <span class="hn-val" id="st-total">—</span>
+            <span class="hn-lbl">图纸</span>
+          </div>
+          <div class="hn-item">
+            <span class="hn-kicker">ORIGINAL</span>
+            <span class="hn-val" id="st-orig">—</span>
+            <span class="hn-lbl">我的原创</span>
+          </div>
+          <div class="hn-item">
+            <span class="hn-kicker">COMMUNITY</span>
+            <span class="hn-val" id="st-comm">—</span>
+            <span class="hn-lbl">其他设计者</span>
+          </div>
+          <div class="hn-item">
+            <span class="hn-kicker">VECTOR PDF</span>
+            <span class="hn-val" id="st-size">—</span>
+            <span class="hn-lbl">总矢量体积</span>
+          </div>
         </div>
       </div>
 
@@ -2205,7 +2239,7 @@
           <div>
             <div class="m-author">${esc(p.author_name)}</div>
             <p class="m-text">${esc(p.content)}</p>
-            ${linked ? `<div class="m-model-card" data-open-model="${esc(linked.id)}"><img src="./${esc(linked.cover)}?v=20261234" alt="" loading="lazy" /><div>${esc(linked.id)} · ${esc(linked.name)}</div></div>` : ""}
+            ${linked ? `<div class="m-model-card" data-open-model="${esc(linked.id)}"><img src="./${esc(linked.cover)}?v=20261235" alt="" loading="lazy" /><div>${esc(linked.id)} · ${esc(linked.name)}</div></div>` : ""}
             <div class="m-meta-bar">
               <div class="m-time"><span>${relTime(p.created_at)}</span>${canDel ? `<button class="m-del" data-del-post="${esc(p.id)}">删除</button>` : ""}</div>
               <div class="m-popover" id="pop-${esc(p.id)}"><button data-like="${esc(p.id)}">${likedByMe ? "取消" : "赞"}</button><span class="sep"></span><button data-reply="${esc(p.id)}">评论</button></div>
@@ -2325,10 +2359,21 @@
     }
 
     const DL_ICON = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="m7 10 5 5 5-5"/><path d="M5 19h14"/></svg>`;
+    const IMG_OFF_ICON = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="2" y1="2" x2="22" y2="22"/><path d="M10.41 10.41a2 2 0 1 1-2.83-2.83"/><path d="M21 15l-3.09-3.09a2 2 0 0 0-2.82 0L14 13"/><path d="M3 7v11a2 2 0 0 0 2 2h13"/><path d="M9.5 4H19a2 2 0 0 1 2 2v10"/></svg>`;
+    function hasRealCover(m) { return !!(m && m.hasRealCover && m.coverType === "real" && m.cover); }
+    function missingCoverHTML(detail) {
+      return `<div class="cov-missing">${IMG_OFF_ICON}<span>${detail ? "无法加载 · 待上传封面" : "无法加载"}</span></div>`;
+    }
+    function renderCoverHTML(m, opts = {}) {
+      if (!hasRealCover(m)) return missingCoverHTML(!!opts.detail);
+      const attrs = opts.lazy ? 'loading="lazy"' : '';
+      const dims = opts.dims ? 'width="800" height="450"' : '';
+      return `<img src="./${esc(m.cover)}?v=20261235" alt="${esc(m.name)}" ${attrs} ${dims} onerror="this.parentNode.innerHTML=missingCoverHTML(${opts.detail ? "true" : "false"})" />`;
+    }
     function cardHTML(m) {
       const ok = canDownload(m);
       return `<article class="card" data-detail="${esc(m.id)}">
-        <div class="card-img"><img src="./${esc(m.cover)}?v=20261234" alt="${esc(m.name)}" loading="lazy" width="800" height="450" /></div>
+        <div class="card-img">${renderCoverHTML(m, { lazy: true, dims: true })}</div>
         <div class="card-txt">
           <div class="card-top"><span>${esc(m.id)} · ${esc(m.scale)} · ${esc(m.tier)}</span><span>${m.pages}页</span></div>
           <h3 class="card-name">${esc(m.name)}</h3>
@@ -2344,7 +2389,7 @@
     function listRowHTML(m) {
       const ok = canDownload(m);
       return `<article class="lrow" data-detail="${esc(m.id)}">
-        <div class="lthumb"><img src="./${esc(m.cover)}?v=20261234" alt="${esc(m.name)}" loading="lazy" /></div>
+        <div class="lthumb">${renderCoverHTML(m, { lazy: true })}</div>
         <div style="min-width:0;">
           <div class="ltitle">${esc(m.name)}</div>
           <div class="lmeta"><span>${esc(m.id)}</span><span>${esc(m.isOriginal ? "原创" : (m.designer || "社区"))}</span><span>${esc(m.scale)}</span><span>${m.pages}页</span><span>${m.sizeMB.toFixed(1)}MB</span></div>
@@ -2385,7 +2430,7 @@
       const ok = canDownload(m);
       $("#dm-title").textContent = m.id + " · " + m.name;
       $("#dm-body").innerHTML = `
-        <div class="d-img"><img src="./${esc(m.cover)}?v=20261234" alt="${esc(m.name)}" /></div>
+        <div class="d-img">${renderCoverHTML(m, { detail: true })}</div>
         <div class="d-grid">
           <div class="d-cell"><span>来源区分</span><strong>${m.isOriginal ? "原创设计" : "其他设计者"}</strong></div>
           <div class="d-cell"><span>设计作者</span><strong>${esc(m.designer || (m.isOriginal ? "谁说这豆老啊" : "社区"))}</strong></div>
