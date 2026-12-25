@@ -2205,7 +2205,7 @@
           <div>
             <div class="m-author">${esc(p.author_name)}</div>
             <p class="m-text">${esc(p.content)}</p>
-            ${linked ? `<div class="m-model-card" data-open-model="${esc(linked.id)}"><img src="./${esc(linked.cover)}?v=20261233" alt="" loading="lazy" /><div>${esc(linked.id)} · ${esc(linked.name)}</div></div>` : ""}
+            ${linked ? `<div class="m-model-card" data-open-model="${esc(linked.id)}"><img src="./${esc(linked.cover)}?v=20261234" alt="" loading="lazy" /><div>${esc(linked.id)} · ${esc(linked.name)}</div></div>` : ""}
             <div class="m-meta-bar">
               <div class="m-time"><span>${relTime(p.created_at)}</span>${canDel ? `<button class="m-del" data-del-post="${esc(p.id)}">删除</button>` : ""}</div>
               <div class="m-popover" id="pop-${esc(p.id)}"><button data-like="${esc(p.id)}">${likedByMe ? "取消" : "赞"}</button><span class="sep"></span><button data-reply="${esc(p.id)}">评论</button></div>
@@ -2328,7 +2328,7 @@
     function cardHTML(m) {
       const ok = canDownload(m);
       return `<article class="card" data-detail="${esc(m.id)}">
-        <div class="card-img"><img src="./${esc(m.cover)}?v=20261233" alt="${esc(m.name)}" loading="lazy" width="800" height="450" /></div>
+        <div class="card-img"><img src="./${esc(m.cover)}?v=20261234" alt="${esc(m.name)}" loading="lazy" width="800" height="450" /></div>
         <div class="card-txt">
           <div class="card-top"><span>${esc(m.id)} · ${esc(m.scale)} · ${esc(m.tier)}</span><span>${m.pages}页</span></div>
           <h3 class="card-name">${esc(m.name)}</h3>
@@ -2344,7 +2344,7 @@
     function listRowHTML(m) {
       const ok = canDownload(m);
       return `<article class="lrow" data-detail="${esc(m.id)}">
-        <div class="lthumb"><img src="./${esc(m.cover)}?v=20261233" alt="${esc(m.name)}" loading="lazy" /></div>
+        <div class="lthumb"><img src="./${esc(m.cover)}?v=20261234" alt="${esc(m.name)}" loading="lazy" /></div>
         <div style="min-width:0;">
           <div class="ltitle">${esc(m.name)}</div>
           <div class="lmeta"><span>${esc(m.id)}</span><span>${esc(m.isOriginal ? "原创" : (m.designer || "社区"))}</span><span>${esc(m.scale)}</span><span>${m.pages}页</span><span>${m.sizeMB.toFixed(1)}MB</span></div>
@@ -2385,7 +2385,7 @@
       const ok = canDownload(m);
       $("#dm-title").textContent = m.id + " · " + m.name;
       $("#dm-body").innerHTML = `
-        <div class="d-img"><img src="./${esc(m.cover)}?v=20261233" alt="${esc(m.name)}" /></div>
+        <div class="d-img"><img src="./${esc(m.cover)}?v=20261234" alt="${esc(m.name)}" /></div>
         <div class="d-grid">
           <div class="d-cell"><span>来源区分</span><strong>${m.isOriginal ? "原创设计" : "其他设计者"}</strong></div>
           <div class="d-cell"><span>设计作者</span><strong>${esc(m.designer || (m.isOriginal ? "谁说这豆老啊" : "社区"))}</strong></div>
