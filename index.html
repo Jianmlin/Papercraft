@@ -70,31 +70,89 @@
     .av-img { width: 100%; height: 100%; object-fit: cover; display: block; border-radius: inherit; }
     .prof-av-lg, .chat-av, .cmsg-av, .m-avatar, .brand-dot { overflow: hidden; }
 
-    /* Chat-app-style User Profile Page */
-    .prof-shell { max-width: 720px; margin: 0 auto; display: flex; flex-direction: column; gap: 14px; }
+    /* Modern Minimalist Member Hub (#view-profile) */
+    .prof-shell { max-width: 1000px; margin: 0 auto; display: flex; flex-direction: column; gap: 14px; }
     .prof-top-bar { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; padding: 0 2px; }
-    .prof-hero { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-shell); padding: 26px 24px 20px; display: flex; flex-direction: column; gap: 18px; box-shadow: 0 1px 2px rgba(20, 20, 19, 0.025); }
-    .prof-hero-main { display: flex; align-items: center; gap: 18px; min-width: 0; }
-    .prof-av-btn { position: relative; border: 0; padding: 0; background: transparent; cursor: pointer; flex-shrink: 0; border-radius: 22px; }
-    .prof-av-lg { width: 76px; height: 76px; border-radius: 22px; color: #fff; font-size: 30px; font-weight: 600; display: grid; place-items: center; flex-shrink: 0; border: 1px solid rgba(20,20,19,0.06); }
+    .prof-hub { display: grid; grid-template-columns: 316px minmax(0, 1fr); gap: 18px; align-items: start; }
+    .prof-rail { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+    .prof-main { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+    .prof-hero { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-shell); padding: 22px 20px 18px; display: flex; flex-direction: column; gap: 16px; box-shadow: 0 1px 2px rgba(20, 20, 19, 0.025); }
+    .prof-hero-main { display: flex; align-items: center; gap: 14px; min-width: 0; }
+    .prof-av-btn { position: relative; border: 0; padding: 0; background: transparent; cursor: pointer; flex-shrink: 0; border-radius: 20px; }
+    .prof-av-lg { width: 66px; height: 66px; border-radius: 20px; color: #fff; font-size: 26px; font-weight: 600; display: grid; place-items: center; flex-shrink: 0; border: 1px solid rgba(20,20,19,0.06); }
     .prof-av-lg.round { border-radius: 50%; }
-    .prof-av-cam { position: absolute; right: -3px; bottom: -3px; width: 24px; height: 24px; border-radius: 50%; background: var(--ink); color: #fff; border: 2px solid #fff; display: grid; place-items: center; box-shadow: 0 2px 6px rgba(20,20,19,0.18); }
-    .prof-av-cam svg { width: 12px; height: 12px; }
+    .prof-av-cam { position: absolute; right: -3px; bottom: -3px; width: 22px; height: 22px; border-radius: 50%; background: var(--ink); color: #fff; border: 2px solid #fff; display: grid; place-items: center; box-shadow: 0 2px 6px rgba(20,20,19,0.18); }
+    .prof-av-cam svg { width: 11px; height: 11px; }
     .prof-av-btn:hover .prof-av-lg { opacity: 0.92; }
     .prof-hero-txt { min-width: 0; flex: 1; }
-    .prof-name-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-    .prof-name { margin: 0; font-size: 21px; font-weight: 600; letter-spacing: -0.025em; color: var(--ink); }
+    .prof-name-row { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+    .prof-name { margin: 0; font-size: 19px; font-weight: 600; letter-spacing: -0.025em; color: var(--ink); }
     .prof-badge { font-size: 10.5px; font-weight: 600; padding: 2px 8px; border-radius: 999px; border: 1px solid var(--line-2); color: var(--ink-2); background: var(--bg); }
     .prof-badge.admin { background: var(--ink); border-color: var(--ink); color: #fff; }
-    .prof-netid-btn { display: inline-flex; align-items: center; gap: 5px; margin-top: 4px; border: 0; background: transparent; padding: 0; font-family: var(--mono); font-size: 12px; color: var(--ink-3); cursor: pointer; }
+    .prof-netid-btn { display: inline-flex; align-items: center; gap: 5px; margin-top: 3px; border: 0; background: transparent; padding: 0; font-family: var(--mono); font-size: 11.5px; color: var(--ink-3); cursor: pointer; flex-wrap: wrap; text-align: left; }
     .prof-netid-btn:hover { color: var(--ink); }
-    .prof-bio { font-size: 13px; color: var(--ink-2); margin: 6px 0 0; line-height: 1.5; word-break: break-word; }
+    .prof-bio { font-size: 12.5px; color: var(--ink-2); margin: 8px 0 0; line-height: 1.5; word-break: break-word; }
     .prof-bio.empty { color: var(--ink-3); font-style: normal; }
-    .prof-stats-bar { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--line); padding-top: 14px; }
-    .prof-stat { text-align: center; border-right: 1px solid var(--line); }
+    .prof-stats-bar { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--line); padding-top: 13px; }
+    .prof-stat { text-align: center; border-right: 1px solid var(--line); padding: 0 2px; }
     .prof-stat:last-child { border-right: 0; }
-    .prof-stat strong { display: block; font-family: var(--mono); font-size: 19px; font-weight: 600; line-height: 1.2; font-variant-numeric: tabular-nums; color: var(--ink); }
+    .prof-stat strong { display: block; font-family: var(--mono); font-size: 17.5px; font-weight: 600; line-height: 1.2; font-variant-numeric: tabular-nums; color: var(--ink); }
     .prof-stat span { font-size: 11px; color: var(--ink-3); }
+
+    /* Reserved Points Card (no live data yet) */
+    .prof-pts-card { background: var(--surface); border: 1px dashed var(--line-2); border-radius: var(--r-card); padding: 18px 20px; display: flex; flex-direction: column; gap: 12px; }
+    .prof-pts-hd { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .prof-pts-hd strong { font-size: 13.5px; font-weight: 600; color: var(--ink); }
+    .prof-pts-tag { font-size: 10.5px; font-weight: 600; padding: 2px 8px; border-radius: 999px; background: var(--bg); border: 1px solid var(--line); color: var(--ink-3); white-space: nowrap; }
+    .prof-pts-main { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; }
+    .prof-pts-val { font-family: var(--mono); font-size: 28px; font-weight: 600; line-height: 1; color: var(--ink-3); letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
+    .prof-pts-sub { font-size: 11.5px; color: var(--ink-3); }
+    .prof-pts-track { height: 5px; border-radius: 999px; background: repeating-linear-gradient(90deg, #e6e6e0 0 8px, transparent 8px 13px); }
+    .prof-pts-tier { display: flex; align-items: center; justify-content: space-between; font-size: 11px; color: var(--ink-3); margin-top: -5px; font-family: var(--mono); }
+    .prof-pts-grid { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--line); padding-top: 10px; }
+    .prof-pts-cell { text-align: center; border-right: 1px solid var(--line); }
+    .prof-pts-cell:last-child { border-right: 0; }
+    .prof-pts-cell strong { display: block; font-family: var(--mono); font-size: 13px; color: var(--ink-3); font-weight: 600; }
+    .prof-pts-cell span { display: block; font-size: 10.5px; color: var(--ink-3); margin-top: 2px; }
+    .prof-pts-note { margin: 0; font-size: 11.5px; color: var(--ink-3); line-height: 1.5; }
+
+    /* Right-stage hub tabs & orders */
+    .prof-seg { display: inline-flex; background: var(--surface); border: 1px solid var(--line); border-radius: 999px; padding: 4px; gap: 3px; width: fit-content; max-width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    .prof-seg button { border: 0; background: transparent; padding: 7px 16px; border-radius: 999px; font-size: 13px; color: var(--ink-2); cursor: pointer; white-space: nowrap; transition: background .14s, color .14s; }
+    .prof-seg button.active { background: var(--ink); color: #fff; font-weight: 500; }
+    .prof-pane { display: flex; flex-direction: column; gap: 14px; }
+    .prof-ord-hd { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; padding-bottom: 12px; border-bottom: 1px solid var(--line); }
+    .prof-ord-hd strong { font-size: 14.5px; font-weight: 600; color: var(--ink); }
+    .prof-ord-row { display: flex; flex-direction: column; gap: 9px; padding: 14px 0; border-bottom: 1px solid var(--line); }
+    .prof-ord-row:last-child { border-bottom: 0; padding-bottom: 2px; }
+    .prof-ord-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+    .prof-ord-no { font-family: var(--mono); font-size: 12.5px; font-weight: 600; color: var(--ink); }
+    .prof-ord-date { font-family: var(--mono); font-size: 11px; color: var(--ink-3); }
+    .prof-ord-mid { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+    .prof-ord-title { font-size: 14px; font-weight: 500; color: var(--ink); line-height: 1.4; }
+    .prof-ord-meta { font-size: 12px; color: var(--ink-3); margin-top: 2px; }
+    .prof-ord-segs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px; }
+    .prof-ord-seg { height: 4px; border-radius: 999px; background: var(--soft); }
+    .prof-ord-seg.done { background: var(--ink); }
+    .prof-ord-seg.cancel { background: var(--line-2); }
+    .prof-ord-link-bar { margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--line); }
+    .prof-ord-link-row { display: flex; gap: 8px; margin-top: 8px; }
+    .prof-ord-link-row input { flex: 1; min-width: 0; border: 1px solid var(--line); background: var(--bg); border-radius: 999px; padding: 0 14px; height: 36px; font-family: var(--mono); font-size: 12.5px; outline: none; }
+    .prof-ord-link-row input:focus { border-color: var(--ink); background: var(--surface); }
+    .ord-link-hint { display: flex; align-items: center; gap: 7px; font-size: 11.5px; color: var(--ink-2); margin: 10px 0 0; line-height: 1.45; }
+    .ord-link-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--ink-3); flex-shrink: 0; }
+    .ord-link-dot.on { background: var(--ok); }
+    @media (max-width: 860px) {
+      .prof-hub { display: flex; flex-direction: column; align-items: stretch; gap: 14px; }
+      .prof-rail { display: contents; }
+      .prof-hero { order: 1; width: 100%; }
+      .prof-pts-card { order: 2; }
+      .prof-main { order: 3; width: 100%; }
+      .prof-device-card { order: 4; width: 100%; }
+      .prof-logout-card { order: 5; width: 100%; }
+      .prof-seg { width: 100%; }
+      .prof-seg button { flex: 1; padding: 7px 10px; font-size: 12.5px; }
+    }
 
     .prof-group-lbl { font-size: 11.5px; font-weight: 500; color: var(--ink-3); padding: 4px 8px 0; letter-spacing: 0.02em; }
     .prof-group { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; overflow: hidden; box-shadow: 0 1px 2px rgba(20, 20, 19, 0.02); }
@@ -1131,6 +1189,7 @@
               <div style="font-family:var(--mono);font-size:28px;font-weight:600;" id="q-price">¥9.9 起</div>
               <div style="font-size:12.5px;color:var(--ink-3);margin-top:2px;" id="q-days">具体报价及交付时间将在接单前确认</div>
               <div class="brief" id="q-brief"></div>
+              <div class="ord-link-hint" id="ord-link-hint"><span class="ord-link-dot"></span><span>当前为游客下单（无需登录），成品通过邮箱交付并可凭单号查询进度</span></div>
               <div class="toc-agree-row" id="q-toc-row">
                 <input type="checkbox" id="q-toc-agree" />
                 <label for="q-toc-agree">
@@ -2948,6 +3007,10 @@
           await endUserSession("manual_logout", "已退出登录");
         });
         if (hint) hint.textContent = `当前身份：${name}`;
+        const ordHint = $("#ord-link-hint");
+        if (ordHint) ordHint.innerHTML = `<span class="ord-link-dot on"></span><span>已登录为 <strong>${esc(name)}</strong> · 下单将自动关联至「个人主页 → 我的订单」</span>`;
+        const qEm = $("#q-email");
+        if (qEm && !qEm.value.trim() && S.user.email) { qEm.value = S.user.email; updateQuote(); }
       } else {
         if (brandLink) {
           brandLink.dataset.tab = "archive";
@@ -2963,6 +3026,8 @@
         box.innerHTML = `<button class="hd-cta" id="btn-auth-open">登录 / 注册</button>`;
         $("#btn-auth-open").addEventListener("click", () => openModal("auth-modal"));
         if (hint) hint.textContent = "登录后可发布动态、点赞与评论";
+        const ordHint = $("#ord-link-hint");
+        if (ordHint) ordHint.innerHTML = `<span class="ord-link-dot"></span><span>当前为游客下单（无需登录），成品通过邮箱交付并可凭单号查询进度</span>`;
       }
       if ($("#view-profile")?.classList.contains("active")) renderProfilePage(true);
     }
@@ -2998,11 +3063,19 @@
       return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}`;
     }
 
+    function profOrderStageIndex(status) {
+      if (status === "已通过邮件交付") return 4;
+      if (status === "待验收") return 3;
+      if (status === "制作中") return 2;
+      if (status === "已取消") return 0;
+      return 1;
+    }
+
     async function renderProfilePage(skipNetFetch) {
       const root = $("#profile-root");
       if (!root) return;
       if (!S.user) {
-        root.innerHTML = `<div class="empty"><p style="margin:0 0 14px;">登录后即可查看你的个人主页、更改头像昵称、管理账号安全与互动记录。</p><button type="button" class="btn-ink" id="prof-login-cta" style="height:36px;padding:0 20px;">登录 / 注册</button></div>`;
+        root.innerHTML = `<div class="empty"><p style="margin:0 0 14px;">登录后即可查看个人主页、管理关联定制订单、修改头像昵称与账号安全。</p><button type="button" class="btn-ink" id="prof-login-cta" style="height:36px;padding:0 20px;">登录 / 注册</button></div>`;
         $("#prof-login-cta")?.addEventListener("click", () => openModal("auth-modal"));
         return;
       }
@@ -3017,17 +3090,19 @@
       const curRegion = S.netInfo?.region || p.ip_region || (skipNetFetch ? "—" : "获取中...");
       const curDev = p.last_device || detectDevice();
 
-      let myPosts = [], myWishes = [], likeCount = 0, myLogs = [], quotas = PM.quotas;
+      let myPosts = [], myWishes = [], myOrders = [], likeCount = 0, myLogs = [], quotas = PM.quotas;
       if (S.sb) {
         try {
-          const [mp, mw, qr, lr] = await Promise.all([
+          const [mp, mw, mo, qr, lr] = await Promise.all([
             S.sb.from("moments_posts").select("id,content,model_id,created_at").eq("user_id", S.user.id).order("created_at", { ascending: false }).limit(20),
             S.sb.from("wishes").select("id,aircraft,livery,votes_count,status,created_at").eq("user_id", S.user.id).order("created_at", { ascending: false }).limit(20),
+            S.sb.from("custom_orders").select("order_no,aircraft,livery,tier,scale,quoted_price,status,progress_pct,created_at").eq("user_id", S.user.id).order("created_at", { ascending: false }).limit(30),
             S.sb.rpc("get_my_profile_quotas"),
             S.sb.from("profile_change_logs").select("id,field_name,old_value,new_value,verified_by,created_at").eq("user_id", S.user.id).order("created_at", { ascending: false }).limit(30),
           ]);
           myPosts = mp.data || [];
           myWishes = mw.data || [];
+          myOrders = mo.data || [];
           if (!qr.error && qr.data) { quotas = qr.data; PM.quotas = quotas; }
           myLogs = lr.data || [];
           PM.logs = myLogs;
@@ -3039,163 +3114,234 @@
         } catch {}
       }
 
+      const activeTab = ["orders", "account", "activity"].includes(PM.mainTab) ? PM.mainTab : "orders";
+      const actSub = ["posts", "wishes", "logs"].includes(PM.actTab) ? PM.actTab : "posts";
       const nameRem = quotas ? quotas.name_remaining : 3;
       const netRem = quotas ? quotas.netid_remaining : 1;
       const namePill = nameRem > 0 ? `本周剩余 ${nameRem}/3` : `已达上限`;
       const netPill = netRem > 0 ? `今年剩余 ${netRem}/1` : `${fmtShortDate(quotas?.netid_next_at)} 后可改`;
       const sessShort = S.sessionMeta?.sessionId ? S.sessionMeta.sessionId.slice(0, 8) + "…" : "创建中";
 
+      const ordersHtml = myOrders.length ? myOrders.map(o => {
+        const stIdx = profOrderStageIndex(o.status);
+        const isCancel = o.status === "已取消";
+        const segs = [1, 2, 3, 4].map(n => `<span class="prof-ord-seg ${isCancel ? "cancel" : (n <= stIdx ? "done" : "")}"></span>`).join("");
+        return `<div class="prof-ord-row">
+          <div class="prof-ord-top">
+            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+              <span class="prof-ord-no">${esc(o.order_no)}</span>
+              <span class="ord-badge ${isCancel ? "muted" : ""}" style="font-size:11px;padding:2px 9px;">${esc(o.status)}</span>
+            </div>
+            <span class="prof-ord-date">${esc(fmtShortDate(o.created_at))}</span>
+          </div>
+          <div class="prof-ord-mid">
+            <div style="min-width:0;">
+              <div class="prof-ord-title">${esc(o.aircraft)} · ${esc(o.livery)}</div>
+              <div class="prof-ord-meta">${esc(o.tier || "定制")} / ${esc(o.scale || "—")}${o.quoted_price ? ` · ${esc(o.quoted_price)}` : ""}</div>
+            </div>
+            <button type="button" class="btn-line" data-prof-track="${esc(o.order_no)}" style="height:30px;padding:0 12px;font-size:12px;flex-shrink:0;">查看进度</button>
+          </div>
+          <div class="prof-ord-segs" aria-hidden="true">${segs}</div>
+        </div>`;
+      }).join("") : `<div style="padding:26px 8px;text-align:center;">
+        <div style="font-size:13.5px;color:var(--ink-2);margin-bottom:4px;">暂无已关联的定制订单</div>
+        <div style="font-size:12px;color:var(--ink-3);margin-bottom:14px;">已登录下单会自动出现在这里；如果是之前游客下单，也可以在下方凭单号补绑。</div>
+        <button type="button" class="btn-ink" id="prof-empty-custom" style="height:34px;padding:0 18px;">发起定制</button>
+      </div>`;
+
       root.innerHTML = `
         <div class="prof-top-bar">
-          <h2 class="page-title" style="margin:0;">我</h2>
+          <h2 class="page-title" style="margin:0;">个人主页</h2>
           <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button type="button" class="btn-ink" id="prof-go-custom" style="height:32px;padding:0 14px;">定制涂装</button>
             ${isAdm ? `<a class="btn-line" href="./admin.html" style="height:32px;">管理后台</a>` : ""}
             <button type="button" class="btn-line" id="prof-back" style="height:32px;">返回档案库</button>
           </div>
         </div>
 
-        <div class="prof-hero">
-          <div class="prof-hero-main">
-            <button type="button" class="prof-av-btn" id="prof-hero-av-btn" title="点击更改头像">
-              <div class="prof-av-lg" id="prof-av-lg" style="background:${esc(col)}">${avatarInnerHTML(avUrl, name)}</div>
-              <span class="prof-av-cam" aria-hidden="true">${PROF_ICONS.cam}</span>
-            </button>
-            <div class="prof-hero-txt">
-              <div class="prof-name-row">
-                <h3 class="prof-name">${esc(name)}</h3>
-                <span class="prof-badge ${isAdm ? "admin" : ""}">${isAdm ? "管理员" : "飞友会员"}</span>
-              </div>
-              <button type="button" class="prof-netid-btn" id="prof-copy-netid" title="${p.net_id ? "点击复制 NetID" : "点击设置 NetID"}">
-                <span>${p.net_id ? "NetID: @" + esc(p.net_id) : "NetID: 未设置"}</span>
-                <span>· 已加入 ${daysJoined(joinedAt)} 天</span>
-              </button>
-              <p class="prof-bio ${p.bio ? "" : "empty"}">${esc(p.bio || "还没有个性签名，点击下方「个性签名」编辑")}</p>
-            </div>
-          </div>
-          <div class="prof-stats-bar">
-            <div class="prof-stat"><strong>${myPosts.length}</strong><span>留言</span></div>
-            <div class="prof-stat"><strong>${myWishes.length}</strong><span>许愿</span></div>
-            <div class="prof-stat"><strong>${likeCount}</strong><span>获赞</span></div>
-          </div>
-        </div>
-
-        <div class="prof-group-lbl">个人资料</div>
-        <div class="prof-group">
-          <button type="button" class="prof-row" id="pr-avatar">
-            <div class="prof-row-l"><span class="prof-row-ico">${PROF_ICONS.img}</span><span class="prof-row-title">头像</span></div>
-            <div class="prof-row-r">
-              <span class="prof-mini-av" style="background:${esc(col)}">${avatarInnerHTML(avUrl, name)}</span>
-              <span class="prof-chev">›</span>
-            </div>
-          </button>
-          <button type="button" class="prof-row" id="pr-name">
-            <div class="prof-row-l"><span class="prof-row-ico">${PROF_ICONS.user}</span><span class="prof-row-title">昵称</span></div>
-            <div class="prof-row-r">
-              <span class="prof-quota-pill ${nameRem === 0 ? "warn" : ""}">${esc(namePill)}</span>
-              <span class="prof-row-val">${esc(name)}</span>
-              <span class="prof-chev">›</span>
-            </div>
-          </button>
-          <button type="button" class="prof-row" id="pr-netid">
-            <div class="prof-row-l"><span class="prof-row-ico">${PROF_ICONS.at}</span><span class="prof-row-title">NetID</span></div>
-            <div class="prof-row-r">
-              <span class="prof-quota-pill ${netRem === 0 ? "warn" : "lock"}">${esc(netPill)}</span>
-              <span class="prof-row-val mono">${esc(p.net_id || "未设置")}</span>
-              <span class="prof-chev">›</span>
-            </div>
-          </button>
-          <button type="button" class="prof-row" id="pr-bio">
-            <div class="prof-row-l"><span class="prof-row-ico">${PROF_ICONS.pen}</span><span class="prof-row-title">个性签名</span></div>
-            <div class="prof-row-r">
-              <span class="prof-row-val ${p.bio ? "" : "muted"}">${esc(p.bio || "未填写")}</span>
-              <span class="prof-chev">›</span>
-            </div>
-          </button>
-        </div>
-
-        <div class="prof-group-lbl">账号与安全</div>
-        <div class="prof-group">
-          <div class="prof-row">
-            <div class="prof-row-l"><span class="prof-row-ico">${PROF_ICONS.mail}</span><span class="prof-row-title">绑定邮箱</span></div>
-            <div class="prof-row-r">
-              <span class="prof-quota-pill">已验证</span>
-              <span class="prof-row-val mono">${esc(S.user.email || p.email || "—")}</span>
-            </div>
-          </div>
-          <button type="button" class="prof-row" id="pr-pwd">
-            <div class="prof-row-l"><span class="prof-row-ico">${PROF_ICONS.lock}</span><span class="prof-row-title">登录密码</span></div>
-            <div class="prof-row-r">
-              <span class="prof-quota-pill lock">需邮箱验证</span>
-              <span class="prof-row-val muted">点击修改</span>
-              <span class="prof-chev">›</span>
-            </div>
-          </button>
-          <div class="prof-row">
-            <div class="prof-row-l"><span class="prof-row-ico">${PROF_ICONS.shield}</span><span class="prof-row-title">当前会话</span></div>
-            <div class="prof-row-r">
-              <span class="prof-quota-pill" title="${esc(formatSessionRemain(S.sessionMeta))}">${esc(S.sessionMeta?.expiresAt ? `剩 ${Math.max(0, Math.ceil(Math.min(S.sessionMeta.expiresAt - Date.now(), (S.sessionMeta.lastActiveAt || Date.now()) + SESSION_IDLE_MS - Date.now()) / 60000))}m` : "1h / 30m")}</span>
-              <span class="prof-row-val mono" title="${esc(S.sessionMeta?.sessionId || "")}">${esc(sessShort)}</span>
-            </div>
-          </div>
-        </div>
-
-        <div class="prof-group">
-          <button type="button" class="prof-row prof-danger-row" id="pr-logout">退出当前账号</button>
-        </div>
-
-        <details class="panel" style="margin-bottom:0;padding:14px 18px;">
-          <summary style="cursor:pointer;font-size:13.5px;font-weight:600;color:var(--ink);">设备与登录网络信息</summary>
-          <div class="prof-info-grid" style="margin-top:12px;">
-            <div class="prof-cell"><span>注册时间</span><strong>${esc(fmtDateTime(joinedAt))}</strong></div>
-            <div class="prof-cell"><span>最近登录</span><strong>${esc(fmtDateTime(lastLogin))}</strong></div>
-            <div class="prof-cell"><span>注册 IP</span><strong>${esc(p.signup_ip || "未记录（早期账号）")}</strong></div>
-            <div class="prof-cell"><span>当前 / 最近 IP</span><strong id="prof-cur-ip">${esc(curIp)}</strong></div>
-            <div class="prof-cell"><span>IP 归属地</span><strong id="prof-cur-region">${esc(curRegion)}</strong></div>
-            <div class="prof-cell"><span>访问设备</span><strong>${esc(curDev)}</strong></div>
-          </div>
-          <p class="prof-note">隐私说明：邮箱、注册 IP 与当前 IP 仅对你本人及站点管理员可见，不会在留言板、许愿池或聊天大厅展示。</p>
-        </details>
-
-        <div class="panel" style="margin-bottom:0;">
-          <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px;">
-            <h3 style="margin:0;">我的动态与记录</h3>
-            <div class="tip-tabs" id="prof-act-tabs" style="margin:0;">
-              <button type="button" class="active" data-pa="posts">留言 ${myPosts.length}</button>
-              <button type="button" data-pa="wishes">许愿 ${myWishes.length}</button>
-              <button type="button" data-pa="logs">更改记录 ${myLogs.length}</button>
-            </div>
-          </div>
-          <div id="prof-act-body">
-            ${myPosts.length ? myPosts.map(mp => `
-              <div class="prof-act-item">
-                <div style="min-width:0;">
-                  <p class="prof-act-title">${esc(mp.content)}</p>
-                  <div class="prof-act-sub">${esc(fmtDateTime(mp.created_at))}${mp.model_id ? ` · 关联 ${esc(mp.model_id)}` : ""}</div>
+        <div class="prof-hub">
+          <!-- Left Rail: Identity + Reserved Points + Security Footer -->
+          <aside class="prof-rail">
+            <div class="prof-hero">
+              <div class="prof-hero-main">
+                <button type="button" class="prof-av-btn" id="prof-hero-av-btn" title="点击更改头像">
+                  <div class="prof-av-lg" id="prof-av-lg" style="background:${esc(col)}">${avatarInnerHTML(avUrl, name)}</div>
+                  <span class="prof-av-cam" aria-hidden="true">${PROF_ICONS.cam}</span>
+                </button>
+                <div class="prof-hero-txt">
+                  <div class="prof-name-row">
+                    <h3 class="prof-name">${esc(name)}</h3>
+                    <span class="prof-badge ${isAdm ? "admin" : ""}">${isAdm ? "管理员" : "飞友会员"}</span>
+                  </div>
+                  <button type="button" class="prof-netid-btn" id="prof-copy-netid" title="${p.net_id ? "点击复制 NetID" : "点击设置 NetID"}">
+                    <span>${p.net_id ? "@" + esc(p.net_id) : "NetID 未设置"}</span>
+                    <span>· ${daysJoined(joinedAt)} 天</span>
+                  </button>
                 </div>
-                <button type="button" class="btn-link" data-jump-moments style="color:var(--ink-2);flex-shrink:0;">查看</button>
-              </div>`).join("") : `<div style="color:var(--ink-3);font-size:13px;padding:12px 0;">还没有发布过留言动态。</div>`}
+              </div>
+              <p class="prof-bio ${p.bio ? "" : "empty"}">${esc(p.bio || "还没有个性签名，可在「资料与安全」中编辑。")}</p>
+              <div class="prof-stats-bar">
+                <div class="prof-stat"><strong>${myOrders.length}</strong><span>订单</span></div>
+                <div class="prof-stat"><strong>${myPosts.length}</strong><span>留言</span></div>
+                <div class="prof-stat"><strong>${myWishes.length}</strong><span>许愿</span></div>
+                <div class="prof-stat"><strong>${likeCount}</strong><span>获赞</span></div>
+              </div>
+            </div>
+
+            <!-- Reserved Points System Card -->
+            <div class="prof-pts-card" aria-label="积分中心预留区域">
+              <div class="prof-pts-hd">
+                <strong>积分中心</strong>
+                <span class="prof-pts-tag">暂未接入 · 预留</span>
+              </div>
+              <div class="prof-pts-main">
+                <span class="prof-pts-val">—</span>
+                <span class="prof-pts-sub">当前可用积分</span>
+              </div>
+              <div class="prof-pts-track" aria-hidden="true"></div>
+              <div class="prof-pts-tier">
+                <span>Lv. — 等级体系筹备中</span>
+                <span>即将开放</span>
+              </div>
+              <div class="prof-pts-grid">
+                <div class="prof-pts-cell"><strong>—</strong><span>累计获取</span></div>
+                <div class="prof-pts-cell"><strong>—</strong><span>已兑换</span></div>
+                <div class="prof-pts-cell"><strong>—</strong><span>待入账</span></div>
+              </div>
+              <p class="prof-pts-note">后续如启用积分系统，将支持签到、投稿与定制订单累计积分及兑换权益。</p>
+            </div>
+
+            <details class="panel prof-device-card" style="margin:0;padding:14px 16px;">
+              <summary style="cursor:pointer;font-size:13px;font-weight:600;color:var(--ink);">设备与登录网络信息</summary>
+              <div class="prof-info-grid" style="margin-top:12px;">
+                <div class="prof-cell"><span>注册时间</span><strong>${esc(fmtDateTime(joinedAt))}</strong></div>
+                <div class="prof-cell"><span>最近登录</span><strong>${esc(fmtDateTime(lastLogin))}</strong></div>
+                <div class="prof-cell"><span>注册 IP</span><strong>${esc(p.signup_ip || "未记录")}</strong></div>
+                <div class="prof-cell"><span>当前 IP</span><strong id="prof-cur-ip">${esc(curIp)}</strong></div>
+                <div class="prof-cell"><span>归属地</span><strong id="prof-cur-region">${esc(curRegion)}</strong></div>
+                <div class="prof-cell"><span>访问设备</span><strong>${esc(curDev)}</strong></div>
+              </div>
+              <p class="prof-note">仅本人及站点管理员可见，不会公开展示。</p>
+            </details>
+
+            <div class="prof-group prof-logout-card">
+              <button type="button" class="prof-row prof-danger-row" id="pr-logout">退出当前账号</button>
+            </div>
+          </aside>
+
+          <!-- Right Main Stage: Orders / Profile & Security / Activity -->
+          <div class="prof-main">
+            <div class="prof-seg" id="prof-main-tabs" role="tablist">
+              <button type="button" class="${activeTab === "orders" ? "active" : ""}" data-pmt="orders">我的订单 ${myOrders.length}</button>
+              <button type="button" class="${activeTab === "account" ? "active" : ""}" data-pmt="account">资料与安全</button>
+              <button type="button" class="${activeTab === "activity" ? "active" : ""}" data-pmt="activity">动态与记录</button>
+            </div>
+
+            <!-- Orders Pane -->
+            <div class="prof-pane" id="prof-pane-orders" style="${activeTab === "orders" ? "" : "display:none;"}">
+              <div class="panel" style="margin:0;">
+                <div class="prof-ord-hd">
+                  <strong>已关联的定制订单</strong>
+                  <button type="button" class="btn-line" id="prof-new-order" style="height:28px;padding:0 12px;font-size:12px;">+ 发起新定制</button>
+                </div>
+                <div>${ordersHtml}</div>
+                <div class="prof-ord-link-bar">
+                  <div style="font-size:12.5px;font-weight:600;color:var(--ink);">关联已有游客订单</div>
+                  <div style="font-size:11.5px;color:var(--ink-3);margin-top:2px;">若你此前未登录下单，且订单预留邮箱与当前账号一致（${esc(S.user.email || "—")}），输入单号即可绑定到本主页。</div>
+                  <form id="prof-link-order-form" class="prof-ord-link-row">
+                    <input id="prof-link-order-inp" placeholder="输入单号，如 OD-261225-A3F8" />
+                    <button type="submit" class="btn-ink" id="prof-link-order-btn" style="height:36px;padding:0 16px;flex-shrink:0;">关联账号</button>
+                  </form>
+                </div>
+              </div>
+            </div>
+
+            <!-- Profile & Security Pane -->
+            <div class="prof-pane" id="prof-pane-account" style="${activeTab === "account" ? "" : "display:none;"}">
+              <div class="prof-group-lbl" style="padding-top:0;">个人资料</div>
+              <div class="prof-group">
+                <button type="button" class="prof-row" id="pr-avatar">
+                  <div class="prof-row-l"><span class="prof-row-ico">${PROF_ICONS.img}</span><span class="prof-row-title">头像</span></div>
+                  <div class="prof-row-r">
+                    <span class="prof-mini-av" style="background:${esc(col)}">${avatarInnerHTML(avUrl, name)}</span>
+                    <span class="prof-chev">›</span>
+                  </div>
+                </button>
+                <button type="button" class="prof-row" id="pr-name">
+                  <div class="prof-row-l"><span class="prof-row-ico">${PROF_ICONS.user}</span><span class="prof-row-title">昵称</span></div>
+                  <div class="prof-row-r">
+                    <span class="prof-quota-pill ${nameRem === 0 ? "warn" : ""}">${esc(namePill)}</span>
+                    <span class="prof-row-val">${esc(name)}</span>
+                    <span class="prof-chev">›</span>
+                  </div>
+                </button>
+                <button type="button" class="prof-row" id="pr-netid">
+                  <div class="prof-row-l"><span class="prof-row-ico">${PROF_ICONS.at}</span><span class="prof-row-title">NetID</span></div>
+                  <div class="prof-row-r">
+                    <span class="prof-quota-pill ${netRem === 0 ? "warn" : "lock"}">${esc(netPill)}</span>
+                    <span class="prof-row-val mono">${esc(p.net_id || "未设置")}</span>
+                    <span class="prof-chev">›</span>
+                  </div>
+                </button>
+                <button type="button" class="prof-row" id="pr-bio">
+                  <div class="prof-row-l"><span class="prof-row-ico">${PROF_ICONS.pen}</span><span class="prof-row-title">个性签名</span></div>
+                  <div class="prof-row-r">
+                    <span class="prof-row-val ${p.bio ? "" : "muted"}">${esc(p.bio || "未填写")}</span>
+                    <span class="prof-chev">›</span>
+                  </div>
+                </button>
+              </div>
+
+              <div class="prof-group-lbl">账号与安全</div>
+              <div class="prof-group">
+                <div class="prof-row">
+                  <div class="prof-row-l"><span class="prof-row-ico">${PROF_ICONS.mail}</span><span class="prof-row-title">绑定邮箱</span></div>
+                  <div class="prof-row-r">
+                    <span class="prof-quota-pill">已验证</span>
+                    <span class="prof-row-val mono">${esc(S.user.email || p.email || "—")}</span>
+                  </div>
+                </div>
+                <button type="button" class="prof-row" id="pr-pwd">
+                  <div class="prof-row-l"><span class="prof-row-ico">${PROF_ICONS.lock}</span><span class="prof-row-title">登录密码</span></div>
+                  <div class="prof-row-r">
+                    <span class="prof-quota-pill lock">需邮箱验证</span>
+                    <span class="prof-row-val muted">点击修改</span>
+                    <span class="prof-chev">›</span>
+                  </div>
+                </button>
+                <div class="prof-row">
+                  <div class="prof-row-l"><span class="prof-row-ico">${PROF_ICONS.shield}</span><span class="prof-row-title">当前会话</span></div>
+                  <div class="prof-row-r">
+                    <span class="prof-quota-pill" title="${esc(formatSessionRemain(S.sessionMeta))}">${esc(S.sessionMeta?.expiresAt ? `剩 ${Math.max(0, Math.ceil(Math.min(S.sessionMeta.expiresAt - Date.now(), (S.sessionMeta.lastActiveAt || Date.now()) + SESSION_IDLE_MS - Date.now()) / 60000))}m` : "1h / 30m")}</span>
+                    <span class="prof-row-val mono" title="${esc(S.sessionMeta?.sessionId || "")}">${esc(sessShort)}</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Activity Pane -->
+            <div class="prof-pane" id="prof-pane-activity" style="${activeTab === "activity" ? "" : "display:none;"}">
+              <div class="panel" style="margin:0;">
+                <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px;">
+                  <h3 style="margin:0;">我的动态与记录</h3>
+                  <div class="tip-tabs" id="prof-act-tabs" style="margin:0;">
+                    <button type="button" class="${actSub === "posts" ? "active" : ""}" data-pa="posts">留言 ${myPosts.length}</button>
+                    <button type="button" class="${actSub === "wishes" ? "active" : ""}" data-pa="wishes">许愿 ${myWishes.length}</button>
+                    <button type="button" class="${actSub === "logs" ? "active" : ""}" data-pa="logs">更改记录 ${myLogs.length}</button>
+                  </div>
+                </div>
+                <div id="prof-act-body"></div>
+              </div>
+            </div>
           </div>
         </div>
       `;
 
-      $("#prof-back")?.addEventListener("click", () => switchTab("archive"));
-      $("#prof-hero-av-btn")?.addEventListener("click", () => PM.openAvatar());
-      $("#pr-avatar")?.addEventListener("click", () => PM.openAvatar());
-      $("#pr-name")?.addEventListener("click", () => PM.openName());
-      $("#pr-netid")?.addEventListener("click", () => PM.openNetId());
-      $("#pr-bio")?.addEventListener("click", () => PM.openBio());
-      $("#pr-pwd")?.addEventListener("click", () => PM.openPwd());
-      $("#pr-logout")?.addEventListener("click", () => endUserSession("manual_logout", "已退出登录"));
-      $("#prof-copy-netid")?.addEventListener("click", () => {
-        if (p.net_id) copy(p.net_id, `已复制 NetID：${p.net_id}`);
-        else PM.openNetId();
-      });
-
-      $$("[data-jump-moments]", root).forEach(b => b.addEventListener("click", () => switchTab("moments")));
-      $$("#prof-act-tabs button").forEach(btn => btn.addEventListener("click", () => {
-        $$("#prof-act-tabs button").forEach(x => x.classList.toggle("active", x === btn));
+      const renderActBody = tab => {
         const body = $("#prof-act-body");
-        if (btn.dataset.pa === "wishes") {
+        if (!body) return;
+        PM.actTab = tab;
+        if (tab === "wishes") {
           body.innerHTML = myWishes.length ? myWishes.map(w => `
             <div class="prof-act-item">
               <div style="min-width:0;">
@@ -3205,7 +3351,7 @@
               <button type="button" class="btn-link" data-jump-wish style="color:var(--ink-2);flex-shrink:0;">查看</button>
             </div>`).join("") : `<div style="color:var(--ink-3);font-size:13px;padding:12px 0;">还没有提交过许愿。</div>`;
           $$("[data-jump-wish]", body).forEach(b => b.addEventListener("click", () => switchTab("wish")));
-        } else if (btn.dataset.pa === "logs") {
+        } else if (tab === "logs") {
           body.innerHTML = myLogs.length ? myLogs.map(lg => `
             <div class="pcl-row">
               <div class="pcl-main">
@@ -3229,7 +3375,65 @@
             </div>`).join("") : `<div style="color:var(--ink-3);font-size:13px;padding:12px 0;">还没有发布过留言动态。</div>`;
           $$("[data-jump-moments]", body).forEach(b => b.addEventListener("click", () => switchTab("moments")));
         }
+      };
+      renderActBody(actSub);
+
+      $("#prof-back")?.addEventListener("click", () => switchTab("archive"));
+      $("#prof-go-custom")?.addEventListener("click", () => { switchTab("custom"); setCustomSub("order"); });
+      $("#prof-new-order")?.addEventListener("click", () => { switchTab("custom"); setCustomSub("order"); });
+      $("#prof-empty-custom")?.addEventListener("click", () => { switchTab("custom"); setCustomSub("order"); });
+      $("#prof-hero-av-btn")?.addEventListener("click", () => PM.openAvatar());
+      $("#pr-avatar")?.addEventListener("click", () => PM.openAvatar());
+      $("#pr-name")?.addEventListener("click", () => PM.openName());
+      $("#pr-netid")?.addEventListener("click", () => PM.openNetId());
+      $("#pr-bio")?.addEventListener("click", () => PM.openBio());
+      $("#pr-pwd")?.addEventListener("click", () => PM.openPwd());
+      $("#pr-logout")?.addEventListener("click", () => endUserSession("manual_logout", "已退出登录"));
+      $("#prof-copy-netid")?.addEventListener("click", () => {
+        if (p.net_id) copy(p.net_id, `已复制 NetID：${p.net_id}`);
+        else PM.openNetId();
+      });
+
+      $$("#prof-main-tabs button").forEach(btn => btn.addEventListener("click", () => {
+        PM.mainTab = btn.dataset.pmt;
+        $$("#prof-main-tabs button").forEach(x => x.classList.toggle("active", x === btn));
+        ["orders", "account", "activity"].forEach(k => {
+          const pane = $("#prof-pane-" + k);
+          if (pane) pane.style.display = k === PM.mainTab ? "" : "none";
+        });
       }));
+      $$("#prof-act-tabs button").forEach(btn => btn.addEventListener("click", () => {
+        $$("#prof-act-tabs button").forEach(x => x.classList.toggle("active", x === btn));
+        renderActBody(btn.dataset.pa);
+      }));
+      $$("[data-prof-track]", root).forEach(btn => btn.addEventListener("click", () => {
+        const no = btn.dataset.profTrack;
+        switchTab("custom");
+        setCustomSub("track");
+        $("#ord-search-inp").value = no;
+        runOrderLookup(no);
+      }));
+      $("#prof-link-order-form")?.addEventListener("submit", async e => {
+        e.preventDefault();
+        const code = ($("#prof-link-order-inp")?.value || "").trim();
+        if (!code) { toast("请输入要关联的定制单号"); return; }
+        if (!S.sb) { toast("系统初始化中，请稍后重试"); return; }
+        const btn = $("#prof-link-order-btn");
+        btn.disabled = true; btn.textContent = "关联中...";
+        try {
+          const { data, error } = await S.sb.rpc("link_custom_order_to_me", { p_order_no: code });
+          if (error) throw error;
+          toast(data?.already ? `订单 ${data.order_no} 已关联当前账号` : `已成功关联订单 ${data.order_no}`);
+          $("#prof-link-order-inp").value = "";
+          PM.mainTab = "orders";
+          await renderProfilePage(true);
+          loadMyCustomOrders();
+        } catch (err) {
+          toast(err.message || "关联失败");
+        } finally {
+          btn.disabled = false; btn.textContent = "关联账号";
+        }
+      });
 
       if (!skipNetFetch && !S.netInfo?.ip) {
         detectClientNet().then(net => {
@@ -5139,16 +5343,21 @@
           });
           if (error) throw error;
           const no = data.order_no;
+          const linkNote = S.user
+            ? `已自动关联至你的账号，可在「<button type="button" class="toc-link-btn" id="oc-profile">个人主页 → 我的订单</button>」随时查看。`
+            : `游客订单（未绑定账号），仍可凭单号查询进度；若日后用相同邮箱登录也可在个人主页关联。`;
           $("#ord-created-wrap").innerHTML = `<div class="ord-created-box">
             <div style="font-size:12px;color:var(--ink-3);margin-bottom:4px;">订单已提交，请保存你的查询单号：</div>
             <div style="font-family:var(--mono);font-size:20px;font-weight:700;margin-bottom:10px;">${esc(no)}</div>
-            <div style="font-size:12px;color:var(--ink-2);margin-bottom:10px;line-height:1.5;">成品将通过邮件投递至 <strong>${esc(email)}</strong>，你可随时在「查询订单进度」查看状态。</div>
+            <div style="font-size:12px;color:var(--ink-2);margin-bottom:10px;line-height:1.55;">成品将通过邮件投递至 <strong>${esc(email)}</strong>。<br />${linkNote}</div>
             <div style="display:flex;gap:8px;flex-wrap:wrap;">
               <button type="button" class="btn-ink" id="oc-copy" style="flex:1;height:34px;">复制单号</button>
               <button type="button" class="btn-line" id="oc-track" style="flex:1;height:34px;">查看进度</button>
               <button type="button" class="btn-line" id="oc-pay" style="flex:1;height:34px;">查看付款码</button>
             </div>
           </div>`;
+          $("#oc-profile")?.addEventListener("click", () => { PM.mainTab = "orders"; switchTab("profile"); });
+          if (S.user) loadMyCustomOrders();
           $("#oc-pay")?.addEventListener("click", () => { renderTipQR(tipChannel); openModal("tip-modal"); });
           $("#oc-copy")?.addEventListener("click", () => copy(no, `已复制单号：${no}`));
           $("#oc-track")?.addEventListener("click", () => {
