@@ -533,11 +533,22 @@
       .banner-track { animation: none; padding-left: 16px; }
     }
 
-    /* Popup Announcement Modal */
+    /* Popup Announcement / Promo Modal */
     .popup-badge { display: inline-flex; align-items: center; gap: 5px; font-size: 11px; font-weight: 600; letter-spacing: 0.02em; padding: 3px 9px; border-radius: 999px; border: 1px solid var(--line-2); color: var(--ink-2); background: var(--bg); margin-bottom: 10px; }
     .popup-badge.maintenance { border-color: #d9b88c; background: #fbf6ee; color: #7a4c12; }
     .popup-badge.warning { border-color: #dfb6b6; background: #fdf4f4; color: var(--danger); }
+    .popup-badge.promo { border-color: var(--ink); background: var(--ink); color: #fff; }
+    .popup-media { display: none; margin: 2px auto 14px; text-align: center; }
+    .popup-media img { width: auto; max-width: 100%; max-height: 320px; object-fit: contain; display: inline-block; margin: 0 auto; background: #fff; border-radius: 14px; border: 1px solid var(--line); }
     .popup-body-text { font-size: 13.5px; color: var(--ink-2); line-height: 1.72; white-space: pre-line; margin: 0 0 18px; }
+    #popup-modal .modal-bd.is-media .popup-badge-row { justify-content: center !important; }
+    #popup-modal .modal-bd.is-media .popup-body-text { text-align: center; font-size: 13px; margin-bottom: 16px; }
+    #popup-modal .modal-bd.is-media .popup-actions { justify-content: center; }
+    .popup-actions { display: flex; gap: 8px; flex-wrap: wrap; justify-content: flex-end; }
+    @media (max-width: 480px) {
+      .popup-media img { max-height: 290px; }
+      #popup-modal .popup-actions > * { flex: 1; justify-content: center; }
+    }
 
     /* Custom Pricing & Standards */
     .price-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin: 12px 0; }
@@ -1435,17 +1446,18 @@
     </div>
   </footer>
 
-  <!-- 站点公告弹窗（后台可配置，如维护通知） -->
+  <!-- 站点公告与浏览推荐弹窗（后台可配置多条、延迟/滚动触发、图片二维码） -->
   <div class="backdrop" id="popup-modal">
     <div class="modal sm">
-      <div class="modal-hd"><h3 id="popup-title">站点公告</h3><button class="modal-x" data-close="popup-modal">×</button></div>
-      <div class="modal-bd">
-        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px;">
+      <div class="modal-hd"><h3 id="popup-title">站点公告</h3><button class="modal-x" data-close="popup-modal" aria-label="关闭">×</button></div>
+      <div class="modal-bd" id="popup-modal-bd">
+        <div class="popup-badge-row" style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px;">
           <div class="popup-badge" id="popup-badge" style="margin-bottom:0;">通知</div>
           <span id="popup-counter" style="display:none;font-size:11px;font-weight:600;color:var(--ink-3);font-variant-numeric:tabular-nums;"></span>
         </div>
+        <div class="popup-media" id="popup-media"><img id="popup-img" src="" alt="" /></div>
         <p class="popup-body-text" id="popup-body"></p>
-        <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end;">
+        <div class="popup-actions">
           <a class="btn-line" id="popup-link" href="#" target="_blank" rel="noopener" style="display:none;height:36px;padding:0 14px;">查看详情</a>
           <button type="button" class="btn-ink" id="popup-ok" style="height:36px;padding:0 20px;">我知道了</button>
         </div>
@@ -2177,69 +2189,233 @@
       return true;
     }
 
+    function getPopupFreq(p) {
+      if (p.freq === "once" || p.freq === "session" || p.freq === "always") return p.freq;
+      return p.showOnce === false ? "always" : "once";
+    }
+    function isPopupDismissed(p) {
+      const pid = (p.id || p.title || "default").trim();
+      const freq = getPopupFreq(p);
+      if (freq === "once") {
+        try { return localStorage.getItem("pc_popup_dismissed_" + pid) === "1"; } catch { return false; }
+      }
+      if (freq === "session") {
+        try { return sessionStorage.getItem("pc_popup_sess_" + pid) === "1"; } catch { return false; }
+      }
+      return false;
+    }
+    function markPopupDismissed(p) {
+      if (!p) return;
+      const pid = (p.id || p.title || "default").trim();
+      const freq = getPopupFreq(p);
+      if (freq === "once") {
+        try { localStorage.setItem("pc_popup_dismissed_" + pid, "1"); } catch {}
+      } else if (freq === "session") {
+        try { sessionStorage.setItem("pc_popup_sess_" + pid, "1"); } catch {}
+      }
+    }
+
     function maybeShowPopups(cfg) {
+      if (Array.isArray(window.__pcPromoTimers)) {
+        window.__pcPromoTimers.forEach(t => clearTimeout(t));
+      }
+      window.__pcPromoTimers = [];
+      if (window.__pcPromoPoll) { clearInterval(window.__pcPromoPoll); window.__pcPromoPoll = null; }
+      if (window.__pcPromoScrollFn) { window.removeEventListener("scroll", window.__pcPromoScrollFn); window.__pcPromoScrollFn = null; }
+
       const raw = Array.isArray(cfg?.popups) ? cfg.popups : (cfg?.popup ? [cfg.popup] : []);
       const nowMs = Date.now();
-      const queue = raw.filter(p => {
+      const eligible = raw.filter(p => {
         if (!p || !p.enabled) return false;
-        if (!((p.title || "").trim() || (p.body || "").trim())) return false;
+        if (!((p.title || "").trim() || (p.body || "").trim() || (p.imageUrl || "").trim())) return false;
         if (!isPopupWithinSchedule(p, nowMs)) return false;
-        const pid = (p.id || p.title || "default").trim();
-        if (p.showOnce !== false && localStorage.getItem("pc_popup_dismissed_" + pid) === "1") return false;
+        if (isPopupDismissed(p)) return false;
         return true;
       });
-      if (!queue.length) return;
-      let idx = 0;
-      const total = queue.length;
-      const dismissCurrent = () => {
-        const cur = queue[idx];
-        if (!cur) return;
-        const pid = (cur.id || cur.title || "default").trim();
-        if (cur.showOnce !== false) localStorage.setItem("pc_popup_dismissed_" + pid, "1");
-        idx += 1;
-        if (idx < total) {
-          showStep();
-        } else {
-          closeModal("popup-modal");
-        }
-      };
-      const showStep = () => {
-        const p = queue[idx];
-        if (!p) { closeModal("popup-modal"); return; }
-        const lvl = p.level === "maintenance" ? "maintenance" : (p.level === "warning" ? "warning" : "info");
-        const lvlText = lvl === "maintenance" ? "维护公告" : (lvl === "warning" ? "重要提醒" : "站点通知");
+      if (!eligible.length) return;
+
+      const loadQueue = eligible.filter(p => (p.trigger || "load") === "load");
+      const browseItems = eligible.filter(p => p.trigger === "delay" || p.trigger === "scroll");
+
+      const COOLDOWN_MS = 10000;
+      const promoQueue = [];
+      let activePopup = null;
+      window.__pcLastPopupCloseAt = window.__pcLastPopupCloseAt || 0;
+
+      const renderPopupContent = (p, opts = {}) => {
+        activePopup = p;
+        const lvl = ["maintenance", "warning", "promo"].includes(p.level) ? p.level : "info";
+        const defaultBadge = lvl === "maintenance" ? "维护公告" : (lvl === "warning" ? "重要提醒" : (lvl === "promo" ? "精选推荐" : "站点通知"));
         $("#popup-title").textContent = (p.title || "站点公告").trim();
         const badge = $("#popup-badge");
         badge.className = "popup-badge " + lvl;
-        badge.textContent = lvlText;
+        badge.textContent = (p.badgeText || "").trim() || defaultBadge;
         const counter = $("#popup-counter");
         if (counter) {
-          if (total > 1) {
-            counter.textContent = `${idx + 1} / ${total}`;
+          if (opts.total && opts.total > 1) {
+            counter.textContent = `${opts.idx + 1} / ${opts.total}`;
             counter.style.display = "inline-block";
           } else {
             counter.style.display = "none";
           }
         }
-        $("#popup-body").textContent = (p.body || "").trim();
+        const media = $("#popup-media"), img = $("#popup-img"), bd = $("#popup-modal-bd");
+        const imgSrc = safeUrl(p.imageUrl);
+        if (media && img && imgSrc) {
+          img.src = imgSrc;
+          img.alt = (p.title || "推荐图片").trim();
+          media.style.display = "block";
+          if (bd) bd.classList.add("is-media");
+        } else if (media && img) {
+          img.src = "";
+          media.style.display = "none";
+          if (bd) bd.classList.remove("is-media");
+        }
+        const bodyEl = $("#popup-body");
+        const bodyText = (p.body || "").trim();
+        bodyEl.textContent = bodyText;
+        bodyEl.style.display = bodyText ? "block" : "none";
+
         const okBtn = $("#popup-ok");
-        const hasNext = idx + 1 < total;
         const customBtn = (p.buttonText || "").trim();
-        okBtn.textContent = customBtn || (hasNext ? "下一条" : "我知道了");
-        okBtn.onclick = dismissCurrent;
+        okBtn.textContent = customBtn || (opts.hasNext ? "下一条" : "我知道了");
+        okBtn.onclick = () => opts.onDismiss();
+
         const xBtn = $("#popup-modal .modal-x");
-        if (xBtn) xBtn.onclick = e => { e.stopPropagation(); dismissCurrent(); };
-        const lk = $("#popup-link"), href = safeUrl(p.linkUrl);
+        if (xBtn) xBtn.onclick = e => { e.stopPropagation(); opts.onDismiss(); };
+
+        const lk = $("#popup-link"), rawHref = (p.linkUrl || "").trim(), href = safeUrl(rawHref);
         if (href && (p.linkText || "").trim()) {
           lk.href = href;
           lk.textContent = p.linkText.trim();
+          const isInternal = rawHref.startsWith("#");
+          if (isInternal) {
+            lk.removeAttribute("target");
+            lk.removeAttribute("rel");
+          } else {
+            lk.setAttribute("target", "_blank");
+            lk.setAttribute("rel", "noopener");
+          }
+          lk.onclick = e => {
+            if (isInternal) {
+              e.preventDefault();
+              const target = rawHref.slice(1).toLowerCase();
+              opts.onDismiss();
+              if (target === "tip") { renderTipQR(tipChannel); openModal("tip-modal"); }
+              else if (target === "orders") { switchTab("custom"); setCustomSub("track"); }
+              else if (["archive","moments","chat","wish","custom","guide","profile"].includes(target)) { switchTab(target); }
+            } else {
+              markPopupDismissed(p);
+              window.__pcLastPopupCloseAt = Date.now();
+            }
+          };
           lk.style.display = "inline-flex";
         } else {
+          lk.onclick = null;
           lk.style.display = "none";
         }
         openModal("popup-modal");
       };
-      showStep();
+
+      const finishClose = () => {
+        activePopup = null;
+        window.__pcLastPopupCloseAt = Date.now();
+        closeModal("popup-modal");
+      };
+
+      // Also track dismiss when clicking backdrop outside modal
+      const popBg = $("#popup-modal");
+      if (popBg && !popBg.dataset.promoBgBound) {
+        popBg.dataset.promoBgBound = "1";
+        popBg.addEventListener("click", e => {
+          if (e.target === popBg && activePopup) {
+            markPopupDismissed(activePopup);
+            activePopup = null;
+            window.__pcLastPopupCloseAt = Date.now();
+          }
+        });
+      }
+
+      // 1) Startup ("load") queue
+      if (loadQueue.length) {
+        let idx = 0;
+        const total = loadQueue.length;
+        const showLoadStep = () => {
+          const p = loadQueue[idx];
+          if (!p) { finishClose(); return; }
+          renderPopupContent(p, {
+            idx, total, hasNext: idx + 1 < total,
+            onDismiss: () => {
+              markPopupDismissed(p);
+              idx += 1;
+              if (idx < total) showLoadStep();
+              else finishClose();
+            }
+          });
+        };
+        showLoadStep();
+      }
+
+      // 2) Browsing ("delay" / "scroll") non-intrusive queue
+      if (!browseItems.length) return;
+      const queuedIds = new Set();
+      const flushPromoQueue = () => {
+        if (!promoQueue.length) {
+          if (window.__pcPromoPoll) { clearInterval(window.__pcPromoPoll); window.__pcPromoPoll = null; }
+          return;
+        }
+        if (document.querySelector(".backdrop.open")) return;
+        if (window.__pcLastPopupCloseAt && Date.now() - window.__pcLastPopupCloseAt < COOLDOWN_MS) return;
+        const p = promoQueue.shift();
+        if (!p || isPopupDismissed(p)) return;
+        renderPopupContent(p, {
+          idx: 0, total: 1, hasNext: false,
+          onDismiss: () => {
+            markPopupDismissed(p);
+            finishClose();
+          }
+        });
+      };
+      const enqueuePromo = p => {
+        const pid = (p.id || p.title || "default").trim();
+        if (queuedIds.has(pid) || isPopupDismissed(p)) return;
+        queuedIds.add(pid);
+        promoQueue.push(p);
+        flushPromoQueue();
+        if (promoQueue.length && !window.__pcPromoPoll) {
+          window.__pcPromoPoll = setInterval(flushPromoQueue, 1500);
+        }
+      };
+
+      const scrollTargets = [];
+      browseItems.forEach(p => {
+        if (p.trigger === "delay") {
+          const sec = Math.max(1, Math.min(600, Number(p.delaySec) || 15));
+          const tid = setTimeout(() => enqueuePromo(p), sec * 1000);
+          window.__pcPromoTimers.push(tid);
+        } else if (p.trigger === "scroll") {
+          scrollTargets.push({ p, pct: Math.max(5, Math.min(95, Number(p.scrollPct) || 40)), fired: false });
+        }
+      });
+
+      if (scrollTargets.length) {
+        window.__pcPromoScrollFn = () => {
+          const docH = document.documentElement.scrollHeight;
+          if (docH <= window.innerHeight + 120 || window.scrollY < 80) return;
+          const pct = ((window.scrollY + window.innerHeight) / docH) * 100;
+          scrollTargets.forEach(t => {
+            if (!t.fired && pct >= t.pct) {
+              t.fired = true;
+              enqueuePromo(t.p);
+            }
+          });
+          if (scrollTargets.every(t => t.fired) && window.__pcPromoScrollFn) {
+            window.removeEventListener("scroll", window.__pcPromoScrollFn);
+            window.__pcPromoScrollFn = null;
+          }
+        };
+        window.addEventListener("scroll", window.__pcPromoScrollFn, { passive: true });
+      }
     }
 
     let tipChannel = "wechat";
