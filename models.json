@@ -8,10 +8,10 @@
     "releaseTag": "v1.0",
     "cdnPrefix": "https://ghfast.top/https://github.com/Jianmlin/Papercraft/releases/download/v1.0/",
     "total": 343,
-    "realCovers": 314,
+    "realCovers": 310,
     "placeholderCovers": 1,
     "tierRule": "≤12 页归为简模，≥13 页归为精模",
-    "blueprintCovers": 28,
+    "blueprintCovers": 32,
     "originalCount": 19,
     "communityCount": 324
   },
@@ -7327,7 +7327,7 @@
       "sizeMB": 2.84,
       "sizeBytes": 2979522,
       "cover": "covers/PM-266.png",
-      "hasRealCover": true,
+      "hasRealCover": false,
       "isOriginal": false,
       "fileName": "PM-266-B788-Air-Austral-Version-1.pdf",
       "fileUrl": "https://ghfast.top/https://github.com/Jianmlin/Papercraft/releases/download/v1.0/PM-266-B788-Air-Austral-Version-1.pdf",
@@ -7338,7 +7338,7 @@
         "1:120"
       ],
       "designer": "HermerCraft / Edwin Rodríguez",
-      "coverType": "real"
+      "coverType": "blueprint"
     },
     {
       "id": "PM-267",
@@ -8211,7 +8211,7 @@
       "sizeMB": 3.76,
       "sizeBytes": 3939665,
       "cover": "covers/PM-300.png",
-      "hasRealCover": true,
+      "hasRealCover": false,
       "isOriginal": false,
       "fileName": "PM-300-B789-Etihad-Airways-Grand-Prix-2021.pdf",
       "fileUrl": "https://ghfast.top/https://github.com/Jianmlin/Papercraft/releases/download/v1.0/PM-300-B789-Etihad-Airways-Grand-Prix-2021.pdf",
@@ -8222,7 +8222,7 @@
         "1:120"
       ],
       "designer": "HermerCraft / Edwin Rodríguez",
-      "coverType": "real"
+      "coverType": "blueprint"
     },
     {
       "id": "PM-301",
@@ -8341,7 +8341,7 @@
       "sizeMB": 5.94,
       "sizeBytes": 6229289,
       "cover": "covers/PM-305.png",
-      "hasRealCover": true,
+      "hasRealCover": false,
       "isOriginal": false,
       "fileName": "PM-305-B789-Juneyao-Air.pdf",
       "fileUrl": "https://ghfast.top/https://github.com/Jianmlin/Papercraft/releases/download/v1.0/PM-305-B789-Juneyao-Air.pdf",
@@ -8352,7 +8352,7 @@
         "1:120"
       ],
       "designer": "HermerCraft / Edwin Rodríguez",
-      "coverType": "real"
+      "coverType": "blueprint"
     },
     {
       "id": "PM-306",
@@ -8471,7 +8471,7 @@
       "sizeMB": 4.96,
       "sizeBytes": 5201483,
       "cover": "covers/PM-310.png",
-      "hasRealCover": true,
+      "hasRealCover": false,
       "isOriginal": false,
       "fileName": "PM-310-B789-LOT-Independence-livery.pdf",
       "fileUrl": "https://ghfast.top/https://github.com/Jianmlin/Papercraft/releases/download/v1.0/PM-310-B789-LOT-Independence-livery.pdf",
@@ -8482,7 +8482,7 @@
         "1:120"
       ],
       "designer": "HermerCraft / 社区重绘",
-      "coverType": "real"
+      "coverType": "blueprint"
     },
     {
       "id": "PM-311",
