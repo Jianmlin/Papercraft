@@ -2443,7 +2443,37 @@
       try {
         const res = await fetch("./site_config.json", { cache: "no-cache" });
         if (!res.ok) return;
-        const c = await res.json();
+        let c = await res.json();
+        // Overlay live settings from Supabase (~4KB) so admin changes reflect instantly on both GitHub Pages and Netlify
+        const sbUrl = (c?.supabase?.url || "").trim().replace(/\/+$/, "");
+        const sbKey = (c?.supabase?.anonKey || "").trim();
+        if (sbUrl && sbKey) {
+          try {
+            const ctrl = typeof AbortController !== "undefined" ? new AbortController() : null;
+            const timer = ctrl ? setTimeout(() => ctrl.abort(), 2500) : null;
+            const sRes = await fetch(`${sbUrl}/rest/v1/site_settings?id=eq.1&select=data`, {
+              headers: { apikey: sbKey, Authorization: `Bearer ${sbKey}` },
+              cache: "no-store",
+              signal: ctrl ? ctrl.signal : undefined,
+            });
+            if (timer) clearTimeout(timer);
+            if (sRes.ok) {
+              const rows = await sRes.json();
+              const live = rows?.[0]?.data;
+              if (live && typeof live === "object") {
+                c = {
+                  ...c,
+                  ...live,
+                  social: { ...(c.social || {}), ...(live.social || {}) },
+                  banner: { ...(c.banner || {}), ...(live.banner || {}) },
+                  tip: { ...(c.tip || {}), ...(live.tip || {}) },
+                  supabase: { ...(c.supabase || {}), ...(live.supabase || {}) },
+                  popups: Array.isArray(live.popups) ? live.popups : (c.popups || []),
+                };
+              }
+            }
+          } catch {}
+        }
         S.config = c;
         S.downloadsEnabled = c.downloadsEnabled !== false;
         if (c.globalDisabledNotice) $("#global-dl-note").textContent = c.globalDisabledNotice;

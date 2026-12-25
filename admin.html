@@ -54,14 +54,23 @@
     .main { padding: 32px 36px 64px; min-width: 0; }
     .pane { display: none; }
     .pane.active { display: block; }
-    .sub-nav { display: none; align-items: center; gap: 6px; flex-wrap: wrap; margin: 0 0 18px; padding: 4px; background: var(--surface); border: 1px solid var(--line); border-radius: 999px; width: fit-content; max-width: 100%; }
+    .top-bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin: 0 0 18px; }
+    .top-bar.is-hidden { display: none; }
+    .sub-nav { display: none; align-items: center; gap: 6px; flex-wrap: wrap; margin: 0; padding: 4px; background: var(--surface); border: 1px solid var(--line); border-radius: 999px; width: fit-content; max-width: 100%; }
     .sub-nav.show { display: inline-flex; }
     .sub-nav button { border: 0; background: transparent; padding: 6px 14px; border-radius: 999px; font-size: 12.5px; color: var(--ink-2); cursor: pointer; white-space: nowrap; transition: background .12s, color .12s; }
     .sub-nav button:hover { color: var(--ink); }
     .sub-nav button.active { background: var(--ink); color: #fff; font-weight: 500; }
+    .top-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-left: auto; }
+    .top-actions:empty { display: none; }
+    .top-actions .pane-head { margin: 0; }
+    .sync-pill { display: inline-flex; align-items: center; gap: 5px; font-size: 11.5px; font-weight: 500; padding: 5px 11px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); color: var(--ink-2); white-space: nowrap; }
+    .sync-pill.ok { border-color: #a7d7b8; background: #eef9f2; color: #1f6f43; }
+    .sync-pill.saving { border-color: #d9b88c; background: #fbf6ee; color: #7a4c12; }
+    .sync-pill.err { border-color: #dfb6b6; background: #fdf4f4; color: var(--danger); }
     .em-grid { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(300px, 0.95fr); gap: 18px; align-items: start; }
     @media (max-width: 980px) { .em-grid { grid-template-columns: 1fr; } }
-    .pane-head { display: flex; align-items: center; justify-content: flex-end; gap: 10px; margin-bottom: 14px; flex-wrap: wrap; }
+    .pane-head { display: flex; align-items: center; justify-content: flex-end; gap: 8px; margin-bottom: 14px; flex-wrap: wrap; }
     .pane-head:empty { display: none; }
     .pane-head h2 { margin: 0 0 4px; font-size: 22px; font-weight: 600; letter-spacing: -0.02em; }
     .pane-head p { margin: 0; font-size: 12.5px; color: var(--ink-2); }
@@ -189,7 +198,10 @@
     </aside>
 
     <main class="main">
-      <div class="sub-nav" id="sub-nav-bar" aria-label="子模块切换"></div>
+      <div class="top-bar" id="top-bar">
+        <div class="sub-nav" id="sub-nav-bar" aria-label="子模块切换"></div>
+        <div class="top-actions" id="top-actions"></div>
+      </div>
       <!-- 1. 概览 -->
       <section class="pane active" id="pane-overview">
         <div class="pane-head">
@@ -223,7 +235,7 @@
               <input type="checkbox" id="m-global-dl" checked style="accent-color:var(--ink);" />
               <span id="m-global-dl-label">全站允许下载</span>
             </label>
-            <button class="btn-line" id="m-push-cfg">提交全站开关</button>
+            <button class="btn-line" id="m-push-cfg" title="实时同步到云端，GitHub Pages 与 Netlify 立即生效">同步全站开关</button>
             <button class="btn-line" id="m-export">导出 models.json</button>
             <button class="btn-ink" id="m-push">提交 models.json</button>
           </div>
@@ -692,9 +704,10 @@
       <!-- 6. 站点与社交信息 -->
       <section class="pane" id="pane-settings">
         <div class="pane-head">
-          <div style="display:flex;gap:8px;flex-wrap:wrap;">
-            <button class="btn-line" id="cfg-export">导出 site_config.json</button>
-            <button class="btn-ink" id="cfg-push">提交到 GitHub main</button>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+            <span class="sync-pill ok" id="cfg-autosave-pill" title="修改后自动保存到 Supabase，GitHub Pages 与 Netlify 立即生效">✓ 自动同步</span>
+            <button class="btn-line" id="cfg-export">导出 JSON</button>
+            <button class="btn-ink" id="cfg-push" title="立即保存到 Supabase（可选同步备份到 GitHub）">备份 GitHub</button>
           </div>
         </div>
         <div class="card">
@@ -976,6 +989,31 @@
         if (cr.ok) A.config = await cr.json();
       } catch {}
       try {
+        const { url, key } = getSbCreds();
+        const sbUrl = (url || "").replace(/\/+$/, "");
+        if (sbUrl && key) {
+          const sRes = await fetch(`${sbUrl}/rest/v1/site_settings?id=eq.1&select=data`, {
+            headers: { apikey: key, Authorization: `Bearer ${key}` },
+            cache: "no-store",
+          });
+          if (sRes.ok) {
+            const rows = await sRes.json();
+            const live = rows?.[0]?.data;
+            if (live && typeof live === "object") {
+              A.config = {
+                ...(A.config || {}),
+                ...live,
+                social: { ...(A.config?.social || {}), ...(live.social || {}) },
+                banner: { ...(A.config?.banner || {}), ...(live.banner || {}) },
+                tip: { ...(A.config?.tip || {}), ...(live.tip || {}) },
+                supabase: { ...(A.config?.supabase || {}), ...(live.supabase || {}) },
+                popups: Array.isArray(live.popups) ? live.popups : (A.config?.popups || []),
+              };
+            }
+          }
+        }
+      } catch {}
+      try {
         const mr = await fetch("./models.json", { cache: "no-cache" });
         if (mr.ok) {
           const d = await mr.json();
@@ -1015,10 +1053,70 @@
       else setSt("l-status", "当前账号无管理员权限。", "err");
     }
 
+    function setSyncPill(state, text) {
+      const pill = $("#cfg-autosave-pill");
+      if (!pill) return;
+      pill.className = "sync-pill " + (state || "ok");
+      pill.textContent = text;
+    }
+
+    let _siteSaveTimer = null;
+    let _siteSaveInFlight = false;
+    let _siteSaveQueued = false;
+    async function saveSiteSettingsToSupabase(opts = {}) {
+      if (!A.sb || !A.profile || A.profile.role !== "admin") return false;
+      if (_siteSaveInFlight) { _siteSaveQueued = true; return false; }
+      _siteSaveInFlight = true;
+      const obj = buildConfigObj();
+      A.config = obj;
+      if (obj.supabase?.url) localStorage.setItem("pc_sb_url", obj.supabase.url);
+      if (obj.supabase?.anonKey) localStorage.setItem("pc_sb_key", obj.supabase.anonKey);
+      setSyncPill("saving", "保存中…");
+      try {
+        const { error } = await A.sb
+          .from("site_settings")
+          .upsert({
+            id: 1,
+            data: obj,
+            updated_by: A.user?.id || null,
+            updated_at: new Date().toISOString(),
+          }, { onConflict: "id" });
+        if (error) throw error;
+        const t = new Date().toLocaleTimeString("zh-CN", { timeZone: "Asia/Shanghai", hour12: false, hour: "2-digit", minute: "2-digit" });
+        setSyncPill("ok", `✓ 已自动同步 ${t}`);
+        if (!opts.silent) toast("已实时同步到云端（双端立即生效）");
+        if (opts.statusId) setSt(opts.statusId, `已实时同步到 Supabase（${t}），GitHub Pages 与 Netlify 立即生效。`, "ok");
+        return true;
+      } catch (err) {
+        setSyncPill("err", "同步失败");
+        if (!opts.silent) toast("同步失败：" + (err.message || err));
+        if (opts.statusId) setSt(opts.statusId, "云端同步失败：" + (err.message || err), "err");
+        return false;
+      } finally {
+        _siteSaveInFlight = false;
+        if (_siteSaveQueued) {
+          _siteSaveQueued = false;
+          saveSiteSettingsToSupabase({ silent: true });
+        }
+      }
+    }
+
+    function scheduleSiteAutoSave(delayMs = 650) {
+      if (!A.cfgReady || !A.sb || !A.profile || A.profile.role !== "admin") return;
+      setSyncPill("saving", "待保存…");
+      if (_siteSaveTimer) clearTimeout(_siteSaveTimer);
+      _siteSaveTimer = setTimeout(() => {
+        _siteSaveTimer = null;
+        saveSiteSettingsToSupabase({ silent: true });
+      }, delayMs);
+    }
+
     async function enterShell() {
       $("#gate").style.display = "none";
       $("#shell").classList.add("open");
       $("#me-label").textContent = `${A.profile?.display_name || A.profile?.net_id || "admin"} (admin)`;
+      switchPane("overview");
+      A.cfgReady = true;
       await refreshSupabaseData();
     }
 
@@ -2091,8 +2189,8 @@
       `).join("");
 
       box.querySelectorAll(".pop-item").forEach((el, idx) => {
-        el.querySelector(".p-enabled").addEventListener("change", () => { collectPopupsFromDom(); renderPopupsEditor(); });
-        el.querySelector(".p-trigger").addEventListener("change", () => { collectPopupsFromDom(); renderPopupsEditor(); });
+        el.querySelector(".p-enabled").addEventListener("change", () => { collectPopupsFromDom(); renderPopupsEditor(); scheduleSiteAutoSave(120); });
+        el.querySelector(".p-trigger").addEventListener("change", () => { collectPopupsFromDom(); renderPopupsEditor(); scheduleSiteAutoSave(120); });
         el.querySelector(".p-img-up").addEventListener("click", () => {
           const f = el.querySelector(".p-img-file");
           const tgt = el.querySelector(".p-img");
@@ -2101,16 +2199,17 @@
         });
         el.querySelector(".p-up").addEventListener("click", () => {
           collectPopupsFromDom();
-          if (idx > 0) { [A.popups[idx - 1], A.popups[idx]] = [A.popups[idx], A.popups[idx - 1]]; renderPopupsEditor(); }
+          if (idx > 0) { [A.popups[idx - 1], A.popups[idx]] = [A.popups[idx], A.popups[idx - 1]]; renderPopupsEditor(); scheduleSiteAutoSave(120); }
         });
         el.querySelector(".p-down").addEventListener("click", () => {
           collectPopupsFromDom();
-          if (idx < A.popups.length - 1) { [A.popups[idx + 1], A.popups[idx]] = [A.popups[idx], A.popups[idx + 1]]; renderPopupsEditor(); }
+          if (idx < A.popups.length - 1) { [A.popups[idx + 1], A.popups[idx]] = [A.popups[idx], A.popups[idx + 1]]; renderPopupsEditor(); scheduleSiteAutoSave(120); }
         });
         el.querySelector(".p-bump").addEventListener("click", () => {
           el.querySelector(".p-id").value = genPopupId("popup");
           collectPopupsFromDom();
-          toast("已生成新弹窗 ID，提交后所有访客会再次看到该弹窗");
+          scheduleSiteAutoSave(120);
+          toast("已生成新弹窗 ID 并自动同步到云端");
         });
         el.querySelector(".p-preview").addEventListener("click", () => {
           const all = collectPopupsFromDom();
@@ -2122,6 +2221,7 @@
           collectPopupsFromDom();
           A.popups.splice(idx, 1);
           renderPopupsEditor();
+          scheduleSiteAutoSave(120);
         });
       });
     }
@@ -2242,9 +2342,13 @@
       $$(".sn-btn").forEach(b => b.classList.toggle("active", b.dataset.group === group));
       $$(".pane").forEach(p => p.classList.toggle("active", p.id === "pane-" + leaf));
       const bar = $("#sub-nav-bar");
+      const topActions = $("#top-actions");
+      const topBar = $("#top-bar");
+      let hasSub = false;
       if (bar) {
         const tabs = NAV_GROUPS[group].tabs;
         if (tabs.length > 1) {
+          hasSub = true;
           bar.innerHTML = tabs.map(([id, lbl]) => `<button type="button" class="${id === leaf ? "active" : ""}" data-sub-pane="${id}">${lbl}</button>`).join("");
           bar.classList.add("show");
           $$("[data-sub-pane]", bar).forEach(b => b.addEventListener("click", () => switchPane(b.dataset.subPane)));
@@ -2253,6 +2357,23 @@
           bar.innerHTML = "";
         }
       }
+      let hasActions = false;
+      if (topActions) {
+        // Restore previously docked pane-head to its original section
+        Array.from(topActions.children).forEach(el => {
+          const homeId = el.dataset.homePane;
+          const home = homeId ? document.getElementById(homeId) : null;
+          if (home) home.insertBefore(el, home.firstChild);
+        });
+        const activePane = document.getElementById("pane-" + leaf);
+        const head = activePane ? activePane.querySelector(":scope > .pane-head") : null;
+        if (head && head.children.length > 0 && (head.textContent || "").trim().length > 0) {
+          head.dataset.homePane = activePane.id;
+          topActions.appendChild(head);
+          hasActions = true;
+        }
+      }
+      if (topBar) topBar.classList.toggle("is-hidden", !hasSub && !hasActions);
       if (leaf === "email-sender") renderEmailPreview();
     }
 
@@ -2322,14 +2443,16 @@
         if (!A.config) A.config = {};
         A.config.downloadsEnabled = $("#m-global-dl").checked;
         syncGlobalDlUI();
-        setSt("m-status", `全站下载已设为「${A.config.downloadsEnabled ? "允许下载" : "暂时不可用"}」，点击右上角「提交全站开关」生效。`, "ok");
+        scheduleSiteAutoSave(120);
+        setSt("m-status", `全站下载已设为「${A.config.downloadsEnabled ? "允许下载" : "暂时不可用"}」，正在自动同步到云端…`, "ok");
       });
       $("#c-dl-enabled").addEventListener("change", () => {
         if (!A.config) A.config = {};
         A.config.downloadsEnabled = $("#c-dl-enabled").value !== "false";
         syncGlobalDlUI();
+        scheduleSiteAutoSave(120);
       });
-      $("#m-push-cfg").addEventListener("click", () => pushGithubJson("site_config.json", buildConfigObj(), "m-status"));
+      $("#m-push-cfg").addEventListener("click", () => saveSiteSettingsToSupabase({ silent: false, statusId: "m-status" }));
 
       $("#btn-refresh-all").addEventListener("click", refreshSupabaseData);
       $("#u-refresh").addEventListener("click", refreshSupabaseData);
@@ -2664,12 +2787,28 @@
       $("#m-push").addEventListener("click", () => pushGithubJson("models.json", { meta: { ...A.modelsMeta, total: A.models.length }, models: A.models }, "m-status"));
 
       $("#cfg-export").addEventListener("click", () => downloadJson("site_config.json", buildConfigObj()));
-      $("#cfg-push").addEventListener("click", () => {
-        const obj = buildConfigObj();
-        if (obj.supabase?.url) localStorage.setItem("pc_sb_url", obj.supabase.url);
-        if (obj.supabase?.anonKey) localStorage.setItem("pc_sb_key", obj.supabase.anonKey);
-        pushGithubJson("site_config.json", obj, "cfg-status");
+      $("#cfg-push").addEventListener("click", async () => {
+        const saved = await saveSiteSettingsToSupabase({ silent: false, statusId: "cfg-status" });
+        const pat = $("#gh-pat").value.trim() || localStorage.getItem("pc_gh_pat") || "";
+        if (pat) {
+          pushGithubJson("site_config.json", buildConfigObj(), "cfg-status");
+        } else if (saved) {
+          toast("已同步到云端（未填 GitHub PAT，仅跳过 GitHub 静态备份）");
+        }
       });
+
+      const paneSettingsEl = $("#pane-settings");
+      if (paneSettingsEl) {
+        const isIgnoredCfgField = el => !el || el.type === "file" || ["gh-pat", "gh-repo", "gh-branch"].includes(el.id);
+        paneSettingsEl.addEventListener("input", e => {
+          if (isIgnoredCfgField(e.target)) return;
+          scheduleSiteAutoSave(700);
+        });
+        paneSettingsEl.addEventListener("change", e => {
+          if (isIgnoredCfgField(e.target)) return;
+          scheduleSiteAutoSave(150);
+        });
+      }
 
       $("#c-pop-add").addEventListener("click", () => {
         collectPopupsFromDom();
@@ -2693,7 +2832,8 @@
           endAt: "",
         });
         renderPopupsEditor();
-        toast("已新增一条弹窗（默认关闭，编辑完成后切换开启并提交）");
+        scheduleSiteAutoSave(150);
+        toast("已新增一条弹窗（默认关闭，开启后自动同步到云端）");
       });
       $("#c-pop-add-xhs")?.addEventListener("click", () => {
         collectPopupsFromDom();
@@ -2717,7 +2857,8 @@
           endAt: "",
         });
         renderPopupsEditor();
-        toast("已添加小红书群推荐模板，可替换新二维码后提交");
+        scheduleSiteAutoSave(150);
+        toast("已添加小红书群推荐模板并自动同步");
       });
       $("#c-pop-add-tip")?.addEventListener("click", () => {
         collectPopupsFromDom();
@@ -2741,7 +2882,8 @@
           endAt: "",
         });
         renderPopupsEditor();
-        toast("已添加微信打赏推荐模板，可微调触发时机后提交");
+        scheduleSiteAutoSave(150);
+        toast("已添加微信打赏推荐模板并自动同步");
       });
       $("#c-pop-preview-all").addEventListener("click", () => {
         const enabled = collectPopupsFromDom().filter(p => p.enabled && ((p.title || "").trim() || (p.body || "").trim() || (p.imageUrl || "").trim()));
@@ -2785,7 +2927,8 @@
         const ok = await pushGithubRaw(repoPath, b64, "cfg-status", `chore(admin): update ${repoPath}`);
         if (ok && targetInputEl) {
           targetInputEl.value = repoPath;
-          toast(`已上传 ${repoPath}，别忘了点击「提交到 GitHub main」保存配置`);
+          scheduleSiteAutoSave(150);
+          toast(`已上传 ${repoPath} 并自动同步配置`);
         }
       }
       window.__admUploadPopupImg = uploadImageElToGithub;
