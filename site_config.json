@@ -37,17 +37,21 @@
     "theme": "dark",
     "dismissible": true
   },
-  "popup": {
-    "enabled": false,
-    "id": "notice-20261224",
-    "level": "maintenance",
-    "title": "站点维护公告",
-    "body": "本网站预计将于本周末进行短暂维护，期间部分图纸可能暂时无法下载。感谢各位飞友支持！",
-    "buttonText": "我知道了",
-    "linkText": "",
-    "linkUrl": "",
-    "showOnce": true
-  },
+  "popups": [
+    {
+      "enabled": false,
+      "id": "notice-20261224",
+      "level": "maintenance",
+      "title": "站点维护公告",
+      "body": "本网站预计将于本周末进行短暂维护，期间部分图纸可能暂时无法下载。感谢各位飞友支持！",
+      "buttonText": "我知道了",
+      "linkText": "",
+      "linkUrl": "",
+      "showOnce": true,
+      "startAt": "",
+      "endAt": ""
+    }
+  ],
   "tip": {
     "enabled": true,
     "title": "请豆老喝杯咖啡",

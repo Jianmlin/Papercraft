@@ -422,29 +422,16 @@
         </div>
         <div class="card">
           <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px;flex-wrap:wrap;">
-            <h3 style="margin:0;">站点弹窗公告（维护 / 提醒）</h3>
+            <div>
+              <h3 style="margin:0;">站点弹窗公告（支持多个按序弹出）</h3>
+              <p style="margin:3px 0 0;font-size:12px;color:var(--ink-3);">可同时配置多条维护公告、活动通知或更新提示；启用的弹窗将按列表顺序依次弹出。</p>
+            </div>
             <div style="display:flex;gap:8px;flex-wrap:wrap;">
-              <button type="button" class="btn-line" id="c-pop-bump" style="height:28px;font-size:12px;">刷新弹窗 ID</button>
-              <button type="button" class="btn-line" id="c-pop-preview" style="height:28px;font-size:12px;">预览弹窗</button>
+              <button type="button" class="btn-line" id="c-pop-preview-all" style="height:30px;font-size:12px;">预览全部启用弹窗</button>
+              <button type="button" class="btn-ink" id="c-pop-add" style="height:30px;font-size:12px;">+ 新增弹窗</button>
             </div>
           </div>
-          <div class="fg">
-            <div class="fld"><label>是否启用弹窗</label>
-              <select id="c-pop-enabled"><option value="false">关闭</option><option value="true">开启弹窗</option></select>
-            </div>
-            <div class="fld"><label>公告类型</label>
-              <select id="c-pop-level"><option value="maintenance">维护公告</option><option value="warning">重要提醒</option><option value="info">站点通知</option></select>
-            </div>
-            <div class="fld"><label>公告标题</label><input id="c-pop-title" placeholder="如：站点维护公告" /></div>
-            <div class="fld"><label>弹窗 ID（换新 ID 后旧访客会再次看到）</label><input id="c-pop-id" placeholder="notice-20261224" /></div>
-            <div class="fld full"><label>公告正文（支持换行）</label><textarea id="c-pop-body" rows="3" placeholder="如：预计本周末进行短暂维护，期间部分图纸可能暂时无法下载。"></textarea></div>
-            <div class="fld"><label>确认按钮文案</label><input id="c-pop-btn" placeholder="我知道了" /></div>
-            <div class="fld"><label>展示频率</label>
-              <select id="c-pop-once"><option value="true">每个弹窗 ID 仅弹一次</option><option value="false">每次打开都弹</option></select>
-            </div>
-            <div class="fld"><label>附加按钮文字（可选）</label><input id="c-pop-link-txt" placeholder="查看详情" /></div>
-            <div class="fld"><label>附加按钮链接（可选）</label><input id="c-pop-link-url" placeholder="https://... 或 #guide" /></div>
-          </div>
+          <div id="c-pop-list" style="display:flex;flex-direction:column;gap:12px;"></div>
         </div>
         <div class="card">
           <h3>打赏支持（微信赞赏码 / 支付宝收款码）</h3>
@@ -604,7 +591,10 @@
         <button type="button" id="ap-close" style="border:0;background:transparent;font-size:20px;color:#555550;cursor:pointer;">×</button>
       </div>
       <div style="padding:18px;">
-        <div id="ap-badge" style="display:inline-block;font-size:11px;font-weight:600;padding:3px 9px;border-radius:999px;border:1px solid #d2d2cc;margin-bottom:10px;"></div>
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px;">
+          <div id="ap-badge" style="display:inline-block;font-size:11px;font-weight:600;padding:3px 9px;border-radius:999px;border:1px solid #d2d2cc;"></div>
+          <span id="ap-counter" style="display:none;font-size:11px;font-weight:600;color:#888880;"></span>
+        </div>
         <p id="ap-body" style="font-size:13.5px;color:#555550;line-height:1.7;white-space:pre-line;margin:0 0 18px;"></p>
         <div style="display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;">
           <span id="ap-link" class="btn-line" style="display:none;height:34px;align-items:center;"></span>
@@ -1062,16 +1052,21 @@
       $("#c-ban-link").value = b.link || "";
       $("#c-ban-speed").value = Number(b.speed) || 24;
       $("#c-ban-dismiss").value = b.dismissible === false ? "false" : "true";
-      const p = c.popup || {};
-      $("#c-pop-enabled").value = p.enabled ? "true" : "false";
-      $("#c-pop-level").value = ["maintenance", "warning", "info"].includes(p.level) ? p.level : "maintenance";
-      $("#c-pop-title").value = p.title || "";
-      $("#c-pop-id").value = p.id || "notice-" + new Date().toISOString().slice(0, 10).replace(/-/g, "");
-      $("#c-pop-body").value = p.body || "";
-      $("#c-pop-btn").value = p.buttonText || "我知道了";
-      $("#c-pop-once").value = p.showOnce === false ? "false" : "true";
-      $("#c-pop-link-txt").value = p.linkText || "";
-      $("#c-pop-link-url").value = p.linkUrl || "";
+      const rawPopups = Array.isArray(c.popups) ? c.popups : (c.popup ? [c.popup] : []);
+      A.popups = rawPopups.map((p, idx) => ({
+        enabled: !!p.enabled,
+        id: (p.id || `notice-${Date.now()}-${idx + 1}`).trim(),
+        level: ["maintenance", "warning", "info"].includes(p.level) ? p.level : "info",
+        title: p.title || "",
+        body: p.body || "",
+        buttonText: p.buttonText || "我知道了",
+        linkText: p.linkText || "",
+        linkUrl: p.linkUrl || "",
+        showOnce: p.showOnce !== false,
+        startAt: p.startAt || "",
+        endAt: p.endAt || "",
+      }));
+      renderPopupsEditor();
       const t = c.tip || {};
       $("#c-tip-enabled").value = t.enabled === false ? "false" : "true";
       $("#c-tip-title").value = t.title || "请豆老喝杯咖啡";
@@ -1084,10 +1079,143 @@
       syncGlobalDlUI();
     }
 
+    function genPopupId() {
+      return "notice-" + new Date().toISOString().replace(/[-:T.Z]/g, "").slice(0, 12) + "-" + Math.random().toString(36).slice(2, 5);
+    }
+
+    function collectPopupsFromDom() {
+      const box = $("#c-pop-list");
+      if (!box) return A.popups || [];
+      const cards = Array.from(box.querySelectorAll(".pop-item"));
+      A.popups = cards.map((el, i) => ({
+        enabled: el.querySelector(".p-enabled").value === "true",
+        id: el.querySelector(".p-id").value.trim() || `notice-${Date.now()}-${i + 1}`,
+        level: el.querySelector(".p-level").value,
+        title: el.querySelector(".p-title").value.trim(),
+        body: el.querySelector(".p-body").value.trim(),
+        buttonText: el.querySelector(".p-btn").value.trim() || "我知道了",
+        linkText: el.querySelector(".p-link-txt").value.trim(),
+        linkUrl: el.querySelector(".p-link-url").value.trim(),
+        showOnce: el.querySelector(".p-once").value !== "false",
+        startAt: el.querySelector(".p-start").value.trim(),
+        endAt: el.querySelector(".p-end").value.trim(),
+      }));
+      return A.popups;
+    }
+
+    let adminPreviewQueue = [];
+    let adminPreviewIdx = 0;
+    function showAdminPreviewStep() {
+      const p = adminPreviewQueue[adminPreviewIdx];
+      if (!p) { $("#admin-pop-preview").style.display = "none"; return; }
+      const total = adminPreviewQueue.length;
+      const lvl = p.level || "info";
+      const badge = $("#ap-badge");
+      badge.textContent = lvl === "maintenance" ? "维护公告" : (lvl === "warning" ? "重要提醒" : "站点通知");
+      badge.style.background = lvl === "maintenance" ? "#fbf6ee" : (lvl === "warning" ? "#fdf4f4" : "#f6f6f4");
+      badge.style.color = lvl === "maintenance" ? "#7a4c12" : (lvl === "warning" ? "#9e2a2b" : "#555550");
+      badge.style.borderColor = lvl === "maintenance" ? "#d9b88c" : (lvl === "warning" ? "#dfb6b6" : "#d2d2cc");
+      const cnt = $("#ap-counter");
+      if (cnt) {
+        if (total > 1) { cnt.textContent = `${adminPreviewIdx + 1} / ${total}`; cnt.style.display = "inline-block"; }
+        else { cnt.style.display = "none"; }
+      }
+      $("#ap-title").textContent = (p.title || "").trim() || "站点公告";
+      $("#ap-body").textContent = (p.body || "").trim() || "（暂无正文）";
+      const hasNext = adminPreviewIdx + 1 < total;
+      $("#ap-ok").textContent = (p.buttonText || "").trim() || (hasNext ? "下一条" : "我知道了");
+      const lt = (p.linkText || "").trim(), lu = (p.linkUrl || "").trim();
+      if (lt && lu) { $("#ap-link").textContent = lt; $("#ap-link").style.display = "inline-flex"; }
+      else { $("#ap-link").style.display = "none"; }
+      $("#admin-pop-preview").style.display = "flex";
+    }
+
+    function renderPopupsEditor() {
+      const box = $("#c-pop-list");
+      if (!box) return;
+      const list = A.popups || [];
+      if (!list.length) {
+        box.innerHTML = `<div style="border:1px dashed var(--line-2);border-radius:10px;padding:18px;text-align:center;font-size:12.5px;color:var(--ink-3);">暂无弹窗公告，点击右上角「+ 新增弹窗」创建。</div>`;
+        return;
+      }
+      box.innerHTML = list.map((p, i) => `
+        <div class="pop-item" data-idx="${i}" style="border:1px solid var(--line-2);border-radius:10px;padding:14px;background:${p.enabled ? '#fff' : '#fafaf8'};">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px;flex-wrap:wrap;">
+            <div style="display:flex;align-items:center;gap:8px;">
+              <strong style="font-size:13px;">弹窗 #${i + 1}</strong>
+              <span style="font-size:11px;padding:2px 8px;border-radius:999px;border:1px solid ${p.enabled ? '#a7d7b8' : '#d2d2cc'};background:${p.enabled ? '#eef9f2' : '#f6f6f4'};color:${p.enabled ? '#1f6f43' : '#777'};">${p.enabled ? '已启用' : '已关闭'}</span>
+            </div>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;">
+              <button type="button" class="btn-line p-up" style="height:26px;padding:0 8px;font-size:11px;" ${i === 0 ? "disabled" : ""}>上移</button>
+              <button type="button" class="btn-line p-down" style="height:26px;padding:0 8px;font-size:11px;" ${i === list.length - 1 ? "disabled" : ""}>下移</button>
+              <button type="button" class="btn-line p-bump" style="height:26px;padding:0 8px;font-size:11px;">刷新 ID</button>
+              <button type="button" class="btn-line p-preview" style="height:26px;padding:0 8px;font-size:11px;">预览</button>
+              <button type="button" class="btn-line p-del" style="height:26px;padding:0 8px;font-size:11px;color:#9e2a2b;border-color:#dfb6b6;">删除</button>
+            </div>
+          </div>
+          <div class="fg">
+            <div class="fld"><label>状态</label>
+              <select class="p-enabled"><option value="false" ${!p.enabled ? "selected" : ""}>关闭</option><option value="true" ${p.enabled ? "selected" : ""}>开启弹窗</option></select>
+            </div>
+            <div class="fld"><label>公告类型</label>
+              <select class="p-level">
+                <option value="maintenance" ${p.level === "maintenance" ? "selected" : ""}>维护公告</option>
+                <option value="warning" ${p.level === "warning" ? "selected" : ""}>重要提醒</option>
+                <option value="info" ${p.level === "info" ? "selected" : ""}>站点通知</option>
+              </select>
+            </div>
+            <div class="fld"><label>公告标题</label><input class="p-title" value="${esc(p.title || "")}" placeholder="如：站点维护公告" /></div>
+            <div class="fld"><label>弹窗 ID（换新 ID 后旧访客再次可见）</label><input class="p-id" value="${esc(p.id || "")}" placeholder="notice-20261224" /></div>
+            <div class="fld full"><label>公告正文（支持换行）</label><textarea class="p-body" rows="3" placeholder="输入弹窗正文内容...">${esc(p.body || "")}</textarea></div>
+            <div class="fld"><label>确认按钮文案</label><input class="p-btn" value="${esc(p.buttonText || "我知道了")}" placeholder="我知道了 / 下一条" /></div>
+            <div class="fld"><label>展示频率</label>
+              <select class="p-once">
+                <option value="true" ${p.showOnce !== false ? "selected" : ""}>每个弹窗 ID 仅弹一次</option>
+                <option value="false" ${p.showOnce === false ? "selected" : ""}>每次打开都弹</option>
+              </select>
+            </div>
+            <div class="fld"><label>附加按钮文字（可选）</label><input class="p-link-txt" value="${esc(p.linkText || "")}" placeholder="查看详情" /></div>
+            <div class="fld"><label>附加按钮链接（可选）</label><input class="p-link-url" value="${esc(p.linkUrl || "")}" placeholder="https://... 或 #guide" /></div>
+            <div class="fld"><label>生效开始时间（可选，留空立即生效）</label><input class="p-start" type="datetime-local" value="${esc((p.startAt || "").slice(0, 16))}" /></div>
+            <div class="fld"><label>自动结束时间（可选，留空不过期）</label><input class="p-end" type="datetime-local" value="${esc((p.endAt || "").slice(0, 16))}" /></div>
+          </div>
+        </div>
+      `).join("");
+
+      box.querySelectorAll(".pop-item").forEach((el, idx) => {
+        el.querySelector(".p-enabled").addEventListener("change", () => { collectPopupsFromDom(); renderPopupsEditor(); });
+        el.querySelector(".p-up").addEventListener("click", () => {
+          collectPopupsFromDom();
+          if (idx > 0) { [A.popups[idx - 1], A.popups[idx]] = [A.popups[idx], A.popups[idx - 1]]; renderPopupsEditor(); }
+        });
+        el.querySelector(".p-down").addEventListener("click", () => {
+          collectPopupsFromDom();
+          if (idx < A.popups.length - 1) { [A.popups[idx + 1], A.popups[idx]] = [A.popups[idx], A.popups[idx + 1]]; renderPopupsEditor(); }
+        });
+        el.querySelector(".p-bump").addEventListener("click", () => {
+          el.querySelector(".p-id").value = genPopupId();
+          collectPopupsFromDom();
+          toast("已生成新弹窗 ID，提交后所有访客会再次看到该公告");
+        });
+        el.querySelector(".p-preview").addEventListener("click", () => {
+          const all = collectPopupsFromDom();
+          adminPreviewQueue = [all[idx]];
+          adminPreviewIdx = 0;
+          showAdminPreviewStep();
+        });
+        el.querySelector(".p-del").addEventListener("click", () => {
+          collectPopupsFromDom();
+          A.popups.splice(idx, 1);
+          renderPopupsEditor();
+        });
+      });
+    }
+
     function buildConfigObj() {
       const base = { ...(A.config || {}) };
       delete base.adminEmailMap;
       delete base.adminNetIdHint;
+      delete base.popup;
       return {
         ...base,
         siteTitle: $("#c-title").value.trim(),
@@ -1120,17 +1248,7 @@
           speed: Math.max(8, Math.min(80, parseInt($("#c-ban-speed").value, 10) || 24)),
           dismissible: $("#c-ban-dismiss").value !== "false",
         },
-        popup: {
-          enabled: $("#c-pop-enabled").value === "true",
-          id: $("#c-pop-id").value.trim() || "notice-" + Date.now(),
-          level: $("#c-pop-level").value,
-          title: $("#c-pop-title").value.trim(),
-          body: $("#c-pop-body").value.trim(),
-          buttonText: $("#c-pop-btn").value.trim() || "我知道了",
-          linkText: $("#c-pop-link-txt").value.trim(),
-          linkUrl: $("#c-pop-link-url").value.trim(),
-          showOnce: $("#c-pop-once").value !== "false",
-        },
+        popups: collectPopupsFromDom(),
         tip: {
           enabled: $("#c-tip-enabled").value !== "false",
           title: $("#c-tip-title").value.trim() || "请豆老喝杯咖啡",
@@ -1342,28 +1460,39 @@
         pushGithubJson("site_config.json", obj, "cfg-status");
       });
 
-      $("#c-pop-bump").addEventListener("click", () => {
-        $("#c-pop-id").value = "notice-" + new Date().toISOString().replace(/[-:T.Z]/g, "").slice(0, 12);
-        toast("已生成新弹窗 ID，提交后所有访客会再次看到该公告");
+      $("#c-pop-add").addEventListener("click", () => {
+        collectPopupsFromDom();
+        A.popups.push({
+          enabled: false,
+          id: genPopupId(),
+          level: "info",
+          title: "",
+          body: "",
+          buttonText: "我知道了",
+          linkText: "",
+          linkUrl: "",
+          showOnce: true,
+          startAt: "",
+          endAt: "",
+        });
+        renderPopupsEditor();
+        toast("已新增一条弹窗（默认为关闭状态，编辑完成后切换开启并提交）");
       });
-      $("#c-pop-preview").addEventListener("click", () => {
-        const lvl = $("#c-pop-level").value;
-        const badge = $("#ap-badge");
-        badge.textContent = lvl === "maintenance" ? "维护公告" : (lvl === "warning" ? "重要提醒" : "站点通知");
-        badge.style.background = lvl === "maintenance" ? "#fbf6ee" : (lvl === "warning" ? "#fdf4f4" : "#f6f6f4");
-        badge.style.color = lvl === "maintenance" ? "#7a4c12" : (lvl === "warning" ? "#9e2a2b" : "#555550");
-        badge.style.borderColor = lvl === "maintenance" ? "#d9b88c" : (lvl === "warning" ? "#dfb6b6" : "#d2d2cc");
-        $("#ap-title").textContent = $("#c-pop-title").value.trim() || "站点公告";
-        $("#ap-body").textContent = $("#c-pop-body").value.trim() || "（暂无正文）";
-        $("#ap-ok").textContent = $("#c-pop-btn").value.trim() || "我知道了";
-        const lt = $("#c-pop-link-txt").value.trim(), lu = $("#c-pop-link-url").value.trim();
-        if (lt && lu) { $("#ap-link").textContent = lt; $("#ap-link").style.display = "inline-flex"; }
-        else { $("#ap-link").style.display = "none"; }
-        $("#admin-pop-preview").style.display = "flex";
+      $("#c-pop-preview-all").addEventListener("click", () => {
+        const enabled = collectPopupsFromDom().filter(p => p.enabled && ((p.title || "").trim() || (p.body || "").trim()));
+        if (!enabled.length) { toast("当前没有已启用且有内容的弹窗可预览"); return; }
+        adminPreviewQueue = enabled;
+        adminPreviewIdx = 0;
+        showAdminPreviewStep();
       });
+      const advanceAdminPreview = () => {
+        adminPreviewIdx += 1;
+        if (adminPreviewIdx < adminPreviewQueue.length) showAdminPreviewStep();
+        else $("#admin-pop-preview").style.display = "none";
+      };
       $("#ap-close").addEventListener("click", () => { $("#admin-pop-preview").style.display = "none"; });
-      $("#ap-ok").addEventListener("click", () => { $("#admin-pop-preview").style.display = "none"; });
-      $("#admin-pop-preview").addEventListener("click", e => { if (e.target.id === "admin-pop-preview") e.target.style.display = "none"; });
+      $("#ap-ok").addEventListener("click", advanceAdminPreview);
+      $("#admin-pop-preview").addEventListener("click", e => { if (e.target.id === "admin-pop-preview") $("#admin-pop-preview").style.display = "none"; });
 
       async function uploadQrPng(fileInputId, targetInputId, repoPath) {
         const file = $(fileInputId).files?.[0];

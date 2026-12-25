@@ -911,7 +911,10 @@
     <div class="modal sm">
       <div class="modal-hd"><h3 id="popup-title">站点公告</h3><button class="modal-x" data-close="popup-modal">×</button></div>
       <div class="modal-bd">
-        <div class="popup-badge" id="popup-badge">通知</div>
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px;">
+          <div class="popup-badge" id="popup-badge" style="margin-bottom:0;">通知</div>
+          <span id="popup-counter" style="display:none;font-size:11px;font-weight:600;color:var(--ink-3);font-variant-numeric:tabular-nums;"></span>
+        </div>
         <p class="popup-body-text" id="popup-body"></p>
         <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end;">
           <a class="btn-line" id="popup-link" href="#" target="_blank" rel="noopener" style="display:none;height:36px;padding:0 14px;">查看详情</a>
@@ -1097,33 +1100,81 @@
       bar.classList.add("show");
     }
 
-    function maybeShowPopup(p) {
-      if (!p || !p.enabled || !((p.title || "").trim() || (p.body || "").trim())) return;
-      const pid = (p.id || p.title || "default").trim();
-      const key = "pc_popup_dismissed_" + pid;
-      if (p.showOnce !== false && localStorage.getItem(key) === "1") return;
-      const lvl = p.level === "maintenance" ? "maintenance" : (p.level === "warning" ? "warning" : "info");
-      const lvlText = lvl === "maintenance" ? "维护公告" : (lvl === "warning" ? "重要提醒" : "站点通知");
-      $("#popup-title").textContent = (p.title || "站点公告").trim();
-      const badge = $("#popup-badge");
-      badge.className = "popup-badge " + lvl;
-      badge.textContent = lvlText;
-      $("#popup-body").textContent = (p.body || "").trim();
-      const okBtn = $("#popup-ok");
-      okBtn.textContent = (p.buttonText || "我知道了").trim();
-      okBtn.onclick = () => {
-        if (p.showOnce !== false) localStorage.setItem(key, "1");
-        closeModal("popup-modal");
-      };
-      const lk = $("#popup-link"), href = safeUrl(p.linkUrl);
-      if (href && (p.linkText || "").trim()) {
-        lk.href = href;
-        lk.textContent = p.linkText.trim();
-        lk.style.display = "inline-flex";
-      } else {
-        lk.style.display = "none";
+    function isPopupWithinSchedule(p, nowMs) {
+      if (p.startAt) {
+        const s = Date.parse(p.startAt);
+        if (!Number.isNaN(s) && nowMs < s) return false;
       }
-      openModal("popup-modal");
+      if (p.endAt) {
+        const e = Date.parse(p.endAt);
+        if (!Number.isNaN(e) && nowMs > e) return false;
+      }
+      return true;
+    }
+
+    function maybeShowPopups(cfg) {
+      const raw = Array.isArray(cfg?.popups) ? cfg.popups : (cfg?.popup ? [cfg.popup] : []);
+      const nowMs = Date.now();
+      const queue = raw.filter(p => {
+        if (!p || !p.enabled) return false;
+        if (!((p.title || "").trim() || (p.body || "").trim())) return false;
+        if (!isPopupWithinSchedule(p, nowMs)) return false;
+        const pid = (p.id || p.title || "default").trim();
+        if (p.showOnce !== false && localStorage.getItem("pc_popup_dismissed_" + pid) === "1") return false;
+        return true;
+      });
+      if (!queue.length) return;
+      let idx = 0;
+      const total = queue.length;
+      const dismissCurrent = () => {
+        const cur = queue[idx];
+        if (!cur) return;
+        const pid = (cur.id || cur.title || "default").trim();
+        if (cur.showOnce !== false) localStorage.setItem("pc_popup_dismissed_" + pid, "1");
+        idx += 1;
+        if (idx < total) {
+          showStep();
+        } else {
+          closeModal("popup-modal");
+        }
+      };
+      const showStep = () => {
+        const p = queue[idx];
+        if (!p) { closeModal("popup-modal"); return; }
+        const lvl = p.level === "maintenance" ? "maintenance" : (p.level === "warning" ? "warning" : "info");
+        const lvlText = lvl === "maintenance" ? "维护公告" : (lvl === "warning" ? "重要提醒" : "站点通知");
+        $("#popup-title").textContent = (p.title || "站点公告").trim();
+        const badge = $("#popup-badge");
+        badge.className = "popup-badge " + lvl;
+        badge.textContent = lvlText;
+        const counter = $("#popup-counter");
+        if (counter) {
+          if (total > 1) {
+            counter.textContent = `${idx + 1} / ${total}`;
+            counter.style.display = "inline-block";
+          } else {
+            counter.style.display = "none";
+          }
+        }
+        $("#popup-body").textContent = (p.body || "").trim();
+        const okBtn = $("#popup-ok");
+        const hasNext = idx + 1 < total;
+        const customBtn = (p.buttonText || "").trim();
+        okBtn.textContent = customBtn || (hasNext ? "下一条" : "我知道了");
+        okBtn.onclick = dismissCurrent;
+        const xBtn = $("#popup-modal .modal-x");
+        if (xBtn) xBtn.onclick = e => { e.stopPropagation(); dismissCurrent(); };
+        const lk = $("#popup-link"), href = safeUrl(p.linkUrl);
+        if (href && (p.linkText || "").trim()) {
+          lk.href = href;
+          lk.textContent = p.linkText.trim();
+          lk.style.display = "inline-flex";
+        } else {
+          lk.style.display = "none";
+        }
+        openModal("popup-modal");
+      };
+      showStep();
     }
 
     let tipChannel = "wechat";
@@ -1222,7 +1273,7 @@
         if (tip.subtitle) $("#tip-sub").textContent = tip.subtitle;
         renderTipQR(tipChannel);
         renderBanner(c.banner);
-        maybeShowPopup(c.popup);
+        maybeShowPopups(c);
       } catch {}
     }
 
@@ -2152,7 +2203,7 @@
           <div>
             <div class="m-author">${esc(p.author_name)}</div>
             <p class="m-text">${esc(p.content)}</p>
-            ${linked ? `<div class="m-model-card" data-open-model="${esc(linked.id)}"><img src="./${esc(linked.cover)}?v=20261229" alt="" loading="lazy" /><div>${esc(linked.id)} · ${esc(linked.name)}</div></div>` : ""}
+            ${linked ? `<div class="m-model-card" data-open-model="${esc(linked.id)}"><img src="./${esc(linked.cover)}?v=20261230" alt="" loading="lazy" /><div>${esc(linked.id)} · ${esc(linked.name)}</div></div>` : ""}
             <div class="m-meta-bar">
               <div class="m-time"><span>${relTime(p.created_at)}</span>${canDel ? `<button class="m-del" data-del-post="${esc(p.id)}">删除</button>` : ""}</div>
               <div class="m-popover" id="pop-${esc(p.id)}"><button data-like="${esc(p.id)}">${likedByMe ? "取消" : "赞"}</button><span class="sep"></span><button data-reply="${esc(p.id)}">评论</button></div>
@@ -2275,7 +2326,7 @@
     function cardHTML(m) {
       const ok = canDownload(m);
       return `<article class="card" data-detail="${esc(m.id)}">
-        <div class="card-img"><img src="./${esc(m.cover)}?v=20261229" alt="${esc(m.name)}" loading="lazy" width="800" height="450" /></div>
+        <div class="card-img"><img src="./${esc(m.cover)}?v=20261230" alt="${esc(m.name)}" loading="lazy" width="800" height="450" /></div>
         <div class="card-txt">
           <div class="card-top"><span>${esc(m.id)} · ${esc(m.scale)} · ${esc(m.tier)}</span><span>${m.pages}页</span></div>
           <h3 class="card-name">${esc(m.name)}</h3>
@@ -2291,7 +2342,7 @@
     function listRowHTML(m) {
       const ok = canDownload(m);
       return `<article class="lrow" data-detail="${esc(m.id)}">
-        <div class="lthumb"><img src="./${esc(m.cover)}?v=20261229" alt="${esc(m.name)}" loading="lazy" /></div>
+        <div class="lthumb"><img src="./${esc(m.cover)}?v=20261230" alt="${esc(m.name)}" loading="lazy" /></div>
         <div style="min-width:0;">
           <div class="ltitle">${esc(m.name)}</div>
           <div class="lmeta"><span>${esc(m.id)}</span><span>${esc(m.isOriginal ? "原创" : (m.designer || "社区"))}</span><span>${esc(m.scale)}</span><span>${m.pages}页</span><span>${m.sizeMB.toFixed(1)}MB</span></div>
@@ -2332,7 +2383,7 @@
       const ok = canDownload(m);
       $("#dm-title").textContent = m.id + " · " + m.name;
       $("#dm-body").innerHTML = `
-        <div class="d-img"><img src="./${esc(m.cover)}?v=20261229" alt="${esc(m.name)}" /></div>
+        <div class="d-img"><img src="./${esc(m.cover)}?v=20261230" alt="${esc(m.name)}" /></div>
         <div class="d-grid">
           <div class="d-cell"><span>来源区分</span><strong>${m.isOriginal ? "原创设计" : "其他设计者"}</strong></div>
           <div class="d-cell"><span>设计作者</span><strong>${esc(m.designer || (m.isOriginal ? "谁说这豆老啊" : "社区"))}</strong></div>
