@@ -72,5 +72,6 @@
       "label": "国内线路 3",
       "prefix": "https://gh.monlor.com/https://github.com/Jianmlin/Papercraft/releases/download/v1.0/"
     }
-  ]
+  ],
+  "localAssetBase": "https://dou-papercraft.netlify.app/pdfs/"
 }

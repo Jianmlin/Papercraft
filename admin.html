@@ -385,6 +385,7 @@
             <div class="fld"><label>PDF 国内加速前缀</label><input id="c-cdn" /></div>
             <div class="fld"><label>备用直链前缀（GitHub Releases）</label><input id="c-bak" /></div>
             <div class="fld full"><label>多线路加速前缀（每行一条，格式：名称|前缀 或仅填前缀）</label><textarea id="c-cdn-mirrors" rows="3" placeholder="国内线路 1|https://gh-proxy.com/https://github.com/Jianmlin/Papercraft/releases/download/v1.0/&#10;国内线路 2|https://ghproxy.net/https://github.com/Jianmlin/Papercraft/releases/download/v1.0/"></textarea></div>
+            <div class="fld full"><label>本地资源下载前缀（Netlify 站内 /pdfs/）</label><input id="c-local-base" placeholder="https://dou-papercraft.netlify.app/pdfs/" /></div>
           </div>
         </div>
         <div class="card">
@@ -1037,6 +1038,7 @@
       $("#c-cdn-mirrors").value = (Array.isArray(c.cdnMirrors) ? c.cdnMirrors : [])
         .map(m => typeof m === "string" ? m : [m.label, m.prefix].filter(Boolean).join("|"))
         .join("\n");
+      $("#c-local-base").value = c.localAssetBase || "https://dou-papercraft.netlify.app/pdfs/";
       $("#c-xhs-id").value = s.xhsId || "";
       $("#c-xhs-name").value = s.xhsName || "谁说这豆老啊？";
       $("#c-xhs-url").value = s.xhsUrl || "";
@@ -1238,6 +1240,7 @@
           if (sep > 0) return { label: s.slice(0, sep).trim() || `国内线路 ${i + 1}`, prefix: s.slice(sep + 1).trim() };
           return { label: `国内线路 ${i + 1}`, prefix: s };
         }).filter(x => x && x.prefix),
+        localAssetBase: $("#c-local-base").value.trim(),
         social: {
           xhsId: $("#c-xhs-id").value.trim(),
           xhsName: $("#c-xhs-name").value.trim() || "小红书",

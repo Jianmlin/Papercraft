@@ -1131,6 +1131,20 @@
       const mirrors = getDownloadMirrors(m);
       return mirrors[0]?.url || m.fileUrl || m.backupUrl || "";
     }
+    function getLocalDownloadInfo(m) {
+      const fn = String(m.fileName || "").trim();
+      if (!fn) return { url: "", sameOrigin: false };
+      const rawBase = normalizePrefix(S.config?.localAssetBase || "https://dou-papercraft.netlify.app/pdfs/");
+      try {
+        const u = new URL(rawBase, location.href);
+        if (u.origin === location.origin) {
+          return { url: `${u.pathname}${encodeURIComponent(fn)}`, sameOrigin: true };
+        }
+        return { url: `${u.href}${encodeURIComponent(fn)}`, sameOrigin: false };
+      } catch {
+        return { url: `${rawBase}${encodeURIComponent(fn)}`, sameOrigin: false };
+      }
+    }
 
     function setNavDrawer(open) {
       const dr = $("#nav-drawer"), btn = $("#nav-toggle"), icO = $("#nav-ic-open"), icC = $("#nav-ic-close");
@@ -2506,6 +2520,7 @@
       const primary = mirrors[0] || { label: "国内高速下载", url: m.fileUrl || "" };
       const extras = mirrors.slice(1);
       const backupUrl = getBackupDownloadUrl(m);
+      const localDl = getLocalDownloadInfo(m);
       const inApp = isInAppBrowser();
       $("#dm-title").textContent = m.id + " · " + m.name;
       $("#dm-body").innerHTML = `
@@ -2525,14 +2540,13 @@
             ? `<a class="btn-ink" style="height:38px;padding:0 18px;" href="${esc(primary.url)}" target="_blank" rel="noopener" download="${esc(m.fileName)}">国内高速下载</a>
                ${extras.map((x, i) => `<a class="btn-line" style="height:38px;padding:0 14px;" href="${esc(x.url)}" target="_blank" rel="noopener" download="${esc(m.fileName)}">${esc(x.label || `备用线路 ${i + 2}`)}</a>`).join("")}
                ${backupUrl && backupUrl !== primary.url ? `<a class="btn-line" style="height:38px;padding:0 14px;" href="${esc(backupUrl)}" target="_blank" rel="noopener">GitHub 原址</a>` : ""}
-               <button class="btn-line" style="height:38px;padding:0 14px;" id="dm-copy">复制直链</button>`
+               ${localDl.url ? `<a class="btn-line" style="height:38px;padding:0 14px;" href="${esc(localDl.url)}" ${localDl.sameOrigin ? "" : 'target="_blank" rel="noopener"'} download="${esc(m.fileName)}">本地下载</a>` : ""}`
             : `<button class="btn-line" style="height:38px;padding:0 20px;" disabled>暂时不可用（维护中）</button>`}
         </div>
         ${ok ? (inApp
-          ? `<div class="dl-hint">检测到当前在 App 内置浏览器中打开。如点击无反应，请点右上角 <strong>⋯</strong> 选择「在浏览器打开」，或点击「复制直链」粘贴到系统浏览器下载。</div>`
-          : `<div class="dl-hint-plain">如当前线路较慢或打不开，可切换「国内线路 2 / 3」或点「复制直链」。</div>`) : ""}
+          ? `<div class="dl-hint">检测到当前在 App 内置浏览器中打开。如点击无反应，请点右上角 <strong>⋯</strong> 选择「在浏览器打开」。</div>`
+          : `<div class="dl-hint-plain">如国内线路较慢或打不开，请试「国内线路 2 / 3」或「本地下载」（站内每月共享 100GB 流量，请按需下载）。</div>`) : ""}
       `;
-      $("#dm-copy")?.addEventListener("click", () => copy(primary.url, "已复制下载直链"));
       openModal("detail-modal");
     }
 
