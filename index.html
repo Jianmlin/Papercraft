@@ -638,6 +638,58 @@
     .auth-result-card span { display: block; font-size: 11.5px; color: var(--ink-3); margin-bottom: 6px; }
     .auth-result-card strong { display: block; font-family: var(--mono); font-size: 22px; font-weight: 700; color: var(--ink); letter-spacing: 0.4px; word-break: break-all; }
     @media (max-width: 420px) { .pin-row { gap: 6px; } .pin-cell { height: 44px; font-size: 19px; } }
+
+    /* Terms / Service Notice (ToC) modal & consent gate */
+    #tip-modal { z-index: 95; }
+    .modal.toc-wide { max-width: 700px; }
+    #custom-toc-modal .modal-bd { padding: 0; }
+    .toc-doc { padding: 20px 24px 26px; color: var(--ink); font-size: 13px; line-height: 1.72; }
+    .toc-meta { display: flex; flex-wrap: wrap; gap: 4px 16px; padding-bottom: 13px; margin-bottom: 18px; border-bottom: 1px solid var(--line); font-size: 11.5px; color: var(--ink-3); }
+    .toc-sec { margin-bottom: 22px; }
+    .toc-sec:last-child { margin-bottom: 0; }
+    .toc-sec h4 { margin: 0 0 10px; font-size: 14.5px; font-weight: 600; letter-spacing: -0.015em; color: var(--ink); line-height: 1.4; }
+    .toc-subhead { margin: 12px 0 8px; font-size: 12.5px; font-weight: 600; color: var(--ink-2); }
+    .toc-lead { margin: 0 0 12px; padding: 10px 14px; border-left: 2px solid var(--ink); background: var(--surface-2); font-size: 12.5px; line-height: 1.68; color: var(--ink-2); }
+    .toc-list { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 7px; color: var(--ink-2); }
+    .toc-list li strong { color: var(--ink); font-weight: 600; }
+    .toc-list ul { margin: 5px 0 0; padding-left: 18px; list-style: circle; display: flex; flex-direction: column; gap: 4px; }
+    .toc-flow-inline { font-size: 12.5px; color: var(--ink-2); line-height: 1.75; }
+    .toc-flow-inline .toc-step-no { font-family: var(--mono); font-size: 11.5px; font-weight: 600; color: var(--ink); background: var(--bg); padding: 1px 6px; border-radius: 5px; margin-right: 2px; }
+    .toc-tbl-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; margin: 8px 0 14px; border-top: 1.5px solid var(--ink); border-bottom: 1px solid var(--line-2); }
+    .toc-tbl { width: 100%; border-collapse: collapse; font-size: 12.5px; min-width: 440px; }
+    .toc-tbl th { text-align: left; font-size: 11.5px; font-weight: 600; color: var(--ink-2); padding: 9px 10px 8px 0; border-bottom: 1px solid var(--line); white-space: nowrap; }
+    .toc-tbl td { padding: 10px 10px 10px 0; border-bottom: 1px solid var(--line); color: var(--ink-2); vertical-align: top; }
+    .toc-tbl tr:last-child td { border-bottom: 0; }
+    .toc-tbl td.toc-tier { color: var(--ink); font-weight: 600; white-space: nowrap; }
+    .toc-tier-sub { display: none; font-size: 11px; font-weight: 400; color: var(--ink-3); margin-top: 2px; white-space: normal; line-height: 1.4; }
+    .toc-tbl td.toc-price { font-family: var(--mono); color: var(--ink); font-weight: 600; white-space: nowrap; font-variant-numeric: tabular-nums; }
+    .toc-pay-inline { border: 0; background: transparent; padding: 0; font: inherit; font-weight: 600; color: var(--ink); border-bottom: 1px solid var(--ink); cursor: pointer; line-height: 1.3; }
+    .toc-pay-inline:hover { opacity: 0.7; }
+    .toc-ft { flex-shrink: 0; padding: 12px 20px; border-top: 1px solid var(--line); background: var(--surface); display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+    .toc-ft-meta { font-size: 11.5px; color: var(--ink-3); }
+    .toc-ft-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-left: auto; }
+    .toc-agree-row { display: flex; align-items: flex-start; gap: 9px; margin: 12px 0 11px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface-2); font-size: 12px; line-height: 1.55; color: var(--ink-2); transition: border-color .16s, background .16s, color .16s; }
+    .toc-agree-row.checked { border-color: var(--ink); background: var(--surface); color: var(--ink); }
+    .toc-agree-row.is-err { border-color: var(--danger); background: #fdf5f5; color: var(--danger); animation: toc-shake .32s var(--ease); }
+    .toc-agree-row input[type="checkbox"] { width: 16px; height: 16px; margin: 2px 0 0; flex-shrink: 0; accent-color: #141413; cursor: pointer; }
+    .toc-agree-row label { flex: 1; min-width: 0; cursor: pointer; user-select: none; }
+    .toc-link-btn { display: inline; border: 0; background: transparent; padding: 0; font: inherit; color: var(--ink); font-weight: 600; border-bottom: 1px solid var(--ink); cursor: pointer; line-height: 1.45; text-align: left; }
+    .toc-link-btn:hover { opacity: 0.72; }
+    .toc-agree-row.is-err .toc-link-btn { color: var(--danger); border-bottom-color: var(--danger); }
+    @keyframes toc-shake { 0%,100% { transform: translateX(0); } 25% { transform: translateX(-4px); } 75% { transform: translateX(4px); } }
+    @media (max-width: 600px) {
+      .toc-doc { padding: 16px 16px 22px; font-size: 12.5px; }
+      .toc-tbl { min-width: 0; font-size: 12px; }
+      .toc-tbl th { white-space: normal; line-height: 1.35; padding-right: 8px; }
+      .toc-tbl td { padding-right: 8px; }
+      .toc-tbl .toc-col-desc { display: none; }
+      .toc-tier-sub { display: block; }
+      .toc-tbl td.toc-tier { white-space: normal; width: 46%; }
+      .toc-ft { padding: 11px 14px; }
+      .toc-ft-meta { width: 100%; }
+      .toc-ft-actions { width: 100%; margin-left: 0; }
+      .toc-ft-actions .btn-ink { flex: 1; }
+    }
     .swatches { display: flex; gap: 8px; }
     .swatch { width: 26px; height: 26px; border-radius: 6px; border: 2px solid transparent; padding: 0; }
     .swatch.active { border-color: var(--ink); outline: 1px solid #fff; outline-offset: -3px; }
@@ -1024,6 +1076,12 @@
               <div style="font-family:var(--mono);font-size:28px;font-weight:600;" id="q-price">¥9.9 起</div>
               <div style="font-size:12.5px;color:var(--ink-3);margin-top:2px;" id="q-days">具体报价及交付时间将在接单前确认</div>
               <div class="brief" id="q-brief"></div>
+              <div class="toc-agree-row" id="q-toc-row">
+                <input type="checkbox" id="q-toc-agree" />
+                <label for="q-toc-agree">
+                  我已阅读并同意<button type="button" class="toc-link-btn" id="open-toc-btn">《航空纸模涂装定制服务须知与价格说明》</button>（含定作商品退改规则及 50% 制作中扣费规则）
+                </label>
+              </div>
               <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
                 <button type="button" class="btn-ink" id="btn-submit-order" style="flex:1;height:38px;">提交订单并生成查询单号</button>
               </div>
@@ -1044,16 +1102,19 @@
               </div>
             </div>
             <div class="panel">
-              <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px;flex-wrap:wrap;">
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px;flex-wrap:wrap;">
                 <h3 style="margin:0;">定制须知</h3>
-                <button type="button" class="btn-line" data-open-tip style="height:28px;padding:0 12px;font-size:12px;">查看付款码</button>
+                <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                  <button type="button" class="btn-line" data-open-toc style="height:28px;padding:0 12px;font-size:12px;">完整条款（ToC）</button>
+                  <button type="button" class="btn-line" data-open-tip style="height:28px;padding:0 12px;font-size:12px;">查看付款码</button>
+                </div>
               </div>
               <ul class="ul">
-                <li><strong>及时付款与状态说明</strong>：与创作者沟通并成功下单后请及时付款；<strong>付款成功前，查询订单的状态将保持为「待确认」</strong>。付款码均可在网站内找到，付款后请及时联系确认。</li>
-                <li><strong>退款规则</strong>：<strong>订单完成后均不可退款</strong>；若订单状态为<strong>「制作中」</strong>申请退款，将扣除<strong>价格的 50%</strong> 作为手续费；若状态为<strong>「待验收」</strong>，<strong>不可退款</strong>。</li>
-                <li><strong>误差免费修改</strong>：所有纸膜若存在任何误差，均<strong>免费修改直到无误差为止</strong>。</li>
-                <li>仅接受已有白模的涂装设计，暂不提供机体结构开发；提交后请保留单号并留意邮箱通知。</li>
-                <li>未成年人付费需取得监护人同意；基础模板源于 CityCraft，定制及分享以相关授权范围为限。</li>
+                <li><strong>及时付款与状态说明</strong>：沟通确认报价后请及时支付；<strong>付款确认前状态保持为「待确认」</strong>，暂不占用排期。付款码均在网站内公示。</li>
+                <li><strong>退款阶梯</strong>：「待确认」未动工可全额退；<strong>「制作中」单方取消扣除 50%</strong>；<strong>「待验收」及「已完成」概不支持退款</strong>。</li>
+                <li><strong>误差免费修改</strong>：图纸本身制作误差（错位、比例失调、拼写错误等）提供<strong>不限次数免费修改</strong>，直至误差消除。</li>
+                <li><strong>交付与验收</strong>：确认收款后常规 3–7 个工作日提供初稿预览图；5 个自然日内反馈验收，逾期默认通过并邮件发送正式 PDF。</li>
+                <li>仅限个人非商用；未成年人付费须经监护人同意；基础白模源于 CityCraft 等公开社区资源。</li>
               </ul>
             </div>
           </div>
@@ -1514,6 +1575,163 @@
         <div style="display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;">
           <button type="button" class="btn-line" data-close="dl-restrict-modal" style="height:36px;padding:0 16px;">我知道了</button>
           <button type="button" class="btn-ink" id="dlr-login-btn" style="height:36px;padding:0 18px;display:none;">去登录 / 注册</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="backdrop" id="custom-toc-modal" role="dialog" aria-modal="true" aria-labelledby="toc-modal-title">
+    <div class="modal toc-wide">
+      <div class="modal-hd">
+        <h3 id="toc-modal-title">航空纸模涂装定制服务须知与价格说明</h3>
+        <button class="modal-x" data-close="custom-toc-modal" aria-label="关闭">×</button>
+      </div>
+      <div class="modal-bd">
+        <div class="toc-doc">
+          <div class="toc-meta">
+            <span>完整版 · v2026.12</span>
+            <span>创作者：谁说这豆老啊（小红书 9137830815）</span>
+            <span>适用范围：付费涂装定制订单</span>
+          </div>
+
+          <div class="toc-sec">
+            <h4>一、服务性质与基本说明</h4>
+            <ol class="toc-list">
+              <li><strong>服务内容</strong>：本服务属于数字化定制承揽（定作）服务，仅基于现有白模（基础白模源于 CityCraft 等开源/共享社区）提供指定航司、彩绘及注册号的 2D 平面矢量涂装设计与排版，暂不承接全新机体结构开发。</li>
+              <li><strong>交付形式</strong>：成品为电子版高清矢量 PDF 图纸，验收确认后通过创作者官方邮箱发送。不提供任何实体纸模成品、印刷件，亦不提供可编辑设计源文件（如 AI / PSD / CDR 等）。</li>
+              <li><strong>技术与素材标准</strong>：
+                <ul>
+                  <li>机身主体涂装、窗线、舱门及标识主要采用矢量图形绘制，支持无损缩放与常规家用/图文店打印。</li>
+                  <li>极少数复杂手绘纹理、渐变或特殊徽标可能采用高分辨率位图嵌入处理，以保证打印清晰度。</li>
+                </ul>
+              </li>
+            </ol>
+          </div>
+
+          <div class="toc-sec">
+            <h4>二、价格目录（ToC 参考起步价）</h4>
+            <div class="toc-lead">以下价格为单架飞机电子版 PDF 涂装设计起步价；最终报价在确认需求细节后锁定，经双方确认并付款后生效。</div>
+            <div class="toc-tbl-wrap">
+              <table class="toc-tbl">
+                <thead>
+                  <tr>
+                    <th>规格类型</th>
+                    <th>常规航司涂装（起步价）</th>
+                    <th>特殊彩绘 / 复杂涂装（起步价）</th>
+                    <th class="toc-col-desc">适用说明</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="toc-tier">简模定制<span class="toc-tier-sub">结构简洁，适合快速拼装与入门展示</span></td>
+                    <td class="toc-price">¥9.9 起</td>
+                    <td class="toc-price">¥15.9 起</td>
+                    <td class="toc-col-desc">结构简洁，适合快速拼装与入门展示</td>
+                  </tr>
+                  <tr>
+                    <td class="toc-tier">精模定制<span class="toc-tier-sub">细节丰富，含更精细的部件与分件排版</span></td>
+                    <td class="toc-price">¥19.9 起</td>
+                    <td class="toc-price">¥29.9 起</td>
+                    <td class="toc-col-desc">细节丰富，含更精细的部件与分件排版</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="toc-subhead">常见浮动与加价参考项（下单前沟通确认）：</div>
+            <ol class="toc-list">
+              <li><strong>授权方式差异</strong>：
+                <ul>
+                  <li><strong>普通定制（默认）</strong>：按上表起步价核算；成品交付后，创作者有权视情况将其归档至「谁说这豆老啊」社区供飞友免费学习交流。</li>
+                  <li><strong>私人独家定制</strong>：成品仅交付下单人，不公开上传至网站或任何公开渠道；将在普通定制价格基础上额外加收费用（通常为基础价的 1.5 倍至 2 倍，具体视涂装复杂度单独报价）。</li>
+                </ul>
+              </li>
+              <li><strong>复杂度加价项</strong>：全机身大面积手绘/人物/渐变彩绘、左右两侧非对称复杂图案、多细节特种标语等，按实际工时上浮。</li>
+              <li><strong>多注册号 / 衍生版本</strong>：同款涂装需额外输出不同注册号版本的，按增加工作量酌情加收（一般 +¥3 ~ ¥8/个）。</li>
+              <li><strong>加急排期</strong>：常规排期外需优先插队出图的，视当前排单情况协商加急费。</li>
+            </ol>
+          </div>
+
+          <div class="toc-sec">
+            <h4>三、定制流程与交付周期</h4>
+            <ol class="toc-list">
+              <li><strong>标准流程</strong>：
+                <span class="toc-flow-inline">
+                  <span class="toc-step-no">01</span>网站提交需求单（生成查询单号） →
+                  <span class="toc-step-no">02</span>沟通确认报价与排期 →
+                  <span class="toc-step-no">03</span>付款并进入绘制 →
+                  <span class="toc-step-no">04</span>预览图验收 →
+                  <span class="toc-step-no">05</span>邮件发送正式 PDF。
+                </span>
+              </li>
+              <li><strong>付款与订单状态</strong>：
+                <ul>
+                  <li>与创作者确认报价后请及时完成支付；付款确认前，订单查询状态保持为「待确认」，暂不占用绘制排期。</li>
+                  <li>付款码均在网站内公示（<button type="button" class="toc-pay-inline" data-open-tip>查看付款码</button>），付款后请及时联系创作者核对单号与收款记录。</li>
+                </ul>
+              </li>
+              <li><strong>工期与验收时限</strong>：
+                <ul>
+                  <li><strong>常规工期</strong>：确认收款后通常 <strong>3–7 个工作日</strong> 内提供初稿预览图（复杂彩绘或排单高峰期顺延，下单前会提前告知）。</li>
+                  <li><strong>验收确认</strong>：发送带水印预览图后，请于 <strong>5 个自然日</strong> 内反馈验收意见；逾期未回复且无正当理由的，视为默认验收通过，系统/创作者将向预留邮箱发送正式无水印 PDF 文件。</li>
+                  <li><strong>邮箱核对</strong>：请务必准确填写接收 PDF 的电子邮箱；发送后若未在收件箱看到，请及时检查垃圾邮件/订阅邮件夹。</li>
+                </ul>
+              </li>
+            </ol>
+          </div>
+
+          <div class="toc-sec">
+            <h4>四、修改、取消与退款规则（重要提示）</h4>
+            <div class="toc-lead">依据《中华人民共和国民法典》承揽合同相关规定及《消费者权益保护法》关于“消费者定作的商品”与“在线下载或者消费者拆封的音像制品、计算机软件等数字化商品”不适用七日无理由退货之规定，定制订单按以下规则执行：</div>
+            <ol class="toc-list">
+              <li><strong>误差免费修改（品质保障）</strong>：
+                <ul>
+                  <li>凡属于图纸本身存在的制作误差（包括但不限于：部件接缝错位、比例失调、注册号/航司英文拼写错误、明显涂装位置偏移等），创作者提供不限次数免费修改，直至误差消除。</li>
+                </ul>
+              </li>
+              <li><strong>需求变更边界</strong>：
+                <ul>
+                  <li>验收阶段若因下单人个人原因提出更换涂装方案、更换机型、更改注册号或大幅新增原需求单未列明之图案，属于需求变更，需根据修改量另行协商补差价。</li>
+                </ul>
+              </li>
+              <li><strong>取消与退款阶梯</strong>：
+                <ul>
+                  <li><strong>「待确认」阶段（未开始绘制）</strong>：未付款无需操作；若已付款但创作者尚未动工，可申请全额无损退款。</li>
+                  <li><strong>「制作中」阶段（已开始绘制）</strong>：因定作服务已投入实际设计工时，下单人单方申请取消订单的，将扣除订单总金额的 <strong>50%</strong> 作为已发生工时与材料补偿费，退还剩余 50%。</li>
+                  <li><strong>「待验收」及「已完成」阶段</strong>：设计稿已绘制完成或正式 PDF 已发送至邮箱后，概不支持退款（存在制作误差的按第 1 条免费修改处理）。</li>
+                  <li>如因创作者单方原因无法按约定完成交付的，全额退还已支付费用。</li>
+                </ul>
+              </li>
+            </ol>
+          </div>
+
+          <div class="toc-sec">
+            <h4>五、知识产权、使用规范与未成年人保护</h4>
+            <ol class="toc-list">
+              <li><strong>个人非商用许可</strong>：
+                <ul>
+                  <li>交付的定制 PDF 图纸仅限下单人个人打印、拼装、收藏及学习交流使用。</li>
+                  <li>严禁对图纸进行转卖、倒卖、有偿代打售卖、移除署名篡改或未经授权在公开平台二次分发；如用于自媒体视频科普/公开展示，请注明图纸来源并提前沟通。</li>
+                </ul>
+              </li>
+              <li><strong>基础模板与第三方权益声明</strong>：
+                <ul>
+                  <li>基础白模结构源于 CityCraft 等公开社区资源，定制收费仅针对涂装设计与排版劳务；所涉航空公司名称、徽标及涂装外观之原始知识产权归原权利人所有，本服务不代表任何航空公司官方授权。</li>
+                </ul>
+              </li>
+              <li><strong>未成年人保护</strong>：
+                <ul>
+                  <li>未满 18 周岁的未成年人如需使用付费定制服务，必须事先征得父母或其他法定监护人的明确同意并由监护人代为支付；未经监护人同意发生的支付行为，监护人可凭有效身份与监护关系证明联系创作者沟通核实处理。</li>
+                </ul>
+              </li>
+            </ol>
+          </div>
+        </div>
+      </div>
+      <div class="toc-ft">
+        <span class="toc-ft-meta">下单前请仔细阅读以上条款</span>
+        <div class="toc-ft-actions">
+          <button type="button" class="btn-line" data-close="custom-toc-modal" style="height:36px;padding:0 16px;">关闭</button>
+          <button type="button" class="btn-ink" id="toc-accept-btn" style="height:36px;padding:0 18px;">我已阅读并同意以上条款</button>
         </div>
       </div>
     </div>
@@ -4414,7 +4632,31 @@
       $$("[data-open-tip]").forEach(el => el.addEventListener("click", () => { renderTipQR(tipChannel); openModal("tip-modal"); }));
       $$("#tip-tabs button").forEach(b => b.addEventListener("click", () => renderTipQR(b.dataset.tip)));
 
-      $$("#q-tier,#q-comp,#q-excl,#q-scale,#q-ac,#q-liv,#q-reg,#q-nick,#q-note").forEach(el => { el.addEventListener("input", updateQuote); el.addEventListener("change", updateQuote); });
+      $$("#q-tier,#q-comp,#q-excl,#q-scale,#q-ac,#q-liv,#q-reg,#q-nick,#q-email,#q-note").forEach(el => { if (el) { el.addEventListener("input", updateQuote); el.addEventListener("change", updateQuote); } });
+      const syncTocRow = () => {
+        const cb = $("#q-toc-agree"), row = $("#q-toc-row");
+        if (!cb || !row) return;
+        row.classList.toggle("checked", cb.checked);
+        if (cb.checked) row.classList.remove("is-err");
+      };
+      $("#q-toc-agree")?.addEventListener("change", syncTocRow);
+      $("#open-toc-btn")?.addEventListener("click", e => {
+        e.preventDefault();
+        e.stopPropagation();
+        openModal("custom-toc-modal");
+      });
+      $$("[data-open-toc]").forEach(el => el.addEventListener("click", () => openModal("custom-toc-modal")));
+      $("#toc-accept-btn")?.addEventListener("click", () => {
+        const cb = $("#q-toc-agree");
+        if (cb) { cb.checked = true; syncTocRow(); }
+        closeModal("custom-toc-modal");
+        toast("已勾选同意《服务须知与价格说明》");
+      });
+      document.addEventListener("keydown", e => {
+        if (e.key !== "Escape") return;
+        if ($("#tip-modal")?.classList.contains("open")) { closeModal("tip-modal"); return; }
+        if ($("#custom-toc-modal")?.classList.contains("open")) { closeModal("custom-toc-modal"); }
+      });
       $("#dlr-login-btn")?.addEventListener("click", () => { closeModal("dl-restrict-modal"); openModal("auth-modal"); });
       $$("#custom-sub-switch button").forEach(b => b.addEventListener("click", () => setCustomSub(b.dataset.csub)));
       $("#btn-submit-order")?.addEventListener("click", async () => {
@@ -4425,6 +4667,21 @@
         if (!ac) { toast("请填写期望机型"); $("#q-ac").focus(); return; }
         if (!liv) { toast("请填写航司 / 涂装主题"); $("#q-liv").focus(); return; }
         if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { toast("请填写有效的接收邮箱，用于交付 PDF"); $("#q-email").focus(); return; }
+        const tocCb = $("#q-toc-agree"), tocRow = $("#q-toc-row");
+        if (!tocCb || !tocCb.checked) {
+          if (tocRow) {
+            tocRow.classList.remove("is-err");
+            void tocRow.offsetWidth;
+            tocRow.classList.add("is-err");
+            tocRow.scrollIntoView({ behavior: "smooth", block: "center" });
+          }
+          toast("请先阅读并勾选同意《服务须知与价格说明》");
+          return;
+        }
+        const agreedAt = new Date().toLocaleString("zh-CN", { timeZone: "Asia/Shanghai", hour12: false });
+        const rawNote = $("#q-note").value.trim();
+        const consentStamp = `[条款确认] 已阅读并同意《航空纸模涂装定制服务须知与价格说明》（v2026.12，含定作商品退改规则及 50% 制作中扣费规则）· ${agreedAt}（北京时间）`;
+        const finalNote = rawNote ? `${rawNote}\n${consentStamp}` : consentStamp;
         const btn = $("#btn-submit-order"); btn.disabled = true; btn.textContent = "正在提交...";
         try {
           const { data, error } = await S.sb.rpc("create_custom_order", {
@@ -4434,7 +4691,7 @@
             p_tier: $("#q-tier").value, p_complexity: $("#q-comp").value,
             p_exclusivity: $("#q-excl").value, p_scale: $("#q-scale").value,
             p_registration: $("#q-reg").value.trim() || null,
-            p_note: $("#q-note").value.trim() || null,
+            p_note: finalNote,
             p_quoted_price: $("#q-price").textContent,
           });
           if (error) throw error;
