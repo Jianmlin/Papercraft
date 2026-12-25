@@ -2132,7 +2132,7 @@
           <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px;flex-wrap:wrap;">
             <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
               <strong style="font-size:13px;">弹窗 #${i + 1}${p.title ? " · " + esc(p.title.slice(0, 14)) : ""}</strong>
-              <span style="font-size:11px;padding:2px 8px;border-radius:999px;border:1px solid ${p.enabled ? '#a7d7b8' : '#d2d2cc'};background:${p.enabled ? '#eef9f2' : '#f6f6f4'};color:${p.enabled ? '#1f6f43' : '#777'};">${p.enabled ? '已启用' : '已关闭'}</span>
+              <button type="button" class="p-toggle" title="点击切换此弹窗的开启/关闭状态" style="font-size:11px;font-weight:600;padding:3px 10px;border-radius:999px;cursor:pointer;border:1px solid ${p.enabled ? '#a7d7b8' : '#d2d2cc'};background:${p.enabled ? '#eef9f2' : '#f6f6f4'};color:${p.enabled ? '#1f6f43' : '#666'};">${p.enabled ? '● 已开启' : '○ 已关闭'}</button>
               <span style="font-size:11px;padding:2px 8px;border-radius:999px;border:1px solid ${p.trigger && p.trigger !== 'load' ? '#141413' : '#d2d2cc'};background:${p.trigger && p.trigger !== 'load' ? '#141413' : '#f6f6f4'};color:${p.trigger && p.trigger !== 'load' ? '#fff' : '#555550'};">${esc(popupTriggerSummary(p))}</span>
             </div>
             <div style="display:flex;gap:6px;flex-wrap:wrap;">
@@ -2189,6 +2189,15 @@
       `).join("");
 
       box.querySelectorAll(".pop-item").forEach((el, idx) => {
+        el.querySelector(".p-toggle")?.addEventListener("click", () => {
+          collectPopupsFromDom();
+          if (!A.popups[idx]) return;
+          A.popups[idx].enabled = !A.popups[idx].enabled;
+          const nowOn = A.popups[idx].enabled;
+          renderPopupsEditor();
+          scheduleSiteAutoSave(120);
+          toast(`弹窗 #${idx + 1} 已${nowOn ? "开启" : "关闭"}，正在自动同步`);
+        });
         el.querySelector(".p-enabled").addEventListener("change", () => { collectPopupsFromDom(); renderPopupsEditor(); scheduleSiteAutoSave(120); });
         el.querySelector(".p-trigger").addEventListener("change", () => { collectPopupsFromDom(); renderPopupsEditor(); scheduleSiteAutoSave(120); });
         el.querySelector(".p-img-up").addEventListener("click", () => {
