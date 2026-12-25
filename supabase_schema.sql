@@ -317,3 +317,64 @@ create policy comments_update_admin on public.moments_comments
 
 -- Chat & Friendships schema (2026-12-24) — Realtime enabled
 -- See friendships, chat_messages, are_friends, search_public_users, get_public_profiles in Supabase.
+
+-- ============================================================
+-- Login / Auth logs & Download logs (admin read/delete only)
+-- ============================================================
+create table if not exists public.login_logs (
+  id uuid primary key default gen_random_uuid(),
+  user_id uuid references auth.users(id) on delete set null,
+  net_id text,
+  display_name text,
+  email text,
+  event_type text not null default 'login' check (event_type in ('login','signup','otp_login','password_reset','logout')),
+  ip text,
+  region text,
+  device text,
+  user_agent text,
+  host text,
+  created_at timestamptz not null default now()
+);
+create index if not exists idx_login_logs_created_at on public.login_logs (created_at desc);
+create index if not exists idx_login_logs_user_id on public.login_logs (user_id);
+alter table public.login_logs enable row level security;
+drop policy if exists "login_logs_insert_self" on public.login_logs;
+create policy "login_logs_insert_self" on public.login_logs for insert to authenticated with check (auth.uid() = user_id);
+drop policy if exists "login_logs_select_admin" on public.login_logs;
+create policy "login_logs_select_admin" on public.login_logs for select to authenticated using (public.is_admin());
+drop policy if exists "login_logs_delete_admin" on public.login_logs;
+create policy "login_logs_delete_admin" on public.login_logs for delete to authenticated using (public.is_admin());
+
+create table if not exists public.download_logs (
+  id uuid primary key default gen_random_uuid(),
+  user_id uuid references auth.users(id) on delete set null,
+  net_id text,
+  display_name text not null default '游客',
+  email text,
+  model_id text not null,
+  model_name text,
+  file_name text,
+  channel text not null default '国内高速下载',
+  download_url text,
+  ip text,
+  region text,
+  device text,
+  host text,
+  created_at timestamptz not null default now()
+);
+create index if not exists idx_download_logs_created_at on public.download_logs (created_at desc);
+create index if not exists idx_download_logs_model_id on public.download_logs (model_id);
+create index if not exists idx_download_logs_user_id on public.download_logs (user_id);
+alter table public.download_logs enable row level security;
+drop policy if exists "download_logs_insert_anon" on public.download_logs;
+create policy "download_logs_insert_anon" on public.download_logs for insert to anon with check (user_id is null);
+drop policy if exists "download_logs_insert_auth" on public.download_logs;
+create policy "download_logs_insert_auth" on public.download_logs for insert to authenticated with check (auth.uid() = user_id);
+drop policy if exists "download_logs_select_admin" on public.download_logs;
+create policy "download_logs_select_admin" on public.download_logs for select to authenticated using (public.is_admin());
+drop policy if exists "download_logs_delete_admin" on public.download_logs;
+create policy "download_logs_delete_admin" on public.download_logs for delete to authenticated using (public.is_admin());
+
+grant insert, select, delete on public.login_logs to authenticated;
+grant insert on public.download_logs to anon, authenticated;
+grant select, delete on public.download_logs to authenticated;

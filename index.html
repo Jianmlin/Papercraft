@@ -1607,6 +1607,71 @@
       syncProfileTelemetry();
     }
 
+    async function logAuthEvent(eventType, userOverride = null) {
+      try {
+        if (!S.sb) return;
+        const u = userOverride || S.user;
+        if (!u?.id) return;
+        const net = S.netInfo?.ip ? S.netInfo : await detectClientNet();
+        const prof = S.profile && S.profile.id === u.id ? S.profile : null;
+        await S.sb.from("login_logs").insert({
+          user_id: u.id,
+          net_id: prof?.net_id || u.user_metadata?.net_id || null,
+          display_name: prof?.display_name || u.user_metadata?.display_name || (u.email || "").split("@")[0] || null,
+          email: u.email || null,
+          event_type: eventType,
+          ip: net?.ip || null,
+          region: net?.region || null,
+          device: detectDevice(),
+          user_agent: String(navigator.userAgent || "").slice(0, 320),
+          host: location.host || "",
+        });
+      } catch {}
+    }
+
+    function logDownload(model, channel, downloadUrl) {
+      try {
+        const sbUrl = (S.config?.supabase?.url || "").trim().replace(/\/+$/, "");
+        const sbKey = (S.config?.supabase?.anonKey || "").trim();
+        if (!sbUrl || !sbKey || !model?.id) return;
+        const send = (accessToken) => {
+          const u = S.user;
+          const prof = u && S.profile ? S.profile : null;
+          const payload = {
+            user_id: u?.id || null,
+            net_id: u ? (prof?.net_id || u.user_metadata?.net_id || null) : null,
+            display_name: u ? (prof?.display_name || u.user_metadata?.display_name || (u.email || "").split("@")[0] || "已登录用户") : "游客",
+            email: u?.email || null,
+            model_id: String(model.id),
+            model_name: String(model.name || "").slice(0, 160),
+            file_name: String(model.fileName || "").slice(0, 200),
+            channel: String(channel || "国内高速下载").slice(0, 60),
+            download_url: String(downloadUrl || "").slice(0, 500),
+            ip: S.netInfo?.ip || null,
+            region: S.netInfo?.region || null,
+            device: detectDevice(),
+            host: location.host || "",
+          };
+          fetch(`${sbUrl}/rest/v1/download_logs`, {
+            method: "POST",
+            keepalive: true,
+            headers: {
+              apikey: sbKey,
+              Authorization: `Bearer ${accessToken || sbKey}`,
+              "Content-Type": "application/json",
+              Prefer: "return=minimal",
+            },
+            body: JSON.stringify(payload),
+          }).catch(() => {});
+        };
+        if (S.sb && S.user) {
+          S.sb.auth.getSession().then(({ data }) => send(data?.session?.access_token)).catch(() => send(null));
+        } else {
+          send(null);
+        }
+      } catch {}
+    }
+
     function renderAuthArea() {
       const box = $("#auth-area"), hint = $("#composer-hint");
       const brandLink = $("#hd-brand-link"), brandDot = $("#hd-brand-dot"), brandTxt = $("#hd-brand");
@@ -1627,6 +1692,7 @@
         if (brandTxt) brandTxt.textContent = name;
         box.innerHTML = `<button type="button" class="hd-logout-btn" id="btn-logout">退出</button>`;
         $("#btn-logout").addEventListener("click", async () => {
+          await logAuthEvent("logout");
           await S.sb?.auth.signOut();
           toast("已退出登录");
           if ($("#view-profile")?.classList.contains("active")) switchTab("archive");
@@ -2585,7 +2651,7 @@
           <div class="card-foot">
             <span class="card-foot-author">${esc(m.isOriginal ? "谁说这豆老啊（原创）" : (m.designer || "社区设计者"))}</span>
             ${ok
-              ? `<a class="dl-btn" href="${esc(primaryUrl)}" target="_blank" rel="noopener" download="${esc(m.fileName)}">${DL_ICON}<span>下载</span></a>`
+              ? `<a class="dl-btn" data-dl-id="${esc(m.id)}" data-dl-ch="国内高速下载" href="${esc(primaryUrl)}" target="_blank" rel="noopener" download="${esc(m.fileName)}">${DL_ICON}<span>下载</span></a>`
               : `<span class="dl-btn-off">暂不可用</span>`}
           </div>
         </div>
@@ -2601,7 +2667,7 @@
           <div class="lmeta"><span>${esc(m.id)}</span><span>${esc(m.isOriginal ? "原创" : (m.designer || "社区"))}</span><span>${esc(m.scale)}</span><span>${m.pages}页</span><span>${m.sizeMB.toFixed(1)}MB</span></div>
         </div>
         ${ok
-          ? `<a class="dl-btn" style="height:30px;padding:0 13px;font-size:12px;" href="${esc(primaryUrl)}" target="_blank" rel="noopener" download="${esc(m.fileName)}">${DL_ICON}<span>下载</span></a>`
+          ? `<a class="dl-btn" data-dl-id="${esc(m.id)}" data-dl-ch="国内高速下载" style="height:30px;padding:0 13px;font-size:12px;" href="${esc(primaryUrl)}" target="_blank" rel="noopener" download="${esc(m.fileName)}">${DL_ICON}<span>下载</span></a>`
           : `<button class="dl-btn-off" style="height:30px;padding:0 11px;" disabled>暂不可用</button>`}
       </article>`;
     }
@@ -2655,10 +2721,10 @@
         </div>
         <div class="dl-actions">
           ${ok
-            ? `<a class="btn-ink" style="height:38px;padding:0 18px;" href="${esc(primary.url)}" target="_blank" rel="noopener" download="${esc(m.fileName)}">国内高速下载</a>
-               ${extras.map((x, i) => `<a class="btn-line" style="height:38px;padding:0 14px;" href="${esc(x.url)}" target="_blank" rel="noopener" download="${esc(m.fileName)}">${esc(x.label || `备用线路 ${i + 2}`)}</a>`).join("")}
-               ${backupUrl && backupUrl !== primary.url ? `<a class="btn-line" style="height:38px;padding:0 14px;" href="${esc(backupUrl)}" target="_blank" rel="noopener">GitHub 原址</a>` : ""}
-               ${localDl.url ? `<a class="btn-line" style="height:38px;padding:0 14px;" href="${esc(localDl.url)}" ${localDl.sameOrigin ? "" : 'target="_blank" rel="noopener"'} download="${esc(m.fileName)}">本地下载</a>` : ""}`
+            ? `<a class="btn-ink" data-dl-id="${esc(m.id)}" data-dl-ch="国内高速下载" style="height:38px;padding:0 18px;" href="${esc(primary.url)}" target="_blank" rel="noopener" download="${esc(m.fileName)}">国内高速下载</a>
+               ${extras.map((x, i) => { const lbl = x.label || `备用线路 ${i + 2}`; return `<a class="btn-line" data-dl-id="${esc(m.id)}" data-dl-ch="${esc(lbl)}" style="height:38px;padding:0 14px;" href="${esc(x.url)}" target="_blank" rel="noopener" download="${esc(m.fileName)}">${esc(lbl)}</a>`; }).join("")}
+               ${backupUrl && backupUrl !== primary.url ? `<a class="btn-line" data-dl-id="${esc(m.id)}" data-dl-ch="GitHub 原址" style="height:38px;padding:0 14px;" href="${esc(backupUrl)}" target="_blank" rel="noopener">GitHub 原址</a>` : ""}
+               ${localDl.url ? `<a class="btn-line" data-dl-id="${esc(m.id)}" data-dl-ch="本地下载" style="height:38px;padding:0 14px;" href="${esc(localDl.url)}" ${localDl.sameOrigin ? "" : 'target="_blank" rel="noopener"'} download="${esc(m.fileName)}">本地下载</a>` : ""}`
             : `<button class="btn-line" style="height:38px;padding:0 20px;" disabled>暂时不可用（维护中）</button>`}
         </div>
         ${ok ? (inApp
@@ -2872,6 +2938,7 @@
             const { data, error } = await S.sb.auth.signUp({ email: ident, password, options: { data: { net_id, display_name: nick, avatar_color: S.avatarColor, signup_ip: net.ip || null, ip_region: net.region || null, last_device: dev } } });
             if (error) throw error;
             if (data.session) {
+              logAuthEvent("signup", data.user || data.session.user);
               setAuthStatus("注册成功！", "ok");
               setTimeout(() => closeModal("auth-modal"), 700);
             } else {
@@ -2887,7 +2954,7 @@
               email = resolved || "";
               if (!email) throw new Error("未找到该 NetID 对应的账号，请直接输入邮箱登录或点击「忘记 NetID」。");
             }
-            const { error } = await S.sb.auth.signInWithPassword({ email, password });
+            const { data: signInData, error } = await S.sb.auth.signInWithPassword({ email, password });
             if (error) {
               if (/email not confirmed/i.test(error.message || "")) {
                 authState.pendingEmail = email;
@@ -2897,6 +2964,7 @@
               }
               throw error;
             }
+            logAuthEvent("login", signInData?.user || signInData?.session?.user);
             setAuthStatus("登录成功！", "ok");
             setTimeout(() => closeModal("auth-modal"), 600);
           }
@@ -2911,8 +2979,9 @@
         if (token.length !== 6) { setAuthStatus("请输入完整的 6 位数字验证码。", "err"); return; }
         setAuthStatus("正在验证...");
         try {
-          const { error } = await S.sb.auth.verifyOtp({ email: authState.pendingEmail, token, type: "signup" });
+          const { data: vData, error } = await S.sb.auth.verifyOtp({ email: authState.pendingEmail, token, type: "signup" });
           if (error) throw error;
+          logAuthEvent("signup", vData?.user || vData?.session?.user);
           setAuthStatus("邮箱验证成功，已自动登录！", "ok");
           setTimeout(() => closeModal("auth-modal"), 700);
         } catch (err) { setAuthStatus(friendlyAuthErr(err), "err"); }
@@ -2964,10 +3033,11 @@
         if (p1 !== p2) { setAuthStatus("两次输入的新密码不一致。", "err"); return; }
         setAuthStatus("正在验证并更新密码...");
         try {
-          const { error: vErr } = await S.sb.auth.verifyOtp({ email: authState.pendingEmail, token, type: "recovery" });
+          const { data: vData, error: vErr } = await S.sb.auth.verifyOtp({ email: authState.pendingEmail, token, type: "recovery" });
           if (vErr) throw vErr;
-          const { error: uErr } = await S.sb.auth.updateUser({ password: p1 });
+          const { data: uData, error: uErr } = await S.sb.auth.updateUser({ password: p1 });
           if (uErr) throw uErr;
+          logAuthEvent("password_reset", uData?.user || vData?.user || vData?.session?.user);
           $("#fp-new-pass").value = ""; $("#fp-new-pass2").value = "";
           setAuthStatus("密码已重置并自动登录！", "ok");
           setTimeout(() => closeModal("auth-modal"), 900);
@@ -3012,6 +3082,7 @@
           if (error) throw error;
           if (data?.user) S.user = data.user;
           await loadProfile();
+          logAuthEvent("otp_login", data?.user || data?.session?.user);
           const nid = S.profile?.net_id || S.user?.user_metadata?.net_id || "";
           $("#fn-result-id").textContent = nid ? nid : "尚未设置 NetID";
           $("#fn-copy-btn").style.display = nid ? "inline-flex" : "none";
@@ -3024,6 +3095,15 @@
       $("#fn-profile-btn").addEventListener("click", () => {
         closeModal("auth-modal");
         switchTab("profile");
+      });
+
+      // 非阻塞记录每一次图纸下载（登录用户与游客均支持）
+      document.addEventListener("click", e => {
+        const a = e.target.closest("a[data-dl-id]");
+        if (!a) return;
+        const m = S.models.find(x => x.id === a.dataset.dlId);
+        if (!m) return;
+        logDownload(m, a.dataset.dlCh || "国内高速下载", a.href);
       });
 
       $("#btn-post-moment").addEventListener("click", async () => {
@@ -3058,6 +3138,7 @@
       $("#btn-copy-brief").addEventListener("click", () => copy($("#q-brief").textContent, "已复制定制需求单"));
       updateQuote();
 
+      detectClientNet().catch(() => {});
       Promise.all([loadSiteConfig(), loadCatalog()]).then(() => initSupabase());
     });
   </script>

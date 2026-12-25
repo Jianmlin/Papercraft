@@ -166,6 +166,8 @@
         <button class="sn-btn active" data-pane="overview">概览</button>
         <button class="sn-btn" data-pane="models">图纸与 PDF 管理</button>
         <button class="sn-btn" data-pane="users">账号与权限</button>
+        <button class="sn-btn" data-pane="login-logs">登录记录</button>
+        <button class="sn-btn" data-pane="download-logs">下载记录</button>
         <button class="sn-btn" data-pane="wishes">许愿池管理</button>
         <button class="sn-btn" data-pane="moments">朋友圈留言管理</button>
         <button class="sn-btn" data-pane="chat">聊天与好友管理</button>
@@ -302,6 +304,87 @@
           </table>
         </div>
         <p style="font-size:12px;color:var(--ink-3);margin-top:10px;">修改与删除通过服务端管理员接口安全执行（无 <code>service_role</code> 暴露在前端），删除账号将同步清除登录凭据及关联留言。</p>
+      </section>
+
+      <!-- 3b. 登录记录 -->
+      <section class="pane" id="pane-login-logs">
+        <div class="pane-head">
+          <div><h2>登录记录</h2><p>查看所有用户的登录、注册、验证码找回、密码重置与退出日志（仅管理员可见）。</p></div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button class="btn-line" id="ll-export">导出 CSV</button>
+            <button class="btn-line" id="ll-refresh">刷新</button>
+          </div>
+        </div>
+        <div class="stats">
+          <div class="stat"><div class="stat-v" id="ll-total">0</div><div class="stat-k">登录事件总数</div></div>
+          <div class="stat"><div class="stat-v" id="ll-today">0</div><div class="stat-k">今日事件</div></div>
+          <div class="stat"><div class="stat-v" id="ll-uniq-user">0</div><div class="stat-k">独立账号</div></div>
+          <div class="stat"><div class="stat-v" id="ll-uniq-ip">0</div><div class="stat-k">独立 IP</div></div>
+        </div>
+        <div class="card">
+          <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:12px;">
+            <input id="ll-q" placeholder="搜索昵称 / NetID / 邮箱 / IP / 设备 / 站点..." style="flex:1;min-width:200px;height:34px;border:1px solid var(--line-2);border-radius:8px;padding:0 11px;background:var(--bg);" />
+            <select id="ll-type" style="height:34px;border:1px solid var(--line-2);border-radius:8px;padding:0 10px;background:var(--bg);">
+              <option value="all">全部事件</option>
+              <option value="login">密码登录</option>
+              <option value="signup">注册账号</option>
+              <option value="otp_login">验证码找回登录</option>
+              <option value="password_reset">重置密码</option>
+              <option value="logout">退出登录</option>
+            </select>
+          </div>
+          <div class="tbl-wrap" style="border:0;">
+            <table>
+              <thead><tr><th>时间</th><th>账号（昵称 / @NetID / 邮箱）</th><th>事件</th><th>IP / 归属地</th><th>设备 / 浏览器</th><th>来源站点</th><th>操作</th></tr></thead>
+              <tbody id="ll-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3c. 下载记录 -->
+      <section class="pane" id="pane-download-logs">
+        <div class="pane-head">
+          <div><h2>下载记录</h2><p>查看谁在何时、通过哪条线路下载了哪一份图纸（支持登录用户与游客记录，仅管理员可见）。</p></div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button class="btn-line" id="dl-export">导出 CSV</button>
+            <button class="btn-line" id="dl-refresh">刷新</button>
+          </div>
+        </div>
+        <div class="stats">
+          <div class="stat"><div class="stat-v" id="dl-total">0</div><div class="stat-k">累计下载记录</div></div>
+          <div class="stat"><div class="stat-v" id="dl-today">0</div><div class="stat-k">今日下载</div></div>
+          <div class="stat"><div class="stat-v" id="dl-auth-cnt">0</div><div class="stat-k">登录用户下载</div></div>
+          <div class="stat"><div class="stat-v" id="dl-top-id" style="font-size:18px;">—</div><div class="stat-k">最热门图纸</div></div>
+        </div>
+        <div class="card" id="dl-top-card" style="padding:14px 18px;">
+          <h3 style="margin-bottom:8px;">热门下载 Top 5</h3>
+          <div id="dl-top-list" style="display:flex;gap:8px;flex-wrap:wrap;font-size:12px;color:var(--ink-2);">暂无数据</div>
+        </div>
+        <div class="card">
+          <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:12px;">
+            <input id="dl-q" placeholder="搜索图纸编号 / 名称 / 昵称 / NetID / 邮箱 / IP..." style="flex:1;min-width:200px;height:34px;border:1px solid var(--line-2);border-radius:8px;padding:0 11px;background:var(--bg);" />
+            <select id="dl-ch" style="height:34px;border:1px solid var(--line-2);border-radius:8px;padding:0 10px;background:var(--bg);">
+              <option value="all">全部线路</option>
+              <option value="国内高速下载">国内高速下载</option>
+              <option value="国内线路 2">国内线路 2</option>
+              <option value="国内线路 3">国内线路 3</option>
+              <option value="GitHub 原址">GitHub 原址</option>
+              <option value="本地下载">本地下载</option>
+            </select>
+            <select id="dl-who" style="height:34px;border:1px solid var(--line-2);border-radius:8px;padding:0 10px;background:var(--bg);">
+              <option value="all">全部身份</option>
+              <option value="auth">登录用户</option>
+              <option value="guest">游客</option>
+            </select>
+          </div>
+          <div class="tbl-wrap" style="border:0;">
+            <table>
+              <thead><tr><th>时间</th><th>下载人</th><th>图纸</th><th>下载线路</th><th>IP / 归属地</th><th>设备 / 站点</th><th>操作</th></tr></thead>
+              <tbody id="dl-tbody"></tbody>
+            </table>
+          </div>
+        </div>
       </section>
 
       <!-- 4. 许愿池管理 -->
@@ -784,6 +867,143 @@
       }));
     }
 
+    const LOGIN_EV_LABEL = { login: "密码登录", signup: "注册账号", otp_login: "验证码找回登录", password_reset: "重置密码", logout: "退出登录" };
+    function fmtTimeShort(iso) {
+      if (!iso) return "—";
+      const d = new Date(iso);
+      if (isNaN(d.getTime())) return String(iso).slice(0, 19).replace("T", " ");
+      const p = n => String(n).padStart(2, "0");
+      return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())} ${p(d.getHours())}:${p(d.getMinutes())}:${p(d.getSeconds())}`;
+    }
+    function isSameLocalDay(iso) {
+      if (!iso) return false;
+      const d = new Date(iso), now = new Date();
+      return d.getFullYear() === now.getFullYear() && d.getMonth() === now.getMonth() && d.getDate() === now.getDate();
+    }
+    function csvCell(v) {
+      const s = String(v ?? "").replace(/"/g, '""');
+      return `"${s}"`;
+    }
+    function downloadCsv(filename, headers, rows) {
+      const csv = "\ufeff" + [headers.map(csvCell).join(","), ...rows.map(r => r.map(csvCell).join(","))].join("\n");
+      const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 300);
+    }
+
+    function filteredLoginLogs() {
+      const q = ($("#ll-q")?.value || "").trim().toLowerCase();
+      const t = $("#ll-type")?.value || "all";
+      return (A.loginLogs || []).filter(r => {
+        if (t !== "all" && r.event_type !== t) return false;
+        if (!q) return true;
+        return [r.display_name, r.net_id, r.email, r.ip, r.region, r.device, r.host, r.event_type]
+          .some(v => String(v || "").toLowerCase().includes(q));
+      });
+    }
+    function renderLoginLogs() {
+      const all = A.loginLogs || [];
+      const rows = filteredLoginLogs();
+      $("#ll-total").textContent = all.length;
+      $("#ll-today").textContent = all.filter(r => isSameLocalDay(r.created_at)).length;
+      $("#ll-uniq-user").textContent = new Set(all.map(r => r.user_id || r.email).filter(Boolean)).size;
+      $("#ll-uniq-ip").textContent = new Set(all.map(r => r.ip).filter(Boolean)).size;
+      $("#ll-tbody").innerHTML = rows.map(r => `<tr>
+        <td class="mono" style="white-space:nowrap;font-size:11.5px;">${fmtTimeShort(r.created_at)}</td>
+        <td>
+          <strong>${esc(r.display_name || "—")}</strong>
+          ${r.net_id ? `<span class="mono" style="font-size:11px;color:var(--ink-3);margin-left:4px;">@${esc(r.net_id)}</span>` : ""}
+          <div class="mono" style="font-size:11px;color:var(--ink-3);">${esc(r.email || "—")}</div>
+        </td>
+        <td><span class="pill">${esc(LOGIN_EV_LABEL[r.event_type] || r.event_type)}</span></td>
+        <td style="font-size:11.5px;">
+          <div class="mono">${esc(r.ip || "—")}</div>
+          <div style="color:var(--ink-3);">${esc(r.region || "—")}</div>
+        </td>
+        <td style="font-size:11.5px;">${esc(r.device || "—")}</td>
+        <td class="mono" style="font-size:11px;color:var(--ink-2);">${esc(r.host || "—")}</td>
+        <td><button class="btn-del" data-ll-del="${esc(r.id)}">删除</button></td>
+      </tr>`).join("") || `<tr><td colspan="7" style="color:var(--ink-3);">暂无登录记录</td></tr>`;
+      $$("[data-ll-del]").forEach(btn => btn.addEventListener("click", async () => {
+        const { error } = await A.sb.from("login_logs").delete().eq("id", btn.dataset.llDel);
+        if (error) { toast("删除失败：" + error.message); return; }
+        A.loginLogs = (A.loginLogs || []).filter(x => x.id !== btn.dataset.llDel);
+        renderLoginLogs();
+        toast("已删除登录记录");
+      }));
+    }
+
+    function filteredDownloadLogs() {
+      const q = ($("#dl-q")?.value || "").trim().toLowerCase();
+      const ch = $("#dl-ch")?.value || "all";
+      const who = $("#dl-who")?.value || "all";
+      return (A.downloadLogs || []).filter(r => {
+        if (ch !== "all" && r.channel !== ch) return false;
+        if (who === "auth" && !r.user_id) return false;
+        if (who === "guest" && r.user_id) return false;
+        if (!q) return true;
+        return [r.model_id, r.model_name, r.file_name, r.display_name, r.net_id, r.email, r.ip, r.region, r.channel, r.host]
+          .some(v => String(v || "").toLowerCase().includes(q));
+      });
+    }
+    function renderDownloadLogs() {
+      const all = A.downloadLogs || [];
+      const rows = filteredDownloadLogs();
+      $("#dl-total").textContent = all.length;
+      $("#dl-today").textContent = all.filter(r => isSameLocalDay(r.created_at)).length;
+      $("#dl-auth-cnt").textContent = all.filter(r => !!r.user_id).length;
+      const counts = new Map();
+      all.forEach(r => {
+        const k = r.model_id;
+        if (!k) return;
+        const cur = counts.get(k) || { id: k, name: r.model_name || k, cnt: 0 };
+        cur.cnt += 1;
+        counts.set(k, cur);
+      });
+      const top5 = [...counts.values()].sort((a, b) => b.cnt - a.cnt).slice(0, 5);
+      $("#dl-top-id").textContent = top5[0] ? `${top5[0].id} (${top5[0].cnt})` : "—";
+      $("#dl-top-list").innerHTML = top5.length
+        ? top5.map((x, i) => `<button type="button" class="pill" data-dl-pick="${esc(x.id)}" style="cursor:pointer;background:var(--bg);border:1px solid var(--line);color:var(--ink);">${i + 1}. ${esc(x.id)} · ${esc(x.name)} <strong>(${x.cnt})</strong></button>`).join("")
+        : `<span>暂无下载数据</span>`;
+      $$("[data-dl-pick]").forEach(b => b.addEventListener("click", () => {
+        $("#dl-q").value = b.dataset.dlPick;
+        renderDownloadLogs();
+      }));
+      $("#dl-tbody").innerHTML = rows.map(r => `<tr>
+        <td class="mono" style="white-space:nowrap;font-size:11.5px;">${fmtTimeShort(r.created_at)}</td>
+        <td>
+          <strong>${esc(r.display_name || "游客")}</strong>
+          ${r.net_id ? `<span class="mono" style="font-size:11px;color:var(--ink-3);margin-left:4px;">@${esc(r.net_id)}</span>` : ""}
+          ${r.email ? `<div class="mono" style="font-size:11px;color:var(--ink-3);">${esc(r.email)}</div>` : `<div style="font-size:11px;color:var(--ink-3);">未登录访客</div>`}
+        </td>
+        <td>
+          <span class="mono" style="font-weight:600;">${esc(r.model_id)}</span>
+          <div style="font-size:11.5px;color:var(--ink-2);max-width:220px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;" title="${esc(r.model_name || r.file_name || "")}">${esc(r.model_name || r.file_name || "—")}</div>
+        </td>
+        <td><span class="pill">${esc(r.channel || "—")}</span></td>
+        <td style="font-size:11.5px;">
+          <div class="mono">${esc(r.ip || "—")}</div>
+          <div style="color:var(--ink-3);">${esc(r.region || "—")}</div>
+        </td>
+        <td style="font-size:11.5px;">
+          <div>${esc(r.device || "—")}</div>
+          <div class="mono" style="font-size:10.5px;color:var(--ink-3);">${esc(r.host || "—")}</div>
+        </td>
+        <td><button class="btn-del" data-dl-del="${esc(r.id)}">删除</button></td>
+      </tr>`).join("") || `<tr><td colspan="7" style="color:var(--ink-3);">暂无下载记录</td></tr>`;
+      $$("[data-dl-del]").forEach(btn => btn.addEventListener("click", async () => {
+        const { error } = await A.sb.from("download_logs").delete().eq("id", btn.dataset.dlDel);
+        if (error) { toast("删除失败：" + error.message); return; }
+        A.downloadLogs = (A.downloadLogs || []).filter(x => x.id !== btn.dataset.dlDel);
+        renderDownloadLogs();
+        toast("已删除下载记录");
+      }));
+    }
+
     async function refreshSupabaseData() {
       if (!A.sb) return;
       let users = [];
@@ -794,13 +1014,15 @@
         const uRes = await A.sb.from("profiles").select("*").order("created_at", { ascending: false });
         users = uRes.data || [];
       }
-      const [wRes, pRes, cRes, lRes, chRes, frRes] = await Promise.all([
+      const [wRes, pRes, cRes, lRes, chRes, frRes, llRes, dlRes] = await Promise.all([
         A.sb.from("wishes").select("*").order("votes_count", { ascending: false }),
         A.sb.from("moments_posts").select("*").order("created_at", { ascending: false }),
         A.sb.from("moments_comments").select("*").order("created_at", { ascending: true }),
         A.sb.from("moments_likes").select("post_id"),
         A.sb.from("chat_messages").select("*").order("created_at", { ascending: false }).limit(200),
         A.sb.from("friendships").select("*").order("updated_at", { ascending: false }).limit(200),
+        A.sb.from("login_logs").select("*").order("created_at", { ascending: false }).limit(500),
+        A.sb.from("download_logs").select("*").order("created_at", { ascending: false }).limit(1000),
       ]);
       const wishes = wRes.data || [];
       const posts = pRes.data || [];
@@ -808,12 +1030,16 @@
       const likes = lRes.data || [];
       const chatMsgs = chRes.data || [];
       const friendships = frRes.data || [];
+      A.loginLogs = llRes.data || [];
+      A.downloadLogs = dlRes.data || [];
       const userMap = Object.fromEntries(users.map(u => [u.id, u]));
       A.users = users; A.wishes = wishes; A.posts = posts; A.comments = comments;
       $("#ov-users").textContent = users.length;
       $("#ov-posts").textContent = posts.length;
 
       renderUsersTable();
+      renderLoginLogs();
+      renderDownloadLogs();
 
       // Wishes table (full edit + quick status + delete)
       $("#w-tbody").innerHTML = wishes.map(w => `<tr>
@@ -1401,6 +1627,29 @@
       $("#w-refresh").addEventListener("click", refreshSupabaseData);
       $("#p-refresh").addEventListener("click", refreshSupabaseData);
       $("#ch-refresh")?.addEventListener("click", refreshSupabaseData);
+      $("#ll-refresh")?.addEventListener("click", refreshSupabaseData);
+      $("#ll-q")?.addEventListener("input", renderLoginLogs);
+      $("#ll-type")?.addEventListener("change", renderLoginLogs);
+      $("#ll-export")?.addEventListener("click", () => {
+        const rows = filteredLoginLogs().map(r => [
+          fmtTimeShort(r.created_at), r.display_name || "", r.net_id || "", r.email || "",
+          LOGIN_EV_LABEL[r.event_type] || r.event_type, r.ip || "", r.region || "", r.device || "", r.host || ""
+        ]);
+        downloadCsv(`login-logs-${new Date().toISOString().slice(0,10)}.csv`,
+          ["时间","昵称","NetID","邮箱","事件","IP","归属地","设备","来源站点"], rows);
+      });
+      $("#dl-refresh")?.addEventListener("click", refreshSupabaseData);
+      $("#dl-q")?.addEventListener("input", renderDownloadLogs);
+      $("#dl-ch")?.addEventListener("change", renderDownloadLogs);
+      $("#dl-who")?.addEventListener("change", renderDownloadLogs);
+      $("#dl-export")?.addEventListener("click", () => {
+        const rows = filteredDownloadLogs().map(r => [
+          fmtTimeShort(r.created_at), r.display_name || "游客", r.net_id || "", r.email || "",
+          r.model_id || "", r.model_name || "", r.file_name || "", r.channel || "", r.ip || "", r.region || "", r.device || "", r.host || ""
+        ]);
+        downloadCsv(`download-logs-${new Date().toISOString().slice(0,10)}.csv`,
+          ["时间","下载人","NetID","邮箱","图纸编号","图纸名称","文件名","下载线路","IP","归属地","设备","来源站点"], rows);
+      });
       $("#m-search").addEventListener("input", renderModelsTable);
 
       $("#mf-cover-upload").addEventListener("click", async () => {
