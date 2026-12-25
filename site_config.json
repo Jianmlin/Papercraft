@@ -47,14 +47,14 @@
       "buttonText": "我知道了",
       "linkText": "",
       "linkUrl": "",
-      "showOnce": true,
+      "showOnce": false,
       "startAt": "",
       "endAt": ""
     }
   ],
   "tip": {
     "enabled": true,
-    "title": "请豆老喝杯咖啡",
+    "title": "请豆子喝杯咖啡",
     "subtitle": "所有免费图纸均为兴趣制作与整理，如果觉得好看或对你有所帮助，欢迎微信打赏支持更新（量力而行，未成年人请勿打赏）。",
     "wechatQr": "assets/tip-wechat.jpg",
     "alipayQr": ""
