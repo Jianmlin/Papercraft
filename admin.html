@@ -2837,10 +2837,13 @@
       });
     });
   </script>
-  <div class="adm-modal" id="ord-edit-modal" style="display:none;">
-    <div class="adm-modal-box" style="max-width:600px;">
-      <div class="adm-modal-hd"><h3 id="oe-title">编辑 / 更新定制订单</h3><button class="adm-x" data-close-adm="ord-edit-modal">×</button></div>
-      <div class="adm-modal-bd">
+  <div id="ord-edit-modal" style="position:fixed;inset:0;background:rgba(20,20,19,.42);z-index:112;display:none;align-items:center;justify-content:center;padding:18px;">
+    <div style="background:#fff;border:1px solid #e8e8e3;border-radius:14px;width:100%;max-width:640px;max-height:92vh;overflow-y:auto;">
+      <div style="padding:14px 18px;border-bottom:1px solid #e8e8e3;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;background:#fff;z-index:2;">
+        <h3 id="oe-title" style="margin:0;font-size:15px;">编辑 / 更新定制订单</h3>
+        <button type="button" data-close-adm="ord-edit-modal" style="border:0;background:transparent;font-size:20px;color:#555550;cursor:pointer;">×</button>
+      </div>
+      <div style="padding:18px;">
         <form id="ord-edit-form" class="fg">
           <input type="hidden" id="oe-mode" value="edit" />
           <div class="fld"><label>定制单号</label><input id="oe-no" placeholder="留空自动生成 OD-YYMMDD-XXXX" /></div>
