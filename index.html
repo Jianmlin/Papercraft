@@ -330,28 +330,67 @@
     .flow-step { background: var(--bg); border: 1px solid var(--line); border-radius: 12px; padding: 10px 8px; text-align: center; }
     .flow-step span { display: block; font-family: var(--mono); font-size: 10px; color: var(--ink-3); margin-bottom: 3px; }
     .flow-step strong { display: block; font-size: 12px; color: var(--ink); font-weight: 600; }
-    .ord-card { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 22px; margin-top: 14px; }
-    .ord-hd { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; flex-wrap: wrap; padding-bottom: 14px; border-bottom: 1px solid var(--line); }
-    .ord-no { font-family: var(--mono); font-size: 17px; font-weight: 700; color: var(--ink); }
-    .ord-badge { display: inline-flex; align-items: center; padding: 4px 11px; border-radius: 999px; font-size: 12px; font-weight: 600; background: var(--ink); color: #fff; }
-    .ord-badge.muted { background: var(--bg); color: var(--ink-2); border: 1px solid var(--line-2); }
-    .ord-bar-bg { height: 6px; border-radius: 999px; background: var(--bg); border: 1px solid var(--line); overflow: hidden; margin: 16px 0 14px; }
-    .ord-bar-fill { height: 100%; background: var(--ink); border-radius: 999px; transition: width .3s var(--ease); }
-    .ord-steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-bottom: 16px; }
-    .ord-st { text-align: center; font-size: 11.5px; color: var(--ink-3); }
-    .ord-st.done { color: var(--ink); font-weight: 600; }
-    .ord-st i { display: block; width: 10px; height: 10px; border-radius: 50%; border: 2px solid var(--line-2); background: var(--surface); margin: 0 auto 5px; }
-    .ord-st.done i { background: var(--ink); border-color: var(--ink); }
-    .ord-tl { border-left: 1px solid var(--line-2); margin: 14px 0 0 6px; padding-left: 14px; display: flex; flex-direction: column; gap: 12px; }
+    @keyframes ueSlide { 0% { transform: translateX(-105%); } 100% { transform: translateX(210%); } }
+    @keyframes ueFloat { 0%, 100% { transform: translateX(0px); } 50% { transform: translateX(5px); } }
+    .ue-wrap { max-width: 560px; margin: 0 auto; padding-top: 4px; }
+    .ue-search-row { display: flex; gap: 8px; align-items: center; margin-bottom: 22px; }
+    .ue-search-inp { flex: 1; min-width: 0; height: 42px; border: 1px solid var(--line-2); border-radius: 999px; padding: 0 18px; font-family: var(--mono); font-size: 13.5px; background: var(--surface); color: var(--ink); outline: none; transition: border-color .15s; }
+    .ue-search-inp:focus { border-color: var(--ink); }
+    .ue-topbar { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 20px; }
+    .ue-chip { display: inline-flex; align-items: center; gap: 6px; height: 32px; padding: 0 12px; border-radius: 999px; border: 0; background: #ecece6; color: var(--ink); font-size: 12px; font-weight: 500; cursor: pointer; transition: background .14s; white-space: nowrap; }
+    .ue-chip:hover { background: #e2e2da; }
+    .ue-chip.mono { font-family: var(--mono); font-weight: 600; }
+    .ue-hero-row { display: flex; align-items: flex-end; justify-content: space-between; gap: 14px; flex-wrap: wrap; margin-bottom: 12px; }
+    .ue-big { margin: 0; font-size: clamp(28px, 6.8vw, 38px); font-weight: 700; letter-spacing: -0.035em; line-height: 1.08; color: var(--ink); font-variant-numeric: tabular-nums; }
+    .ue-eta-lbl { font-size: 13px; color: var(--ink-2); text-align: right; line-height: 1.35; }
+    .ue-eta-lbl strong { display: block; font-family: var(--mono); font-size: 12px; font-weight: 600; color: var(--ink); }
+    .ue-bar { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin: 0 0 14px; }
+    .ue-seg { position: relative; height: 4px; border-radius: 999px; background: #e2e2da; overflow: hidden; }
+    .ue-seg.done { background: var(--ink); }
+    .ue-seg.active::after { content: ""; position: absolute; inset: 0; width: 48%; border-radius: 999px; background: var(--ink); animation: ueSlide 1.55s cubic-bezier(.4, 0, .2, 1) infinite; }
+    .ue-seg.cancel { background: #cfcfc7; }
+    .ue-seg-labels { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin: -6px 0 18px; }
+    .ue-seg-labels span { font-size: 10.5px; color: var(--ink-3); text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .ue-seg-labels span.on { color: var(--ink); font-weight: 600; }
+    .ue-headline { margin: 0 0 6px; font-size: 17px; font-weight: 600; letter-spacing: -0.02em; line-height: 1.4; color: var(--ink); }
+    .ue-subline { margin: 0; font-size: 13px; line-height: 1.55; color: var(--ink-2); }
+    .ue-art { display: flex; align-items: center; justify-content: center; padding: 34px 12px 30px; }
+    .ue-art svg { width: min(260px, 76%); height: auto; display: block; }
+    .ue-art.moving svg { animation: ueFloat 2.8s ease-in-out infinite; }
+    .ue-sheet { background: var(--surface); border: 1px solid var(--line); border-radius: 26px 26px 20px 20px; padding: 12px 22px 22px; box-shadow: 0 6px 24px rgba(20, 20, 19, 0.04); }
+    .ue-grab { width: 38px; height: 4px; border-radius: 999px; background: #deded7; margin: 0 auto 18px; }
+    .ue-deliver-row { display: flex; align-items: center; gap: 14px; padding-bottom: 18px; border-bottom: 1px solid #f0f0eb; }
+    .ue-deliver-ico { width: 42px; height: 42px; border-radius: 50%; background: var(--bg); color: var(--ink); display: grid; place-items: center; flex-shrink: 0; }
+    .ue-deliver-ico svg { width: 20px; height: 20px; }
+    .ue-deliver-txt { font-size: 14px; font-weight: 500; color: var(--ink); line-height: 1.4; word-break: break-all; }
+    .ue-deliver-txt small { display: block; font-size: 12px; font-weight: 400; color: var(--ink-3); font-family: var(--mono); margin-top: 2px; }
+    .ue-kv-list { padding: 4px 0; }
+    .ue-kv { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; padding: 12px 0; border-bottom: 1px solid #f2f2ed; font-size: 13.5px; }
+    .ue-kv:last-child { border-bottom: 0; }
+    .ue-kv span { color: var(--ink-3); flex-shrink: 0; font-size: 13px; }
+    .ue-kv strong { color: var(--ink); font-weight: 500; text-align: right; word-break: break-word; font-variant-numeric: tabular-nums; }
+    .ue-tl-wrap { margin-top: 10px; padding-top: 16px; border-top: 1px solid #f0f0eb; }
+    .ue-tl-title { font-size: 12px; font-weight: 600; color: var(--ink-3); letter-spacing: 0.03em; margin: 0 0 12px; }
+    .ord-tl { border-left: 1.5px solid #e2e2da; margin: 0 0 0 5px; padding-left: 15px; display: flex; flex-direction: column; gap: 14px; }
     .ord-tl-item { position: relative; }
-    .ord-tl-item::before { content: ""; position: absolute; left: -18.5px; top: 5px; width: 8px; height: 8px; border-radius: 50%; background: var(--ink); }
+    .ord-tl-item::before { content: ""; position: absolute; left: -19.5px; top: 5px; width: 7px; height: 7px; border-radius: 50%; background: var(--ink-3); }
+    .ord-tl-item:first-child::before { background: var(--ink); box-shadow: 0 0 0 3px #ecece6; }
     .ord-tl-t { font-family: var(--mono); font-size: 11px; color: var(--ink-3); }
-    .ord-tl-s { font-size: 13px; font-weight: 600; color: var(--ink); margin-top: 1px; }
+    .ord-tl-s { font-size: 13.5px; font-weight: 600; color: var(--ink); margin-top: 1px; }
     .ord-tl-n { font-size: 12.5px; color: var(--ink-2); margin-top: 2px; line-height: 1.5; }
-    .ord-created-box { margin-top: 12px; padding: 14px; border: 1px solid var(--ink); border-radius: 14px; background: var(--surface-2); }
-    .ord-mine-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 12px 0; border-bottom: 1px solid var(--line); cursor: pointer; }
-    .ord-mine-row:last-child { border-bottom: 0; padding-bottom: 0; }
-    @media (max-width: 540px) { .flow-strip { grid-template-columns: repeat(2, 1fr); } .ord-steps { font-size: 10.5px; } .ord-card { padding: 16px; } }
+    .ue-cta-soft { width: 100%; height: 46px; border: 0; border-radius: 12px; background: #f2f2ee; color: var(--ink); font-size: 14px; font-weight: 600; cursor: pointer; margin-top: 18px; transition: background .14s; }
+    .ue-cta-soft:hover { background: #e8e8e2; }
+    .ord-badge { display: inline-flex; align-items: center; padding: 3px 10px; border-radius: 999px; font-size: 11.5px; font-weight: 600; background: var(--ink); color: #fff; white-space: nowrap; }
+    .ord-badge.muted { background: #ecece6; color: var(--ink-2); }
+    .ord-created-box { margin-top: 12px; padding: 14px; border-top: 1px solid var(--line); }
+    .ord-mine-wrap { margin-top: 28px; }
+    .ord-mine-lbl { font-size: 11.5px; font-weight: 600; color: var(--ink-3); letter-spacing: 0.03em; margin: 0 0 8px 4px; }
+    .ord-mine-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 4px; border-bottom: 1px solid var(--line); cursor: pointer; transition: opacity .14s; }
+    .ord-mine-row:hover { opacity: 0.72; }
+    .ord-mine-row:last-child { border-bottom: 0; }
+    .ue-empty-hint { padding: 48px 16px; text-align: center; color: var(--ink-3); font-size: 13.5px; line-height: 1.7; }
+    @media (prefers-reduced-motion: reduce) { .ue-seg.active::after, .ue-art.moving svg { animation: none; } }
+    @media (max-width: 540px) { .flow-strip { grid-template-columns: repeat(2, 1fr); } .ue-sheet { padding: 12px 16px 18px; border-radius: 22px 22px 18px 18px; } .ue-seg-labels span { font-size: 10px; } .ue-art { padding: 26px 8px 22px; } }
 
     .list { display: flex; flex-direction: column; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-card); overflow: hidden; box-shadow: 0 1px 2px rgba(20, 20, 19, 0.025); }
     .lrow { display: grid; grid-template-columns: 120px 1fr auto; gap: 16px; align-items: center; padding: 10px 16px 10px 10px; border-bottom: 1px solid var(--line); cursor: pointer; transition: background 0.14s; }
@@ -1016,19 +1055,19 @@
         </div>
       </div>
 
-      <div id="custom-pane-track" style="display:none;max-width:740px;margin:0 auto;">
-        <div class="panel">
-          <h3>查询定制订单进度</h3>
-          <p style="font-size:12.5px;color:var(--ink-2);margin:0 0 12px;">输入下单时获得的定制单号（如 <code style="font-family:var(--mono);">OD-261225-A3F8</code>），实时查看制作进度与邮件交付状态。</p>
-          <form id="ord-search-form" style="display:flex;gap:8px;flex-wrap:wrap;">
-            <input id="ord-search-inp" placeholder="输入定制单号，如 OD-261225-XXXX" style="flex:1;min-width:200px;height:40px;border:1px solid var(--line-2);border-radius:999px;padding:0 16px;font-family:var(--mono);font-size:13.5px;background:var(--bg);outline:none;" />
-            <button type="submit" class="btn-ink" style="height:40px;padding:0 22px;">查询进度</button>
-          </form>
-          <div id="ord-lookup-result"></div>
+      <div id="custom-pane-track" class="ue-wrap" style="display:none;">
+        <form id="ord-search-form" class="ue-search-row">
+          <input id="ord-search-inp" class="ue-search-inp" placeholder="输入定制单号，如 OD-261225-A3F8" />
+          <button type="submit" class="btn-ink" style="height:42px;padding:0 22px;flex-shrink:0;">查询</button>
+        </form>
+        <div id="ord-lookup-result">
+          <div class="ue-empty-hint">
+            输入你的定制单号，实时查看制作进度与 PDF 邮件投递状态。
+          </div>
         </div>
 
-        <div class="panel" id="ord-mine-panel" style="display:none;">
-          <h3>我的定制订单</h3>
+        <div class="ord-mine-wrap" id="ord-mine-panel" style="display:none;">
+          <div class="ord-mine-lbl">我的定制订单</div>
           <div id="ord-mine-list"></div>
         </div>
       </div>
@@ -3480,34 +3519,136 @@
       }
       if (sub === "track") loadMyCustomOrders();
     }
+    const ORD_SHORT_LABELS = ["待确认", "制作中", "待验收", "已交付"];
+    const ORD_HEADLINES = {
+      "待确认": "正在确认需求与排期...",
+      "制作中": "正在为您绘制矢量涂装与细节...",
+      "待验收": "成品初稿已完成，等待您验收...",
+      "已通过邮件交付": "已通过电子邮件投递高清 PDF",
+      "已取消": "该定制订单已取消",
+    };
+    function orderStageSVG(status) {
+      if (status === "已通过邮件交付") {
+        return `<svg viewBox="0 0 260 128" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <rect x="64" y="42" width="132" height="74" rx="12" fill="#fff" stroke="#141413" stroke-width="2"/>
+          <path d="M68 48L130 88L192 48" stroke="#141413" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M168 18L204 28L178 44L174 34L168 18Z" fill="#141413"/>
+          <path d="M140 36C148 31 157 28 164 26" stroke="#b6b6ae" stroke-width="1.8" stroke-dasharray="4 4" stroke-linecap="round"/>
+          <circle cx="196" cy="94" r="14" fill="#141413"/>
+          <path d="M190 94L194.2 98.2L202.5 90" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>`;
+      }
+      if (status === "待验收") {
+        return `<svg viewBox="0 0 260 128" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <line x1="28" y1="98" x2="232" y2="98" stroke="#dfdfd7" stroke-width="1.5" stroke-dasharray="4 5"/>
+          <path d="M36 74C46 66 64 64 88 64H168L196 34H208L192 64H218C223 64 226 67 224 72C222 76 218 78 212 78H56C44 78 36 76 36 74Z" fill="#fff" stroke="#141413" stroke-width="2" stroke-linejoin="round"/>
+          <path d="M106 72L134 86H150L132 72" fill="#ecece6" stroke="#141413" stroke-width="1.8" stroke-linejoin="round"/>
+          <circle cx="62" cy="70" r="2.2" fill="#141413"/><circle cx="72" cy="70" r="2.2" fill="#141413"/>
+          <circle cx="192" cy="44" r="17" fill="#fff" stroke="#141413" stroke-width="2"/>
+          <path d="M185 44L190 49L199 39" stroke="#141413" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>`;
+      }
+      if (status === "待确认") {
+        return `<svg viewBox="0 0 260 128" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <rect x="78" y="20" width="104" height="92" rx="12" fill="#fff" stroke="#141413" stroke-width="2"/>
+          <rect x="106" y="12" width="48" height="16" rx="6" fill="#ecece6" stroke="#141413" stroke-width="2"/>
+          <line x1="98" y1="48" x2="162" y2="48" stroke="#141413" stroke-width="2" stroke-linecap="round"/>
+          <line x1="98" y1="66" x2="152" y2="66" stroke="#b9b9b1" stroke-width="2" stroke-linecap="round"/>
+          <line x1="98" y1="84" x2="138" y2="84" stroke="#b9b9b1" stroke-width="2" stroke-linecap="round"/>
+          <path d="M168 78L200 66L182 96L179 84L168 78Z" fill="#141413"/>
+        </svg>`;
+      }
+      if (status === "已取消") {
+        return `<svg viewBox="0 0 260 128" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <line x1="40" y1="84" x2="220" y2="84" stroke="#d4d4cc" stroke-width="2" stroke-linecap="round"/>
+          <circle cx="130" cy="54" r="22" fill="#fff" stroke="#a6a69e" stroke-width="2"/>
+          <path d="M122 46L138 62M138 46L122 62" stroke="#a6a69e" stroke-width="2.2" stroke-linecap="round"/>
+        </svg>`;
+      }
+      // 制作中 (default): sleek right-to-left aircraft side profile with blueprint ticks
+      return `<svg viewBox="0 0 260 128" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <line x1="22" y1="100" x2="238" y2="100" stroke="#dfdfd7" stroke-width="1.5"/>
+        <path d="M40 100V94M64 100V96M88 100V94M112 100V96M136 100V94M160 100V96M184 100V94M208 100V96" stroke="#c8c8bf" stroke-width="1.4" stroke-linecap="round"/>
+        <path d="M26 68C38 56 58 53 84 53H172L204 20H220L202 53H226C231 53 234 57 232 63C230 69 224 72 216 72H48C34 72 26 70 26 68Z" fill="#fff" stroke="#141413" stroke-width="2" stroke-linejoin="round"/>
+        <path d="M102 63L138 82H158L134 63" fill="#141413"/>
+        <rect x="40" y="59" width="11" height="5" rx="2.5" fill="#141413"/>
+        <circle cx="64" cy="61" r="1.8" fill="#141413"/><circle cx="74" cy="61" r="1.8" fill="#141413"/><circle cx="84" cy="61" r="1.8" fill="#141413"/><circle cx="94" cy="61" r="1.8" fill="#141413"/><circle cx="152" cy="61" r="1.8" fill="#141413"/><circle cx="162" cy="61" r="1.8" fill="#141413"/><circle cx="172" cy="61" r="1.8" fill="#141413"/>
+        <path d="M188 53L209 28" stroke="#dfdfd7" stroke-width="1.6" stroke-linecap="round"/>
+      </svg>`;
+    }
+
     function renderOrderCard(o) {
       if (!o || !o.found) {
-        return `<div class="empty" style="margin-top:14px;padding:24px;">${esc(o?.error || "未查到该订单。")}</div>`;
+        return `<div class="ue-empty-hint">${esc(o?.error || "未查到该单号，请核对后重试。")}</div>`;
       }
       const isCancel = o.status === "已取消";
+      const isDone = o.status === "已通过邮件交付";
       const idx = ORD_STEPS.indexOf(o.status);
+      const pct = Math.max(0, Math.min(100, Number(o.progress_pct || 0)));
       const tl = Array.isArray(o.timeline) ? [...o.timeline].reverse() : [];
-      return `<div class="ord-card">
-        <div class="ord-hd">
-          <div>
-            <div style="font-size:11px;color:var(--ink-3);margin-bottom:2px;">定制单号</div>
-            <div class="ord-no">${esc(o.order_no)}</div>
+      const segs = [0, 1, 2, 3].map(i => {
+        if (isCancel) return `<div class="ue-seg cancel"></div>`;
+        if (isDone || i < idx) return `<div class="ue-seg done"></div>`;
+        if (i === idx) return `<div class="ue-seg active"></div>`;
+        return `<div class="ue-seg"></div>`;
+      }).join("");
+      const segLabels = ORD_SHORT_LABELS.map((lbl, i) => `<span class="${!isCancel && (isDone || i <= idx) ? "on" : ""}">${lbl}</span>`).join("");
+      const bigTitle = isCancel ? "已取消" : (isDone ? "已交付" : `${pct}%`);
+      const rightMeta = isDone
+        ? `PDF 邮件投递完成<strong>${esc(fmtShortDate(o.delivered_at || o.updated_at))}</strong>`
+        : (o.estimated_days ? `预计制作工期<strong>${esc(o.estimated_days)}</strong>` : `当前进度状态<strong>${esc(o.status)}</strong>`);
+      const mailIco = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2.5"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>`;
+      return `
+        <div class="ue-topbar">
+          <button type="button" class="ue-chip mono" data-ue-copy="${esc(o.order_no)}" title="点击复制单号">${esc(o.order_no)}</button>
+          <div style="display:flex;gap:8px;">
+            <button type="button" class="ue-chip" data-ue-refresh="${esc(o.order_no)}">刷新</button>
           </div>
-          <span class="ord-badge ${isCancel ? "muted" : ""}">${esc(o.status)}</span>
         </div>
-        <div class="ord-bar-bg"><div class="ord-bar-fill" style="width:${Math.max(0, Math.min(100, Number(o.progress_pct || 0)))}%;"></div></div>
-        ${isCancel ? "" : `<div class="ord-steps">${ORD_STEPS.map((st, i) => `<div class="ord-st ${idx >= i ? "done" : ""}"><i></i>${st}</div>`).join("")}</div>`}
-        <div class="prof-info-grid">
-          <div class="prof-cell"><span>机型</span><strong>${esc(o.aircraft)}</strong></div>
-          <div class="prof-cell"><span>航司 / 涂装</span><strong>${esc(o.livery)}</strong></div>
-          <div class="prof-cell"><span>规格 / 比例</span><strong>${esc(o.tier)} · ${esc(o.scale)}</strong></div>
-          <div class="prof-cell"><span>接收 PDF 邮箱</span><strong>${esc(o.contact_email_masked || "—")}</strong></div>
-          <div class="prof-cell"><span>参考报价</span><strong>${esc(o.quoted_price || "待确认")}</strong></div>
-          <div class="prof-cell"><span>下单时间</span><strong>${esc(fmtDateTime(o.created_at))}</strong></div>
+
+        <div class="ue-hero-row">
+          <h2 class="ue-big">${esc(bigTitle)}</h2>
+          <div class="ue-eta-lbl">${rightMeta}</div>
         </div>
-        ${o.status_note ? `<div style="margin-top:12px;padding:11px 14px;background:var(--bg);border:1px solid var(--line);border-radius:12px;font-size:13px;color:var(--ink);line-height:1.55;"><strong>当前说明：</strong>${esc(o.status_note)}</div>` : ""}
-        ${tl.length ? `<div style="margin-top:16px;"><div style="font-size:12px;font-weight:600;color:var(--ink-2);">进度时间线</div><div class="ord-tl">${tl.map(item => `<div class="ord-tl-item"><div class="ord-tl-t">${esc(fmtDateTime(item.time))}</div><div class="ord-tl-s">${esc(item.status || "")}</div>${item.note ? `<div class="ord-tl-n">${esc(item.note)}</div>` : ""}</div>`).join("")}</div></div>` : ""}
-      </div>`;
+
+        <div class="ue-bar" role="progressbar" aria-valuenow="${pct}" aria-valuemin="0" aria-valuemax="100">${segs}</div>
+        ${isCancel ? "" : `<div class="ue-seg-labels">${segLabels}</div>`}
+
+        <h3 class="ue-headline">${esc(ORD_HEADLINES[o.status] || o.status)}</h3>
+        <p class="ue-subline">${esc(o.status_note || `最近更新：${fmtDateTime(o.updated_at || o.created_at)}`)}</p>
+
+        <div class="ue-art ${o.status === "制作中" ? "moving" : ""}">${orderStageSVG(o.status)}</div>
+
+        <div class="ue-sheet">
+          <div class="ue-grab" aria-hidden="true"></div>
+          <div class="ue-deliver-row">
+            <div class="ue-deliver-ico">${mailIco}</div>
+            <div class="ue-deliver-txt">
+              ${isDone ? "已通过电子邮件投递高清矢量 PDF" : "成品将通过电子邮件投递高清 PDF"}
+              <small>${esc(o.contact_email_masked || "—")}</small>
+            </div>
+          </div>
+
+          <div class="ue-kv-list">
+            <div class="ue-kv"><span>期望机型</span><strong>${esc(o.aircraft)}</strong></div>
+            <div class="ue-kv"><span>航司 / 涂装</span><strong>${esc(o.livery)}${o.registration ? " · " + esc(o.registration) : ""}</strong></div>
+            <div class="ue-kv"><span>规格与比例</span><strong>${esc(o.tier)} · ${esc(o.scale)}</strong></div>
+            <div class="ue-kv"><span>参考报价</span><strong>${esc(o.quoted_price || "待确认")}</strong></div>
+            <div class="ue-kv"><span>下单时间</span><strong style="font-family:var(--mono);font-size:12.5px;">${esc(fmtDateTime(o.created_at))}</strong></div>
+          </div>
+
+          ${tl.length ? `<div class="ue-tl-wrap">
+            <div class="ue-tl-title">进度记录</div>
+            <div class="ord-tl">${tl.map(item => `<div class="ord-tl-item">
+              <div class="ord-tl-t">${esc(fmtDateTime(item.time))}</div>
+              <div class="ord-tl-s">${esc(item.status || "")}</div>
+              ${item.note ? `<div class="ord-tl-n">${esc(item.note)}</div>` : ""}
+            </div>`).join("")}</div>
+          </div>` : ""}
+
+          <button type="button" class="ue-cta-soft" data-ue-copy="${esc(o.order_no)}">复制单号 · 联系创作者核对（小红书 9137830815）</button>
+        </div>
+      `;
     }
     async function loadMyCustomOrders() {
       const panel = $("#ord-mine-panel"), list = $("#ord-mine-list");
@@ -3535,6 +3676,8 @@
       const { data, error } = await S.sb.rpc("lookup_custom_order", { p_order_no: code });
       if (error) { box.innerHTML = `<div class="empty" style="margin-top:14px;">查询失败：${esc(error.message)}</div>`; return; }
       box.innerHTML = renderOrderCard(data);
+      $$("[data-ue-copy]", box).forEach(b => b.addEventListener("click", () => copy(b.dataset.ueCopy, `已复制单号：${b.dataset.ueCopy}`)));
+      $$("[data-ue-refresh]", box).forEach(b => b.addEventListener("click", () => runOrderLookup(b.dataset.ueRefresh)));
     }
 
     function updateQuote() {
