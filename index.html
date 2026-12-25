@@ -176,14 +176,11 @@
     .view.active { display: block; animation: fade .18s ease; }
     @keyframes fade { from { opacity: 0; } to { opacity: 1; } }
 
-    .hero-open { padding: 4px 0 28px; border-bottom: 1px solid var(--line); margin-bottom: 24px; display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; flex-wrap: wrap; }
-    .hero-open h1 { margin: 0 0 8px; font-size: clamp(26px, 3vw, 34px); font-weight: 600; letter-spacing: -0.03em; line-height: 1.15; }
-    .hero-sub { margin: 0; font-size: 13.5px; color: var(--ink-2); }
-    .hero-sub button { border: 0; background: transparent; padding: 0; font-family: var(--mono); font-size: 12.5px; color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
-    .hero-nums { display: flex; align-items: baseline; gap: 24px; flex-wrap: wrap; font-family: var(--mono); }
-    .hn-item { display: flex; flex-direction: column; }
-    .hn-val { font-size: 20px; font-weight: 600; letter-spacing: -0.02em; line-height: 1.2; }
-    .hn-lbl { font-family: var(--sans); font-size: 11.5px; color: var(--ink-3); }
+    .hero-open { padding: 2px 0 22px; border-bottom: 1px solid var(--line); margin-bottom: 22px; }
+    .hero-nums { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; font-family: var(--mono); }
+    .hn-item { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 14px 18px; display: flex; flex-direction: column; gap: 2px; }
+    .hn-val { font-size: clamp(22px, 2.8vw, 30px); font-weight: 600; letter-spacing: -0.03em; line-height: 1.15; color: var(--ink); font-variant-numeric: tabular-nums; }
+    .hn-lbl { font-family: var(--sans); font-size: 12px; color: var(--ink-3); font-weight: 500; }
 
     .global-dl-note { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 10px 14px; font-size: 12.5px; color: var(--ink-2); margin-bottom: 18px; display: none; }
     .global-dl-note.show { display: block; }
@@ -452,9 +449,10 @@
     }
     @media (max-width: 540px) {
       .wrap { padding: 18px 12px 44px; }
-      .hero-open { gap: 14px; margin-bottom: 18px; }
-      .hero-nums { gap: 18px; }
-      .hn-val { font-size: 18px; }
+      .hero-open { padding: 0 0 16px; margin-bottom: 16px; }
+      .hero-nums { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+      .hn-item { padding: 11px 14px; border-radius: 10px; }
+      .hn-val { font-size: 21px; }
       .seg { max-width: 100%; overflow-x: auto; scrollbar-width: none; }
       .seg::-webkit-scrollbar { display: none; }
       .seg button { padding: 5px 10px; font-size: 12px; }
@@ -531,12 +529,6 @@
     <!-- ========== 档案库 ========== -->
     <section class="view active" id="view-archive">
       <div class="hero-open">
-        <div>
-          <h1 id="hero-title">航空纸模免费图纸</h1>
-          <p class="hero-sub">
-            创作者「<span id="hero-brand">谁说这豆老啊</span>」（小红书 <button data-copy="9137830815" id="hero-xhs-btn">9137830815</button> · 大号 <span id="hero-main-acc">@momo</span>）· 原创涂装与社区精选分开陈列
-          </p>
-        </div>
         <div class="hero-nums">
           <div class="hn-item"><span class="hn-val" id="st-total">—</span><span class="hn-lbl">图纸</span></div>
           <div class="hn-item"><span class="hn-val" id="st-orig">—</span><span class="hn-lbl">我的原创</span></div>
@@ -1195,21 +1187,21 @@
         if (c.globalDisabledNotice) $("#global-dl-note").textContent = c.globalDisabledNotice;
         $("#global-dl-note").classList.toggle("show", !S.downloadsEnabled);
         if (c.siteTitle) document.title = c.siteTitle;
-        if (c.heroTitle) $("#hero-title").textContent = c.heroTitle;
+        if (c.heroTitle && $("#hero-title")) $("#hero-title").textContent = c.heroTitle;
         if (c.brandName) {
           if (!S.user) $("#hd-brand").textContent = c.brandName;
-          $("#hero-brand").textContent = c.brandName;
+          if ($("#hero-brand")) $("#hero-brand").textContent = c.brandName;
           $("#ft-brand").textContent = c.brandName;
           if ($("#ft-legal-brand")) $("#ft-legal-brand").textContent = c.brandName;
         }
         if (c.mainAccount) {
-          $("#hero-main-acc").textContent = c.mainAccount;
+          if ($("#hero-main-acc")) $("#hero-main-acc").textContent = c.mainAccount;
           if ($("#ft-main-acc")) $("#ft-main-acc").textContent = c.mainAccount;
         }
         if (c.baseSource && $("#ft-source")) $("#ft-source").textContent = c.baseSource;
         const soc = c.social || {};
         if (soc.xhsId) {
-          $("#hero-xhs-btn").textContent = soc.xhsId; $("#hero-xhs-btn").dataset.copy = soc.xhsId;
+          if ($("#hero-xhs-btn")) { $("#hero-xhs-btn").textContent = soc.xhsId; $("#hero-xhs-btn").dataset.copy = soc.xhsId; }
           if ($("#ft-xhs-id")) $("#ft-xhs-id").textContent = soc.xhsId;
           if ($("#ft-xhs-copy")) { $("#ft-xhs-copy").textContent = soc.xhsId; $("#ft-xhs-copy").dataset.copy = soc.xhsId; }
         }
@@ -2213,7 +2205,7 @@
           <div>
             <div class="m-author">${esc(p.author_name)}</div>
             <p class="m-text">${esc(p.content)}</p>
-            ${linked ? `<div class="m-model-card" data-open-model="${esc(linked.id)}"><img src="./${esc(linked.cover)}?v=20261232" alt="" loading="lazy" /><div>${esc(linked.id)} · ${esc(linked.name)}</div></div>` : ""}
+            ${linked ? `<div class="m-model-card" data-open-model="${esc(linked.id)}"><img src="./${esc(linked.cover)}?v=20261233" alt="" loading="lazy" /><div>${esc(linked.id)} · ${esc(linked.name)}</div></div>` : ""}
             <div class="m-meta-bar">
               <div class="m-time"><span>${relTime(p.created_at)}</span>${canDel ? `<button class="m-del" data-del-post="${esc(p.id)}">删除</button>` : ""}</div>
               <div class="m-popover" id="pop-${esc(p.id)}"><button data-like="${esc(p.id)}">${likedByMe ? "取消" : "赞"}</button><span class="sep"></span><button data-reply="${esc(p.id)}">评论</button></div>
@@ -2336,7 +2328,7 @@
     function cardHTML(m) {
       const ok = canDownload(m);
       return `<article class="card" data-detail="${esc(m.id)}">
-        <div class="card-img"><img src="./${esc(m.cover)}?v=20261232" alt="${esc(m.name)}" loading="lazy" width="800" height="450" /></div>
+        <div class="card-img"><img src="./${esc(m.cover)}?v=20261233" alt="${esc(m.name)}" loading="lazy" width="800" height="450" /></div>
         <div class="card-txt">
           <div class="card-top"><span>${esc(m.id)} · ${esc(m.scale)} · ${esc(m.tier)}</span><span>${m.pages}页</span></div>
           <h3 class="card-name">${esc(m.name)}</h3>
@@ -2352,7 +2344,7 @@
     function listRowHTML(m) {
       const ok = canDownload(m);
       return `<article class="lrow" data-detail="${esc(m.id)}">
-        <div class="lthumb"><img src="./${esc(m.cover)}?v=20261232" alt="${esc(m.name)}" loading="lazy" /></div>
+        <div class="lthumb"><img src="./${esc(m.cover)}?v=20261233" alt="${esc(m.name)}" loading="lazy" /></div>
         <div style="min-width:0;">
           <div class="ltitle">${esc(m.name)}</div>
           <div class="lmeta"><span>${esc(m.id)}</span><span>${esc(m.isOriginal ? "原创" : (m.designer || "社区"))}</span><span>${esc(m.scale)}</span><span>${m.pages}页</span><span>${m.sizeMB.toFixed(1)}MB</span></div>
@@ -2393,7 +2385,7 @@
       const ok = canDownload(m);
       $("#dm-title").textContent = m.id + " · " + m.name;
       $("#dm-body").innerHTML = `
-        <div class="d-img"><img src="./${esc(m.cover)}?v=20261232" alt="${esc(m.name)}" /></div>
+        <div class="d-img"><img src="./${esc(m.cover)}?v=20261233" alt="${esc(m.name)}" /></div>
         <div class="d-grid">
           <div class="d-cell"><span>来源区分</span><strong>${m.isOriginal ? "原创设计" : "其他设计者"}</strong></div>
           <div class="d-cell"><span>设计作者</span><strong>${esc(m.designer || (m.isOriginal ? "谁说这豆老啊" : "社区"))}</strong></div>
