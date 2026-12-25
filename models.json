@@ -5529,7 +5529,8 @@
         "1:120"
       ],
       "designer": "社区设计者",
-      "coverType": "real"
+      "coverType": "real",
+      "downloadStatus": "unavailable"
     },
     {
       "id": "PM-198",
