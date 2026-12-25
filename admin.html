@@ -166,6 +166,7 @@
         <button class="sn-btn active" data-pane="overview">概览</button>
         <button class="sn-btn" data-pane="models">图纸与 PDF 管理</button>
         <button class="sn-btn" data-pane="users">账号与权限</button>
+        <button class="sn-btn" data-pane="profile-logs">资料变更记录</button>
         <button class="sn-btn" data-pane="login-logs">登录记录</button>
         <button class="sn-btn" data-pane="download-logs">下载记录</button>
         <button class="sn-btn" data-pane="wishes">许愿池管理</button>
@@ -394,6 +395,48 @@
             <table>
               <thead><tr><th>时间</th><th>下载人</th><th>图纸</th><th>下载线路</th><th>IP / 归属地</th><th>设备 / 站点</th><th>操作</th></tr></thead>
               <tbody id="dl-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3d. 资料变更记录 -->
+      <section class="pane" id="pane-profile-logs">
+        <div class="pane-head">
+          <div><h2>资料变更记录</h2><p>审计所有用户的昵称（7天3次）、NetID（1年1次·邮箱验证）、头像、个性签名及密码修改记录。</p></div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button class="btn-line" id="pl-export">导出 CSV</button>
+            <button class="btn-line" id="pl-refresh">刷新</button>
+          </div>
+        </div>
+        <div class="stats">
+          <div class="stat"><div class="stat-v" id="pl-total">0</div><div class="stat-k">变更记录总数</div></div>
+          <div class="stat"><div class="stat-v" id="pl-today">0</div><div class="stat-k">今日变更</div></div>
+          <div class="stat"><div class="stat-v" id="pl-id-cnt">0</div><div class="stat-k">昵称 / NetID</div></div>
+          <div class="stat"><div class="stat-v" id="pl-otp-cnt">0</div><div class="stat-k">邮箱验证操作</div></div>
+        </div>
+        <div class="card">
+          <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:12px;">
+            <input id="pl-q" placeholder="搜索昵称 / NetID / 邮箱 / 旧值 / 新值 / IP..." style="flex:1;min-width:200px;height:34px;border:1px solid var(--line-2);border-radius:8px;padding:0 11px;background:var(--bg);" />
+            <select id="pl-field" style="height:34px;border:1px solid var(--line-2);border-radius:8px;padding:0 10px;background:var(--bg);">
+              <option value="all">全部字段</option>
+              <option value="display_name">昵称</option>
+              <option value="net_id">NetID</option>
+              <option value="avatar">头像</option>
+              <option value="bio">个性签名</option>
+              <option value="password">密码</option>
+            </select>
+            <select id="pl-verify" style="height:34px;border:1px solid var(--line-2);border-radius:8px;padding:0 10px;background:var(--bg);">
+              <option value="all">全部方式</option>
+              <option value="email_otp">邮箱验证</option>
+              <option value="session">站内修改</option>
+              <option value="admin">管理员后台</option>
+            </select>
+          </div>
+          <div class="tbl-wrap" style="border:0;">
+            <table>
+              <thead><tr><th>时间</th><th>账号（昵称 / @NetID / 邮箱）</th><th>变更字段</th><th>变更内容（旧值 → 新值）</th><th>验证方式</th><th>IP / 设备</th><th>操作</th></tr></thead>
+              <tbody id="pl-tbody"></tbody>
             </table>
           </div>
         </div>
@@ -818,7 +861,7 @@
         const isSelf = A.user && u.id === A.user.id;
         return `<tr data-u-row="${esc(u.id)}">
           <td class="mono">${esc(u.net_id || "—")}</td>
-          <td><strong>${esc(u.display_name || "—")}</strong>${u.bio ? `<div style="font-size:11px;color:var(--ink-3);max-width:160px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${esc(u.bio)}</div>` : ""}</td>
+          <td><div style="display:flex;align-items:center;gap:8px;"><span style="width:28px;height:28px;border-radius:8px;background:${esc(u.avatar_color || "#141413")};color:#fff;font-size:12px;font-weight:600;display:grid;place-items:center;overflow:hidden;flex-shrink:0;">${u.avatar_url && /^https:\/\//i.test(u.avatar_url) ? `<img src="${esc(u.avatar_url)}" alt="" style="width:100%;height:100%;object-fit:cover;display:block;" />` : esc((u.display_name || "友").slice(0,1).toUpperCase())}</span><div style="min-width:0;"><strong>${esc(u.display_name || "—")}</strong>${u.bio ? `<div style="font-size:11px;color:var(--ink-3);max-width:160px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${esc(u.bio)}</div>` : ""}</div></div></td>
           <td class="mono" style="font-size:12px;">${esc(u.email || "—")}</td>
           <td>
             <span class="tag ${u.role === "admin" ? "on" : ""}" style="${u.role === "admin" ? "background:#141413;color:#fff;border-color:#141413;" : ""}">${u.role === "admin" ? "管理员" : "普通用户"}</span>
@@ -1071,6 +1114,58 @@
       }));
     }
 
+    const PL_FIELD_LABEL = { display_name: "昵称", net_id: "NetID", avatar: "头像", password: "密码", bio: "个性签名" };
+    const PL_VERIFY_LABEL = { session: "站内修改", email_otp: "邮箱验证", admin: "管理员后台" };
+    function filteredProfileLogs() {
+      const q = ($("#pl-q")?.value || "").trim().toLowerCase();
+      const fld = $("#pl-field")?.value || "all";
+      const ver = $("#pl-verify")?.value || "all";
+      return (A.profileLogs || []).filter(r => {
+        if (fld !== "all" && r.field_name !== fld) return false;
+        if (ver !== "all" && r.verified_by !== ver) return false;
+        if (!q) return true;
+        return [r.display_name, r.net_id, r.email, r.old_value, r.new_value, r.ip, r.region, r.device, PL_FIELD_LABEL[r.field_name]].join(" ").toLowerCase().includes(q);
+      });
+    }
+    function renderProfileLogs() {
+      const all = A.profileLogs || [];
+      const rows = filteredProfileLogs();
+      const todayKey = new Date().toISOString().slice(0, 10);
+      if ($("#pl-total")) $("#pl-total").textContent = all.length;
+      if ($("#pl-today")) $("#pl-today").textContent = all.filter(r => String(r.created_at || "").slice(0, 10) === todayKey).length;
+      if ($("#pl-id-cnt")) $("#pl-id-cnt").textContent = all.filter(r => r.field_name === "display_name" || r.field_name === "net_id").length;
+      if ($("#pl-otp-cnt")) $("#pl-otp-cnt").textContent = all.filter(r => r.verified_by === "email_otp").length;
+      const tb = $("#pl-tbody");
+      if (!tb) return;
+      tb.innerHTML = rows.map(r => `<tr>
+        <td class="mono" style="white-space:nowrap;font-size:11.5px;">${fmtTimeShort(r.created_at)}</td>
+        <td>
+          <strong>${esc(r.display_name || "—")}</strong>
+          ${r.net_id ? `<span class="mono" style="font-size:11px;color:var(--ink-3);margin-left:4px;">@${esc(r.net_id)}</span>` : ""}
+          <div class="mono" style="font-size:11px;color:var(--ink-3);">${esc(r.email || "—")}</div>
+        </td>
+        <td><span class="pill">${esc(PL_FIELD_LABEL[r.field_name] || r.field_name)}</span></td>
+        <td style="font-size:12px;max-width:280px;word-break:break-word;">
+          <span style="color:var(--ink-3);text-decoration:line-through;">${esc(r.old_value || "—")}</span>
+          <span style="color:var(--ink-3);margin:0 5px;">→</span>
+          <strong>${esc(r.new_value || "—")}</strong>
+        </td>
+        <td><span class="pill" style="${r.verified_by === "email_otp" ? "background:#141413;color:#fff;border-color:#141413;" : ""}">${esc(PL_VERIFY_LABEL[r.verified_by] || r.verified_by)}</span></td>
+        <td style="font-size:11.5px;">
+          <div class="mono">${esc(r.ip || "—")}</div>
+          <div style="color:var(--ink-3);">${esc(r.device || r.region || "—")}</div>
+        </td>
+        <td><button class="btn-del" data-pl-del="${esc(r.id)}">删除</button></td>
+      </tr>`).join("") || `<tr><td colspan="7" style="color:var(--ink-3);">暂无资料变更记录</td></tr>`;
+      $$("[data-pl-del]").forEach(btn => btn.addEventListener("click", async () => {
+        const { error } = await A.sb.from("profile_change_logs").delete().eq("id", btn.dataset.plDel);
+        if (error) { toast("删除失败：" + error.message); return; }
+        A.profileLogs = (A.profileLogs || []).filter(x => x.id !== btn.dataset.plDel);
+        renderProfileLogs();
+        toast("已删除变更记录");
+      }));
+    }
+
     async function refreshSupabaseData() {
       if (!A.sb) return;
       let users = [];
@@ -1081,7 +1176,7 @@
         const uRes = await A.sb.from("profiles").select("*").order("created_at", { ascending: false });
         users = uRes.data || [];
       }
-      const [wRes, pRes, cRes, lRes, chRes, frRes, llRes, dlRes, ssRes] = await Promise.all([
+      const [wRes, pRes, cRes, lRes, chRes, frRes, llRes, dlRes, ssRes, plRes] = await Promise.all([
         A.sb.from("wishes").select("*").order("votes_count", { ascending: false }),
         A.sb.from("moments_posts").select("*").order("created_at", { ascending: false }),
         A.sb.from("moments_comments").select("*").order("created_at", { ascending: true }),
@@ -1091,6 +1186,7 @@
         A.sb.from("login_logs").select("*").order("created_at", { ascending: false }).limit(500),
         A.sb.from("download_logs").select("*").order("created_at", { ascending: false }).limit(1000),
         A.sb.from("user_sessions").select("*").order("created_at", { ascending: false }).limit(300),
+        A.sb.from("profile_change_logs").select("*").order("created_at", { ascending: false }).limit(500),
       ]);
       const wishes = wRes.data || [];
       const posts = pRes.data || [];
@@ -1101,6 +1197,7 @@
       A.loginLogs = llRes.data || [];
       A.downloadLogs = dlRes.data || [];
       A.userSessions = ssRes.data || [];
+      A.profileLogs = plRes.data || [];
       const userMap = Object.fromEntries(users.map(u => [u.id, u]));
       A.users = users; A.wishes = wishes; A.posts = posts; A.comments = comments;
       $("#ov-users").textContent = users.length;
@@ -1110,6 +1207,7 @@
       renderLoginLogs();
       renderUserSessions();
       renderDownloadLogs();
+      renderProfileLogs();
 
       // Wishes table (full edit + quick status + delete)
       $("#w-tbody").innerHTML = wishes.map(w => `<tr>
@@ -1720,6 +1818,19 @@
         downloadCsv(`download-logs-${new Date().toISOString().slice(0,10)}.csv`,
           ["时间","下载人","NetID","邮箱","图纸编号","图纸名称","文件名","下载线路","IP","归属地","设备","来源站点"], rows);
       });
+      $("#pl-refresh")?.addEventListener("click", refreshSupabaseData);
+      $("#pl-q")?.addEventListener("input", renderProfileLogs);
+      $("#pl-field")?.addEventListener("change", renderProfileLogs);
+      $("#pl-verify")?.addEventListener("change", renderProfileLogs);
+      $("#pl-export")?.addEventListener("click", () => {
+        const rows = filteredProfileLogs().map(r => [
+          fmtTimeShort(r.created_at), r.display_name || "", r.net_id || "", r.email || "",
+          PL_FIELD_LABEL[r.field_name] || r.field_name, r.old_value || "", r.new_value || "",
+          PL_VERIFY_LABEL[r.verified_by] || r.verified_by, r.ip || "", r.region || "", r.device || ""
+        ]);
+        downloadCsv(`profile-change-logs-${new Date().toISOString().slice(0,10)}.csv`,
+          ["时间","昵称","NetID","邮箱","变更字段","旧值","新值","验证方式","IP","归属地","设备"], rows);
+      });
       $("#m-search").addEventListener("input", renderModelsTable);
 
       $("#mf-cover-upload").addEventListener("click", async () => {
@@ -1920,7 +2031,28 @@
             const ca = $("#ue-created").value.trim();
             if (ca) payload.created_at = ca;
             payload.last_login_at = $("#ue-lastlogin").value.trim() || null;
+            const prevU = (A.users || []).find(x => x.id === uid) || {};
             await callAdminEdge(payload);
+            const logsToAdd = [];
+            const pushLog = (field, oldV, newV) => {
+              logsToAdd.push({
+                user_id: uid,
+                net_id: payload.net_id || prevU.net_id || null,
+                display_name: payload.display_name || prevU.display_name || null,
+                email: payload.email || prevU.email || null,
+                field_name: field,
+                old_value: oldV == null || oldV === "" ? "未设置" : String(oldV),
+                new_value: newV == null || newV === "" ? "已清空" : String(newV),
+                verified_by: "admin",
+                device: "管理控制台",
+              });
+            };
+            if ((prevU.display_name || "") !== (payload.display_name || "")) pushLog("display_name", prevU.display_name, payload.display_name);
+            if ((prevU.net_id || "") !== (payload.net_id || "")) pushLog("net_id", prevU.net_id, payload.net_id);
+            if ((prevU.avatar_color || "") !== (payload.avatar_color || "")) pushLog("avatar", "纯色头像 " + (prevU.avatar_color || "#141413"), "纯色头像 " + payload.avatar_color);
+            if ((prevU.bio || "") !== (payload.bio || "")) pushLog("bio", prevU.bio, payload.bio);
+            if (pwd) pushLog("password", "已加密隐藏", "管理员重置密码");
+            if (logsToAdd.length) A.sb.from("profile_change_logs").insert(logsToAdd).then(() => {}).catch(() => {});
             toast("账号全部信息已更新");
           }
           closeAdmModal("user-edit-modal");

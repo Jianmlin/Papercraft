@@ -66,37 +66,85 @@
     .hd-user-pill .hd-logout { border: 0; background: transparent; color: var(--ink-3); font-size: 11.5px; padding: 3px 6px; margin-left: 1px; border-radius: 999px; border-left: 1px solid var(--line); }
     .hd-user-pill .hd-logout:hover { color: var(--ink); background: var(--soft); }
 
-    /* User Profile Page */
-    .prof-shell { max-width: 840px; margin: 0 auto; display: flex; flex-direction: column; gap: 16px; }
-    .prof-hero { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-shell); padding: 26px; display: flex; align-items: center; justify-content: space-between; gap: 20px; flex-wrap: wrap; box-shadow: 0 1px 2px rgba(20, 20, 19, 0.025); }
-    .prof-id { display: flex; align-items: center; gap: 16px; min-width: 0; flex: 1; }
-    .prof-av-lg { width: 64px; height: 64px; border-radius: 50%; color: #fff; font-size: 26px; font-weight: 600; display: grid; place-items: center; flex-shrink: 0; }
+    /* Shared custom avatar image support */
+    .av-img { width: 100%; height: 100%; object-fit: cover; display: block; border-radius: inherit; }
+    .prof-av-lg, .chat-av, .cmsg-av, .m-avatar, .brand-dot { overflow: hidden; }
+
+    /* Chat-app-style User Profile Page */
+    .prof-shell { max-width: 720px; margin: 0 auto; display: flex; flex-direction: column; gap: 14px; }
+    .prof-top-bar { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; padding: 0 2px; }
+    .prof-hero { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-shell); padding: 26px 24px 20px; display: flex; flex-direction: column; gap: 18px; box-shadow: 0 1px 2px rgba(20, 20, 19, 0.025); }
+    .prof-hero-main { display: flex; align-items: center; gap: 18px; min-width: 0; }
+    .prof-av-btn { position: relative; border: 0; padding: 0; background: transparent; cursor: pointer; flex-shrink: 0; border-radius: 22px; }
+    .prof-av-lg { width: 76px; height: 76px; border-radius: 22px; color: #fff; font-size: 30px; font-weight: 600; display: grid; place-items: center; flex-shrink: 0; border: 1px solid rgba(20,20,19,0.06); }
+    .prof-av-lg.round { border-radius: 50%; }
+    .prof-av-cam { position: absolute; right: -3px; bottom: -3px; width: 24px; height: 24px; border-radius: 50%; background: var(--ink); color: #fff; border: 2px solid #fff; display: grid; place-items: center; box-shadow: 0 2px 6px rgba(20,20,19,0.18); }
+    .prof-av-cam svg { width: 12px; height: 12px; }
+    .prof-av-btn:hover .prof-av-lg { opacity: 0.92; }
+    .prof-hero-txt { min-width: 0; flex: 1; }
     .prof-name-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-    .prof-name { margin: 0; font-size: 20px; font-weight: 600; letter-spacing: -0.02em; }
-    .prof-badge { font-size: 11px; font-weight: 600; padding: 2px 8px; border-radius: 999px; border: 1px solid var(--line-2); color: var(--ink-2); background: var(--bg); }
+    .prof-name { margin: 0; font-size: 21px; font-weight: 600; letter-spacing: -0.025em; color: var(--ink); }
+    .prof-badge { font-size: 10.5px; font-weight: 600; padding: 2px 8px; border-radius: 999px; border: 1px solid var(--line-2); color: var(--ink-2); background: var(--bg); }
     .prof-badge.admin { background: var(--ink); border-color: var(--ink); color: #fff; }
-    .prof-meta-line { font-family: var(--mono); font-size: 12px; color: var(--ink-3); margin-top: 2px; }
-    .prof-bio { font-size: 13px; color: var(--ink-2); margin: 6px 0 0; line-height: 1.5; }
-    .prof-stats { display: flex; align-items: center; gap: 24px; flex-shrink: 0; }
-    .prof-stat { text-align: center; min-width: 52px; }
-    .prof-stat strong { display: block; font-family: var(--mono); font-size: 20px; font-weight: 600; line-height: 1.2; font-variant-numeric: tabular-nums; }
-    .prof-stat span { font-size: 11.5px; color: var(--ink-3); }
+    .prof-netid-btn { display: inline-flex; align-items: center; gap: 5px; margin-top: 4px; border: 0; background: transparent; padding: 0; font-family: var(--mono); font-size: 12px; color: var(--ink-3); cursor: pointer; }
+    .prof-netid-btn:hover { color: var(--ink); }
+    .prof-bio { font-size: 13px; color: var(--ink-2); margin: 6px 0 0; line-height: 1.5; word-break: break-word; }
+    .prof-bio.empty { color: var(--ink-3); font-style: normal; }
+    .prof-stats-bar { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--line); padding-top: 14px; }
+    .prof-stat { text-align: center; border-right: 1px solid var(--line); }
+    .prof-stat:last-child { border-right: 0; }
+    .prof-stat strong { display: block; font-family: var(--mono); font-size: 19px; font-weight: 600; line-height: 1.2; font-variant-numeric: tabular-nums; color: var(--ink); }
+    .prof-stat span { font-size: 11px; color: var(--ink-3); }
+
+    .prof-group-lbl { font-size: 11.5px; font-weight: 500; color: var(--ink-3); padding: 4px 8px 0; letter-spacing: 0.02em; }
+    .prof-group { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; overflow: hidden; box-shadow: 0 1px 2px rgba(20, 20, 19, 0.02); }
+    .prof-row { width: 100%; border: 0; border-bottom: 1px solid #efefea; background: var(--surface); padding: 14px 16px; display: flex; align-items: center; justify-content: space-between; gap: 14px; text-align: left; color: var(--ink); transition: background .12s; }
+    button.prof-row { cursor: pointer; }
+    button.prof-row:hover { background: var(--surface-2); }
+    button.prof-row:active { background: var(--bg); }
+    .prof-row:last-child { border-bottom: 0; }
+    .prof-row-l { display: flex; align-items: center; gap: 11px; min-width: 0; flex-shrink: 0; }
+    .prof-row-ico { width: 30px; height: 30px; border-radius: 9px; background: var(--bg); border: 1px solid var(--line); color: var(--ink-2); display: grid; place-items: center; flex-shrink: 0; }
+    .prof-row-ico svg { width: 15px; height: 15px; }
+    .prof-row-title { font-size: 14px; font-weight: 500; color: var(--ink); white-space: nowrap; }
+    .prof-row-r { display: flex; align-items: center; gap: 8px; min-width: 0; flex: 1; justify-content: flex-end; }
+    .prof-row-val { font-size: 13px; color: var(--ink-2); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 260px; text-align: right; }
+    .prof-row-val.mono { font-family: var(--mono); font-size: 12.5px; }
+    .prof-row-val.muted { color: var(--ink-3); }
+    .prof-quota-pill { font-family: var(--mono); font-size: 10.5px; font-weight: 500; padding: 2px 7px; border-radius: 999px; background: var(--bg); border: 1px solid var(--line); color: var(--ink-2); white-space: nowrap; flex-shrink: 0; }
+    .prof-quota-pill.lock { color: var(--ink-3); }
+    .prof-quota-pill.warn { color: var(--danger); background: #fdf4f4; border-color: #eed6d6; }
+    .prof-mini-av { width: 34px; height: 34px; border-radius: 10px; color: #fff; font-size: 14px; font-weight: 600; display: grid; place-items: center; overflow: hidden; flex-shrink: 0; border: 1px solid rgba(20,20,19,0.06); }
+    .prof-chev { color: var(--ink-3); font-size: 16px; line-height: 1; flex-shrink: 0; }
+
     .prof-info-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
-    .prof-cell { background: var(--surface); border-bottom: 1px solid var(--line); border-right: 1px solid var(--line); padding: 12px 14px; min-width: 0; }
+    .prof-cell { background: var(--surface); border-bottom: 1px solid var(--line); border-right: 1px solid var(--line); padding: 11px 14px; min-width: 0; }
     .prof-cell:nth-child(2n) { border-right: 0; }
     .prof-cell:nth-last-child(-n+2) { border-bottom: 0; }
     .prof-cell span { display: block; font-size: 10.5px; letter-spacing: 0.02em; color: var(--ink-3); margin-bottom: 3px; }
-    .prof-cell strong { display: block; font-family: var(--mono); font-size: 12.5px; font-weight: 500; color: var(--ink); word-break: break-all; font-variant-numeric: tabular-nums; }
-    .prof-note { font-size: 11.5px; color: var(--ink-3); margin: 12px 0 0; line-height: 1.5; }
+    .prof-cell strong { display: block; font-family: var(--mono); font-size: 12px; font-weight: 500; color: var(--ink); word-break: break-all; font-variant-numeric: tabular-nums; }
+    .prof-note { font-size: 11.5px; color: var(--ink-3); margin: 10px 0 0; line-height: 1.5; }
     .prof-act-item { padding: 12px 0; border-bottom: 1px solid var(--line); display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
     .prof-act-item:last-child { border-bottom: 0; padding-bottom: 0; }
     .prof-act-title { font-size: 13.5px; color: var(--ink); margin: 0 0 4px; line-height: 1.5; word-break: break-word; }
     .prof-act-sub { font-size: 11.5px; color: var(--ink-3); font-family: var(--mono); }
+    .pcl-row { padding: 11px 0; border-bottom: 1px solid var(--line); display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
+    .pcl-row:last-child { border-bottom: 0; padding-bottom: 0; }
+    .pcl-main { min-width: 0; flex: 1; }
+    .pcl-diff { font-size: 13px; color: var(--ink); line-height: 1.45; word-break: break-word; }
+    .pcl-old { color: var(--ink-3); text-decoration: line-through; }
+    .pcl-arr { color: var(--ink-3); margin: 0 5px; }
+    .pcl-meta { font-family: var(--mono); font-size: 11px; color: var(--ink-3); margin-top: 3px; }
+    .av-preview-wrap { display: flex; align-items: center; gap: 16px; margin-bottom: 16px; padding: 14px; background: var(--bg); border: 1px solid var(--line); border-radius: 14px; }
+    .av-preview-lg { width: 72px; height: 72px; border-radius: 20px; color: #fff; font-size: 28px; font-weight: 600; display: grid; place-items: center; overflow: hidden; flex-shrink: 0; border: 1px solid rgba(20,20,19,0.08); }
+    .prof-danger-row { justify-content: center; color: var(--danger); font-weight: 500; font-size: 14px; }
+    .prof-danger-row:hover { background: #fdf4f4; }
     @media (max-width: 640px) {
-      .prof-hero { padding: 18px 16px; }
-      .prof-av-lg { width: 52px; height: 52px; font-size: 21px; }
-      .prof-name { font-size: 17.5px; }
-      .prof-stats { width: 100%; justify-content: space-around; padding-top: 14px; border-top: 1px solid var(--line); }
+      .prof-hero { padding: 20px 16px 16px; }
+      .prof-av-lg { width: 64px; height: 64px; border-radius: 18px; font-size: 25px; }
+      .prof-name { font-size: 18px; }
+      .prof-row { padding: 13px 14px; gap: 10px; }
+      .prof-row-val { max-width: 140px; font-size: 12.5px; }
       .prof-info-grid { grid-template-columns: 1fr; }
       .prof-cell { border-right: 0; }
       .prof-cell:nth-last-child(2) { border-bottom: 1px solid var(--line); }
@@ -1216,6 +1264,130 @@
     </div>
   </div>
 
+  <!-- Profile Edit Modals (Chat-app style) -->
+  <div class="backdrop" id="prof-avatar-modal">
+    <div class="modal" style="max-width:440px;">
+      <div class="modal-hd"><h3>更改头像</h3><button class="modal-x" data-close="prof-avatar-modal" aria-label="关闭">×</button></div>
+      <div class="modal-bd">
+        <div class="av-preview-wrap">
+          <div class="av-preview-lg" id="pa-preview"></div>
+          <div style="min-width:0;flex:1;">
+            <div style="font-size:13.5px;font-weight:600;margin-bottom:4px;">自定义图片头像</div>
+            <div style="font-size:11.5px;color:var(--ink-3);line-height:1.45;margin-bottom:8px;">支持 JPG / PNG / WebP / GIF，上传前自动裁剪为正方形并压缩。</div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <label class="btn-ink" style="height:32px;padding:0 13px;font-size:12px;cursor:pointer;display:inline-flex;align-items:center;">
+                选择图片<input id="pa-file" type="file" accept="image/jpeg,image/png,image/webp,image/gif" style="display:none;" />
+              </label>
+              <button type="button" class="btn-line" id="pa-clear-photo" style="height:32px;padding:0 12px;font-size:12px;display:none;">移除图片</button>
+            </div>
+          </div>
+        </div>
+        <div class="fld" style="margin-bottom:14px;">
+          <label>纯色默认底色（未上传图片时显示）</label>
+          <div class="swatches" id="pa-swatches" style="margin-top:6px;flex-wrap:wrap;"></div>
+        </div>
+        <button type="button" class="btn-ink" id="pa-save" style="width:100%;height:38px;">保存头像</button>
+        <div class="status-note" id="pa-status" style="display:none;"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="backdrop" id="prof-name-modal">
+    <div class="modal" style="max-width:420px;">
+      <div class="modal-hd"><h3>更改昵称</h3><button class="modal-x" data-close="prof-name-modal" aria-label="关闭">×</button></div>
+      <div class="modal-bd">
+        <p class="auth-sub" id="pn-quota-desc">7 天内最多可修改 3 次昵称。</p>
+        <form id="pn-form" style="display:grid;gap:12px;">
+          <div class="fld"><label>新昵称（1–32 个字符）</label><input id="pn-input" required maxlength="32" placeholder="输入新昵称" /></div>
+          <button type="submit" class="btn-ink" id="pn-submit" style="height:38px;">保存昵称</button>
+        </form>
+        <div class="status-note" id="pn-status" style="display:none;"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="backdrop" id="prof-netid-modal">
+    <div class="modal" style="max-width:430px;">
+      <div class="modal-hd"><h3>更改 NetID</h3><button class="modal-x" data-close="prof-netid-modal" aria-label="关闭">×</button></div>
+      <div class="modal-bd">
+        <p class="auth-sub" id="pni-quota-desc">NetID 属于重要账号信息，每年仅可修改 1 次，且须通过 6 位邮箱验证码确认本人操作。</p>
+        <form id="pni-send-form" style="display:grid;gap:12px;">
+          <div class="fld"><label>新 NetID（3–32 位字母/数字/<code>_.-</code>）</label><input id="pni-input" required minlength="3" maxlength="32" pattern="[A-Za-z0-9_.\-]{3,32}" placeholder="如：Capt.Momo" /></div>
+          <div class="fld"><label>验证邮箱</label><input id="pni-email" type="email" disabled style="opacity:0.75;" /></div>
+          <button type="submit" class="btn-ink" id="pni-send-btn" style="height:38px;">发送 6 位邮箱验证码</button>
+        </form>
+        <form id="pni-verify-form" style="display:none;gap:12px;">
+          <p class="auth-sub" style="margin:0;">验证码已发送至 <strong id="pni-email-txt"></strong>，验证通过后立即将 NetID 更改为 <strong id="pni-target-txt"></strong>。</p>
+          <div class="fld">
+            <label>6 位数字验证码</label>
+            <div class="pin-row" id="pin-netid-change">
+              <input class="pin-cell" inputmode="numeric" maxlength="1" autocomplete="one-time-code" aria-label="验证码第1位" />
+              <input class="pin-cell" inputmode="numeric" maxlength="1" aria-label="验证码第2位" />
+              <input class="pin-cell" inputmode="numeric" maxlength="1" aria-label="验证码第3位" />
+              <input class="pin-cell" inputmode="numeric" maxlength="1" aria-label="验证码第4位" />
+              <input class="pin-cell" inputmode="numeric" maxlength="1" aria-label="验证码第5位" />
+              <input class="pin-cell" inputmode="numeric" maxlength="1" aria-label="验证码第6位" />
+            </div>
+            <div class="auth-resend-row">
+              <button type="button" class="auth-back" id="pni-back-btn" style="margin:0;">← 修改新 NetID</button>
+              <button type="button" class="auth-resend-btn" id="pni-resend">重新发送</button>
+            </div>
+          </div>
+          <button type="submit" class="btn-ink" id="pni-verify-btn" style="height:38px;">验证并修改 NetID</button>
+        </form>
+        <div class="status-note" id="pni-status" style="display:none;"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="backdrop" id="prof-bio-modal">
+    <div class="modal" style="max-width:420px;">
+      <div class="modal-hd"><h3>编辑个性签名</h3><button class="modal-x" data-close="prof-bio-modal" aria-label="关闭">×</button></div>
+      <div class="modal-bd">
+        <form id="pb-form" style="display:grid;gap:12px;">
+          <div class="fld"><label>个性签名（最多 160 字）</label><textarea id="pb-input" rows="3" maxlength="160" placeholder="介绍一下你最喜欢的机型或涂装..."></textarea></div>
+          <button type="submit" class="btn-ink" id="pb-submit" style="height:38px;">保存签名</button>
+        </form>
+        <div class="status-note" id="pb-status" style="display:none;"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="backdrop" id="prof-pwd-modal">
+    <div class="modal" style="max-width:430px;">
+      <div class="modal-hd"><h3>修改登录密码</h3><button class="modal-x" data-close="prof-pwd-modal" aria-label="关闭">×</button></div>
+      <div class="modal-bd">
+        <p class="auth-sub" id="ppw-sub">为保障账号安全，修改密码需先通过绑定邮箱的 6 位验证码验证身份。</p>
+        <form id="ppw-send-form" style="display:grid;gap:12px;">
+          <div class="fld"><label>绑定邮箱</label><input id="ppw-email" type="email" disabled style="opacity:0.75;" /></div>
+          <button type="submit" class="btn-ink" id="ppw-send-btn" style="height:38px;">发送 6 位安全验证码</button>
+        </form>
+        <form id="ppw-reset-form" style="display:none;gap:12px;">
+          <p class="auth-sub" style="margin:0;">验证码已发送至 <strong id="ppw-email-txt"></strong>。</p>
+          <div class="fld">
+            <label>6 位数字验证码</label>
+            <div class="pin-row" id="pin-pwd-change">
+              <input class="pin-cell" inputmode="numeric" maxlength="1" autocomplete="one-time-code" aria-label="验证码第1位" />
+              <input class="pin-cell" inputmode="numeric" maxlength="1" aria-label="验证码第2位" />
+              <input class="pin-cell" inputmode="numeric" maxlength="1" aria-label="验证码第3位" />
+              <input class="pin-cell" inputmode="numeric" maxlength="1" aria-label="验证码第4位" />
+              <input class="pin-cell" inputmode="numeric" maxlength="1" aria-label="验证码第5位" />
+              <input class="pin-cell" inputmode="numeric" maxlength="1" aria-label="验证码第6位" />
+            </div>
+            <div class="auth-resend-row">
+              <span>未收到？请检查垃圾邮件</span>
+              <button type="button" class="auth-resend-btn" id="ppw-resend">重新发送</button>
+            </div>
+          </div>
+          <div class="fld"><label>新密码（至少 6 位）</label><input id="ppw-new" type="password" required minlength="6" autocomplete="new-password" placeholder="输入新密码" /></div>
+          <div class="fld"><label>确认新密码</label><input id="ppw-new2" type="password" required minlength="6" autocomplete="new-password" placeholder="再次输入新密码" /></div>
+          <button type="submit" class="btn-ink" id="ppw-verify-btn" style="height:38px;">验证并更新密码</button>
+        </form>
+        <div class="status-note" id="ppw-status" style="display:none;"></div>
+      </div>
+    </div>
+  </div>
+
   <div class="toast" id="toast"></div>
 
   <script>
@@ -1935,6 +2107,13 @@
       }
     });
 
+    function avatarInnerHTML(url, name) {
+      const ch = esc(String(name || "飞").slice(0, 1).toUpperCase());
+      const u = String(url || "").trim();
+      if (u && /^https:\/\//i.test(u)) return `<img class="av-img" src="${esc(u)}" alt="" loading="lazy" />`;
+      return ch;
+    }
+
     function renderAuthArea() {
       const box = $("#auth-area"), hint = $("#composer-hint");
       const brandLink = $("#hd-brand-link"), brandDot = $("#hd-brand-dot"), brandTxt = $("#hd-brand");
@@ -1950,7 +2129,7 @@
         if (brandDot) {
           brandDot.classList.add("user-mode");
           brandDot.style.background = col;
-          brandDot.textContent = name.slice(0, 1).toUpperCase();
+          brandDot.innerHTML = avatarInnerHTML(S.profile?.avatar_url, name);
         }
         if (brandTxt) brandTxt.textContent = name;
         box.innerHTML = `<button type="button" class="hd-logout-btn" id="btn-logout">退出</button>`;
@@ -1977,18 +2156,49 @@
       if ($("#view-profile")?.classList.contains("active")) renderProfilePage(true);
     }
 
-    const PROF_COLORS = ["#141413", "#3a4a5e", "#4a5d4e", "#6b4444", "#5a5244", "#2f4f6f"];
+    const PROF_COLORS = ["#141413", "#3a4a5e", "#4a5d4e", "#6b4444", "#5a5244", "#2f4f6f", "#3f4b56", "#665c4e"];
+    const PCL_FIELD_LABEL = { display_name: "昵称", net_id: "NetID", avatar: "头像", password: "密码", bio: "个性签名" };
+    const PCL_VERIFY_LABEL = { session: "站内修改", email_otp: "邮箱验证", admin: "管理员" };
+    const PM = {
+      quotas: null,
+      logs: [],
+      openAvatar: () => {},
+      openName: () => {},
+      openNetId: () => {},
+      openBio: () => {},
+      openPwd: () => {},
+    };
+    const PROF_ICONS = {
+      cam: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>`,
+      user: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>`,
+      at: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M16 8v5a3 3 0 0 0 6 0v-1a10 10 0 1 0-3.92 7.94"/></svg>`,
+      pen: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>`,
+      mail: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>`,
+      lock: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>`,
+      shield: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>`,
+      img: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>`,
+    };
+
+    function fmtShortDate(iso) {
+      if (!iso) return "";
+      const d = new Date(iso);
+      if (isNaN(d.getTime())) return String(iso).slice(0, 10);
+      const p = n => String(n).padStart(2, "0");
+      return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}`;
+    }
+
     async function renderProfilePage(skipNetFetch) {
       const root = $("#profile-root");
       if (!root) return;
       if (!S.user) {
-        root.innerHTML = `<div class="empty"><p style="margin:0 0 14px;">登录后即可查看你的个人主页、注册时间、IP 记录与互动历史。</p><button type="button" class="btn-ink" id="prof-login-cta" style="height:36px;padding:0 20px;">登录 / 注册</button></div>`;
+        root.innerHTML = `<div class="empty"><p style="margin:0 0 14px;">登录后即可查看你的个人主页、更改头像昵称、管理账号安全与互动记录。</p><button type="button" class="btn-ink" id="prof-login-cta" style="height:36px;padding:0 20px;">登录 / 注册</button></div>`;
         $("#prof-login-cta")?.addEventListener("click", () => openModal("auth-modal"));
         return;
       }
       const p = S.profile || {};
       const name = p.display_name || S.user.email.split("@")[0];
       const col = p.avatar_color || "#141413";
+      const avUrl = p.avatar_url || "";
       const isAdm = p.role === "admin";
       const joinedAt = p.created_at || S.user.created_at;
       const lastLogin = p.last_login_at || S.user.last_sign_in_at;
@@ -1996,15 +2206,20 @@
       const curRegion = S.netInfo?.region || p.ip_region || (skipNetFetch ? "—" : "获取中...");
       const curDev = p.last_device || detectDevice();
 
-      let myPosts = [], myWishes = [], likeCount = 0;
+      let myPosts = [], myWishes = [], likeCount = 0, myLogs = [], quotas = PM.quotas;
       if (S.sb) {
         try {
-          const [mp, mw] = await Promise.all([
+          const [mp, mw, qr, lr] = await Promise.all([
             S.sb.from("moments_posts").select("id,content,model_id,created_at").eq("user_id", S.user.id).order("created_at", { ascending: false }).limit(20),
             S.sb.from("wishes").select("id,aircraft,livery,votes_count,status,created_at").eq("user_id", S.user.id).order("created_at", { ascending: false }).limit(20),
+            S.sb.rpc("get_my_profile_quotas"),
+            S.sb.from("profile_change_logs").select("id,field_name,old_value,new_value,verified_by,created_at").eq("user_id", S.user.id).order("created_at", { ascending: false }).limit(30),
           ]);
           myPosts = mp.data || [];
           myWishes = mw.data || [];
+          if (!qr.error && qr.data) { quotas = qr.data; PM.quotas = quotas; }
+          myLogs = lr.data || [];
+          PM.logs = myLogs;
           if (myPosts.length) {
             const ids = myPosts.map(x => x.id);
             const lk = await S.sb.from("moments_likes").select("post_id").in("post_id", ids);
@@ -2013,85 +2228,129 @@
         } catch {}
       }
 
+      const nameRem = quotas ? quotas.name_remaining : 3;
+      const netRem = quotas ? quotas.netid_remaining : 1;
+      const namePill = nameRem > 0 ? `本周剩余 ${nameRem}/3` : `已达上限`;
+      const netPill = netRem > 0 ? `今年剩余 ${netRem}/1` : `${fmtShortDate(quotas?.netid_next_at)} 后可改`;
+      const sessShort = S.sessionMeta?.sessionId ? S.sessionMeta.sessionId.slice(0, 8) + "…" : "创建中";
+
       root.innerHTML = `
-        <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;">
-          <h2 class="page-title" style="margin:0;">个人主页</h2>
+        <div class="prof-top-bar">
+          <h2 class="page-title" style="margin:0;">我</h2>
           <div style="display:flex;gap:8px;flex-wrap:wrap;">
-            ${isAdm ? `<a class="btn-line" href="./admin.html" style="height:32px;">进入管理后台</a>` : ""}
+            ${isAdm ? `<a class="btn-line" href="./admin.html" style="height:32px;">管理后台</a>` : ""}
             <button type="button" class="btn-line" id="prof-back" style="height:32px;">返回档案库</button>
           </div>
         </div>
 
         <div class="prof-hero">
-          <div class="prof-id">
-            <div class="prof-av-lg" id="prof-av-lg" style="background:${esc(col)}">${esc(name.slice(0,1).toUpperCase())}</div>
-            <div style="min-width:0;">
+          <div class="prof-hero-main">
+            <button type="button" class="prof-av-btn" id="prof-hero-av-btn" title="点击更改头像">
+              <div class="prof-av-lg" id="prof-av-lg" style="background:${esc(col)}">${avatarInnerHTML(avUrl, name)}</div>
+              <span class="prof-av-cam" aria-hidden="true">${PROF_ICONS.cam}</span>
+            </button>
+            <div class="prof-hero-txt">
               <div class="prof-name-row">
                 <h3 class="prof-name">${esc(name)}</h3>
                 <span class="prof-badge ${isAdm ? "admin" : ""}">${isAdm ? "管理员" : "飞友会员"}</span>
               </div>
-              <div class="prof-meta-line">${p.net_id ? "@" + esc(p.net_id) + " · " : ""}已加入 ${daysJoined(joinedAt)} 天</div>
-              ${p.bio ? `<p class="prof-bio">${esc(p.bio)}</p>` : ""}
+              <button type="button" class="prof-netid-btn" id="prof-copy-netid" title="${p.net_id ? "点击复制 NetID" : "点击设置 NetID"}">
+                <span>${p.net_id ? "NetID: @" + esc(p.net_id) : "NetID: 未设置"}</span>
+                <span>· 已加入 ${daysJoined(joinedAt)} 天</span>
+              </button>
+              <p class="prof-bio ${p.bio ? "" : "empty"}">${esc(p.bio || "还没有个性签名，点击下方「个性签名」编辑")}</p>
             </div>
           </div>
-          <div class="prof-stats">
+          <div class="prof-stats-bar">
             <div class="prof-stat"><strong>${myPosts.length}</strong><span>留言</span></div>
             <div class="prof-stat"><strong>${myWishes.length}</strong><span>许愿</span></div>
             <div class="prof-stat"><strong>${likeCount}</strong><span>获赞</span></div>
           </div>
         </div>
 
-        <div class="panel" style="margin-bottom:0;">
-          <h3>账号信息</h3>
-          <div class="prof-info-grid">
-            <div class="prof-cell"><span>绑定邮箱</span><strong>${esc(S.user.email || p.email || "—")}</strong></div>
-            <div class="prof-cell"><span>NetID</span><strong>${esc(p.net_id || "未设置")}</strong></div>
+        <div class="prof-group-lbl">个人资料</div>
+        <div class="prof-group">
+          <button type="button" class="prof-row" id="pr-avatar">
+            <div class="prof-row-l"><span class="prof-row-ico">${PROF_ICONS.img}</span><span class="prof-row-title">头像</span></div>
+            <div class="prof-row-r">
+              <span class="prof-mini-av" style="background:${esc(col)}">${avatarInnerHTML(avUrl, name)}</span>
+              <span class="prof-chev">›</span>
+            </div>
+          </button>
+          <button type="button" class="prof-row" id="pr-name">
+            <div class="prof-row-l"><span class="prof-row-ico">${PROF_ICONS.user}</span><span class="prof-row-title">昵称</span></div>
+            <div class="prof-row-r">
+              <span class="prof-quota-pill ${nameRem === 0 ? "warn" : ""}">${esc(namePill)}</span>
+              <span class="prof-row-val">${esc(name)}</span>
+              <span class="prof-chev">›</span>
+            </div>
+          </button>
+          <button type="button" class="prof-row" id="pr-netid">
+            <div class="prof-row-l"><span class="prof-row-ico">${PROF_ICONS.at}</span><span class="prof-row-title">NetID</span></div>
+            <div class="prof-row-r">
+              <span class="prof-quota-pill ${netRem === 0 ? "warn" : "lock"}">${esc(netPill)}</span>
+              <span class="prof-row-val mono">${esc(p.net_id || "未设置")}</span>
+              <span class="prof-chev">›</span>
+            </div>
+          </button>
+          <button type="button" class="prof-row" id="pr-bio">
+            <div class="prof-row-l"><span class="prof-row-ico">${PROF_ICONS.pen}</span><span class="prof-row-title">个性签名</span></div>
+            <div class="prof-row-r">
+              <span class="prof-row-val ${p.bio ? "" : "muted"}">${esc(p.bio || "未填写")}</span>
+              <span class="prof-chev">›</span>
+            </div>
+          </button>
+        </div>
+
+        <div class="prof-group-lbl">账号与安全</div>
+        <div class="prof-group">
+          <div class="prof-row">
+            <div class="prof-row-l"><span class="prof-row-ico">${PROF_ICONS.mail}</span><span class="prof-row-title">绑定邮箱</span></div>
+            <div class="prof-row-r">
+              <span class="prof-quota-pill">已验证</span>
+              <span class="prof-row-val mono">${esc(S.user.email || p.email || "—")}</span>
+            </div>
+          </div>
+          <button type="button" class="prof-row" id="pr-pwd">
+            <div class="prof-row-l"><span class="prof-row-ico">${PROF_ICONS.lock}</span><span class="prof-row-title">登录密码</span></div>
+            <div class="prof-row-r">
+              <span class="prof-quota-pill lock">需邮箱验证</span>
+              <span class="prof-row-val muted">点击修改</span>
+              <span class="prof-chev">›</span>
+            </div>
+          </button>
+          <div class="prof-row">
+            <div class="prof-row-l"><span class="prof-row-ico">${PROF_ICONS.shield}</span><span class="prof-row-title">当前会话</span></div>
+            <div class="prof-row-r">
+              <span class="prof-row-val mono" title="${esc(S.sessionMeta?.sessionId || "")}">${esc(sessShort)} · ${esc(formatSessionRemain(S.sessionMeta))}</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="prof-group">
+          <button type="button" class="prof-row prof-danger-row" id="pr-logout">退出当前账号</button>
+        </div>
+
+        <details class="panel" style="margin-bottom:0;padding:14px 18px;">
+          <summary style="cursor:pointer;font-size:13.5px;font-weight:600;color:var(--ink);">设备与登录网络信息</summary>
+          <div class="prof-info-grid" style="margin-top:12px;">
             <div class="prof-cell"><span>注册时间</span><strong>${esc(fmtDateTime(joinedAt))}</strong></div>
             <div class="prof-cell"><span>最近登录</span><strong>${esc(fmtDateTime(lastLogin))}</strong></div>
             <div class="prof-cell"><span>注册 IP</span><strong>${esc(p.signup_ip || "未记录（早期账号）")}</strong></div>
             <div class="prof-cell"><span>当前 / 最近 IP</span><strong id="prof-cur-ip">${esc(curIp)}</strong></div>
             <div class="prof-cell"><span>IP 归属地</span><strong id="prof-cur-region">${esc(curRegion)}</strong></div>
             <div class="prof-cell"><span>访问设备</span><strong>${esc(curDev)}</strong></div>
-            <div class="prof-cell"><span>当前会话 ID</span><strong title="${esc(S.sessionMeta?.sessionId || "")}">${esc(S.sessionMeta?.sessionId ? S.sessionMeta.sessionId.slice(0, 13) + "…" : "创建中")}</strong></div>
-            <div class="prof-cell"><span>会话有效期</span><strong>${esc(formatSessionRemain(S.sessionMeta))}</strong></div>
           </div>
-          <p class="prof-note">隐私说明：邮箱、注册 IP 与当前 IP 仅对你本人及站点管理员可见，不会在留言板、许愿池或任何公开页面展示。</p>
-        </div>
+          <p class="prof-note">隐私说明：邮箱、注册 IP 与当前 IP 仅对你本人及站点管理员可见，不会在留言板、许愿池或聊天大厅展示。</p>
+        </details>
 
         <div class="panel" style="margin-bottom:0;">
-          <h3>编辑资料</h3>
-          <form id="prof-edit-form" class="fg">
-            <div class="fld"><label>昵称 *</label><input id="pe-nick" required maxlength="32" value="${esc(name)}" /></div>
-            <div class="fld"><label>头像底色</label>
-              <div class="swatches" id="pe-swatches" style="margin-top:4px;">
-                ${PROF_COLORS.map(c => `<button type="button" class="swatch ${c === col ? "active" : ""}" data-c="${c}" style="background:${c}"></button>`).join("")}
-              </div>
-            </div>
-            <div class="fld full"><label>个人简介</label><textarea id="pe-bio" rows="2" maxlength="160" placeholder="介绍一下你最喜欢的机型或涂装...">${esc(p.bio || "")}</textarea></div>
-            <div class="fld full" style="display:flex;flex-direction:row;align-items:center;gap:10px;flex-wrap:wrap;">
-              <button type="submit" class="btn-ink" style="height:36px;padding:0 18px;">保存资料</button>
-              <span id="pe-status" style="font-size:12.5px;color:var(--ink-3);"></span>
-            </div>
-          </form>
-          <details style="margin-top:16px;padding-top:12px;border-top:1px solid var(--line);">
-            <summary style="cursor:pointer;font-size:13px;color:var(--ink-2);font-weight:500;">修改登录密码</summary>
-            <form id="prof-pwd-form" class="fg" style="margin-top:12px;">
-              <div class="fld"><label>新密码（至少 6 位）</label><input id="pp-new" type="password" required minlength="6" placeholder="输入新密码" /></div>
-              <div class="fld"><label>确认新密码</label><input id="pp-new2" type="password" required minlength="6" placeholder="再次输入新密码" /></div>
-              <div class="fld full" style="display:flex;flex-direction:row;align-items:center;gap:10px;flex-wrap:wrap;">
-                <button type="submit" class="btn-line" style="height:34px;padding:0 16px;">更新密码</button>
-                <span id="pp-status" style="font-size:12.5px;color:var(--ink-3);"></span>
-              </div>
-            </form>
-          </details>
-        </div>
-
-        <div class="panel" style="margin-bottom:0;">
-          <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px;">
-            <h3 style="margin:0;">我的互动</h3>
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px;">
+            <h3 style="margin:0;">我的动态与记录</h3>
             <div class="tip-tabs" id="prof-act-tabs" style="margin:0;">
-              <button type="button" class="active" data-pa="posts">我的留言 ${myPosts.length}</button>
-              <button type="button" data-pa="wishes">我的许愿 ${myWishes.length}</button>
+              <button type="button" class="active" data-pa="posts">留言 ${myPosts.length}</button>
+              <button type="button" data-pa="wishes">许愿 ${myWishes.length}</button>
+              <button type="button" data-pa="logs">更改记录 ${myLogs.length}</button>
             </div>
           </div>
           <div id="prof-act-body">
@@ -2107,39 +2366,19 @@
         </div>
       `;
 
-      let selColor = col;
       $("#prof-back")?.addEventListener("click", () => switchTab("archive"));
-      $$("#pe-swatches .swatch").forEach(sw => sw.addEventListener("click", () => {
-        selColor = sw.dataset.c;
-        $$("#pe-swatches .swatch").forEach(x => x.classList.toggle("active", x === sw));
-        const av = $("#prof-av-lg");
-        if (av) av.style.background = selColor;
-      }));
-      $("#prof-edit-form")?.addEventListener("submit", async e => {
-        e.preventDefault();
-        const st = $("#pe-status");
-        const nick = $("#pe-nick").value.trim();
-        const bio = $("#pe-bio").value.trim() || null;
-        if (!nick) { st.textContent = "昵称不能为空"; return; }
-        st.textContent = "保存中...";
-        const { data, error } = await S.sb.from("profiles").update({ display_name: nick, bio, avatar_color: selColor }).eq("id", S.user.id).select("*").maybeSingle();
-        if (error) { st.style.color = "var(--danger)"; st.textContent = "保存失败：" + error.message; return; }
-        S.profile = data || { ...S.profile, display_name: nick, bio, avatar_color: selColor };
-        toast("资料已更新");
-        renderAuthArea();
+      $("#prof-hero-av-btn")?.addEventListener("click", () => PM.openAvatar());
+      $("#pr-avatar")?.addEventListener("click", () => PM.openAvatar());
+      $("#pr-name")?.addEventListener("click", () => PM.openName());
+      $("#pr-netid")?.addEventListener("click", () => PM.openNetId());
+      $("#pr-bio")?.addEventListener("click", () => PM.openBio());
+      $("#pr-pwd")?.addEventListener("click", () => PM.openPwd());
+      $("#pr-logout")?.addEventListener("click", () => endUserSession("manual_logout", "已退出登录"));
+      $("#prof-copy-netid")?.addEventListener("click", () => {
+        if (p.net_id) copy(p.net_id, `已复制 NetID：${p.net_id}`);
+        else PM.openNetId();
       });
-      $("#prof-pwd-form")?.addEventListener("submit", async e => {
-        e.preventDefault();
-        const st = $("#pp-status");
-        const p1 = $("#pp-new").value, p2 = $("#pp-new2").value;
-        if (p1 !== p2) { st.style.color = "var(--danger)"; st.textContent = "两次输入的密码不一致"; return; }
-        st.style.color = "var(--ink-3)"; st.textContent = "更新中...";
-        const { error } = await S.sb.auth.updateUser({ password: p1 });
-        if (error) { st.style.color = "var(--danger)"; st.textContent = "修改失败：" + error.message; return; }
-        e.target.reset();
-        st.style.color = "var(--ok)"; st.textContent = "密码已更新";
-        toast("密码修改成功");
-      });
+
       $$("[data-jump-moments]", root).forEach(b => b.addEventListener("click", () => switchTab("moments")));
       $$("#prof-act-tabs button").forEach(btn => btn.addEventListener("click", () => {
         $$("#prof-act-tabs button").forEach(x => x.classList.toggle("active", x === btn));
@@ -2154,6 +2393,19 @@
               <button type="button" class="btn-link" data-jump-wish style="color:var(--ink-2);flex-shrink:0;">查看</button>
             </div>`).join("") : `<div style="color:var(--ink-3);font-size:13px;padding:12px 0;">还没有提交过许愿。</div>`;
           $$("[data-jump-wish]", body).forEach(b => b.addEventListener("click", () => switchTab("wish")));
+        } else if (btn.dataset.pa === "logs") {
+          body.innerHTML = myLogs.length ? myLogs.map(lg => `
+            <div class="pcl-row">
+              <div class="pcl-main">
+                <div class="pcl-diff">
+                  <strong>${esc(PCL_FIELD_LABEL[lg.field_name] || lg.field_name)}</strong>
+                  <span style="margin-left:6px;" class="pcl-old">${esc(lg.old_value || "—")}</span>
+                  <span class="pcl-arr">→</span>
+                  <span>${esc(lg.new_value || "—")}</span>
+                </div>
+                <div class="pcl-meta">${esc(fmtDateTime(lg.created_at))} · ${esc(PCL_VERIFY_LABEL[lg.verified_by] || lg.verified_by)}</div>
+              </div>
+            </div>`).join("") : `<div style="color:var(--ink-3);font-size:13px;padding:12px 0;">暂无资料更改记录。</div>`;
         } else {
           body.innerHTML = myPosts.length ? myPosts.map(mp => `
             <div class="prof-act-item">
@@ -2328,7 +2580,7 @@
       } else {
         const p = C.profilesMap[C.peerId] || {};
         const nm = p.display_name || "飞友";
-        av.textContent = nm.slice(0, 1).toUpperCase();
+        av.innerHTML = avatarInnerHTML(p.avatar_url, nm);
         av.style.background = p.avatar_color || "#141413";
         ti.textContent = nm;
         sub.textContent = (p.net_id ? `@${p.net_id} · ` : "") + "好友一对一私聊";
@@ -2364,7 +2616,7 @@
             const nm = p.display_name || "飞友";
             const active = C.roomType === "dm" && C.peerId === peerId ? "active" : "";
             return `<div class="chat-item ${active}" data-open-room="dm" data-peer="${esc(peerId)}">
-              <div class="chat-av" style="background:${esc(p.avatar_color || "#141413")}">${esc(nm.slice(0,1).toUpperCase())}</div>
+              <div class="chat-av" style="background:${esc(p.avatar_color || "#141413")}">${avatarInnerHTML(p.avatar_url, nm)}</div>
               <div class="chat-item-body">
                 <div class="chat-item-top"><span class="chat-item-name">${esc(nm)}</span></div>
                 <div class="chat-item-sub">${esc(p.net_id ? "@" + p.net_id : "点击发送私聊")}</div>
@@ -2393,7 +2645,7 @@
             const p = C.profilesMap[f.requester_id] || {};
             const nm = p.display_name || "飞友";
             return `<div class="chat-item" style="cursor:default;">
-              <button type="button" class="cmsg-av" data-view-user="${esc(f.requester_id)}" style="background:${esc(p.avatar_color || "#141413")}">${esc(nm.slice(0,1).toUpperCase())}</button>
+              <button type="button" class="cmsg-av" data-view-user="${esc(f.requester_id)}" style="background:${esc(p.avatar_color || "#141413")}">${avatarInnerHTML(p.avatar_url, nm)}</button>
               <div class="chat-item-body">
                 <div class="chat-item-name">${esc(nm)}</div>
                 <div class="chat-item-sub">${esc(p.net_id ? "@" + p.net_id : "请求添加好友")}</div>
@@ -2411,7 +2663,7 @@
             const p = C.profilesMap[f.addressee_id] || {};
             const nm = p.display_name || "飞友";
             return `<div class="chat-item" style="cursor:default;">
-              <button type="button" class="cmsg-av" data-view-user="${esc(f.addressee_id)}" style="background:${esc(p.avatar_color || "#141413")}">${esc(nm.slice(0,1).toUpperCase())}</button>
+              <button type="button" class="cmsg-av" data-view-user="${esc(f.addressee_id)}" style="background:${esc(p.avatar_color || "#141413")}">${avatarInnerHTML(p.avatar_url, nm)}</button>
               <div class="chat-item-body">
                 <div class="chat-item-name">${esc(nm)}</div>
                 <div class="chat-item-sub">已发送申请</div>
@@ -2425,7 +2677,7 @@
           const p = C.profilesMap[peerId] || {};
           const nm = p.display_name || "飞友";
           return `<div class="chat-item" style="cursor:default;">
-            <button type="button" class="cmsg-av" data-view-user="${esc(peerId)}" style="background:${esc(p.avatar_color || "#141413")}">${esc(nm.slice(0,1).toUpperCase())}</button>
+            <button type="button" class="cmsg-av" data-view-user="${esc(peerId)}" style="background:${esc(p.avatar_color || "#141413")}">${avatarInnerHTML(p.avatar_url, nm)}</button>
             <div class="chat-item-body">
               <div class="chat-item-name">${esc(nm)}</div>
               <div class="chat-item-sub">${esc(p.net_id ? "@" + p.net_id : "好友")}</div>
@@ -2459,7 +2711,7 @@
         else if (fs?.status === "pending") btnHtml = `<button type="button" class="mini-btn" data-f-del="${esc(fs.id)}">已申请</button>`;
         const nm = u.display_name || "飞友";
         return `<div class="chat-item" style="cursor:default;">
-          <button type="button" class="cmsg-av" data-view-user="${esc(u.id)}" style="background:${esc(u.avatar_color || "#141413")}">${esc(nm.slice(0,1).toUpperCase())}</button>
+          <button type="button" class="cmsg-av" data-view-user="${esc(u.id)}" style="background:${esc(u.avatar_color || "#141413")}">${avatarInnerHTML(u.avatar_url, nm)}</button>
           <div class="chat-item-body">
             <div class="chat-item-name">${esc(nm)}${u.role === "admin" ? ` <span style="font-size:10px;color:var(--ink-3);">管理员</span>` : ""}</div>
             <div class="chat-item-sub">${esc(u.net_id ? "@" + u.net_id : "")}${u.bio ? (u.net_id ? " · " : "") + esc(u.bio) : ""}</div>
@@ -2505,7 +2757,7 @@
         const canDel = isSelf || isAdm;
         return `${showTime ? `<div class="chat-time-div">${esc(fmtDateTime(m.created_at))}</div>` : ""}
           <div class="cmsg ${isSelf ? "self" : ""}">
-            <button type="button" class="cmsg-av" data-view-user="${esc(m.sender_id)}" style="background:${esc(col)}" title="${esc(nm)}">${esc(nm.slice(0,1).toUpperCase())}</button>
+            <button type="button" class="cmsg-av" data-view-user="${esc(m.sender_id)}" style="background:${esc(col)}" title="${esc(nm)}">${avatarInnerHTML(isSelf ? S.profile?.avatar_url : p.avatar_url, nm)}</button>
             <div class="cmsg-body">
               ${C.roomType === "lobby" && !isSelf ? `<div class="cmsg-meta"><span>${esc(nm)}</span>${p.role === "admin" ? `<span class="prof-badge admin" style="font-size:9px;padding:0 5px;">管理员</span>` : ""}</div>` : ""}
               <div class="cmsg-bubble">${esc(m.content)}${linked ? `<div><button type="button" class="cmsg-model" data-open-model="${esc(linked.id)}">${esc(linked.id)} · ${esc(linked.name)}</button></div>` : ""}</div>
@@ -2626,7 +2878,7 @@
       }
       $("#user-card-body").innerHTML = `
         <div style="display:flex;align-items:center;gap:14px;margin-bottom:14px;">
-          <div class="prof-av-lg" style="width:54px;height:54px;font-size:22px;background:${esc(p.avatar_color || "#141413")}">${esc((p.display_name || "飞").slice(0,1).toUpperCase())}</div>
+          <div class="prof-av-lg" style="width:54px;height:54px;font-size:22px;background:${esc(p.avatar_color || "#141413")}">${avatarInnerHTML(p.avatar_url, p.display_name || "飞")}</div>
           <div>
             <div class="prof-name-row">
               <strong style="font-size:17px;">${esc(p.display_name || "飞友")}</strong>
@@ -2748,6 +3000,7 @@
         likes = lr.data || []; comments = cr.data || [];
       }
       S.posts = (posts || []).map(p => ({ ...p, likes: likes.filter(l => l.post_id === p.id), comments: comments.filter(c => c.post_id === p.id) }));
+      await ensurePublicProfiles(S.posts.map(p => p.user_id));
       renderMoments();
     }
 
@@ -2767,7 +3020,7 @@
         const linked = p.model_id ? S.models.find(m => m.id === p.model_id) : null;
         const hasReact = p.likes.length > 0 || p.comments.length > 0;
         return `<article class="moment-item">
-          <div class="m-avatar" style="background:${esc(p.avatar_color || "#141413")}">${esc((p.author_name || "友").slice(0,1).toUpperCase())}</div>
+          <div class="m-avatar" style="background:${esc((C.profilesMap[p.user_id]?.avatar_color) || p.avatar_color || "#141413")}">${avatarInnerHTML(C.profilesMap[p.user_id]?.avatar_url, C.profilesMap[p.user_id]?.display_name || p.author_name || "友")}</div>
           <div>
             <div class="m-author">${esc(p.author_name)}</div>
             <p class="m-text">${esc(p.content)}</p>
@@ -3140,7 +3393,7 @@
           });
         });
       }
-      ["pin-signup", "pin-recovery", "pin-netid"].forEach(bindPinGroup);
+      ["pin-signup", "pin-recovery", "pin-netid", "pin-netid-change", "pin-pwd-change"].forEach(bindPinGroup);
 
       function startResendCooldown(btnId, seconds = 60) {
         const btn = $("#" + btnId);
@@ -3393,6 +3646,345 @@
       $("#fn-profile-btn").addEventListener("click", () => {
         closeModal("auth-modal");
         switchTab("profile");
+      });
+
+      // ========== 个人主页弹窗（头像上传 / 昵称限额 / NetID 邮箱验证 / 签名 / 密码邮箱验证） ==========
+      function setProfSt(id, msg, kind = "") {
+        const el = $("#" + id);
+        if (!el) return;
+        el.textContent = msg || "";
+        el.className = "status-note" + (kind ? " " + kind : "");
+        el.style.display = msg ? "block" : "none";
+      }
+      async function getClientTelemetry() {
+        const net = S.netInfo?.ip ? S.netInfo : await detectClientNet().catch(() => ({ ip: "", region: "" }));
+        return { p_ip: net?.ip || null, p_region: net?.region || null, p_device: detectDevice() };
+      }
+      async function cropAvatarSquare(file) {
+        if (file.type === "image/gif" && file.size <= 1.8 * 1024 * 1024) return { blob: file, ext: "gif", type: "image/gif" };
+        const imgUrl = URL.createObjectURL(file);
+        try {
+          const img = await new Promise((res, rej) => {
+            const im = new Image();
+            im.onload = () => res(im);
+            im.onerror = () => rej(new Error("无法读取图片文件，请换一张 JPG/PNG 图片。"));
+            im.src = imgUrl;
+          });
+          const side = Math.min(img.naturalWidth || img.width, img.naturalHeight || img.height);
+          const sx = Math.floor(((img.naturalWidth || img.width) - side) / 2);
+          const sy = Math.floor(((img.naturalHeight || img.height) - side) / 2);
+          const size = Math.min(512, Math.max(128, side));
+          const canvas = document.createElement("canvas");
+          canvas.width = size; canvas.height = size;
+          const ctx = canvas.getContext("2d");
+          ctx.fillStyle = "#ffffff";
+          ctx.fillRect(0, 0, size, size);
+          ctx.drawImage(img, sx, sy, side, side, 0, 0, size, size);
+          const blob = await new Promise(res => canvas.toBlob(res, "image/jpeg", 0.86));
+          if (!blob) throw new Error("图片压缩失败，请重试。");
+          return { blob, ext: "jpg", type: "image/jpeg" };
+        } finally {
+          URL.revokeObjectURL(imgUrl);
+        }
+      }
+      const avState = { blob: null, ext: "jpg", type: "image/jpeg", previewUrl: "", color: "#141413", clearPhoto: false };
+      function refreshAvPreview() {
+        const pv = $("#pa-preview");
+        const name = S.profile?.display_name || S.user?.email?.split("@")[0] || "飞";
+        if (!pv) return;
+        pv.style.background = avState.color;
+        if (avState.previewUrl) pv.innerHTML = `<img class="av-img" src="${esc(avState.previewUrl)}" alt="" />`;
+        else if (!avState.clearPhoto && S.profile?.avatar_url) pv.innerHTML = `<img class="av-img" src="${esc(S.profile.avatar_url)}" alt="" />`;
+        else pv.textContent = name.slice(0, 1).toUpperCase();
+        const clr = $("#pa-clear-photo");
+        if (clr) clr.style.display = (avState.previewUrl || (!avState.clearPhoto && S.profile?.avatar_url)) ? "inline-flex" : "none";
+      }
+      PM.openAvatar = () => {
+        if (!S.user) return;
+        if (avState.previewUrl) { URL.revokeObjectURL(avState.previewUrl); avState.previewUrl = ""; }
+        avState.blob = null;
+        avState.clearPhoto = false;
+        avState.color = S.profile?.avatar_color || "#141413";
+        $("#pa-file").value = "";
+        $("#pa-swatches").innerHTML = PROF_COLORS.map(c => `<button type="button" class="swatch ${c === avState.color ? "active" : ""}" data-c="${c}" style="background:${c}"></button>`).join("");
+        $$("#pa-swatches .swatch").forEach(sw => sw.addEventListener("click", () => {
+          avState.color = sw.dataset.c;
+          $$("#pa-swatches .swatch").forEach(x => x.classList.toggle("active", x === sw));
+          refreshAvPreview();
+        }));
+        setProfSt("pa-status", "");
+        refreshAvPreview();
+        openModal("prof-avatar-modal");
+      };
+      $("#pa-file")?.addEventListener("change", async e => {
+        const f = e.target.files?.[0];
+        if (!f) return;
+        if (!/^image\/(jpeg|png|webp|gif)$/i.test(f.type)) { setProfSt("pa-status", "仅支持 JPG / PNG / WebP / GIF 格式。", "err"); return; }
+        if (f.size > 10 * 1024 * 1024) { setProfSt("pa-status", "原图不能超过 10 MB。", "err"); return; }
+        setProfSt("pa-status", "正在裁剪并压缩头像...");
+        try {
+          const out = await cropAvatarSquare(f);
+          if (out.blob.size > 2 * 1024 * 1024) throw new Error("压缩后仍超过 2 MB，请换一张较小的图片。");
+          if (avState.previewUrl) URL.revokeObjectURL(avState.previewUrl);
+          avState.blob = out.blob; avState.ext = out.ext; avState.type = out.type;
+          avState.previewUrl = URL.createObjectURL(out.blob);
+          avState.clearPhoto = false;
+          refreshAvPreview();
+          setProfSt("pa-status", `已就绪（${(out.blob.size / 1024).toFixed(0)} KB），点击「保存头像」上传生效。`, "ok");
+        } catch (err) { setProfSt("pa-status", err.message, "err"); }
+      });
+      $("#pa-clear-photo")?.addEventListener("click", () => {
+        if (avState.previewUrl) { URL.revokeObjectURL(avState.previewUrl); avState.previewUrl = ""; }
+        avState.blob = null; avState.clearPhoto = true;
+        $("#pa-file").value = "";
+        refreshAvPreview();
+        setProfSt("pa-status", "保存后将恢复为纯色字母头像。");
+      });
+      $("#pa-save")?.addEventListener("click", async () => {
+        if (!S.sb || !S.user) return;
+        const btn = $("#pa-save"); btn.disabled = true;
+        setProfSt("pa-status", "正在保存头像...");
+        try {
+          let newUrl = null;
+          if (avState.blob) {
+            const path = `${S.user.id}/avatar-${Date.now()}.${avState.ext}`;
+            const { error: upErr } = await S.sb.storage.from("avatars").upload(path, avState.blob, { contentType: avState.type, upsert: true });
+            if (upErr) throw upErr;
+            const { data: pub } = S.sb.storage.from("avatars").getPublicUrl(path);
+            newUrl = pub?.publicUrl || "";
+          }
+          const tel = await getClientTelemetry();
+          const { data, error } = await S.sb.rpc("change_my_avatar", {
+            p_avatar_url: newUrl,
+            p_avatar_color: avState.color,
+            p_clear_photo: avState.clearPhoto && !newUrl,
+            ...tel,
+          });
+          if (error) throw error;
+          if (data?.profile) {
+            S.profile = data.profile;
+            C.profilesMap[S.user.id] = { ...(C.profilesMap[S.user.id] || {}), ...data.profile };
+          }
+          toast("头像已更新");
+          renderAuthArea();
+          renderMoments();
+          renderChatSidebar();
+          renderChatHeader();
+          renderChatMessages();
+          closeModal("prof-avatar-modal");
+        } catch (err) { setProfSt("pa-status", "保存失败：" + (err.message || err), "err"); }
+        finally { btn.disabled = false; }
+      });
+
+      PM.openName = async () => {
+        if (!S.user || !S.sb) return;
+        setProfSt("pn-status", "");
+        $("#pn-input").value = S.profile?.display_name || "";
+        $("#pn-input").disabled = false;
+        $("#pn-submit").disabled = false;
+        openModal("prof-name-modal");
+        try {
+          const { data } = await S.sb.rpc("get_my_profile_quotas");
+          if (data) PM.quotas = data;
+          const rem = data?.name_remaining ?? 3;
+          if (rem <= 0) {
+            $("#pn-quota-desc").textContent = `本周已用完 3/3 次修改额度，下次可修改时间：${fmtDateTime(data.name_next_at)}。`;
+            $("#pn-input").disabled = true;
+            $("#pn-submit").disabled = true;
+          } else {
+            $("#pn-quota-desc").textContent = `昵称 7 天内最多可修改 3 次（当前剩余 ${rem}/3 次）。`;
+          }
+        } catch {}
+      };
+      $("#pn-form")?.addEventListener("submit", async e => {
+        e.preventDefault();
+        const nick = $("#pn-input").value.trim();
+        if (!nick) { setProfSt("pn-status", "昵称不能为空", "err"); return; }
+        $("#pn-submit").disabled = true;
+        setProfSt("pn-status", "正在保存...");
+        try {
+          const tel = await getClientTelemetry();
+          const { data, error } = await S.sb.rpc("change_my_display_name", { p_new_name: nick, ...tel });
+          if (error) throw error;
+          if (data?.profile) {
+            S.profile = data.profile;
+            C.profilesMap[S.user.id] = { ...(C.profilesMap[S.user.id] || {}), ...data.profile };
+          }
+          if (data?.quotas) PM.quotas = data.quotas;
+          toast("昵称已更新");
+          renderAuthArea();
+          renderMoments();
+          renderChatSidebar();
+          closeModal("prof-name-modal");
+        } catch (err) { setProfSt("pn-status", err.message || "修改失败", "err"); }
+        finally { $("#pn-submit").disabled = false; }
+      });
+
+      const pniState = { target: "" };
+      PM.openNetId = async () => {
+        if (!S.user || !S.sb) return;
+        setProfSt("pni-status", "");
+        pniState.target = "";
+        $("#pni-input").value = "";
+        $("#pni-email").value = S.user.email || "";
+        $("#pni-send-form").style.display = "grid";
+        $("#pni-verify-form").style.display = "none";
+        $("#pni-input").disabled = false;
+        $("#pni-send-btn").disabled = false;
+        clearPin("pin-netid-change", false);
+        openModal("prof-netid-modal");
+        try {
+          const { data } = await S.sb.rpc("get_my_profile_quotas");
+          if (data) PM.quotas = data;
+          const rem = data?.netid_remaining ?? 1;
+          if (rem <= 0) {
+            $("#pni-quota-desc").textContent = `今年已用完 1/1 次 NetID 修改额度，下次可修改时间：${fmtDateTime(data.netid_next_at)}。`;
+            $("#pni-input").disabled = true;
+            $("#pni-send-btn").disabled = true;
+          } else {
+            $("#pni-quota-desc").textContent = `NetID 属于重要账号信息，每年仅可修改 1 次（当前剩余 ${rem}/1 次），须通过 6 位邮箱验证码验证。`;
+          }
+        } catch {}
+      };
+      async function sendNetIdChangeOtp(target) {
+        const { error } = await S.sb.auth.signInWithOtp({ email: S.user.email, options: { shouldCreateUser: false } });
+        if (error) throw error;
+        pniState.target = target;
+        $("#pni-email-txt").textContent = S.user.email;
+        $("#pni-target-txt").textContent = target;
+        $("#pni-send-form").style.display = "none";
+        $("#pni-verify-form").style.display = "grid";
+        clearPin("pin-netid-change", true);
+        startResendCooldown("pni-resend", 60);
+        setProfSt("pni-status", "6 位验证码已发送至绑定邮箱，请查收并输入。", "ok");
+      }
+      $("#pni-send-form")?.addEventListener("submit", async e => {
+        e.preventDefault();
+        const target = $("#pni-input").value.trim();
+        if (!/^[A-Za-z0-9_.\-]{3,32}$/.test(target)) { setProfSt("pni-status", "NetID 需为 3–32 位字母、数字、下划线、点或短横线。", "err"); return; }
+        if ((S.profile?.net_id || "").toLowerCase() === target.toLowerCase()) { setProfSt("pni-status", "新 NetID 与当前相同。", "err"); return; }
+        $("#pni-send-btn").disabled = true;
+        setProfSt("pni-status", "正在发送验证码...");
+        try { await sendNetIdChangeOtp(target); }
+        catch (err) { setProfSt("pni-status", friendlyAuthErr(err), "err"); }
+        finally { $("#pni-send-btn").disabled = false; }
+      });
+      $("#pni-back-btn")?.addEventListener("click", () => {
+        $("#pni-verify-form").style.display = "none";
+        $("#pni-send-form").style.display = "grid";
+        setProfSt("pni-status", "");
+      });
+      $("#pni-resend")?.addEventListener("click", async () => {
+        if (!pniState.target) return;
+        setProfSt("pni-status", "正在重新发送...");
+        try { await sendNetIdChangeOtp(pniState.target); }
+        catch (err) { setProfSt("pni-status", friendlyAuthErr(err), "err"); }
+      });
+      $("#pni-verify-form")?.addEventListener("submit", async e => {
+        e.preventDefault();
+        const token = getPinValue("pin-netid-change");
+        if (token.length !== 6) { setProfSt("pni-status", "请输入完整的 6 位数字验证码。", "err"); return; }
+        $("#pni-verify-btn").disabled = true;
+        setProfSt("pni-status", "正在校验邮箱并修改 NetID...");
+        try {
+          const { error: vErr } = await S.sb.auth.verifyOtp({ email: S.user.email, token, type: "email" });
+          if (vErr) throw vErr;
+          const tel = await getClientTelemetry();
+          const { data, error } = await S.sb.rpc("change_my_net_id", { p_new_net_id: pniState.target, ...tel });
+          if (error) throw error;
+          if (data?.profile) {
+            S.profile = data.profile;
+            C.profilesMap[S.user.id] = { ...(C.profilesMap[S.user.id] || {}), ...data.profile };
+          }
+          if (data?.quotas) PM.quotas = data.quotas;
+          toast(`NetID 已修改为 @${pniState.target}`);
+          renderProfilePage(true);
+          closeModal("prof-netid-modal");
+        } catch (err) { setProfSt("pni-status", err.message ? (/[一-龥]/.test(err.message) ? err.message : friendlyAuthErr(err)) : "修改失败", "err"); }
+        finally { $("#pni-verify-btn").disabled = false; }
+      });
+
+      PM.openBio = () => {
+        if (!S.user) return;
+        setProfSt("pb-status", "");
+        $("#pb-input").value = S.profile?.bio || "";
+        openModal("prof-bio-modal");
+      };
+      $("#pb-form")?.addEventListener("submit", async e => {
+        e.preventDefault();
+        $("#pb-submit").disabled = true;
+        setProfSt("pb-status", "正在保存...");
+        try {
+          const tel = await getClientTelemetry();
+          const { data, error } = await S.sb.rpc("change_my_bio", { p_bio: $("#pb-input").value.trim() || null, ...tel });
+          if (error) throw error;
+          if (data?.profile) {
+            S.profile = data.profile;
+            C.profilesMap[S.user.id] = { ...(C.profilesMap[S.user.id] || {}), ...data.profile };
+          }
+          toast("个性签名已更新");
+          renderProfilePage(true);
+          closeModal("prof-bio-modal");
+        } catch (err) { setProfSt("pb-status", err.message || "保存失败", "err"); }
+        finally { $("#pb-submit").disabled = false; }
+      });
+
+      PM.openPwd = () => {
+        if (!S.user || !S.sb) return;
+        setProfSt("ppw-status", "");
+        $("#ppw-email").value = S.user.email || "";
+        $("#ppw-send-form").style.display = "grid";
+        $("#ppw-reset-form").style.display = "none";
+        $("#ppw-new").value = ""; $("#ppw-new2").value = "";
+        clearPin("pin-pwd-change", false);
+        openModal("prof-pwd-modal");
+      };
+      async function sendPwdChangeOtp() {
+        const { error } = await S.sb.auth.resetPasswordForEmail(S.user.email);
+        if (error) throw error;
+        $("#ppw-email-txt").textContent = S.user.email;
+        $("#ppw-send-form").style.display = "none";
+        $("#ppw-reset-form").style.display = "grid";
+        clearPin("pin-pwd-change", true);
+        startResendCooldown("ppw-resend", 60);
+        setProfSt("ppw-status", "6 位安全验证码已发送至邮箱，请查收。", "ok");
+      }
+      $("#ppw-send-form")?.addEventListener("submit", async e => {
+        e.preventDefault();
+        $("#ppw-send-btn").disabled = true;
+        setProfSt("ppw-status", "正在发送验证码...");
+        try { await sendPwdChangeOtp(); }
+        catch (err) { setProfSt("ppw-status", friendlyAuthErr(err), "err"); }
+        finally { $("#ppw-send-btn").disabled = false; }
+      });
+      $("#ppw-resend")?.addEventListener("click", async () => {
+        setProfSt("ppw-status", "正在重新发送...");
+        try { await sendPwdChangeOtp(); }
+        catch (err) { setProfSt("ppw-status", friendlyAuthErr(err), "err"); }
+      });
+      $("#ppw-reset-form")?.addEventListener("submit", async e => {
+        e.preventDefault();
+        const token = getPinValue("pin-pwd-change");
+        const p1 = $("#ppw-new").value, p2 = $("#ppw-new2").value;
+        if (token.length !== 6) { setProfSt("ppw-status", "请输入完整的 6 位数字验证码。", "err"); return; }
+        if (p1.length < 6) { setProfSt("ppw-status", "新密码至少需要 6 位。", "err"); return; }
+        if (p1 !== p2) { setProfSt("ppw-status", "两次输入的新密码不一致。", "err"); return; }
+        $("#ppw-verify-btn").disabled = true;
+        setProfSt("ppw-status", "正在验证并更新密码...");
+        try {
+          const { data: vData, error: vErr } = await S.sb.auth.verifyOtp({ email: S.user.email, token, type: "recovery" });
+          if (vErr) throw vErr;
+          const { data: uData, error: uErr } = await S.sb.auth.updateUser({ password: p1 });
+          if (uErr) throw uErr;
+          const tel = await getClientTelemetry();
+          await S.sb.rpc("record_password_change_log", tel).catch(() => {});
+          const authUser = uData?.user || vData?.user || vData?.session?.user;
+          logAuthEvent("password_reset", authUser);
+          toast("密码已通过邮箱验证并更新");
+          renderProfilePage(true);
+          closeModal("prof-pwd-modal");
+        } catch (err) { setProfSt("ppw-status", friendlyAuthErr(err), "err"); }
+        finally { $("#ppw-verify-btn").disabled = false; }
       });
 
       // 非阻塞记录每一次图纸下载（登录用户与游客均支持）

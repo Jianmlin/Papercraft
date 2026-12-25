@@ -412,3 +412,491 @@ create policy "user_sessions_update_self_or_admin" on public.user_sessions for u
 drop policy if exists "user_sessions_delete_admin" on public.user_sessions;
 create policy "user_sessions_delete_admin" on public.user_sessions for delete to authenticated using (public.is_admin());
 grant select, insert, update, delete on public.user_sessions to authenticated;
+
+-- ============================================================
+-- Profile Upgrade: Custom Avatar, Quota Limits, Email OTP Gate, Audit Logs
+-- ============================================================
+
+-- 1) Add avatar_url to profiles
+alter table public.profiles add column if not exists avatar_url text;
+
+-- 2) Public avatars storage bucket (2MB max, image MIME types only)
+insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
+values ('avatars', 'avatars', true, 2097152, array['image/jpeg','image/png','image/webp','image/gif'])
+on conflict (id) do update
+  set public = true,
+      file_size_limit = 2097152,
+      allowed_mime_types = array['image/jpeg','image/png','image/webp','image/gif'];
+
+drop policy if exists "avatars_public_read" on storage.objects;
+create policy "avatars_public_read" on storage.objects
+  for select using (bucket_id = 'avatars');
+
+drop policy if exists "avatars_user_insert" on storage.objects;
+create policy "avatars_user_insert" on storage.objects
+  for insert to authenticated
+  with check (
+    bucket_id = 'avatars'
+    and ((storage.foldername(name))[1] = auth.uid()::text or public.is_admin())
+  );
+
+drop policy if exists "avatars_user_update" on storage.objects;
+create policy "avatars_user_update" on storage.objects
+  for update to authenticated
+  using (
+    bucket_id = 'avatars'
+    and ((storage.foldername(name))[1] = auth.uid()::text or public.is_admin())
+  )
+  with check (
+    bucket_id = 'avatars'
+    and ((storage.foldername(name))[1] = auth.uid()::text or public.is_admin())
+  );
+
+drop policy if exists "avatars_user_delete" on storage.objects;
+create policy "avatars_user_delete" on storage.objects
+  for delete to authenticated
+  using (
+    bucket_id = 'avatars'
+    and ((storage.foldername(name))[1] = auth.uid()::text or public.is_admin())
+  );
+
+-- 3) Profile change audit log table (user reads own, admin reads/inserts/deletes all)
+create table if not exists public.profile_change_logs (
+  id uuid primary key default gen_random_uuid(),
+  user_id uuid not null references auth.users(id) on delete cascade,
+  net_id text,
+  display_name text,
+  email text,
+  field_name text not null check (field_name in ('display_name','net_id','avatar','password','bio')),
+  old_value text,
+  new_value text,
+  verified_by text not null default 'session' check (verified_by in ('session','email_otp','admin')),
+  ip text,
+  region text,
+  device text,
+  created_at timestamptz not null default now()
+);
+create index if not exists idx_pcl_user_field_created on public.profile_change_logs (user_id, field_name, created_at desc);
+create index if not exists idx_pcl_created on public.profile_change_logs (created_at desc);
+
+alter table public.profile_change_logs enable row level security;
+drop policy if exists "pcl_select_own_or_admin" on public.profile_change_logs;
+create policy "pcl_select_own_or_admin" on public.profile_change_logs
+  for select to authenticated using (auth.uid() = user_id or public.is_admin());
+drop policy if exists "pcl_insert_admin" on public.profile_change_logs;
+create policy "pcl_insert_admin" on public.profile_change_logs
+  for insert to authenticated with check (public.is_admin());
+drop policy if exists "pcl_delete_admin" on public.profile_change_logs;
+create policy "pcl_delete_admin" on public.profile_change_logs
+  for delete to authenticated using (public.is_admin());
+
+revoke all on public.profile_change_logs from anon;
+grant select, insert, delete on public.profile_change_logs to authenticated;
+
+-- 4) Guard direct REST updates to display_name and net_id
+create or replace function public.guard_profile_sensitive_updates()
+returns trigger
+language plpgsql
+security definer
+set search_path = public
+as $$
+begin
+  if current_setting('app.bypass_profile_guard', true) = '1'
+     or auth.uid() is null
+     or coalesce(auth.role(), '') = 'service_role'
+     or public.is_admin() then
+    return new;
+  end if;
+
+  if new.display_name is distinct from old.display_name then
+    raise exception '修改昵称请通过站内更改功能（7 天内最多 3 次）';
+  end if;
+  if new.net_id is distinct from old.net_id then
+    raise exception '修改 NetID 属于重要信息，请通过邮箱验证码流程修改（每年最多 1 次）';
+  end if;
+  return new;
+end;
+$$;
+
+drop trigger if exists trg_guard_profile_sensitive_updates on public.profiles;
+create trigger trg_guard_profile_sensitive_updates
+  before update on public.profiles
+  for each row execute function public.guard_profile_sensitive_updates();
+
+-- 5) Helper: check recent email OTP / recovery verification in JWT amr claim
+create or replace function public.has_recent_email_otp(p_window_minutes integer default 15)
+returns boolean
+language plpgsql
+stable
+security definer
+set search_path = public
+as $$
+declare
+  v_amr jsonb;
+  v_item jsonb;
+  v_method text;
+  v_ts numeric;
+  v_cutoff numeric;
+begin
+  v_amr := coalesce(auth.jwt()->'amr', '[]'::jsonb);
+  v_cutoff := extract(epoch from (now() - make_interval(mins => p_window_minutes)));
+  if jsonb_typeof(v_amr) <> 'array' then
+    return false;
+  end if;
+  for v_item in select jsonb_array_elements(v_amr)
+  loop
+    v_method := coalesce(v_item->>'method', '');
+    begin
+      v_ts := (v_item->>'timestamp')::numeric;
+    exception when others then
+      v_ts := 0;
+    end;
+    if v_method in ('otp', 'recovery', 'magiclink') and v_ts >= v_cutoff then
+      return true;
+    end if;
+  end loop;
+  return false;
+end;
+$$;
+
+-- 6) RPC: Get current user's modification quotas
+create or replace function public.get_my_profile_quotas()
+returns jsonb
+language plpgsql
+stable
+security definer
+set search_path = public
+as $$
+declare
+  v_uid uuid := auth.uid();
+  v_name_cnt integer := 0;
+  v_name_min timestamptz;
+  v_net_cnt integer := 0;
+  v_net_min timestamptz;
+begin
+  if v_uid is null then
+    raise exception '请先登录';
+  end if;
+
+  select count(*), min(created_at)
+    into v_name_cnt, v_name_min
+  from public.profile_change_logs
+  where user_id = v_uid
+    and field_name = 'display_name'
+    and verified_by <> 'admin'
+    and created_at >= now() - interval '7 days';
+
+  select count(*), min(created_at)
+    into v_net_cnt, v_net_min
+  from public.profile_change_logs
+  where user_id = v_uid
+    and field_name = 'net_id'
+    and verified_by <> 'admin'
+    and created_at >= now() - interval '365 days';
+
+  return jsonb_build_object(
+    'name_used_7d', v_name_cnt,
+    'name_limit', 3,
+    'name_remaining', greatest(0, 3 - v_name_cnt),
+    'name_next_at', case when v_name_cnt >= 3 and v_name_min is not null then v_name_min + interval '7 days' else null end,
+    'netid_used_365d', v_net_cnt,
+    'netid_limit', 1,
+    'netid_remaining', greatest(0, 1 - v_net_cnt),
+    'netid_next_at', case when v_net_cnt >= 1 and v_net_min is not null then v_net_min + interval '365 days' else null end
+  );
+end;
+$$;
+grant execute on function public.get_my_profile_quotas() to authenticated;
+
+-- 7) RPC: Change display_name (max 3 per rolling 7 days)
+create or replace function public.change_my_display_name(
+  p_new_name text,
+  p_ip text default null,
+  p_region text default null,
+  p_device text default null
+)
+returns jsonb
+language plpgsql
+security definer
+set search_path = public
+as $$
+declare
+  v_uid uuid := auth.uid();
+  v_clean text := trim(coalesce(p_new_name, ''));
+  v_prof public.profiles%rowtype;
+  v_old text;
+  v_cnt integer := 0;
+  v_min timestamptz;
+begin
+  if v_uid is null then raise exception '请先登录'; end if;
+  if char_length(v_clean) < 1 or char_length(v_clean) > 32 then
+    raise exception '昵称长度需在 1 到 32 个字符之间';
+  end if;
+
+  select * into v_prof from public.profiles where id = v_uid for update;
+  if not found then raise exception '账号资料不存在'; end if;
+  v_old := v_prof.display_name;
+  if v_clean = v_old then
+    raise exception '新昵称与当前昵称相同';
+  end if;
+
+  select count(*), min(created_at)
+    into v_cnt, v_min
+  from public.profile_change_logs
+  where user_id = v_uid
+    and field_name = 'display_name'
+    and verified_by <> 'admin'
+    and created_at >= now() - interval '7 days';
+
+  if v_cnt >= 3 then
+    raise exception '昵称 7 天内最多修改 3 次，下次可修改时间为 %', to_char((v_min + interval '7 days') at time zone 'Asia/Shanghai', 'YYYY-MM-DD HH24:MI');
+  end if;
+
+  perform set_config('app.bypass_profile_guard', '1', true);
+  update public.profiles set display_name = v_clean where id = v_uid returning * into v_prof;
+
+  insert into public.profile_change_logs (user_id, net_id, display_name, email, field_name, old_value, new_value, verified_by, ip, region, device)
+  values (v_uid, v_prof.net_id, v_prof.display_name, v_prof.email, 'display_name', v_old, v_clean, 'session',
+          nullif(trim(coalesce(p_ip,'')),''), nullif(trim(coalesce(p_region,'')),''), nullif(trim(coalesce(p_device,'')),''));
+
+  return jsonb_build_object('profile', to_jsonb(v_prof), 'quotas', public.get_my_profile_quotas());
+end;
+$$;
+grant execute on function public.change_my_display_name(text, text, text, text) to authenticated;
+
+-- 8) RPC: Change NetID (max 1 per rolling 365 days + requires recent email OTP verification)
+create or replace function public.change_my_net_id(
+  p_new_net_id text,
+  p_ip text default null,
+  p_region text default null,
+  p_device text default null
+)
+returns jsonb
+language plpgsql
+security definer
+set search_path = public
+as $$
+declare
+  v_uid uuid := auth.uid();
+  v_clean text := trim(coalesce(p_new_net_id, ''));
+  v_prof public.profiles%rowtype;
+  v_old text;
+  v_cnt integer := 0;
+  v_min timestamptz;
+begin
+  if v_uid is null then raise exception '请先登录'; end if;
+  if not public.has_recent_email_otp(15) then
+    raise exception '请先完成 6 位邮箱验证码验证后再修改 NetID';
+  end if;
+  if v_clean !~ '^[A-Za-z0-9_.-]{3,32}$' then
+    raise exception 'NetID 需为 3–32 位字母、数字、下划线、点或短横线';
+  end if;
+
+  select * into v_prof from public.profiles where id = v_uid for update;
+  if not found then raise exception '账号资料不存在'; end if;
+  v_old := v_prof.net_id;
+  if lower(coalesce(v_old, '')) = lower(v_clean) then
+    raise exception '新 NetID 与当前 NetID 相同';
+  end if;
+
+  if exists (select 1 from public.profiles where lower(net_id) = lower(v_clean) and id <> v_uid) then
+    raise exception '该 NetID 已被其他飞友占用，请换一个';
+  end if;
+
+  select count(*), min(created_at)
+    into v_cnt, v_min
+  from public.profile_change_logs
+  where user_id = v_uid
+    and field_name = 'net_id'
+    and verified_by <> 'admin'
+    and created_at >= now() - interval '365 days';
+
+  if v_cnt >= 1 then
+    raise exception 'NetID 每年仅可修改 1 次，下次可修改时间为 %', to_char((v_min + interval '365 days') at time zone 'Asia/Shanghai', 'YYYY-MM-DD HH24:MI');
+  end if;
+
+  perform set_config('app.bypass_profile_guard', '1', true);
+  update public.profiles set net_id = v_clean where id = v_uid returning * into v_prof;
+
+  insert into public.profile_change_logs (user_id, net_id, display_name, email, field_name, old_value, new_value, verified_by, ip, region, device)
+  values (v_uid, v_prof.net_id, v_prof.display_name, v_prof.email, 'net_id', coalesce(v_old, '未设置'), v_clean, 'email_otp',
+          nullif(trim(coalesce(p_ip,'')),''), nullif(trim(coalesce(p_region,'')),''), nullif(trim(coalesce(p_device,'')),''));
+
+  return jsonb_build_object('profile', to_jsonb(v_prof), 'quotas', public.get_my_profile_quotas());
+end;
+$$;
+grant execute on function public.change_my_net_id(text, text, text, text) to authenticated;
+
+-- 9) RPC: Change avatar (photo URL or color swatch)
+create or replace function public.change_my_avatar(
+  p_avatar_url text default null,
+  p_avatar_color text default null,
+  p_clear_photo boolean default false,
+  p_ip text default null,
+  p_region text default null,
+  p_device text default null
+)
+returns jsonb
+language plpgsql
+security definer
+set search_path = public
+as $$
+declare
+  v_uid uuid := auth.uid();
+  v_prof public.profiles%rowtype;
+  v_old_url text;
+  v_old_col text;
+  v_new_url text;
+  v_new_col text;
+  v_old_desc text;
+  v_new_desc text;
+begin
+  if v_uid is null then raise exception '请先登录'; end if;
+  select * into v_prof from public.profiles where id = v_uid for update;
+  if not found then raise exception '账号资料不存在'; end if;
+  v_old_url := v_prof.avatar_url;
+  v_old_col := v_prof.avatar_color;
+
+  if p_clear_photo then
+    v_new_url := null;
+  elsif p_avatar_url is not null and trim(p_avatar_url) <> '' then
+    if trim(p_avatar_url) !~ '^https://aowkvmqryipbaqrwagmf\.supabase\.co/storage/v1/object/public/avatars/' then
+      raise exception '头像地址不合法，请通过站内上传头像';
+    end if;
+    if position('/avatars/' || v_uid::text || '/' in trim(p_avatar_url)) = 0 then
+      raise exception '无权使用其他用户的头像路径';
+    end if;
+    v_new_url := trim(p_avatar_url);
+  else
+    v_new_url := v_old_url;
+  end if;
+
+  if p_avatar_color is not null and trim(p_avatar_color) ~ '^#[0-9A-Fa-f]{6}$' then
+    v_new_col := trim(p_avatar_color);
+  else
+    v_new_col := v_old_col;
+  end if;
+
+  if v_new_url is not distinct from v_old_url and v_new_col is not distinct from v_old_col then
+    return jsonb_build_object('profile', to_jsonb(v_prof));
+  end if;
+
+  perform set_config('app.bypass_profile_guard', '1', true);
+  update public.profiles set avatar_url = v_new_url, avatar_color = v_new_col where id = v_uid returning * into v_prof;
+
+  v_old_desc := case when v_old_url is not null then '自定义图片头像' else '纯色头像 ' || coalesce(v_old_col, '#141413') end;
+  v_new_desc := case when v_new_url is not null then '自定义图片头像' else '纯色头像 ' || coalesce(v_new_col, '#141413') end;
+
+  insert into public.profile_change_logs (user_id, net_id, display_name, email, field_name, old_value, new_value, verified_by, ip, region, device)
+  values (v_uid, v_prof.net_id, v_prof.display_name, v_prof.email, 'avatar', v_old_desc, v_new_desc, 'session',
+          nullif(trim(coalesce(p_ip,'')),''), nullif(trim(coalesce(p_region,'')),''), nullif(trim(coalesce(p_device,'')),''));
+
+  return jsonb_build_object('profile', to_jsonb(v_prof));
+end;
+$$;
+grant execute on function public.change_my_avatar(text, text, boolean, text, text, text) to authenticated;
+
+-- 10) RPC: Change bio
+create or replace function public.change_my_bio(
+  p_bio text default null,
+  p_ip text default null,
+  p_region text default null,
+  p_device text default null
+)
+returns jsonb
+language plpgsql
+security definer
+set search_path = public
+as $$
+declare
+  v_uid uuid := auth.uid();
+  v_clean text := nullif(trim(coalesce(p_bio, '')), '');
+  v_prof public.profiles%rowtype;
+  v_old text;
+begin
+  if v_uid is null then raise exception '请先登录'; end if;
+  if v_clean is not null and char_length(v_clean) > 160 then
+    raise exception '个性签名最多 160 个字符';
+  end if;
+  select * into v_prof from public.profiles where id = v_uid for update;
+  if not found then raise exception '账号资料不存在'; end if;
+  v_old := v_prof.bio;
+  if v_old is not distinct from v_clean then
+    return jsonb_build_object('profile', to_jsonb(v_prof));
+  end if;
+
+  perform set_config('app.bypass_profile_guard', '1', true);
+  update public.profiles set bio = v_clean where id = v_uid returning * into v_prof;
+
+  insert into public.profile_change_logs (user_id, net_id, display_name, email, field_name, old_value, new_value, verified_by, ip, region, device)
+  values (v_uid, v_prof.net_id, v_prof.display_name, v_prof.email, 'bio', coalesce(v_old, '未设置'), coalesce(v_clean, '已清空'), 'session',
+          nullif(trim(coalesce(p_ip,'')),''), nullif(trim(coalesce(p_region,'')),''), nullif(trim(coalesce(p_device,'')),''));
+
+  return jsonb_build_object('profile', to_jsonb(v_prof));
+end;
+$$;
+grant execute on function public.change_my_bio(text, text, text, text) to authenticated;
+
+-- 11) RPC: Record password change after email verification
+create or replace function public.record_password_change_log(
+  p_ip text default null,
+  p_region text default null,
+  p_device text default null
+)
+returns void
+language plpgsql
+security definer
+set search_path = public
+as $$
+declare
+  v_uid uuid := auth.uid();
+  v_prof public.profiles%rowtype;
+begin
+  if v_uid is null then raise exception '请先登录'; end if;
+  if not public.has_recent_email_otp(15) then
+    raise exception '请先完成邮箱验证码验证';
+  end if;
+  select * into v_prof from public.profiles where id = v_uid;
+  insert into public.profile_change_logs (user_id, net_id, display_name, email, field_name, old_value, new_value, verified_by, ip, region, device)
+  values (v_uid, v_prof.net_id, v_prof.display_name, v_prof.email, 'password', '已加密隐藏', '已通过邮箱验证修改', 'email_otp',
+          nullif(trim(coalesce(p_ip,'')),''), nullif(trim(coalesce(p_region,'')),''), nullif(trim(coalesce(p_device,'')),''));
+end;
+$$;
+grant execute on function public.record_password_change_log(text, text, text) to authenticated;
+
+-- 12) Update public profile RPCs to include avatar_url
+drop function if exists public.get_public_profiles(uuid[]);
+create function public.get_public_profiles(p_ids uuid[])
+returns table(id uuid, net_id text, display_name text, avatar_color text, avatar_url text, bio text, role text, created_at timestamptz)
+language sql
+stable
+security definer
+set search_path = public
+as $$
+  select p.id, p.net_id, p.display_name, p.avatar_color, p.avatar_url, p.bio, p.role, p.created_at
+  from public.profiles p
+  where p.id = any(coalesce(p_ids[1:200], array[]::uuid[]));
+$$;
+grant execute on function public.get_public_profiles(uuid[]) to anon, authenticated;
+
+drop function if exists public.search_public_users(text);
+create function public.search_public_users(p_query text default '')
+returns table(id uuid, net_id text, display_name text, avatar_color text, avatar_url text, bio text, role text, created_at timestamptz)
+language sql
+stable
+security definer
+set search_path = public
+as $$
+  select p.id, p.net_id, p.display_name, p.avatar_color, p.avatar_url, p.bio, p.role, p.created_at
+  from public.profiles p
+  where auth.uid() is not null
+    and p.id <> auth.uid()
+    and (
+      coalesce(trim(p_query), '') = ''
+      or p.display_name ilike '%' || trim(p_query) || '%'
+      or coalesce(p.net_id, '') ilike '%' || trim(p_query) || '%'
+    )
+  order by (case when p.role = 'admin' then 0 else 1 end), p.created_at desc
+  limit 20;
+$$;
+grant execute on function public.search_public_users(text) to authenticated;
