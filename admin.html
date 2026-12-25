@@ -231,13 +231,13 @@
       <section class="pane" id="pane-models">
         <div class="pane-head">
           <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+            <span class="sync-pill ok" id="m-autosave-pill" title="图纸增删改与上下架自动同步到云端，GitHub Pages 与 Netlify 立即生效">✓ 自动同步</span>
             <label style="display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border:1px solid var(--line-2);border-radius:999px;background:var(--surface);font-size:12.5px;cursor:pointer;">
               <input type="checkbox" id="m-global-dl" checked style="accent-color:var(--ink);" />
               <span id="m-global-dl-label">全站允许下载</span>
             </label>
-            <button class="btn-line" id="m-push-cfg" title="实时同步到云端，GitHub Pages 与 Netlify 立即生效">同步全站开关</button>
-            <button class="btn-line" id="m-export">导出 models.json</button>
-            <button class="btn-ink" id="m-push">提交 models.json</button>
+            <button class="btn-line" id="m-export">导出 JSON</button>
+            <button class="btn-ink" id="m-push" title="将完整 models.json 备份提交到 GitHub main">备份 GitHub</button>
           </div>
         </div>
 
@@ -276,7 +276,7 @@
               <img id="mf-cover-preview" alt="" style="width:144px;height:81px;object-fit:contain;background:#fff;border:1px solid var(--line);border-radius:6px;display:none;" />
             </div>
             <div class="fld full" style="flex-direction:row;gap:8px;align-items:center;flex-wrap:wrap;">
-              <button class="btn-ink" type="submit">保存条目到列表</button>
+              <button class="btn-ink" type="submit">保存并同步</button>
               <button class="btn-line" type="button" id="mf-reset">清空表单</button>
             </div>
           </form>
@@ -1018,12 +1018,60 @@
         if (mr.ok) {
           const d = await mr.json();
           A.modelsMeta = d.meta || {};
-          A.models = d.models || [];
+          A.baseModels = d.models || [];
         }
       } catch {}
+      A.catalogOverrides = normalizeCatalogOverrides(A.config?.catalogOverrides);
+      A.models = applyCatalogOverrides(A.baseModels || [], A.catalogOverrides);
       fillConfigForm();
       renderModelsTable();
       updateOverviewCounts();
+    }
+
+    function normalizeCatalogOverrides(ov) {
+      const o = ov && typeof ov === "object" ? ov : {};
+      return {
+        status: o.status && typeof o.status === "object" ? { ...o.status } : {},
+        upserted: o.upserted && typeof o.upserted === "object" ? { ...o.upserted } : {},
+        deleted: Array.isArray(o.deleted) ? Array.from(new Set(o.deleted.filter(Boolean))) : [],
+      };
+    }
+
+    function applyCatalogOverrides(baseModels, ov) {
+      const o = normalizeCatalogOverrides(ov);
+      const deleted = new Set(o.deleted);
+      const seen = new Set();
+      const out = [];
+      for (const bm of (baseModels || [])) {
+        if (!bm || !bm.id) continue;
+        if (deleted.has(bm.id) && !o.upserted[bm.id]) continue;
+        const merged = o.upserted[bm.id] ? { ...bm, ...o.upserted[bm.id] } : { ...bm };
+        if (o.status[merged.id] === "unavailable" || o.status[merged.id] === "available") {
+          merged.downloadStatus = o.status[merged.id];
+        }
+        seen.add(merged.id);
+        out.push(merged);
+      }
+      Object.values(o.upserted).forEach(nm => {
+        if (!nm || !nm.id || seen.has(nm.id)) return;
+        const copy = { ...nm };
+        if (o.status[copy.id] === "unavailable" || o.status[copy.id] === "available") {
+          copy.downloadStatus = o.status[copy.id];
+        }
+        out.unshift(copy);
+      });
+      return out;
+    }
+
+    let _ghModelsTimer = null;
+    function scheduleModelsGithubAutoPush(delayMs = 1800) {
+      const pat = ($("#gh-pat")?.value || localStorage.getItem("pc_gh_pat") || "").trim();
+      if (!pat) return;
+      if (_ghModelsTimer) clearTimeout(_ghModelsTimer);
+      _ghModelsTimer = setTimeout(() => {
+        _ghModelsTimer = null;
+        pushGithubJson("models.json", { meta: { ...A.modelsMeta, total: A.models.length }, models: A.models }, "m-status");
+      }, delayMs);
     }
 
     function updateOverviewCounts() {
@@ -1054,10 +1102,12 @@
     }
 
     function setSyncPill(state, text) {
-      const pill = $("#cfg-autosave-pill");
-      if (!pill) return;
-      pill.className = "sync-pill " + (state || "ok");
-      pill.textContent = text;
+      ["#cfg-autosave-pill", "#m-autosave-pill"].forEach(sel => {
+        const pill = $(sel);
+        if (!pill) return;
+        pill.className = "sync-pill " + (state || "ok");
+        pill.textContent = text;
+      });
     }
 
     let _siteSaveTimer = null;
@@ -1931,8 +1981,14 @@
         const m = A.models.find(x => x.id === btn.dataset.mDl);
         if (!m) return;
         m.downloadStatus = m.downloadStatus === "unavailable" ? "available" : "unavailable";
+        if (!A.catalogOverrides) A.catalogOverrides = normalizeCatalogOverrides(null);
+        A.catalogOverrides.status[m.id] = m.downloadStatus;
+        if (A.catalogOverrides.upserted[m.id]) A.catalogOverrides.upserted[m.id].downloadStatus = m.downloadStatus;
         renderModelsTable();
-        setSt("m-status", `已将 ${m.id} 设为「${m.downloadStatus === "unavailable" ? "暂时不可用" : "允许下载"}」，点击「提交 models.json」生效。`, "ok");
+        updateOverviewCounts();
+        scheduleSiteAutoSave(120);
+        scheduleModelsGithubAutoPush(1800);
+        setSt("m-status", `已将 ${m.id} 设为「${m.downloadStatus === "unavailable" ? "暂时不可用" : "允许下载"}」，正在自动同步到双端…`, "ok");
       }));
       $$("[data-m-edit]").forEach(btn => btn.addEventListener("click", () => {
         const m = A.models.find(x => x.id === btn.dataset.mEdit);
@@ -1958,9 +2014,17 @@
         window.scrollTo({ top: 0, behavior: "smooth" });
       }));
       $$("[data-m-del]").forEach(btn => btn.addEventListener("click", () => {
-        A.models = A.models.filter(x => x.id !== btn.dataset.mDel);
+        const id = btn.dataset.mDel;
+        A.models = A.models.filter(x => x.id !== id);
+        if (!A.catalogOverrides) A.catalogOverrides = normalizeCatalogOverrides(null);
+        delete A.catalogOverrides.upserted[id];
+        delete A.catalogOverrides.status[id];
+        if (!A.catalogOverrides.deleted.includes(id)) A.catalogOverrides.deleted.push(id);
         renderModelsTable();
-        setSt("m-status", `已移除 ${btn.dataset.mDel}，点击「提交 models.json」生效。`, "ok");
+        updateOverviewCounts();
+        scheduleSiteAutoSave(120);
+        scheduleModelsGithubAutoPush(1800);
+        setSt("m-status", `已移除 ${id}，正在自动同步到双端…`, "ok");
       }));
     }
 
@@ -2242,6 +2306,7 @@
       delete base.popup;
       return {
         ...base,
+        catalogOverrides: normalizeCatalogOverrides(A.catalogOverrides),
         siteTitle: $("#c-title").value.trim(),
         heroTitle: $("#c-hero").value.trim(),
         brandName: $("#c-brand").value.trim(),
@@ -2461,7 +2526,7 @@
         syncGlobalDlUI();
         scheduleSiteAutoSave(120);
       });
-      $("#m-push-cfg").addEventListener("click", () => saveSiteSettingsToSupabase({ silent: false, statusId: "m-status" }));
+      $("#m-push-cfg")?.addEventListener("click", () => saveSiteSettingsToSupabase({ silent: false, statusId: "m-status" }));
 
       $("#btn-refresh-all").addEventListener("click", refreshSupabaseData);
       $("#u-refresh").addEventListener("click", refreshSupabaseData);
@@ -2744,8 +2809,15 @@
           const ok = await pushGithubRaw(`covers/${id}.png`, b64, "m-status", `chore(admin): update cover ${id}`);
           if (ok) {
             const m = A.models.find(x => x.id === id);
-            if (m) { m.cover = `covers/${id}.png`; m.hasRealCover = true; m.coverType = "real"; }
-            toast(`${id} 封面已上传`);
+            if (m) {
+              m.cover = `covers/${id}.png`; m.hasRealCover = true; m.coverType = "real";
+              if (!A.catalogOverrides) A.catalogOverrides = normalizeCatalogOverrides(null);
+              A.catalogOverrides.upserted[id] = { ...m };
+              A.catalogOverrides.deleted = A.catalogOverrides.deleted.filter(x => x !== id);
+              scheduleSiteAutoSave(120);
+              scheduleModelsGithubAutoPush(1800);
+            }
+            toast(`${id} 封面已上传并自动同步`);
           }
         } catch (err) {
           setSt("m-status", err.message, "err");
@@ -2784,8 +2856,15 @@
         };
         if (idx >= 0) A.models[idx] = entry;
         else A.models.unshift(entry);
+        if (!A.catalogOverrides) A.catalogOverrides = normalizeCatalogOverrides(null);
+        A.catalogOverrides.upserted[id] = { ...entry };
+        A.catalogOverrides.status[id] = entry.downloadStatus;
+        A.catalogOverrides.deleted = A.catalogOverrides.deleted.filter(x => x !== id);
         renderModelsTable();
-        setSt("m-status", `已保存 ${id} 到当前列表，点击「提交 models.json」生效。`, "ok");
+        updateOverviewCounts();
+        scheduleSiteAutoSave(120);
+        scheduleModelsGithubAutoPush(1800);
+        setSt("m-status", `已保存 ${id}，正在自动同步到双端（GitHub Pages 与 Netlify 即刻生效）…`, "ok");
       });
       $("#mf-reset").addEventListener("click", () => {
         $("#m-form").reset();

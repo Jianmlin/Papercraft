@@ -2478,7 +2478,8 @@
         S.downloadsEnabled = c.downloadsEnabled !== false;
         if (c.globalDisabledNotice) $("#global-dl-note").textContent = c.globalDisabledNotice;
         $("#global-dl-note").classList.toggle("show", !S.downloadsEnabled);
-        if (S.models.length) renderCatalog();
+        if (S.baseModels && S.baseModels.length) refreshCatalogFromState();
+        else if (S.models.length) renderCatalog();
         if (c.siteTitle) document.title = c.siteTitle;
         if (c.heroTitle && $("#hero-title")) $("#hero-title").textContent = c.heroTitle;
         if (c.brandName) {
@@ -3887,11 +3888,36 @@
       }));
     }
 
-    async function loadCatalog() {
-      const res = await fetch("./models.json", { cache: "no-cache" });
-      const data = await res.json();
-      S.meta = data.meta || {};
-      S.models = data.models || [];
+    function applyCatalogOverrides(baseModels, ov) {
+      const o = ov && typeof ov === "object" ? ov : {};
+      const deleted = new Set(Array.isArray(o.deleted) ? o.deleted : []);
+      const upserted = o.upserted && typeof o.upserted === "object" ? o.upserted : {};
+      const status = o.status && typeof o.status === "object" ? o.status : {};
+      const seen = new Set();
+      const out = [];
+      for (const bm of (baseModels || [])) {
+        if (!bm || !bm.id) continue;
+        if (deleted.has(bm.id) && !upserted[bm.id]) continue;
+        const merged = upserted[bm.id] ? { ...bm, ...upserted[bm.id] } : { ...bm };
+        if (status[merged.id] === "unavailable" || status[merged.id] === "available") {
+          merged.downloadStatus = status[merged.id];
+        }
+        seen.add(merged.id);
+        out.push(merged);
+      }
+      Object.values(upserted).forEach(nm => {
+        if (!nm || !nm.id || seen.has(nm.id)) return;
+        const copy = { ...nm };
+        if (status[copy.id] === "unavailable" || status[copy.id] === "available") {
+          copy.downloadStatus = status[copy.id];
+        }
+        out.unshift(copy);
+      });
+      return out;
+    }
+
+    function refreshCatalogFromState() {
+      S.models = applyCatalogOverrides(S.baseModels || [], S.config?.catalogOverrides);
       const orig = S.models.filter(m => m.isOriginal).length;
       const comm = S.models.length - orig;
       const totalGB = (S.models.reduce((a, m) => a + (m.sizeBytes || (m.sizeMB || 0) * 1048576), 0) / (1024 ** 3)).toFixed(2);
@@ -3906,6 +3932,14 @@
       $("#moment-model").innerHTML = optHtml;
       if ($("#chat-model-sel")) $("#chat-model-sel").innerHTML = optHtml;
       renderSeriesChips(); renderFamilyChips(); renderCatalog();
+    }
+
+    async function loadCatalog() {
+      const res = await fetch("./models.json", { cache: "no-cache" });
+      const data = await res.json();
+      S.meta = data.meta || {};
+      S.baseModels = data.models || [];
+      refreshCatalogFromState();
     }
 
     function scopedBase() {
