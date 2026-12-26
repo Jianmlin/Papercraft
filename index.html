@@ -172,6 +172,7 @@
     .prof-quota-pill { font-family: var(--mono); font-size: 10.5px; font-weight: 500; padding: 2px 7px; border-radius: 999px; background: var(--bg); border: 1px solid var(--line); color: var(--ink-2); white-space: nowrap; flex-shrink: 0; }
     .prof-quota-pill.lock { color: var(--ink-3); }
     .prof-quota-pill.warn { color: var(--danger); background: #fdf4f4; border-color: #eed6d6; }
+    .prof-quota-pill.on { background: var(--ink); border-color: var(--ink); color: #fff; }
     .prof-mini-av { width: 34px; height: 34px; border-radius: 10px; color: #fff; font-size: 14px; font-weight: 600; display: grid; place-items: center; overflow: hidden; flex-shrink: 0; border: 1px solid rgba(20,20,19,0.06); }
     .prof-chev { color: var(--ink-3); font-size: 16px; line-height: 1; flex-shrink: 0; }
 
@@ -1716,6 +1717,30 @@
           </div>
         </div>
 
+        <!-- 登录邮箱双重验证（2FA） -->
+        <div id="auth-2fa-panel" style="display:none;">
+          <button type="button" class="auth-back" data-auth-back="login">← 返回登录</button>
+          <p class="auth-sub">该账号已开启邮箱双重验证。我们已向 <strong id="a2f-email-text"></strong> 发送 6 位安全验证码，请输入完成登录。</p>
+          <form id="auth-2fa-form" class="fg" style="grid-template-columns:1fr;">
+            <div class="fld">
+              <label>6 位安全验证码 *</label>
+              <div class="pin-row" id="pin-login-2fa" data-pin-group="login-2fa">
+                <input class="pin-cell" type="text" inputmode="numeric" maxlength="1" autocomplete="one-time-code" aria-label="第 1 位验证码" />
+                <input class="pin-cell" type="text" inputmode="numeric" maxlength="1" aria-label="第 2 位验证码" />
+                <input class="pin-cell" type="text" inputmode="numeric" maxlength="1" aria-label="第 3 位验证码" />
+                <input class="pin-cell" type="text" inputmode="numeric" maxlength="1" aria-label="第 4 位验证码" />
+                <input class="pin-cell" type="text" inputmode="numeric" maxlength="1" aria-label="第 5 位验证码" />
+                <input class="pin-cell" type="text" inputmode="numeric" maxlength="1" aria-label="第 6 位验证码" />
+              </div>
+            </div>
+            <button class="btn-ink" type="submit" id="a2f-submit-btn" style="height:38px;">验证并完成登录</button>
+          </form>
+          <div class="auth-resend-row">
+            <span>未收到？请检查垃圾邮件箱</span>
+            <button type="button" class="auth-resend-btn" id="a2f-resend">重新发送</button>
+          </div>
+        </div>
+
         <div class="status-note" id="au-status" style="display:none;"></div>
       </div>
     </div>
@@ -1841,6 +1866,46 @@
           <button type="submit" class="btn-ink" id="ppw-verify-btn" style="height:38px;">验证并更新密码</button>
         </form>
         <div class="status-note" id="ppw-status" style="display:none;"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="backdrop" id="prof-2fa-modal">
+    <div class="modal sm">
+      <div class="modal-hd"><h3 id="p2f-title">邮箱双重验证（2FA）</h3><button class="modal-x" data-close="prof-2fa-modal" aria-label="关闭">×</button></div>
+      <div class="modal-bd">
+        <p class="auth-sub" id="p2f-sub">开启后，每次使用密码登录时都需要输入发送到绑定邮箱的 6 位安全验证码。</p>
+        <form id="p2f-send-form" class="fg" style="grid-template-columns:1fr;">
+          <div style="padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:var(--bg);font-size:12.5px;line-height:1.65;color:var(--ink-2);">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:4px;">
+              <strong style="color:var(--ink);">当前状态</strong>
+              <span class="prof-quota-pill" id="p2f-state-pill">未开启</span>
+            </div>
+            <div>验证邮箱：<span class="mono" id="p2f-bound-email" style="color:var(--ink);"></span></div>
+          </div>
+          <button type="submit" class="btn-ink" id="p2f-send-btn" style="height:38px;">发送验证码并开启</button>
+        </form>
+        <form id="p2f-verify-form" class="fg" style="grid-template-columns:1fr;display:none;">
+          <button type="button" class="auth-back" id="p2f-back-btn">← 返回</button>
+          <p class="auth-sub" style="margin:0;">6 位安全验证码已发送至 <strong id="p2f-email-txt"></strong>，验证通过后立即<span id="p2f-action-txt">开启双重验证</span>。</p>
+          <div class="fld">
+            <label>6 位数字验证码</label>
+            <div class="pin-row" id="pin-prof-2fa">
+              <input class="pin-cell" inputmode="numeric" maxlength="1" autocomplete="one-time-code" aria-label="验证码第1位" />
+              <input class="pin-cell" inputmode="numeric" maxlength="1" aria-label="验证码第2位" />
+              <input class="pin-cell" inputmode="numeric" maxlength="1" aria-label="验证码第3位" />
+              <input class="pin-cell" inputmode="numeric" maxlength="1" aria-label="验证码第4位" />
+              <input class="pin-cell" inputmode="numeric" maxlength="1" aria-label="验证码第5位" />
+              <input class="pin-cell" inputmode="numeric" maxlength="1" aria-label="验证码第6位" />
+            </div>
+            <div class="auth-resend-row">
+              <span>未收到？请检查垃圾邮件</span>
+              <button type="button" class="auth-resend-btn" id="p2f-resend">重新发送</button>
+            </div>
+          </div>
+          <button type="submit" class="btn-ink" id="p2f-verify-btn" style="height:38px;">验证并保存设置</button>
+        </form>
+        <div class="status-note" id="p2f-status" style="display:none;"></div>
       </div>
     </div>
   </div>
@@ -3221,7 +3286,7 @@
     }
 
     const PROF_COLORS = ["#141413", "#3a4a5e", "#4a5d4e", "#6b4444", "#5a5244", "#2f4f6f", "#3f4b56", "#665c4e"];
-    const PCL_FIELD_LABEL = { display_name: "昵称", net_id: "NetID", avatar: "头像", password: "密码", bio: "个性签名" };
+    const PCL_FIELD_LABEL = { display_name: "昵称", net_id: "NetID", avatar: "头像", password: "密码", bio: "个性签名", email_2fa: "邮箱双重验证" };
     const PCL_VERIFY_LABEL = { session: "站内修改", email_otp: "邮箱验证", admin: "管理员" };
     const PM = {
       quotas: null,
@@ -3231,6 +3296,7 @@
       openNetId: () => {},
       openBio: () => {},
       openPwd: () => {},
+      open2fa: () => {},
     };
     const PROF_ICONS = {
       cam: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>`,
@@ -3240,6 +3306,7 @@
       mail: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>`,
       lock: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>`,
       shield: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>`,
+      key: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="7.5" cy="15.5" r="5.5"/><path d="m21 2-9.6 9.6"/><path d="m15.5 7.5 3 3L22 7l-3-3"/></svg>`,
       img: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>`,
     };
 
@@ -3511,6 +3578,14 @@
                     <span class="prof-chev">›</span>
                   </div>
                 </button>
+                <button type="button" class="prof-row" id="pr-2fa">
+                  <div class="prof-row-l"><span class="prof-row-ico">${PROF_ICONS.key}</span><span class="prof-row-title">邮箱双重验证（2FA）</span></div>
+                  <div class="prof-row-r">
+                    <span class="prof-quota-pill ${p.email_2fa_enabled ? "on" : "lock"}">${p.email_2fa_enabled ? "已开启" : "未开启"}</span>
+                    <span class="prof-row-val muted">${p.email_2fa_enabled ? "登录需验证码" : "点击开启"}</span>
+                    <span class="prof-chev">›</span>
+                  </div>
+                </button>
                 <div class="prof-row">
                   <div class="prof-row-l"><span class="prof-row-ico">${PROF_ICONS.shield}</span><span class="prof-row-title">当前会话</span></div>
                   <div class="prof-row-r">
@@ -3590,6 +3665,7 @@
       $("#pr-netid")?.addEventListener("click", () => PM.openNetId());
       $("#pr-bio")?.addEventListener("click", () => PM.openBio());
       $("#pr-pwd")?.addEventListener("click", () => PM.openPwd());
+      $("#pr-2fa")?.addEventListener("click", () => PM.open2fa());
       $("#pr-logout")?.addEventListener("click", () => endUserSession("manual_logout", "已退出登录"));
       $("#prof-copy-netid")?.addEventListener("click", () => {
         if (p.net_id) copy(p.net_id, `已复制 NetID：${p.net_id}`);
@@ -4876,7 +4952,17 @@
           });
         });
       }
-      ["pin-signup", "pin-recovery", "pin-netid", "pin-netid-change", "pin-pwd-change"].forEach(bindPinGroup);
+      ["pin-signup", "pin-recovery", "pin-netid", "pin-netid-change", "pin-pwd-change", "pin-login-2fa", "pin-prof-2fa"].forEach(bindPinGroup);
+
+      function maskEmail(email) {
+        const s = String(email || "").trim();
+        const at = s.indexOf("@");
+        if (at <= 0) return s;
+        const name = s.slice(0, at);
+        const dom = s.slice(at);
+        if (name.length <= 2) return name[0] + "***" + dom;
+        return name.slice(0, 2) + "***" + name.slice(-1) + dom;
+      }
 
       function startResendCooldown(btnId, seconds = 60) {
         const btn = $("#" + btnId);
@@ -4906,6 +4992,7 @@
         $("#auth-verify-panel").style.display = mode === "verify_signup" ? "block" : "none";
         $("#auth-fp-panel").style.display = mode === "forgot_password" ? "block" : "none";
         $("#auth-fn-panel").style.display = mode === "forgot_netid" ? "block" : "none";
+        $("#auth-2fa-panel").style.display = mode === "verify_2fa" ? "block" : "none";
         $("#at-login").classList.toggle("active", mode === "login");
         $("#at-reg").classList.toggle("active", mode === "register");
         $("#auth-helper-links").style.display = mode === "login" ? "flex" : "none";
@@ -4923,6 +5010,10 @@
           $("#auth-title").textContent = "验证邮箱";
           $("#av-email-text").textContent = authState.pendingEmail;
           clearPin("pin-signup", true);
+        } else if (mode === "verify_2fa") {
+          $("#auth-title").textContent = "双重验证（2FA）";
+          $("#a2f-email-text").textContent = authState.pendingDisplayEmail || maskEmail(authState.pendingEmail);
+          clearPin("pin-login-2fa", true);
         } else if (mode === "forgot_password") {
           $("#auth-title").textContent = "重置密码";
           $("#fp-send-form").style.display = "grid";
@@ -4980,7 +5071,12 @@
               email = resolved || "";
               if (!email) throw new Error("未找到该 NetID 对应的账号，请直接输入邮箱登录或点击「忘记 NetID」。");
             }
-            const { data: signInData, error } = await S.sb.auth.signInWithPassword({ email, password });
+            const sbUrl = (S.config?.supabase?.url || "").trim();
+            const sbKey = (S.config?.supabase?.anonKey || "").trim();
+            const tmpSb = window.supabase.createClient(sbUrl, sbKey, {
+              auth: { persistSession: false, autoRefreshToken: false, detectSessionInUrl: false, storageKey: "pc_tmp_2fa_" + Date.now() },
+            });
+            const { data: signInData, error } = await tmpSb.auth.signInWithPassword({ email, password });
             if (error) {
               if (/email not confirmed/i.test(error.message || "")) {
                 authState.pendingEmail = email;
@@ -4990,12 +5086,62 @@
               }
               throw error;
             }
-            const authUser = signInData?.user || signInData?.session?.user;
+            const tmpUser = signInData?.user || signInData?.session?.user;
+            const { data: prof2fa } = await tmpSb.from("profiles").select("email_2fa_enabled").eq("id", tmpUser.id).maybeSingle();
+            if (prof2fa?.email_2fa_enabled === true) {
+              await tmpSb.auth.signOut({ scope: "local" }).catch(() => {});
+              const { error: otpErr } = await S.sb.auth.signInWithOtp({ email, options: { shouldCreateUser: false } });
+              if (otpErr) throw otpErr;
+              authState.pendingEmail = email;
+              authState.pendingDisplayEmail = ident.includes("@") ? email : maskEmail(email);
+              setAuthMode("verify_2fa");
+              startResendCooldown("a2f-resend", 60);
+              setAuthStatus("已开启双重验证，6 位安全验证码已发送至绑定邮箱。", "ok");
+              return;
+            }
+            const { data: applied, error: sessErr } = await S.sb.auth.setSession({
+              access_token: signInData.session.access_token,
+              refresh_token: signInData.session.refresh_token,
+            });
+            if (sessErr) throw sessErr;
+            const authUser = applied?.user || tmpUser;
             logAuthEvent("login", authUser);
             createUserSession(authUser).catch(() => {});
             setAuthStatus("登录成功！", "ok");
             setTimeout(() => closeModal("auth-modal"), 600);
           }
+        } catch (err) { setAuthStatus(friendlyAuthErr(err), "err"); }
+      });
+
+      // 登录邮箱双重验证（2FA）提交 & 重发
+      $("#auth-2fa-form").addEventListener("submit", async e => {
+        e.preventDefault();
+        if (!S.sbReady || !S.sb || !authState.pendingEmail) { setAuthStatus("验证会话已过期，请返回重新登录。", "err"); return; }
+        const token = getPinValue("pin-login-2fa");
+        if (token.length !== 6) { setAuthStatus("请输入完整的 6 位数字验证码。", "err"); return; }
+        const btn = $("#a2f-submit-btn"); btn.disabled = true;
+        setAuthStatus("正在校验双重验证码...");
+        try {
+          const { data: vData, error } = await S.sb.auth.verifyOtp({ email: authState.pendingEmail, token, type: "email" });
+          if (error) throw error;
+          const authUser = vData?.user || vData?.session?.user;
+          logAuthEvent("2fa_login", authUser);
+          createUserSession(authUser).catch(() => {});
+          authState.pendingEmail = "";
+          authState.pendingDisplayEmail = "";
+          setAuthStatus("双重验证通过，登录成功！", "ok");
+          setTimeout(() => closeModal("auth-modal"), 600);
+        } catch (err) { setAuthStatus(friendlyAuthErr(err), "err"); }
+        finally { btn.disabled = false; }
+      });
+      $("#a2f-resend").addEventListener("click", async () => {
+        if (!S.sb || !authState.pendingEmail) return;
+        setAuthStatus("正在重新发送安全验证码...");
+        try {
+          const { error } = await S.sb.auth.signInWithOtp({ email: authState.pendingEmail, options: { shouldCreateUser: false } });
+          if (error) throw error;
+          startResendCooldown("a2f-resend", 60);
+          setAuthStatus("新的 6 位安全验证码已发送，请查收邮箱。", "ok");
         } catch (err) { setAuthStatus(friendlyAuthErr(err), "err"); }
       });
 
@@ -5468,6 +5614,83 @@
           closeModal("prof-pwd-modal");
         } catch (err) { setProfSt("ppw-status", friendlyAuthErr(err), "err"); }
         finally { $("#ppw-verify-btn").disabled = false; }
+      });
+
+      const p2fState = { targetEnabled: true };
+      PM.open2fa = () => {
+        if (!S.user || !S.sb) { openModal("auth-modal"); return; }
+        const isOn = !!S.profile?.email_2fa_enabled;
+        p2fState.targetEnabled = !isOn;
+        setProfSt("p2f-status", "");
+        $("#p2f-title").textContent = "邮箱双重验证（2FA）";
+        $("#p2f-sub").textContent = isOn
+          ? "当前已开启邮箱双重验证。关闭前需先通过绑定邮箱的 6 位安全验证码确认本人操作。"
+          : "开启后，每次使用密码登录时都会向绑定邮箱发送 6 位数字验证码。开启前需先完成一次邮箱验证，避免无法接收邮件导致无法登录。";
+        const pill = $("#p2f-state-pill");
+        if (pill) {
+          pill.textContent = isOn ? "已开启" : "未开启";
+          pill.className = "prof-quota-pill " + (isOn ? "on" : "lock");
+        }
+        $("#p2f-bound-email").textContent = S.user.email || S.profile?.email || "—";
+        $("#p2f-send-btn").textContent = isOn ? "发送验证码并关闭" : "发送验证码并开启";
+        $("#p2f-send-form").style.display = "grid";
+        $("#p2f-verify-form").style.display = "none";
+        clearPin("pin-prof-2fa", false);
+        openModal("prof-2fa-modal");
+      };
+      async function sendTwoFactorOtp() {
+        const { error } = await S.sb.auth.signInWithOtp({ email: S.user.email, options: { shouldCreateUser: false } });
+        if (error) throw error;
+        $("#p2f-email-txt").textContent = S.user.email;
+        $("#p2f-action-txt").textContent = p2fState.targetEnabled ? "开启邮箱双重验证" : "关闭邮箱双重验证";
+        $("#p2f-verify-btn").textContent = p2fState.targetEnabled ? "验证并开启双重验证" : "验证并关闭双重验证";
+        $("#p2f-send-form").style.display = "none";
+        $("#p2f-verify-form").style.display = "grid";
+        clearPin("pin-prof-2fa", true);
+        startResendCooldown("p2f-resend", 60);
+        setProfSt("p2f-status", "6 位安全验证码已发送至绑定邮箱，请查收并输入。", "ok");
+      }
+      $("#p2f-send-form")?.addEventListener("submit", async e => {
+        e.preventDefault();
+        $("#p2f-send-btn").disabled = true;
+        setProfSt("p2f-status", "正在发送验证码...");
+        try { await sendTwoFactorOtp(); }
+        catch (err) { setProfSt("p2f-status", friendlyAuthErr(err), "err"); }
+        finally { $("#p2f-send-btn").disabled = false; }
+      });
+      $("#p2f-back-btn")?.addEventListener("click", () => {
+        $("#p2f-verify-form").style.display = "none";
+        $("#p2f-send-form").style.display = "grid";
+        setProfSt("p2f-status", "");
+      });
+      $("#p2f-resend")?.addEventListener("click", async () => {
+        setProfSt("p2f-status", "正在重新发送...");
+        try { await sendTwoFactorOtp(); }
+        catch (err) { setProfSt("p2f-status", friendlyAuthErr(err), "err"); }
+      });
+      $("#p2f-verify-form")?.addEventListener("submit", async e => {
+        e.preventDefault();
+        const token = getPinValue("pin-prof-2fa");
+        if (token.length !== 6) { setProfSt("p2f-status", "请输入完整的 6 位数字验证码。", "err"); return; }
+        $("#p2f-verify-btn").disabled = true;
+        setProfSt("p2f-status", "正在验证并保存安全设置...");
+        try {
+          const { error: vErr } = await S.sb.auth.verifyOtp({ email: S.user.email, token, type: "email" });
+          if (vErr) throw vErr;
+          const tel = await getClientTelemetry();
+          const { data, error } = await S.sb.rpc("set_my_email_2fa", { p_enabled: p2fState.targetEnabled, ...tel });
+          if (error) throw error;
+          if (data?.profile) {
+            S.profile = data.profile;
+            C.profilesMap[S.user.id] = { ...(C.profilesMap[S.user.id] || {}), ...data.profile };
+          } else if (S.profile) {
+            S.profile.email_2fa_enabled = p2fState.targetEnabled;
+          }
+          toast(p2fState.targetEnabled ? "已开启邮箱双重验证（下次登录需验证码）" : "已关闭邮箱双重验证");
+          renderProfilePage(true);
+          closeModal("prof-2fa-modal");
+        } catch (err) { setProfSt("p2f-status", err.message && /[\u4e00-\u9fa5]/.test(err.message) ? err.message : friendlyAuthErr(err), "err"); }
+        finally { $("#p2f-verify-btn").disabled = false; }
       });
 
       // 访问限制门禁拦截 & 非阻塞记录每一次图纸下载
