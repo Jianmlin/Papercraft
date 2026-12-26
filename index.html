@@ -2110,8 +2110,28 @@
       }
     }
     let _accRefreshInFlight = false;
-    async function refreshAccessStatus(skipNetFetch = false) {
-      if (!S.sb || _accRefreshInFlight) return;
+    let _accRefreshQueued = false;
+    let _accChannel = null;
+    let _accPushTimer = null;
+    const BAN_RELOAD_KEY = "pc_ban_reloaded";
+    function closeAllModalsImmediate() {
+      $$(".backdrop.open").forEach(el => el.classList.remove("open"));
+      if (!S.access?.site_blocked) document.body.style.overflow = "";
+    }
+    function subscribeAccessRealtime() {
+      if (!S.sb || _accChannel) return;
+      try {
+        _accChannel = S.sb.channel("access-control-sync", { config: { broadcast: { ack: false } } })
+          .on("broadcast", { event: "refresh" }, () => {
+            clearTimeout(_accPushTimer);
+            _accPushTimer = setTimeout(() => refreshAccessStatus(true, "push"), 120);
+          })
+          .subscribe();
+      } catch {}
+    }
+    async function refreshAccessStatus(skipNetFetch = false, source = "auto") {
+      if (!S.sb) return;
+      if (_accRefreshInFlight) { _accRefreshQueued = true; return; }
       _accRefreshInFlight = true;
       try {
         const [devId] = await Promise.all([
@@ -2124,9 +2144,35 @@
           p_device_fp: devId?.deviceFp || null,
         });
         if (!error && data) {
+          const wasLoaded = !!S._accessLoaded;
+          const wasBlocked = !!S.access?.site_blocked;
+          const wasCanDl = S.access?.can_download !== false;
           const prevKey = JSON.stringify([S.access?.site_blocked, S.access?.can_download, S.access?.dl_block_code, S.access?.downloads_today, S.access?.daily_limit, S.access?.downloads_enabled]);
           S.access = { ...S.access, ...data };
-          applySiteBanOverlay();
+          S._accessLoaded = true;
+          const nowBlocked = !!S.access.site_blocked;
+          const nowCanDl = S.access.can_download !== false;
+          const nowDlCode = S.access.dl_block_code || "";
+          if (nowBlocked) {
+            closeAllModalsImmediate();
+            applySiteBanOverlay();
+            const shouldReload = (wasLoaded && !wasBlocked) || (source === "push" && sessionStorage.getItem(BAN_RELOAD_KEY) !== "1");
+            if (shouldReload) {
+              try { sessionStorage.setItem(BAN_RELOAD_KEY, "1"); } catch {}
+              setTimeout(() => { try { location.reload(); } catch {} }, 180);
+              return;
+            }
+          } else {
+            try { sessionStorage.removeItem(BAN_RELOAD_KEY); } catch {}
+            applySiteBanOverlay();
+            if (wasLoaded && wasBlocked && source === "push") toast("你的访问限制已解除");
+            else if (wasLoaded && wasCanDl && !nowCanDl && source === "push" && nowDlCode === "banned") {
+              closeAllModalsImmediate();
+              openDlRestrictModal("banned", S.access.dl_reason, S.access.dl_expires_at);
+            } else if (wasLoaded && !wasCanDl && nowCanDl && source === "push") {
+              toast("你的下载权限已恢复");
+            }
+          }
           const nextKey = JSON.stringify([S.access?.site_blocked, S.access?.can_download, S.access?.dl_block_code, S.access?.downloads_today, S.access?.daily_limit, S.access?.downloads_enabled]);
           if (prevKey !== nextKey) {
             renderCatalog();
@@ -2134,7 +2180,13 @@
           }
         }
       } catch {}
-      finally { _accRefreshInFlight = false; }
+      finally {
+        _accRefreshInFlight = false;
+        if (_accRefreshQueued) {
+          _accRefreshQueued = false;
+          setTimeout(() => refreshAccessStatus(true, "push"), 120);
+        }
+      }
     }
     function isInAppBrowser() {
       const ua = navigator.userAgent || "";
@@ -2651,7 +2703,10 @@
           refreshAccessStatus(true);
         });
         await Promise.all([loadMoments(), loadWishes(), refreshAccessStatus()]);
-        setInterval(() => refreshAccessStatus(true), 120000);
+        subscribeAccessRealtime();
+        setInterval(() => { if (!document.hidden) refreshAccessStatus(true, "poll"); }, 45000);
+        document.addEventListener("visibilitychange", () => { if (!document.hidden) refreshAccessStatus(true, "focus"); });
+        window.addEventListener("online", () => refreshAccessStatus(true, "focus"));
         if (S.user) loadFriendships();
         if ($("#view-chat")?.classList.contains("active")) enterChatTab();
         subscribeChatRealtime();

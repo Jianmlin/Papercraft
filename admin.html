@@ -575,7 +575,7 @@
               <tbody id="ar-tbody"></tbody>
             </table>
           </div>
-          <p style="font-size:11.5px;color:var(--ink-3);margin:10px 0 0;line-height:1.5;">提示：IP 规则支持精确匹配（如 <code>1.2.3.4</code>）及前缀通配（如 <code>1.2.3.</code> 或 <code>1.2.3.*</code>）；设备规则支持 <code>dev_...</code>（持久化设备 ID，跨换 IP/网络仍生效）与 <code>fp_...</code>（浏览器硬件指纹，清缓存或无痕模式仍可识别）。管理员账号自身不会被全站封禁。因 PDF 托管在静态 CDN（GitHub Releases / Netlify），此处限制在前端与 Supabase 校验层即时生效（若用户切换全新浏览器/设备或绕过前端直连 CDN，需配合登录限制或 Cloudflare Worker）。</p>
+          <p style="font-size:11.5px;color:var(--ink-3);margin:10px 0 0;line-height:1.5;">提示：IP 规则支持精确匹配（如 <code>1.2.3.4</code>）及前缀通配（如 <code>1.2.3.</code> 或 <code>1.2.3.*</code>）；设备规则支持 <code>dev_...</code>（持久化设备 ID，跨换 IP/网络仍生效）与 <code>fp_...</code>（浏览器硬件指纹，清缓存或无痕模式仍可识别）。管理员账号自身不会被全站封禁。规则新增、启停或删除后会通过 Supabase Realtime <strong>实时推送</strong>至在线访客页面（全站封禁会强制刷新对方页面并锁定；仅限制下载会立即弹窗拦截并更新按钮，无需手动刷新）。因 PDF 托管在静态 CDN，若需底层硬封直链可后续接入 Cloudflare Worker。</p>
         </div>
       </section>
 
