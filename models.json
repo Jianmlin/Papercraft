@@ -7,13 +7,13 @@
     "repo": "Jianmlin/Papercraft",
     "releaseTag": "v1.0",
     "cdnPrefix": "https://gh-proxy.com/https://github.com/Jianmlin/Papercraft/releases/download/v1.0/",
-    "total": 343,
-    "realCovers": 339,
+    "total": 344,
+    "realCovers": 340,
     "placeholderCovers": 1,
     "tierRule": "≤12 页归为简模，≥13 页归为精模",
     "blueprintCovers": 3,
     "originalCount": 19,
-    "communityCount": 324
+    "communityCount": 325
   },
   "models": [
     {
@@ -9363,6 +9363,37 @@
       "designer": "HermerCraft / Edwin Rodríguez",
       "coverType": "real",
       "downloadStatus": "unavailable"
+    },
+    {
+      "id": "PM-344",
+      "name": "A320 Asiana Airlines (HL7788)",
+      "aircraft": "Airbus A320",
+      "airline": "韩亚航空",
+      "series": "空客",
+      "family": "A320",
+      "tier": "精模",
+      "scale": "1:100",
+      "pages": 12,
+      "sizeMB": 4.41,
+      "sizeBytes": 4619810,
+      "cover": "covers/PM-344.png",
+      "hasRealCover": true,
+      "isOriginal": false,
+      "fileName": "PM-344-A320-Asiana-Airlines-HL7788.pdf",
+      "fileUrl": "https://gh-proxy.com/https://github.com/Jianmlin/Papercraft/releases/download/v1.0/PM-344-A320-Asiana-Airlines-HL7788.pdf",
+      "backupUrl": "https://github.com/Jianmlin/Papercraft/releases/download/v1.0/PM-344-A320-Asiana-Airlines-HL7788.pdf",
+      "originalName": "Asiana_A320_1;100).pdf",
+      "tags": [
+        "A320",
+        "1:100",
+        "HL7788"
+      ],
+      "lengthMm": 375,
+      "widthMm": 358,
+      "parts": 307,
+      "designer": "CityCraft / Mario Solorzano",
+      "coverType": "real",
+      "downloadStatus": "available"
     }
   ]
 }
