@@ -4040,7 +4040,7 @@
           <div>
             <div class="m-author">${esc(p.author_name)}</div>
             <p class="m-text">${esc(p.content)}</p>
-            ${linked ? `<div class="m-model-card" data-open-model="${esc(linked.id)}"><img src="./${esc(linked.cover)}?v=20261236" alt="" loading="lazy" /><div>${esc(linked.id)} · ${esc(linked.name)}</div></div>` : ""}
+            ${linked ? `<div class="m-model-card" data-open-model="${esc(linked.id)}"><img src="./${esc(linked.cover)}?v=20261237" alt="" loading="lazy" /><div>${esc(linked.id)} · ${esc(linked.name)}</div></div>` : ""}
             <div class="m-meta-bar">
               <div class="m-time"><span>${relTime(p.created_at)}</span>${canDel ? `<button class="m-del" data-del-post="${esc(p.id)}">删除</button>` : ""}</div>
               <div class="m-popover" id="pop-${esc(p.id)}"><button data-like="${esc(p.id)}">${likedByMe ? "取消" : "赞"}</button><span class="sep"></span><button data-reply="${esc(p.id)}">评论</button></div>
@@ -4202,7 +4202,7 @@
       if (!hasRealCover(m)) return missingCoverHTML(!!opts.detail);
       const attrs = opts.lazy ? 'loading="lazy"' : '';
       const dims = opts.dims ? 'width="800" height="450"' : '';
-      return `<img src="./${esc(m.cover)}?v=20261236" alt="${esc(m.name)}" ${attrs} ${dims} onerror="this.parentNode.innerHTML=missingCoverHTML(${opts.detail ? "true" : "false"})" />`;
+      return `<img src="./${esc(m.cover)}?v=20261237" alt="${esc(m.name)}" ${attrs} ${dims} onerror="this.parentNode.innerHTML=missingCoverHTML(${opts.detail ? "true" : "false"})" />`;
     }
     function cardHTML(m) {
       const gate = getDownloadGate(m);
