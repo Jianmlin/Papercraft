@@ -590,9 +590,9 @@
         </div>
         <div class="stats">
           <div class="stat"><div class="stat-v" id="ord-total">0</div><div class="stat-k">订单总数</div></div>
-          <div class="stat"><div class="stat-v" id="ord-pending">0</div><div class="stat-k">待确认</div></div>
-          <div class="stat"><div class="stat-v" id="ord-wip">0</div><div class="stat-k">制作中 / 待验收</div></div>
-          <div class="stat"><div class="stat-v" id="ord-done">0</div><div class="stat-k">已邮件交付</div></div>
+          <div class="stat"><div class="stat-v" id="ord-pending">0</div><div class="stat-k">待确认 / 待付款</div></div>
+          <div class="stat"><div class="stat-v" id="ord-wip">0</div><div class="stat-k">制作 / 验收 / 待尾款</div></div>
+          <div class="stat"><div class="stat-v" id="ord-done">0</div><div class="stat-k">已交货 PDF</div></div>
         </div>
         <div class="card">
           <div class="tbl-wrap" style="border:0;">
@@ -1630,7 +1630,24 @@
       }));
     }
 
-    const ORD_PCT_DEFAULT = { "待确认": 15, "制作中": 50, "待验收": 80, "已通过邮件交付": 100, "已取消": 0 };
+    const ORD_PCT_DEFAULT = { "待确认": 10, "待付款": 25, "制作中": 50, "待验收": 75, "待尾款": 90, "已通过邮件交付": 100, "已取消": 0 };
+    function syncOrderPayUI(recalc = false) {
+      const mode = $("#oe-pay-mode")?.value || "full";
+      const is5050 = mode === "deposit_50_50";
+      if ($("#oe-dep-wrap")) $("#oe-dep-wrap").style.display = is5050 ? "flex" : "none";
+      if ($("#oe-bal-wrap")) $("#oe-bal-wrap").style.display = is5050 ? "flex" : "none";
+      if ($("#oe-bal-paid-wrap")) $("#oe-bal-paid-wrap").style.display = is5050 ? "inline-flex" : "none";
+      if ($("#oe-dep-paid-lbl")) $("#oe-dep-paid-lbl").textContent = is5050 ? "定金（50%）已收款" : "全款已收款";
+      if (recalc && is5050) {
+        const tot = parseFloat($("#oe-total")?.value || "");
+        if (Number.isFinite(tot) && tot > 0) {
+          const dep = Math.round(tot * 50) / 100;
+          const bal = Math.round((tot - dep) * 100) / 100;
+          $("#oe-deposit").value = dep.toFixed(2);
+          $("#oe-balance").value = bal.toFixed(2);
+        }
+      }
+    }
     function genOrderNo() {
       const d = new Date(Date.now() + 8 * 3600 * 1000);
       const p = n => String(n).padStart(2, "0");
@@ -1658,7 +1675,14 @@
       $("#oe-price").value = isCreate ? "" : (o.quoted_price || "");
       $("#oe-days").value = isCreate ? "" : (o.estimated_days || "");
       $("#oe-status").value = isCreate ? "待确认" : (o.status || "待确认");
-      $("#oe-pct").value = isCreate ? "15" : String(o.progress_pct ?? 15);
+      $("#oe-pct").value = isCreate ? "10" : String(o.progress_pct ?? 10);
+      $("#oe-pay-mode").value = isCreate ? "full" : (o.payment_mode === "deposit_50_50" ? "deposit_50_50" : "full");
+      $("#oe-total").value = (!isCreate && o.total_amount != null) ? String(o.total_amount) : "";
+      $("#oe-deposit").value = (!isCreate && o.deposit_amount != null) ? String(o.deposit_amount) : "";
+      $("#oe-balance").value = (!isCreate && o.balance_amount != null) ? String(o.balance_amount) : "";
+      $("#oe-dep-paid").checked = !isCreate && !!o.deposit_paid_at;
+      $("#oe-bal-paid").checked = !isCreate && !!o.balance_paid_at;
+      syncOrderPayUI(false);
       $("#oe-cust-note").value = isCreate ? "" : (o.note || "");
       $("#oe-note").value = "";
       $("#oe-note").placeholder = isCreate ? "如：已通过小红书确认需求，进入排期" : "留空则保留原说明；填写新内容将追加至进度时间线";
@@ -1669,14 +1693,20 @@
     function renderOrders() {
       const q = ($("#ord-q")?.value || "").trim().toLowerCase();
       const all = A.customOrders || [];
-      const rows = all.filter(r => !q || [r.order_no, r.aircraft, r.livery, r.contact_email, r.contact_name, r.registration, r.status].some(v => String(v || "").toLowerCase().includes(q)));
+      const rows = all.filter(r => !q || [r.order_no, r.aircraft, r.livery, r.contact_email, r.contact_name, r.registration, r.status, r.payment_mode].some(v => String(v || "").toLowerCase().includes(q)));
       if ($("#ord-total")) $("#ord-total").textContent = all.length;
-      if ($("#ord-pending")) $("#ord-pending").textContent = all.filter(r => r.status === "待确认").length;
-      if ($("#ord-wip")) $("#ord-wip").textContent = all.filter(r => r.status === "制作中" || r.status === "待验收").length;
+      if ($("#ord-pending")) $("#ord-pending").textContent = all.filter(r => r.status === "待确认" || r.status === "待付款").length;
+      if ($("#ord-wip")) $("#ord-wip").textContent = all.filter(r => r.status === "制作中" || r.status === "待验收" || r.status === "待尾款").length;
       if ($("#ord-done")) $("#ord-done").textContent = all.filter(r => r.status === "已通过邮件交付").length;
       const tb = $("#ord-tbody");
       if (!tb) return;
-      tb.innerHTML = rows.map(r => `<tr>
+      tb.innerHTML = rows.map(r => {
+        const is5050 = r.payment_mode === "deposit_50_50";
+        const payMeta = is5050
+          ? `<div style="margin-top:3px;"><span class="pill" style="font-size:10px;padding:1px 6px;">50/50</span></div>
+             <div class="mono" style="font-size:10.5px;color:var(--ink-3);margin-top:2px;">定${r.deposit_amount != null ? `¥${Number(r.deposit_amount).toFixed(0)}` : ""} ${r.deposit_paid_at ? "✓" : "待付"} · 尾${r.balance_amount != null ? `¥${Number(r.balance_amount).toFixed(0)}` : ""} ${r.balance_paid_at ? "✓" : "待付"}</div>`
+          : `<div style="font-size:10.5px;color:var(--ink-3);margin-top:2px;">全款 ${r.deposit_paid_at ? "✓ 已收" : "待收"}</div>`;
+        return `<tr>
         <td>
           <div class="mono" style="font-weight:700;font-size:12px;">${esc(r.order_no)}</div>
           <div class="mono" style="font-size:11px;color:var(--ink-3);">${fmtTimeShort(r.created_at)}</div>
@@ -1690,7 +1720,10 @@
           <div>${esc(r.contact_name || "未填称呼")}</div>
           <div class="mono" style="font-size:11.5px;color:var(--ink-2);">${esc(r.contact_email)}</div>
         </td>
-        <td class="mono" style="font-size:12px;">${esc(r.quoted_price || "—")}</td>
+        <td class="mono" style="font-size:12px;">
+          <div>${esc(r.total_amount != null ? `¥${Number(r.total_amount).toFixed(2).replace(/\.00$/, "")}` : (r.quoted_price || "—"))}</div>
+          ${payMeta}
+        </td>
         <td>
           <span class="pill" style="${r.status === "已通过邮件交付" ? "background:#141413;color:#fff;border-color:#141413;" : ""}">${esc(r.status)}</span>
           <div class="mono" style="font-size:11px;color:var(--ink-3);margin-top:3px;">${r.progress_pct ?? 0}%</div>
@@ -1700,7 +1733,8 @@
           <button class="btn-edit" data-ord-mail="${esc(r.order_no)}" style="margin-left:4px;">发邮件</button>
           <button class="btn-del" data-ord-del="${esc(r.order_no)}" style="margin-left:4px;">删除</button>
         </td>
-      </tr>`).join("") || `<tr><td colspan="6" style="color:var(--ink-3);">暂无定制订单</td></tr>`;
+      </tr>`;
+      }).join("") || `<tr><td colspan="6" style="color:var(--ink-3);">暂无定制订单</td></tr>`;
       $$("[data-ord-edit]").forEach(b => b.addEventListener("click", () => {
         const o = (A.customOrders || []).find(x => x.order_no === b.dataset.ordEdit);
         if (!o) return;
@@ -2709,6 +2743,21 @@
         const st = $("#oe-status").value;
         if (st in ORD_PCT_DEFAULT) $("#oe-pct").value = String(ORD_PCT_DEFAULT[st]);
       });
+      $("#oe-pay-mode")?.addEventListener("change", () => syncOrderPayUI(true));
+      $("#oe-total")?.addEventListener("input", () => {
+        const tot = parseFloat($("#oe-total").value || "");
+        if ($("#oe-mode").value === "create" && Number.isFinite(tot) && tot >= 50 && $("#oe-pay-mode").value === "full") {
+          $("#oe-pay-mode").value = "deposit_50_50";
+        }
+        syncOrderPayUI(true);
+      });
+      $("#oe-deposit")?.addEventListener("input", () => {
+        const tot = parseFloat($("#oe-total").value || "");
+        const dep = parseFloat($("#oe-deposit").value || "");
+        if ($("#oe-pay-mode").value === "deposit_50_50" && Number.isFinite(tot) && Number.isFinite(dep) && tot >= dep) {
+          $("#oe-balance").value = (Math.round((tot - dep) * 100) / 100).toFixed(2);
+        }
+      });
       $("#ord-edit-modal")?.addEventListener("click", e => { if (e.target.id === "ord-edit-modal") closeAdmModal("ord-edit-modal"); });
       $("#ord-edit-form")?.addEventListener("submit", async e => {
         e.preventDefault();
@@ -2723,6 +2772,19 @@
         const pct = Math.max(0, Math.min(100, parseInt($("#oe-pct").value || "0", 10) || 0));
         const newNote = $("#oe-note").value.trim();
         const nowIso = new Date().toISOString();
+        const payMode = $("#oe-pay-mode").value === "deposit_50_50" ? "deposit_50_50" : "full";
+        const totRaw = $("#oe-total").value.trim();
+        const depRaw = $("#oe-deposit").value.trim();
+        const balRaw = $("#oe-balance").value.trim();
+        const totalAmt = totRaw !== "" ? Math.max(0, parseFloat(totRaw) || 0) : null;
+        let depositAmt = null, balanceAmt = null;
+        if (payMode === "deposit_50_50") {
+          depositAmt = depRaw !== "" ? Math.max(0, parseFloat(depRaw) || 0) : (totalAmt != null ? Math.round(totalAmt * 50) / 100 : null);
+          balanceAmt = balRaw !== "" ? Math.max(0, parseFloat(balRaw) || 0) : (totalAmt != null && depositAmt != null ? Math.round((totalAmt - depositAmt) * 100) / 100 : null);
+        }
+        const prevOrder = isCreate ? null : (A.customOrders || []).find(x => x.order_no === $("#oe-no").value);
+        const depPaid = $("#oe-dep-paid").checked;
+        const balPaid = payMode === "deposit_50_50" && $("#oe-bal-paid").checked;
         const common = {
           contact_name: $("#oe-name").value.trim() || null,
           contact_email: email,
@@ -2734,8 +2796,14 @@
           complexity: $("#oe-comp").value,
           exclusivity: $("#oe-excl").value,
           scale: $("#oe-scale").value,
-          quoted_price: $("#oe-price").value.trim() || null,
+          quoted_price: $("#oe-price").value.trim() || (totalAmt != null ? `¥${totalAmt.toFixed(2).replace(/\.00$/, "")}` : null),
           estimated_days: $("#oe-days").value.trim() || null,
+          payment_mode: payMode,
+          total_amount: totalAmt,
+          deposit_amount: depositAmt,
+          balance_amount: balanceAmt,
+          deposit_paid_at: depPaid ? (prevOrder?.deposit_paid_at || nowIso) : null,
+          balance_paid_at: payMode === "deposit_50_50" ? (balPaid ? (prevOrder?.balance_paid_at || nowIso) : null) : null,
           note: $("#oe-cust-note").value.trim() || null,
           status: st,
           progress_pct: pct,
@@ -3293,15 +3361,35 @@
           <div class="fld"><label>模型规格</label><select id="oe-tier"><option>简模定制</option><option>精模定制</option></select></div>
           <div class="fld"><label>涂装类型</label><select id="oe-comp"><option>常规涂装</option><option>特殊彩绘</option></select></div>
           <div class="fld"><label>授权方式</label><select id="oe-excl"><option value="public">普通定制</option><option value="private">私人独家定制</option></select></div>
-          <div class="fld"><label>确认报价</label><input id="oe-price" placeholder="如：¥19.9" /></div>
+          <div class="fld"><label>确认报价（展示文案）</label><input id="oe-price" placeholder="如：¥80 或 ¥19.9" /></div>
           <div class="fld"><label>预计工期</label><input id="oe-days" placeholder="如：3–5 个工作日" /></div>
           <div class="fld">
             <label>订单状态</label>
             <select id="oe-status">
-              <option>待确认</option><option>制作中</option><option>待验收</option><option>已通过邮件交付</option><option>已取消</option>
+              <option>待确认</option><option>待付款</option><option>制作中</option><option>待验收</option><option>待尾款</option><option>已通过邮件交付</option><option>已取消</option>
             </select>
           </div>
           <div class="fld"><label>进度百分比（0–100）</label><input id="oe-pct" type="number" min="0" max="100" /></div>
+          <div class="fld">
+            <label>付款模式</label>
+            <select id="oe-pay-mode">
+              <option value="full">全款支付（常规订单）</option>
+              <option value="deposit_50_50">50/50 定金尾款制（高价值订单）</option>
+            </select>
+          </div>
+          <div class="fld"><label>确认总金额（¥ · ≥50 建议 50/50）</label><input id="oe-total" type="number" min="0" step="0.01" placeholder="如：80.00" /></div>
+          <div class="fld" id="oe-dep-wrap"><label>定金金额（¥ · 50%）</label><input id="oe-deposit" type="number" min="0" step="0.01" placeholder="自动按 50% 计算" /></div>
+          <div class="fld" id="oe-bal-wrap"><label>尾款金额（¥ · 50%）</label><input id="oe-balance" type="number" min="0" step="0.01" placeholder="自动按 50% 计算" /></div>
+          <div class="fld full" style="flex-direction:row;gap:18px;align-items:center;flex-wrap:wrap;padding-top:2px;">
+            <label style="display:inline-flex;align-items:center;gap:6px;margin:0;cursor:pointer;font-size:12.5px;color:#141413;">
+              <input type="checkbox" id="oe-dep-paid" style="width:15px;height:15px;" />
+              <span id="oe-dep-paid-lbl">全款 / 定金已收款</span>
+            </label>
+            <label id="oe-bal-paid-wrap" style="display:inline-flex;align-items:center;gap:6px;margin:0;cursor:pointer;font-size:12.5px;color:#141413;">
+              <input type="checkbox" id="oe-bal-paid" style="width:15px;height:15px;" />
+              <span>尾款已收款（结清）</span>
+            </label>
+          </div>
           <div class="fld full"><label>客户原始需求备注</label><textarea id="oe-cust-note" rows="2" placeholder="客户提交的细节说明..."></textarea></div>
           <div class="fld full"><label>最新进度说明（用户查询时可见，自动写入时间线）</label><textarea id="oe-note" rows="2" placeholder="留空保留原说明；填写则追加至进度时间线"></textarea></div>
           <div class="fld full" style="flex-direction:row;gap:8px;justify-content:flex-end;align-items:center;">

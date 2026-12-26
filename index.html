@@ -131,7 +131,7 @@
     .prof-ord-mid { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
     .prof-ord-title { font-size: 14px; font-weight: 500; color: var(--ink); line-height: 1.4; }
     .prof-ord-meta { font-size: 12px; color: var(--ink-3); margin-top: 2px; }
-    .prof-ord-segs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px; }
+    .prof-ord-segs { display: grid; grid-template-columns: repeat(var(--seg-n, 5), 1fr); gap: 5px; }
     .prof-ord-seg { height: 4px; border-radius: 999px; background: var(--soft); }
     .prof-ord-seg.done { background: var(--ink); }
     .prof-ord-seg.cancel { background: var(--line-2); }
@@ -384,10 +384,21 @@
     .ord-switch { display: inline-flex; background: var(--surface); border: 1px solid var(--line); border-radius: 999px; padding: 3px; gap: 3px; margin-bottom: 16px; }
     .ord-switch button { border: 0; background: transparent; padding: 7px 16px; border-radius: 999px; font-size: 13px; color: var(--ink-2); cursor: pointer; transition: background .14s, color .14s; white-space: nowrap; }
     .ord-switch button.active { background: var(--ink); color: #fff; font-weight: 500; }
-    .flow-strip { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin-top: 12px; }
-    .flow-step { background: var(--bg); border: 1px solid var(--line); border-radius: 12px; padding: 10px 8px; text-align: center; }
+    .flow-strip { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 7px; margin-top: 12px; }
+    .flow-step { background: var(--bg); border: 1px solid var(--line); border-radius: 12px; padding: 10px 6px; text-align: center; }
     .flow-step span { display: block; font-family: var(--mono); font-size: 10px; color: var(--ink-3); margin-bottom: 3px; }
-    .flow-step strong { display: block; font-size: 12px; color: var(--ink); font-weight: 600; }
+    .flow-step strong { display: block; font-size: 11.5px; color: var(--ink); font-weight: 600; white-space: nowrap; }
+    .flow-pay-note { margin-top: 9px; font-size: 11.5px; color: var(--ink-2); line-height: 1.55; padding: 8px 11px; border: 1px dashed var(--line-2); border-radius: 10px; background: var(--bg); }
+    .flow-pay-note strong { color: var(--ink); }
+    .ue-pay-strip { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 12px; }
+    .ue-pay-cell { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; }
+    .ue-pay-cell.paid { border-color: var(--ink); }
+    .ue-pay-k { font-size: 11px; color: var(--ink-3); display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+    .ue-pay-v { font-family: var(--mono); font-size: 15px; font-weight: 600; color: var(--ink); margin-top: 3px; font-variant-numeric: tabular-nums; }
+    .ue-pay-pill { font-size: 10px; font-weight: 600; padding: 1px 6px; border-radius: 999px; background: var(--soft); color: var(--ink-2); white-space: nowrap; }
+    .ue-pay-pill.ok { background: var(--ink); color: #fff; }
+    .ue-pay-pill.wait { background: #ecece6; color: var(--ink); }
+    .prof-ord-pay { display: inline-flex; align-items: center; gap: 4px; font-size: 10.5px; font-weight: 600; color: var(--ink-2); background: var(--soft); border: 1px solid var(--line); padding: 1px 7px; border-radius: 999px; white-space: nowrap; }
     @keyframes ueSlide { 0% { transform: translateX(-105%); } 100% { transform: translateX(210%); } }
     @keyframes ueFloat { 0%, 100% { transform: translateX(0px); } 50% { transform: translateX(5px); } }
     .ue-wrap { max-width: 560px; margin: 0 auto; padding-top: 4px; }
@@ -402,12 +413,12 @@
     .ue-big { margin: 0; font-size: clamp(28px, 6.8vw, 38px); font-weight: 700; letter-spacing: -0.035em; line-height: 1.08; color: var(--ink); font-variant-numeric: tabular-nums; }
     .ue-eta-lbl { font-size: 13px; color: var(--ink-2); text-align: right; line-height: 1.35; }
     .ue-eta-lbl strong { display: block; font-family: var(--mono); font-size: 12px; font-weight: 600; color: var(--ink); }
-    .ue-bar { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin: 0 0 14px; }
+    .ue-bar { display: grid; grid-template-columns: repeat(var(--seg-n, 5), 1fr); gap: 6px; margin: 0 0 14px; }
     .ue-seg { position: relative; height: 4px; border-radius: 999px; background: #e2e2da; overflow: hidden; }
     .ue-seg.done { background: var(--ink); }
     .ue-seg.active::after { content: ""; position: absolute; inset: 0; width: 48%; border-radius: 999px; background: var(--ink); animation: ueSlide 1.55s cubic-bezier(.4, 0, .2, 1) infinite; }
     .ue-seg.cancel { background: #cfcfc7; }
-    .ue-seg-labels { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin: -6px 0 18px; }
+    .ue-seg-labels { display: grid; grid-template-columns: repeat(var(--seg-n, 5), 1fr); gap: 4px; margin: -6px 0 18px; }
     .ue-seg-labels span { font-size: 10.5px; color: var(--ink-3); text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .ue-seg-labels span.on { color: var(--ink); font-weight: 600; }
     .ue-headline { margin: 0 0 6px; font-size: 17px; font-weight: 600; letter-spacing: -0.02em; line-height: 1.4; color: var(--ink); }
@@ -450,7 +461,7 @@
     .ord-mine-row:last-child { border-bottom: 0; }
     .ue-empty-hint { padding: 48px 16px; text-align: center; color: var(--ink-3); font-size: 13.5px; line-height: 1.7; }
     @media (prefers-reduced-motion: reduce) { .ue-seg.active::after, .ue-art.moving img { animation: none; } }
-    @media (max-width: 540px) { .flow-strip { grid-template-columns: repeat(2, 1fr); } .ue-sheet { padding: 12px 16px 18px; border-radius: 22px 22px 18px 18px; } .ue-seg-labels span { font-size: 10px; } .ue-art { padding: 26px 8px 22px; } }
+    @media (max-width: 540px) { .flow-strip { grid-template-columns: repeat(3, minmax(0, 1fr)); } .ue-sheet { padding: 12px 16px 18px; border-radius: 22px 22px 18px 18px; } .ue-seg-labels span { font-size: 9.5px; } .ue-art { padding: 26px 8px 22px; } }
 
     .list { display: flex; flex-direction: column; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-card); overflow: hidden; box-shadow: 0 1px 2px rgba(20, 20, 19, 0.025); }
     .lrow { display: grid; grid-template-columns: 120px 1fr auto; gap: 16px; align-items: center; padding: 10px 16px 10px 10px; border-bottom: 1px solid var(--line); cursor: pointer; transition: background 0.14s; }
@@ -1143,10 +1154,14 @@
                 最终价格根据涂装复杂程度及定制需求确定。
               </div>
               <div class="flow-strip">
-                <div class="flow-step"><span>01</span><strong>提交订单</strong></div>
-                <div class="flow-step"><span>02</span><strong>确认报价</strong></div>
-                <div class="flow-step"><span>03</span><strong>绘制验收</strong></div>
-                <div class="flow-step"><span>04</span><strong>邮件交 PDF</strong></div>
+                <div class="flow-step"><span>01</span><strong>提交确认</strong></div>
+                <div class="flow-step"><span>02</span><strong>付款/定金</strong></div>
+                <div class="flow-step"><span>03</span><strong>绘制制作</strong></div>
+                <div class="flow-step"><span>04</span><strong>预览验收</strong></div>
+                <div class="flow-step"><span>05</span><strong>交货 PDF</strong></div>
+              </div>
+              <div class="flow-pay-note">
+                <strong>高价值订单 · 50/50 定金尾款制</strong>：确认总价 ≥ ¥50 或私人独家定制单，排期前支付 <strong>50% 定金</strong>，预览验收通过后结清剩余 <strong>50% 尾款</strong> 即邮件发送正式 PDF。
               </div>
             </div>
 
@@ -1224,11 +1239,11 @@
                 </div>
               </div>
               <ul class="ul">
-                <li><strong>及时付款与状态说明</strong>：沟通确认报价后请及时支付；<strong>付款确认前状态保持为「待确认」</strong>，暂不占用排期。付款码均在网站内公示。</li>
-                <li><strong>退款阶梯</strong>：「待确认」未动工可全额退；<strong>「制作中」单方取消扣除 50%</strong>；<strong>「待验收」及「已完成」概不支持退款</strong>。</li>
+                <li><strong>及时付款与状态说明</strong>：沟通确认报价后进入「待付款」，付款码均在网站内公示；<strong>未付款前暂不占用绘制排期</strong>。</li>
+                <li><strong>高价值订单 50/50 定金尾款制</strong>：确认总价 ≥ ¥50 或私人独家定制单，排期前付 <strong>50% 定金</strong>，预览验收通过后付剩余 <strong>50% 尾款</strong> 即邮件发送正式 PDF。</li>
+                <li><strong>退款阶梯</strong>：「待确认 / 待付款」未动工可全额退；<strong>「制作中」单方取消扣除总价 50%</strong>（定金不退）；<strong>「待验收 / 待尾款」及「已完成」概不支持退款</strong>。</li>
                 <li><strong>误差免费修改</strong>：图纸本身制作误差（错位、比例失调、拼写错误等）提供<strong>不限次数免费修改</strong>，直至误差消除。</li>
-                <li><strong>交付与验收</strong>：确认收款后常规 3–7 个工作日提供初稿预览图；5 个自然日内反馈验收，逾期默认通过并邮件发送正式 PDF。</li>
-                <li>仅限个人非商用；未成年人付费须经监护人同意；基础白模源于 CityCraft 等公开社区资源。</li>
+                <li><strong>交付与验收</strong>：确认收款/定金后常规 3–7 个工作日提供初稿预览图；5 个自然日内反馈验收，结清全款/尾款后邮件交货。</li>
               </ul>
             </div>
           </div>
@@ -1853,7 +1868,7 @@
       <div class="modal-bd">
         <div class="toc-doc">
           <div class="toc-meta">
-            <span>完整版 · v2026.12</span>
+            <span>完整版 · v2026.12.2</span>
             <span>创作者：谁说这豆老啊（小红书 9137830815）</span>
             <span>适用范围：付费涂装定制订单</span>
           </div>
@@ -1862,7 +1877,7 @@
             <h4>一、服务性质与基本说明</h4>
             <ol class="toc-list">
               <li><strong>服务内容</strong>：本服务属于数字化定制承揽（定作）服务，仅基于现有白模（基础白模源于 CityCraft 等开源/共享社区）提供指定航司、彩绘及注册号的 2D 平面矢量涂装设计与排版，暂不承接全新机体结构开发。</li>
-              <li><strong>交付形式</strong>：成品为电子版高清矢量 PDF 图纸，验收确认后通过创作者官方邮箱发送。不提供任何实体纸模成品、印刷件，亦不提供可编辑设计源文件（如 AI / PSD / CDR 等）。</li>
+              <li><strong>交付形式</strong>：成品为电子版高清矢量 PDF 图纸，验收确认并结清款项后通过创作者官方邮箱发送。不提供任何实体纸模成品、印刷件，亦不提供可编辑设计源文件（如 AI / PSD / CDR 等）。</li>
               <li><strong>技术与素材标准</strong>：
                 <ul>
                   <li>机身主体涂装、窗线、舱门及标识主要采用矢量图形绘制，支持无损缩放与常规家用/图文店打印。</li>
@@ -1874,7 +1889,7 @@
 
           <div class="toc-sec">
             <h4>二、价格目录（ToC 参考起步价）</h4>
-            <div class="toc-lead">以下价格为单架飞机电子版 PDF 涂装设计起步价；最终报价在确认需求细节后锁定，经双方确认并付款后生效。</div>
+            <div class="toc-lead">以下价格为单架飞机电子版 PDF 涂装设计起步价；最终报价在确认需求细节后锁定，经双方确认并付款/付定金后生效。</div>
             <div class="toc-tbl-wrap">
               <table class="toc-tbl">
                 <thead>
@@ -1920,23 +1935,25 @@
             <ol class="toc-list">
               <li><strong>标准流程</strong>：
                 <span class="toc-flow-inline">
-                  <span class="toc-step-no">01</span>网站提交需求单（生成查询单号） →
-                  <span class="toc-step-no">02</span>沟通确认报价与排期 →
-                  <span class="toc-step-no">03</span>付款并进入绘制 →
+                  <span class="toc-step-no">01</span>提交需求单并确认报价 →
+                  <span class="toc-step-no">02</span>付款 / 付 50% 定金 →
+                  <span class="toc-step-no">03</span>绘制制作 →
                   <span class="toc-step-no">04</span>预览图验收 →
-                  <span class="toc-step-no">05</span>邮件发送正式 PDF。
+                  <span class="toc-step-no">05</span>付尾款（高价值单）→
+                  <span class="toc-step-no">06</span>邮件交货正式 PDF。
                 </span>
               </li>
-              <li><strong>付款与订单状态</strong>：
+              <li><strong>付款方式（常规全款 / 高价值 50/50 定金尾款制）</strong>：
                 <ul>
-                  <li>与创作者确认报价后请及时完成支付；付款确认前，订单查询状态保持为「待确认」，暂不占用绘制排期。</li>
+                  <li><strong>常规订单</strong>：确认报价后进入「待付款」，一次付清全款后排期绘制；付款确认前暂不占用排期。</li>
+                  <li><strong>高价值订单（50/50 定金尾款制）</strong>：确认总价 ≥ ¥50、私人独家定制或经双方约定的复杂订单，采用 <strong>50% 定金 + 50% 尾款</strong> 模式：动工前支付 <strong>50% 定金</strong> 锁定排期，带水印预览图验收通过后进入「待尾款」，支付剩余 <strong>50% 尾款</strong> 确认收款后立即邮件发送正式无水印 PDF（结清尾款前不发送正式文件）。</li>
                   <li>付款码均在网站内公示（<button type="button" class="toc-pay-inline" data-open-tip>查看付款码</button>），付款后请及时联系创作者核对单号与收款记录。</li>
                 </ul>
               </li>
               <li><strong>工期与验收时限</strong>：
                 <ul>
-                  <li><strong>常规工期</strong>：确认收款后通常 <strong>3–7 个工作日</strong> 内提供初稿预览图（复杂彩绘或排单高峰期顺延，下单前会提前告知）。</li>
-                  <li><strong>验收确认</strong>：发送带水印预览图后，请于 <strong>5 个自然日</strong> 内反馈验收意见；逾期未回复且无正当理由的，视为默认验收通过，系统/创作者将向预留邮箱发送正式无水印 PDF 文件。</li>
+                  <li><strong>常规工期</strong>：确认收款/定金后通常 <strong>3–7 个工作日</strong> 内提供初稿预览图（复杂彩绘或排单高峰期顺延，下单前会提前告知）。</li>
+                  <li><strong>验收确认</strong>：发送带水印预览图后，请于 <strong>5 个自然日</strong> 内反馈验收意见；全款单逾期未回复视为默认验收通过并发送正式 PDF，50/50 订单将在结清尾款后立即发送。</li>
                   <li><strong>邮箱核对</strong>：请务必准确填写接收 PDF 的电子邮箱；发送后若未在收件箱看到，请及时检查垃圾邮件/订阅邮件夹。</li>
                 </ul>
               </li>
@@ -1959,9 +1976,9 @@
               </li>
               <li><strong>取消与退款阶梯</strong>：
                 <ul>
-                  <li><strong>「待确认」阶段（未开始绘制）</strong>：未付款无需操作；若已付款但创作者尚未动工，可申请全额无损退款。</li>
-                  <li><strong>「制作中」阶段（已开始绘制）</strong>：因定作服务已投入实际设计工时，下单人单方申请取消订单的，将扣除订单总金额的 <strong>50%</strong> 作为已发生工时与材料补偿费，退还剩余 50%。</li>
-                  <li><strong>「待验收」及「已完成」阶段</strong>：设计稿已绘制完成或正式 PDF 已发送至邮箱后，概不支持退款（存在制作误差的按第 1 条免费修改处理）。</li>
+                  <li><strong>「待确认 / 待付款」阶段（未开始绘制）</strong>：未付款无需操作；若已付款/付定金但创作者尚未动工，可申请全额无损退款。</li>
+                  <li><strong>「制作中」阶段（已开始绘制）</strong>：因定作服务已投入实际设计工时，下单人单方申请取消订单的，将扣除订单总金额的 <strong>50%</strong> 作为已发生工时补偿费（全款单退还剩余 50%；50/50 定金尾款单定金不予退还、无需再付尾款）。</li>
+                  <li><strong>「待验收 / 待尾款」及「已完成」阶段</strong>：设计稿已绘制完成或正式 PDF 已发送至邮箱后，概不支持退款（存在制作误差的按第 1 条免费修改处理）。</li>
                   <li>如因创作者单方原因无法按约定完成交付的，全额退还已支付费用。</li>
                 </ul>
               </li>
@@ -3234,10 +3251,20 @@
       return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}`;
     }
 
-    function profOrderStageIndex(status) {
-      if (status === "已通过邮件交付") return 4;
-      if (status === "待验收") return 3;
-      if (status === "制作中") return 2;
+    function profOrderStageIndex(status, is5050 = false) {
+      if (is5050) {
+        if (status === "已通过邮件交付") return 6;
+        if (status === "待尾款") return 5;
+        if (status === "待验收") return 4;
+        if (status === "制作中") return 3;
+        if (status === "待付款") return 2;
+        if (status === "已取消") return 0;
+        return 1;
+      }
+      if (status === "已通过邮件交付") return 5;
+      if (status === "待验收" || status === "待尾款") return 4;
+      if (status === "制作中") return 3;
+      if (status === "待付款") return 2;
       if (status === "已取消") return 0;
       return 1;
     }
@@ -3267,7 +3294,7 @@
           const [mp, mw, mo, qr, lr] = await Promise.all([
             S.sb.from("moments_posts").select("id,content,model_id,created_at").eq("user_id", S.user.id).order("created_at", { ascending: false }).limit(20),
             S.sb.from("wishes").select("id,aircraft,livery,votes_count,status,created_at").eq("user_id", S.user.id).order("created_at", { ascending: false }).limit(20),
-            S.sb.from("custom_orders").select("order_no,aircraft,livery,tier,scale,quoted_price,status,progress_pct,created_at").eq("user_id", S.user.id).order("created_at", { ascending: false }).limit(30),
+            S.sb.from("custom_orders").select("order_no,aircraft,livery,tier,scale,quoted_price,payment_mode,total_amount,deposit_amount,balance_amount,deposit_paid_at,balance_paid_at,status,progress_pct,created_at").eq("user_id", S.user.id).order("created_at", { ascending: false }).limit(30),
             S.sb.rpc("get_my_profile_quotas"),
             S.sb.from("profile_change_logs").select("id,field_name,old_value,new_value,verified_by,created_at").eq("user_id", S.user.id).order("created_at", { ascending: false }).limit(30),
           ]);
@@ -3294,25 +3321,29 @@
       const sessShort = S.sessionMeta?.sessionId ? S.sessionMeta.sessionId.slice(0, 8) + "…" : "创建中";
 
       const ordersHtml = myOrders.length ? myOrders.map(o => {
-        const stIdx = profOrderStageIndex(o.status);
+        const is5050 = o.payment_mode === "deposit_50_50";
+        const segTotal = is5050 ? 6 : 5;
+        const stIdx = profOrderStageIndex(o.status, is5050);
         const isCancel = o.status === "已取消";
-        const segs = [1, 2, 3, 4].map(n => `<span class="prof-ord-seg ${isCancel ? "cancel" : (n <= stIdx ? "done" : "")}"></span>`).join("");
+        const segs = Array.from({ length: segTotal }, (_, k) => `<span class="prof-ord-seg ${isCancel ? "cancel" : (k + 1 <= stIdx ? "done" : "")}"></span>`).join("");
+        const priceTxt = o.total_amount != null ? `¥${Number(o.total_amount).toFixed(2).replace(/\.00$/, "")}` : (o.quoted_price || "");
         return `<div class="prof-ord-row">
           <div class="prof-ord-top">
-            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+            <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
               <span class="prof-ord-no">${esc(o.order_no)}</span>
               <span class="ord-badge ${isCancel ? "muted" : ""}" style="font-size:11px;padding:2px 9px;">${esc(o.status)}</span>
+              ${is5050 ? `<span class="prof-ord-pay">50/50 定金尾款</span>` : ""}
             </div>
             <span class="prof-ord-date">${esc(fmtShortDate(o.created_at))}</span>
           </div>
           <div class="prof-ord-mid">
             <div style="min-width:0;">
               <div class="prof-ord-title">${esc(o.aircraft)} · ${esc(o.livery)}</div>
-              <div class="prof-ord-meta">${esc(o.tier || "定制")} / ${esc(o.scale || "—")}${o.quoted_price ? ` · ${esc(o.quoted_price)}` : ""}</div>
+              <div class="prof-ord-meta">${esc(o.tier || "定制")} / ${esc(o.scale || "—")}${priceTxt ? ` · ${esc(priceTxt)}` : ""}${is5050 ? ` · ${o.deposit_paid_at ? "定金已付" : "待付定金"} / ${o.balance_paid_at ? "尾款已付" : "待付尾款"}` : ""}</div>
             </div>
             <button type="button" class="btn-line" data-prof-track="${esc(o.order_no)}" style="height:30px;padding:0 12px;font-size:12px;flex-shrink:0;">查看进度</button>
           </div>
-          <div class="prof-ord-segs" aria-hidden="true">${segs}</div>
+          <div class="prof-ord-segs" style="--seg-n:${segTotal};" aria-hidden="true">${segs}</div>
         </div>`;
       }).join("") : `<div style="padding:26px 8px;text-align:center;">
         <div style="font-size:13.5px;color:var(--ink-2);margin-bottom:4px;">暂无已关联的定制订单</div>
@@ -4540,7 +4571,10 @@
       openModal("dl-restrict-modal");
     }
 
-    const ORD_STEPS = ["待确认", "制作中", "待验收", "已通过邮件交付"];
+    const ORD_STEPS_FULL = ["待确认", "待付款", "制作中", "待验收", "已通过邮件交付"];
+    const ORD_LABELS_FULL = ["待确认", "付款", "制作", "验收", "交货"];
+    const ORD_STEPS_5050 = ["待确认", "待付款", "制作中", "待验收", "待尾款", "已通过邮件交付"];
+    const ORD_LABELS_5050 = ["待确认", "定金50%", "制作", "验收", "尾款50%", "交货"];
     function setCustomSub(sub) {
       $$("#custom-sub-switch button").forEach(b => b.classList.toggle("active", b.dataset.csub === sub));
       $("#custom-pane-order").style.display = sub === "order" ? "block" : "none";
@@ -4550,20 +4584,25 @@
       }
       if (sub === "track") loadMyCustomOrders();
     }
-    const ORD_SHORT_LABELS = ["待确认", "制作中", "待验收", "已交付"];
     const ORD_HEADLINES = {
-      "待确认": "等待确认付款与排期...",
+      "待确认": "等待确认需求与报价...",
+      "待付款": "报价已确认，请支付款项后进入排期",
       "制作中": "正在为您绘制矢量涂装与细节...",
       "待验收": "成品初稿已完成，等待您验收...",
+      "待尾款": "验收已通过，请结清 50% 尾款后交货",
       "已通过邮件交付": "已通过电子邮件投递高清 PDF",
       "已取消": "该定制订单已取消",
     };
     function orderStageArt(status) {
-      if (status === "已通过邮件交付") return { src: "./assets/order-art/delivered.jpg?v=1", cls: "sq", alt: "PDF 邮件交付" };
-      if (status === "待验收") return { src: "./assets/order-art/review.jpg?v=1", cls: "", alt: "待验收白模侧视" };
-      if (status === "待确认") return { src: "./assets/order-art/confirm.jpg?v=1", cls: "", alt: "待确认线稿蓝图" };
+      if (status === "已通过邮件交付") return { src: "./assets/order-art/delivered.jpg?v=1", cls: "sq", alt: "PDF 邮件交货" };
+      if (status === "待验收" || status === "待尾款") return { src: "./assets/order-art/review.jpg?v=1", cls: "", alt: "待验收白模侧视" };
+      if (status === "待确认" || status === "待付款") return { src: "./assets/order-art/confirm.jpg?v=1", cls: "", alt: "待确认/付款线稿蓝图" };
       if (status === "已取消") return { src: "./assets/order-art/confirm.jpg?v=1", cls: "muted", alt: "订单已取消" };
       return { src: "./assets/order-art/making.jpg?v=1", cls: "moving", alt: "制作中 A320neo 技术三视图蓝图" };
+    }
+    function fmtMoney(v) {
+      if (v == null || v === "" || !Number.isFinite(Number(v))) return "待定";
+      return `¥${Number(v).toFixed(2).replace(/\.00$/, "")}`;
     }
 
     function renderOrderCard(o) {
@@ -4572,25 +4611,52 @@
       }
       const isCancel = o.status === "已取消";
       const isDone = o.status === "已通过邮件交付";
-      const idx = ORD_STEPS.indexOf(o.status);
+      const is5050 = o.payment_mode === "deposit_50_50";
+      const steps = is5050 ? ORD_STEPS_5050 : ORD_STEPS_FULL;
+      const labels = is5050 ? ORD_LABELS_5050 : ORD_LABELS_FULL;
+      let idx = steps.indexOf(o.status);
+      if (idx < 0 && !isCancel && !isDone) idx = o.status === "待尾款" ? steps.length - 2 : 0;
       const pct = Math.max(0, Math.min(100, Number(o.progress_pct || 0)));
       const tl = Array.isArray(o.timeline) ? [...o.timeline].reverse() : [];
-      const segs = [0, 1, 2, 3].map(i => {
+      const segs = steps.map((_, i) => {
         if (isCancel) return `<div class="ue-seg cancel"></div>`;
         if (isDone || i < idx) return `<div class="ue-seg done"></div>`;
         if (i === idx) return `<div class="ue-seg active"></div>`;
         return `<div class="ue-seg"></div>`;
       }).join("");
-      const segLabels = ORD_SHORT_LABELS.map((lbl, i) => `<span class="${!isCancel && (isDone || i <= idx) ? "on" : ""}">${lbl}</span>`).join("");
-      const bigTitle = isCancel ? "已取消" : (isDone ? "已交付" : `${pct}%`);
+      const segLabels = labels.map((lbl, i) => `<span class="${!isCancel && (isDone || i <= idx) ? "on" : ""}">${lbl}</span>`).join("");
+      const bigTitle = isCancel ? "已取消" : (isDone ? "已交货" : `${pct}%`);
       const rightMeta = isDone
         ? `PDF 邮件投递完成<strong>${esc(fmtShortDate(o.delivered_at || o.updated_at))}</strong>`
         : (o.estimated_days ? `预计制作工期<strong>${esc(o.estimated_days)}</strong>` : `当前进度状态<strong>${esc(o.status)}</strong>`);
+      const needPayBtn = (o.status === "待确认" || o.status === "待付款" || o.status === "待尾款");
+      const payBtnText = o.status === "待尾款"
+        ? `查看付款码 · 支付 50% 尾款${o.balance_amount != null ? `（${fmtMoney(o.balance_amount)}）` : ""}`
+        : (o.status === "待付款" && is5050
+          ? `查看付款码 · 支付 50% 定金${o.deposit_amount != null ? `（${fmtMoney(o.deposit_amount)}）` : ""}`
+          : "查看付款码（付款后请及时确认）");
+      const payStripHtml = is5050 ? `
+        <div class="ue-pay-strip">
+          <div class="ue-pay-cell ${o.deposit_paid_at ? "paid" : ""}">
+            <div class="ue-pay-k"><span>阶段一 · 50% 定金</span><span class="ue-pay-pill ${o.deposit_paid_at ? "ok" : "wait"}">${o.deposit_paid_at ? "已收款" : "待支付"}</span></div>
+            <div class="ue-pay-v">${esc(o.deposit_amount != null ? fmtMoney(o.deposit_amount) : (o.total_amount != null ? fmtMoney(Math.round(Number(o.total_amount) * 50) / 100) : "报价后核算"))}</div>
+          </div>
+          <div class="ue-pay-cell ${o.balance_paid_at ? "paid" : ""}">
+            <div class="ue-pay-k"><span>阶段二 · 50% 尾款</span><span class="ue-pay-pill ${o.balance_paid_at ? "ok" : "wait"}">${o.balance_paid_at ? "已结清" : (o.status === "待尾款" ? "请支付" : "验收后付")}</span></div>
+            <div class="ue-pay-v">${esc(o.balance_amount != null ? fmtMoney(o.balance_amount) : (o.total_amount != null ? fmtMoney(Math.round((Number(o.total_amount) - Math.round(Number(o.total_amount) * 50) / 100) * 100) / 100) : "验收后支付"))}</div>
+          </div>
+        </div>` : "";
       const mailIco = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2.5"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>`;
+      const subDefault = o.status === "待尾款"
+        ? "带水印预览图验收已通过，请支付剩余 50% 尾款，确认收款后立即邮件发送正式无水印 PDF。"
+        : (o.status === "待付款"
+          ? (is5050 ? "请支付 50% 定金以锁定制作排期，预览验收通过后再付剩余 50% 尾款。" : "请通过网站付款码支付全款，确认收款后立即安排绘制。")
+          : (o.status === "待确认" ? "付款确认前暂不占用排期，确认报价后将进入「待付款」。" : `最近更新：${fmtDateTime(o.updated_at || o.created_at)}`));
       return `
         <div class="ue-topbar">
           <button type="button" class="ue-chip mono" data-ue-copy="${esc(o.order_no)}" title="点击复制单号">${esc(o.order_no)}</button>
-          <div style="display:flex;gap:8px;">
+          <div style="display:flex;gap:8px;align-items:center;">
+            ${is5050 ? `<span class="ue-chip" style="background:var(--ink);color:#fff;">50/50 定金尾款</span>` : ""}
             <button type="button" class="ue-chip" data-ue-refresh="${esc(o.order_no)}">刷新</button>
           </div>
         </div>
@@ -4600,12 +4666,13 @@
           <div class="ue-eta-lbl">${rightMeta}</div>
         </div>
 
-        <div class="ue-bar" role="progressbar" aria-valuenow="${pct}" aria-valuemin="0" aria-valuemax="100">${segs}</div>
-        ${isCancel ? "" : `<div class="ue-seg-labels">${segLabels}</div>`}
+        <div class="ue-bar" style="--seg-n:${steps.length};" role="progressbar" aria-valuenow="${pct}" aria-valuemin="0" aria-valuemax="100">${segs}</div>
+        ${isCancel ? "" : `<div class="ue-seg-labels" style="--seg-n:${steps.length};">${segLabels}</div>`}
 
         <h3 class="ue-headline">${esc(ORD_HEADLINES[o.status] || o.status)}</h3>
-        <p class="ue-subline">${esc(o.status_note || (o.status === "待确认" ? "付款成功前状态将保持为「待确认」，付款码可在下方查看。" : `最近更新：${fmtDateTime(o.updated_at || o.created_at)}`))}</p>
-        ${o.status === "待确认" ? `<div style="margin-top:10px;"><button type="button" class="ue-chip" data-ue-pay>查看付款码（付款后请及时确认）</button></div>` : ""}
+        <p class="ue-subline">${esc(o.status_note || subDefault)}</p>
+        ${payStripHtml}
+        ${needPayBtn ? `<div style="margin-top:10px;"><button type="button" class="ue-chip" data-ue-pay>${esc(payBtnText)}</button></div>` : ""}
 
         ${(() => { const art = orderStageArt(o.status); return `<div class="ue-art ${art.cls}"><img src="${art.src}" alt="${esc(art.alt)}" /></div>`; })()}
 
@@ -4614,7 +4681,7 @@
           <div class="ue-deliver-row">
             <div class="ue-deliver-ico">${mailIco}</div>
             <div class="ue-deliver-txt">
-              ${isDone ? "已通过电子邮件投递高清矢量 PDF" : "成品将通过电子邮件投递高清 PDF"}
+              ${isDone ? "已通过电子邮件投递高清矢量 PDF" : "成品结清款项后通过电子邮件投递高清 PDF"}
               <small>${esc(o.contact_email_masked || "—")}</small>
             </div>
           </div>
@@ -4623,7 +4690,8 @@
             <div class="ue-kv"><span>期望机型</span><strong>${esc(o.aircraft)}</strong></div>
             <div class="ue-kv"><span>航司 / 涂装</span><strong>${esc(o.livery)}${o.registration ? " · " + esc(o.registration) : ""}</strong></div>
             <div class="ue-kv"><span>规格与比例</span><strong>${esc(o.tier)} · ${esc(o.scale)}</strong></div>
-            <div class="ue-kv"><span>参考报价</span><strong>${esc(o.quoted_price || "待确认")}</strong></div>
+            <div class="ue-kv"><span>付款模式</span><strong>${is5050 ? "50/50 定金尾款制" : "全款支付"}</strong></div>
+            <div class="ue-kv"><span>确认报价</span><strong>${esc(o.total_amount != null ? fmtMoney(o.total_amount) : (o.quoted_price || "待确认"))}</strong></div>
             <div class="ue-kv"><span>下单时间</span><strong style="font-family:var(--mono);font-size:12.5px;">${esc(fmtDateTime(o.created_at))}</strong></div>
           </div>
 
@@ -4637,7 +4705,7 @@
           </div>` : ""}
 
           <div style="margin-top:14px;padding-top:14px;border-top:1px solid #f0f0eb;font-size:11.5px;color:var(--ink-3);line-height:1.65;">
-            须知：付款前保持「待确认」；「制作中」退款扣 50% 手续费；「待验收」及完成后不可退款；纸膜若有误差免费修改直到无误差。
+            须知：高价值单（≥ ¥50 / 私人独家定制）采用 50/50 定金尾款制；「待确认 / 待付款」未动工可全额退；「制作中」扣总价 50%；「待验收 / 待尾款」及交货后不可退；纸膜误差免费修改直到无误差。
           </div>
           <button type="button" class="ue-cta-soft" data-ue-copy="${esc(o.order_no)}">复制单号 · 联系创作者</button>
         </div>
@@ -4646,13 +4714,16 @@
     async function loadMyCustomOrders() {
       const panel = $("#ord-mine-panel"), list = $("#ord-mine-list");
       if (!panel || !list || !S.sb || !S.user) { if (panel) panel.style.display = "none"; return; }
-      const { data } = await S.sb.from("custom_orders").select("order_no,aircraft,livery,status,progress_pct,created_at").eq("user_id", S.user.id).order("created_at", { ascending: false }).limit(20);
+      const { data } = await S.sb.from("custom_orders").select("order_no,aircraft,livery,payment_mode,status,progress_pct,created_at").eq("user_id", S.user.id).order("created_at", { ascending: false }).limit(20);
       const rows = data || [];
       if (!rows.length) { panel.style.display = "none"; return; }
       panel.style.display = "block";
       list.innerHTML = rows.map(r => `<div class="ord-mine-row" data-pick-ord="${esc(r.order_no)}">
         <div style="min-width:0;">
-          <div class="mono" style="font-size:12.5px;font-weight:600;">${esc(r.order_no)}</div>
+          <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+            <span class="mono" style="font-size:12.5px;font-weight:600;">${esc(r.order_no)}</span>
+            ${r.payment_mode === "deposit_50_50" ? `<span class="prof-ord-pay">50/50</span>` : ""}
+          </div>
           <div style="font-size:12.5px;color:var(--ink-2);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${esc(r.aircraft)} · ${esc(r.livery)}</div>
         </div>
         <span class="ord-badge ${r.status === "已取消" ? "muted" : ""}" style="font-size:11px;padding:3px 9px;flex-shrink:0;">${esc(r.status)}</span>
@@ -4682,14 +4753,15 @@
       const isPriv = excl === "private";
       $("#q-price").textContent = isPriv ? `¥${base} 起 + 独家费` : `¥${base} 起`;
       $("#q-days").textContent = isPriv
-        ? "私人独家定制将在普通定制价格基础上额外收费，具体费用单独报价"
-        : "最终价格根据涂装复杂程度及定制需求确定；默认电子版 PDF 交付";
+        ? "私人独家定制采用 50/50 定金尾款制：排期前付 50% 定金，验收通过后付 50% 尾款即邮件交货"
+        : "常规订单全款支付；若确认总价 ≥ ¥50 将采用 50/50 定金尾款制（定金 50% + 验收后尾款 50%）";
       $("#q-brief").textContent = [
         "【航空纸模涂装定制需求单】",
         "联系：谁说这豆老啊（小红书 9137830815）",
         `规格：${$("#q-tier").value} / ${$("#q-scale").value}`,
         `涂装类型：${comp}`,
         `授权方式：${isPriv ? "私人独家定制（额外收费，单独报价）" : "普通定制"}`,
+        `付款模式：${isPriv ? "50/50 定金尾款制（排期前付50% / 验收后付50%）" : "全款支付（确认总价 ≥ ¥50 则为 50/50 定金尾款制）"}`,
         `期望机型：${$("#q-ac").value.trim() || "待沟通"}`,
         `航司 / 主题：${$("#q-liv").value.trim() || "待沟通"}`,
         `注册号：${$("#q-reg").value.trim() || "无"}`,
@@ -5498,7 +5570,7 @@
         }
         const agreedAt = new Date().toLocaleString("zh-CN", { timeZone: "Asia/Shanghai", hour12: false });
         const rawNote = $("#q-note").value.trim();
-        const consentStamp = `[条款确认] 已阅读并同意《航空纸模涂装定制服务须知与价格说明》（v2026.12，含定作商品退改规则及 50% 制作中扣费规则）· ${agreedAt}（北京时间）`;
+        const consentStamp = `[条款确认] 已阅读并同意《航空纸模涂装定制服务须知与价格说明》（v2026.12.2，含付款/验收/交货流程、高价值订单 50/50 定金尾款制及 50% 制作中扣费规则）· ${agreedAt}（北京时间）`;
         const finalNote = rawNote ? `${rawNote}\n${consentStamp}` : consentStamp;
         const btn = $("#btn-submit-order"); btn.disabled = true; btn.textContent = "正在提交...";
         try {
