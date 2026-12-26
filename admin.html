@@ -710,6 +710,15 @@
               <div class="fld"><label>操作按钮文字（可选）</label><input id="em-cta-lbl" placeholder="如：查看订单进度" /></div>
               <div class="fld"><label>操作按钮链接（可选）</label><input id="em-cta-url" placeholder="https://dou-papercraft.netlify.app/#orders" /></div>
               <div class="fld full"><label>底部提示栏 Callout（可选）</label><textarea id="em-callout" rows="2" placeholder="如：如附件或链接打不开，请直接回复本邮件或小红书私信联系。"></textarea></div>
+              <div class="fld full">
+                <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+                  <label for="em-att-input" style="margin:0;">随信附件（可选 · PDF / 图片 / ZIP）</label>
+                  <span id="em-att-meta" class="mono" style="font-size:11px;color:var(--ink-3);">0 / 12 MB · 最多 5 个</span>
+                </div>
+                <input id="em-att-input" type="file" multiple accept=".pdf,.png,.jpg,.jpeg,.webp,.gif,.zip,.txt" />
+                <div id="em-att-list" style="display:flex;flex-wrap:wrap;gap:6px;margin-top:4px;"></div>
+                <div style="font-size:11px;color:var(--ink-3);line-height:1.45;">单封总大小 ≤ 12 MB（Gmail 附件编码上限约 25 MB）；超过 12 MB 的高清矢量 PDF 建议压缩或改填网盘/直链放进正文或按钮。</div>
+              </div>
               <div class="fld full" style="flex-direction:row;gap:8px;align-items:center;flex-wrap:wrap;">
                 <button type="submit" class="btn-ink" id="em-send-btn" style="height:38px;padding:0 20px;">发送邮件</button>
                 <button type="button" class="btn-line" id="em-dl-html" style="height:38px;">下载 HTML 模板</button>
@@ -1837,6 +1846,7 @@
         $("#em-cta-lbl").value = "查看订单进度";
         $("#em-cta-url").value = "https://dou-papercraft.netlify.app/#orders";
         $("#em-callout").value = "基础模板源于 CityCraft；成品仅供个人学习打印使用，请勿二次倒卖。";
+        if (emAttachments.length) { emAttachments = []; renderEmAttachments(); }
         renderEmailPreview();
         toast("已预填定制交付邮件模板");
       }));
@@ -1847,6 +1857,56 @@
         A.customOrders = (A.customOrders || []).filter(x => x.order_no !== b.dataset.ordDel);
         renderOrders();
         toast("订单已删除");
+      }));
+    }
+
+    const EM_MAX_ATT = 5;
+    const EM_MAX_ATT_BYTES = 12 * 1024 * 1024;
+    const EM_SAFE_EXT = new Set(["pdf", "png", "jpg", "jpeg", "webp", "gif", "zip", "txt"]);
+    let emAttachments = [];
+    function formatAttBytes(n) {
+      if (n >= 1048576) return (n / 1048576).toFixed(1) + " MB";
+      if (n >= 1024) return Math.max(1, Math.round(n / 1024)) + " KB";
+      return n + " B";
+    }
+    function sanitizeAttName(name) {
+      const s = String(name || "").replace(/[\r\n\0-\x1f\x7f"\\/:*?<>|]+/g, "_").replace(/\s+/g, " ").trim().slice(0, 120);
+      return s || "attachment.pdf";
+    }
+    function readFileAsBase64(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => {
+          const res = String(reader.result || "");
+          const idx = res.indexOf(";base64,");
+          resolve(idx >= 0 ? res.slice(idx + 8) : res);
+        };
+        reader.onerror = () => reject(reader.error || new Error("读取文件失败"));
+        reader.readAsDataURL(file);
+      });
+    }
+    function renderEmAttachments() {
+      const list = $("#em-att-list");
+      const meta = $("#em-att-meta");
+      const total = emAttachments.reduce((acc, a) => acc + (a.sizeBytes || 0), 0);
+      if (meta) {
+        const mb = (total / 1048576).toFixed(1);
+        meta.textContent = `${total ? mb + " MB" : "0"} / 12 MB · ${emAttachments.length}/${EM_MAX_ATT} 个`;
+        meta.style.color = total > EM_MAX_ATT_BYTES * 0.9 ? "var(--ink)" : "var(--ink-3)";
+      }
+      if (!list) return;
+      list.innerHTML = emAttachments.map((a, idx) => `<span style="display:inline-flex;align-items:center;gap:6px;max-width:100%;padding:5px 8px;background:#f6f6f4;border:1px solid var(--line);border-radius:8px;font-size:11.5px;color:var(--ink);">
+        <span class="mono" style="min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;" title="${esc(a.filename)}">${esc(a.filename)}</span>
+        <span class="mono" style="color:var(--ink-3);font-size:10.5px;flex-shrink:0;">${formatAttBytes(a.sizeBytes)}</span>
+        <button type="button" data-em-att-rm="${idx}" aria-label="移除 ${esc(a.filename)}" style="border:0;background:transparent;color:var(--ink-3);cursor:pointer;font-size:14px;line-height:1;padding:0 2px;flex-shrink:0;">×</button>
+      </span>`).join("");
+      list.querySelectorAll("[data-em-att-rm]").forEach(btn => btn.addEventListener("click", () => {
+        const i = Number(btn.dataset.emAttRm);
+        if (Number.isInteger(i) && i >= 0 && i < emAttachments.length) {
+          emAttachments.splice(i, 1);
+          renderEmAttachments();
+          renderEmailPreview();
+        }
       }));
     }
 
@@ -1865,13 +1925,16 @@
       const orderBlock = orderNo
         ? `<table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="background-color:#f6f6f4;border:1px solid #e8e8e3;border-radius:12px;margin:0 0 18px 0;"><tr><td style="padding:14px 18px;font-size:12.5px;color:#555550;">关联定制单号：<strong style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:#141413;font-size:14px;">${esc(orderNo)}</strong></td></tr></table>`
         : "";
+      const attachmentBlock = emAttachments.length
+        ? `<table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="background-color:#fafaf8;border:1px dashed #d5d5cd;border-radius:10px;margin:0 0 18px 0;"><tr><td style="padding:11px 15px;font-size:12px;line-height:1.6;color:#555550;"><strong style="color:#141413;">随信附带 ${emAttachments.length} 个文件：</strong><br/><span style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:#3d3d39;word-break:break-all;">${emAttachments.map(a => esc(a.filename)).join(" &nbsp;·&nbsp; ")}</span></td></tr></table>`
+        : "";
       const ctaBlock = ctaLabel && /^https?:\/\//i.test(ctaUrl)
         ? `<table role="presentation" cellspacing="0" cellpadding="0" border="0" style="margin:6px 0 20px 0;"><tr><td align="center" bgcolor="#141413" style="border-radius:999px;"><a href="${esc(ctaUrl)}" target="_blank" style="display:inline-block;padding:11px 24px;font-size:13.5px;font-weight:600;color:#ffffff;text-decoration:none;border-radius:999px;">${esc(ctaLabel)}</a></td></tr></table>`
         : "";
       const calloutBlock = callout
         ? `<div style="margin:4px 0 0;padding:11px 14px;background-color:#fafaf8;border-left:2px solid #141413;border-radius:0 8px 8px 0;font-size:12px;line-height:1.65;color:#6c6c66;">${esc(callout).replace(/\n/g, "<br/>")}</div>`
         : "";
-      return `<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/><title>${esc(subject)}</title><style>body{margin:0;padding:0;background:#f6f6f4}table{border-collapse:collapse}img{border:0;outline:none;text-decoration:none}@media only screen and (max-width:480px){.ft-stack{display:block!important;width:100%!important;padding-left:0!important;padding-right:0!important}.ft-col-gap{padding-top:16px!important;padding-left:48px!important}.ft-badge{display:none!important}.ft-icon-td{padding:0 7px!important}}</style></head><body style="margin:0;padding:0;background:#f6f6f4;color:#141413;font-family:-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',Arial,sans-serif;"><table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="background:#f6f6f4;"><tr><td align="center" style="padding:24px 12px;"><table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="max-width:560px;background:#fff;border:1px solid #e8e8e3;border-radius:18px;overflow:hidden;"><tr><td style="background:#141413;padding:16px 26px;"><table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0"><tr><td width="38"><img src="https://jianmlin.github.io/Papercraft/assets/logo.jpg" width="32" height="32" alt="豆" style="display:block;border-radius:999px;border:1px solid rgba(255,255,255,0.22);"/></td><td style="padding-left:6px;"><div style="font-size:14px;font-weight:600;color:#fff;">谁说这豆老啊</div><div style="font-size:11px;color:#b8b8b2;">航空纸模免费图纸档案馆</div></td><td align="right" class="ft-badge"><span style="display:inline-block;padding:3px 9px;border-radius:999px;border:1px solid rgba(255,255,255,0.2);font-size:10px;color:#e5e5e0;font-family:monospace;">${esc(badge)}</span></td></tr></table></td></tr><tr><td style="padding:28px 26px 24px;"><h1 style="margin:0 0 12px;font-size:20px;font-weight:600;color:#141413;">${esc(heading)}</h1>${greeting ? `<p style="margin:0 0 12px;font-size:14px;line-height:1.7;color:#32322f;">${esc(greeting)}</p>` : ""}${orderBlock}${paras}${ctaBlock}${calloutBlock}</td></tr><tr><td style="border-top:1px solid #e8e8e3;background:#fff;padding:28px 26px 24px;"><table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0"><tr><td class="ft-stack" valign="top" width="54%" style="padding-right:16px;"><table role="presentation" cellspacing="0" cellpadding="0" border="0"><tr><td width="34" valign="top"><img src="https://jianmlin.github.io/Papercraft/assets/logo.jpg" width="32" height="32" alt="豆" style="display:block;border-radius:999px;border:1px solid #e8e8e3;"/></td><td style="padding-left:12px;font-size:12.5px;line-height:1.65;color:#5c5c57;"><div style="font-weight:600;color:#141413;">谁说这豆老啊</div><div>航空纸模免费图纸档案馆</div><div>小红书 <span style="font-family:monospace;">9137830815</span> · 大号 @momo</div></td></tr></table></td><td class="ft-stack ft-col-gap" valign="top" width="46%" style="padding-left:12px;font-size:12.5px;line-height:1.65;color:#5c5c57;"><div style="font-weight:600;color:#141413;">基础白模来源</div><div>源自 CityCraft 等社区</div><div>仅供个人学习交流与免费下载</div></td></tr></table><table role="presentation" width="100%" style="margin-top:22px;"><tr><td align="center"><table role="presentation"><tr>${["xhs","ig","discord","fb","qq","x","line"].map(ic => `<td class="ft-icon-td" style="padding:0 10px;"><img src="https://jianmlin.github.io/Papercraft/assets/email-icons/${ic}.png" width="21" height="21" alt="${ic}" style="display:block;width:21px;height:21px;"/></td>`).join("")}</tr></table></td></tr></table><table role="presentation" width="100%" style="margin-top:14px;"><tr><td align="center" style="font-size:13px;color:#5c5c57;">l.jianming0718@gmail.com <span style="color:#a6a6a0;padding:0 6px;">:</span> <span style="font-family:monospace;">9137830815</span></td></tr></table><table role="presentation" width="100%" style="margin-top:20px;"><tr><td align="center" style="font-size:11px;color:#8f8f88;">© 2026 谁说这豆老啊 · 定制与邮件通知</td></tr></table></td></tr></table></td></tr></table></body></html>`;
+      return `<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/><title>${esc(subject)}</title><style>body{margin:0;padding:0;background:#f6f6f4}table{border-collapse:collapse}img{border:0;outline:none;text-decoration:none}@media only screen and (max-width:480px){.ft-stack{display:block!important;width:100%!important;padding-left:0!important;padding-right:0!important}.ft-col-gap{padding-top:16px!important;padding-left:48px!important}.ft-badge{display:none!important}.ft-icon-td{padding:0 7px!important}}</style></head><body style="margin:0;padding:0;background:#f6f6f4;color:#141413;font-family:-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',Arial,sans-serif;"><table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="background:#f6f6f4;"><tr><td align="center" style="padding:24px 12px;"><table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="max-width:560px;background:#fff;border:1px solid #e8e8e3;border-radius:18px;overflow:hidden;"><tr><td style="background:#141413;padding:16px 26px;"><table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0"><tr><td width="38"><img src="https://jianmlin.github.io/Papercraft/assets/logo.jpg" width="32" height="32" alt="豆" style="display:block;border-radius:999px;border:1px solid rgba(255,255,255,0.22);"/></td><td style="padding-left:6px;"><div style="font-size:14px;font-weight:600;color:#fff;">谁说这豆老啊</div><div style="font-size:11px;color:#b8b8b2;">航空纸模免费图纸档案馆</div></td><td align="right" class="ft-badge"><span style="display:inline-block;padding:3px 9px;border-radius:999px;border:1px solid rgba(255,255,255,0.2);font-size:10px;color:#e5e5e0;font-family:monospace;">${esc(badge)}</span></td></tr></table></td></tr><tr><td style="padding:28px 26px 24px;"><h1 style="margin:0 0 12px;font-size:20px;font-weight:600;color:#141413;">${esc(heading)}</h1>${greeting ? `<p style="margin:0 0 12px;font-size:14px;line-height:1.7;color:#32322f;">${esc(greeting)}</p>` : ""}${orderBlock}${attachmentBlock}${paras}${ctaBlock}${calloutBlock}</td></tr><tr><td style="border-top:1px solid #e8e8e3;background:#fff;padding:28px 26px 24px;"><table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0"><tr><td class="ft-stack" valign="top" width="54%" style="padding-right:16px;"><table role="presentation" cellspacing="0" cellpadding="0" border="0"><tr><td width="34" valign="top"><img src="https://jianmlin.github.io/Papercraft/assets/logo.jpg" width="32" height="32" alt="豆" style="display:block;border-radius:999px;border:1px solid #e8e8e3;"/></td><td style="padding-left:12px;font-size:12.5px;line-height:1.65;color:#5c5c57;"><div style="font-weight:600;color:#141413;">谁说这豆老啊</div><div>航空纸模免费图纸档案馆</div><div>小红书 <span style="font-family:monospace;">9137830815</span> · 大号 @momo</div></td></tr></table></td><td class="ft-stack ft-col-gap" valign="top" width="46%" style="padding-left:12px;font-size:12.5px;line-height:1.65;color:#5c5c57;"><div style="font-weight:600;color:#141413;">基础白模来源</div><div>源自 CityCraft 等社区</div><div>仅供个人学习交流与免费下载</div></td></tr></table><table role="presentation" width="100%" style="margin-top:22px;"><tr><td align="center"><table role="presentation"><tr>${["xhs","ig","discord","fb","qq","x","line"].map(ic => `<td class="ft-icon-td" style="padding:0 10px;"><img src="https://jianmlin.github.io/Papercraft/assets/email-icons/${ic}.png" width="21" height="21" alt="${ic}" style="display:block;width:21px;height:21px;"/></td>`).join("")}</tr></table></td></tr></table><table role="presentation" width="100%" style="margin-top:14px;"><tr><td align="center" style="font-size:13px;color:#5c5c57;">l.jianming0718@gmail.com <span style="color:#a6a6a0;padding:0 6px;">:</span> <span style="font-family:monospace;">9137830815</span></td></tr></table><table role="presentation" width="100%" style="margin-top:20px;"><tr><td align="center" style="font-size:11px;color:#8f8f88;">© 2026 谁说这豆老啊 · 定制与邮件通知</td></tr></table></td></tr></table></td></tr></table></body></html>`;
     }
     function renderEmailPreview() {
       const f = $("#em-preview");
@@ -2996,10 +3059,53 @@
         toast("已复制完整 HTML 邮件模板");
       });
       $("#em-logs-refresh")?.addEventListener("click", refreshSupabaseData);
+      $("#em-att-input")?.addEventListener("change", async e => {
+        const files = Array.from(e.target.files || []);
+        e.target.value = "";
+        if (!files.length) return;
+        let total = emAttachments.reduce((acc, a) => acc + (a.sizeBytes || 0), 0);
+        const skipped = [];
+        for (const f of files) {
+          if (emAttachments.length >= EM_MAX_ATT) {
+            skipped.push(`${f.name}（已达 ${EM_MAX_ATT} 个上限）`);
+            continue;
+          }
+          const filename = sanitizeAttName(f.name);
+          const ext = (filename.includes(".") ? filename.split(".").pop() : "").toLowerCase();
+          if (!EM_SAFE_EXT.has(ext)) {
+            skipped.push(`${f.name}（不支持的格式）`);
+            continue;
+          }
+          if (!f.size) {
+            skipped.push(`${f.name}（空文件）`);
+            continue;
+          }
+          if (total + f.size > EM_MAX_ATT_BYTES) {
+            skipped.push(`${f.name}（总大小超 12 MB）`);
+            continue;
+          }
+          try {
+            const contentBase64 = await readFileAsBase64(f);
+            emAttachments.push({ filename, sizeBytes: f.size, contentBase64 });
+            total += f.size;
+          } catch {
+            skipped.push(`${f.name}（读取失败）`);
+          }
+        }
+        renderEmAttachments();
+        renderEmailPreview();
+        if (skipped.length) {
+          setSt("em-status", "已跳过：" + skipped.join("；"), "err");
+        } else {
+          const st = $("#em-status");
+          if (st) st.style.display = "none";
+        }
+      });
       $("#em-form")?.addEventListener("submit", async e => {
         e.preventDefault();
         const btn = $("#em-send-btn"); btn.disabled = true; btn.textContent = "发送中...";
-        setSt("em-status", "正在调用 Gmail SMTP 投递...");
+        const attCount = emAttachments.length;
+        setSt("em-status", attCount ? `正在调用 Gmail SMTP 投递（含 ${attCount} 个附件）...` : "正在调用 Gmail SMTP 投递...");
         try {
           const { data: sess } = await A.sb.auth.getSession();
           const tok = sess?.session?.access_token;
@@ -3019,17 +3125,21 @@
               ctaLabel: $("#em-cta-lbl").value.trim(),
               ctaUrl: $("#em-cta-url").value.trim(),
               callout: $("#em-callout").value.trim(),
+              attachments: emAttachments.map(a => ({ filename: a.filename, contentBase64: a.contentBase64 })),
             }),
           });
           const res = await resp.json().catch(() => ({}));
+          if (resp.status === 413) throw new Error("附件编码后体积超出云端请求上限，请压缩 PDF 或改填网盘/直链发送。");
           if (!resp.ok) throw new Error(res.error || `HTTP ${resp.status}`);
-          setSt("em-status", "邮件已通过 Gmail 成功发出！", "ok");
+          if (attCount) { emAttachments = []; renderEmAttachments(); renderEmailPreview(); }
+          setSt("em-status", attCount ? `邮件已通过 Gmail 成功发出（附带 ${attCount} 个文件）！` : "邮件已通过 Gmail 成功发出！", "ok");
           toast("邮件发送成功");
           refreshSupabaseData();
         } catch (err) {
           setSt("em-status", err.message || "发送失败", "err");
         } finally { btn.disabled = false; btn.textContent = "发送邮件"; }
       });
+      renderEmAttachments();
       renderEmailPreview();
       $("#m-search").addEventListener("input", renderModelsTable);
 
