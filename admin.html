@@ -401,7 +401,7 @@
         </div>
         <div class="card">
           <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:12px;">
-            <input id="dl-q" placeholder="搜索图纸编号 / 名称 / 昵称 / NetID / 邮箱 / IP..." style="flex:1;min-width:200px;height:34px;border:1px solid var(--line-2);border-radius:8px;padding:0 11px;background:var(--bg);" />
+            <input id="dl-q" placeholder="搜索图纸 / 昵称 / 邮箱 / IP / 设备ID / 指纹..." style="flex:1;min-width:200px;height:34px;border:1px solid var(--line-2);border-radius:8px;padding:0 11px;background:var(--bg);" />
             <select id="dl-ch" style="height:34px;border:1px solid var(--line-2);border-radius:8px;padding:0 10px;background:var(--bg);">
               <option value="all">全部线路</option>
               <option value="国内高速下载">国内高速下载</option>
@@ -515,12 +515,13 @@
         </div>
 
         <div class="card">
-          <h3 style="margin-bottom:10px;">新增账号 / IP 限制或封禁</h3>
+          <h3 style="margin-bottom:10px;">新增账号 / 设备 / IP 限制或封禁</h3>
           <form id="ar-form" class="fg">
             <div class="fld">
               <label>目标类型</label>
               <select id="ar-type">
                 <option value="ip">IP 地址 / IP 段（如 1.2.3.4 或 1.2.3.）</option>
+                <option value="device">游客设备 ID / 浏览器指纹（dev_ / fp_）</option>
                 <option value="user">注册账号（User ID）</option>
               </select>
             </div>
@@ -574,7 +575,7 @@
               <tbody id="ar-tbody"></tbody>
             </table>
           </div>
-          <p style="font-size:11.5px;color:var(--ink-3);margin:10px 0 0;line-height:1.5;">提示：IP 规则支持精确匹配（如 <code>1.2.3.4</code>）及前缀通配（如 <code>1.2.3.</code> 或 <code>1.2.3.*</code>）；管理员账号自身不会被全站封禁。因 PDF 托管在静态 CDN（GitHub Releases / Netlify），此处限制在前端与 Supabase 校验层即时生效（若需底层 CDN 节点硬封 IP，可后续接入 Cloudflare Worker 代理）。</p>
+          <p style="font-size:11.5px;color:var(--ink-3);margin:10px 0 0;line-height:1.5;">提示：IP 规则支持精确匹配（如 <code>1.2.3.4</code>）及前缀通配（如 <code>1.2.3.</code> 或 <code>1.2.3.*</code>）；设备规则支持 <code>dev_...</code>（持久化设备 ID，跨换 IP/网络仍生效）与 <code>fp_...</code>（浏览器硬件指纹，清缓存或无痕模式仍可识别）。管理员账号自身不会被全站封禁。因 PDF 托管在静态 CDN（GitHub Releases / Netlify），此处限制在前端与 Supabase 校验层即时生效（若用户切换全新浏览器/设备或绕过前端直连 CDN，需配合登录限制或 Cloudflare Worker）。</p>
         </div>
       </section>
 
@@ -1309,7 +1310,7 @@
       return (A.loginLogs || []).filter(r => {
         if (t !== "all" && r.event_type !== t) return false;
         if (!q) return true;
-        return [r.display_name, r.net_id, r.email, r.ip, r.region, r.device, r.host, r.event_type]
+        return [r.display_name, r.net_id, r.email, r.ip, r.region, r.device, r.device_id, r.device_fp, r.host, r.event_type]
           .some(v => String(v || "").toLowerCase().includes(q));
       });
     }
@@ -1320,7 +1321,9 @@
       $("#ll-today").textContent = all.filter(r => isSameLocalDay(r.created_at)).length;
       $("#ll-uniq-user").textContent = new Set(all.map(r => r.user_id || r.email).filter(Boolean)).size;
       $("#ll-uniq-ip").textContent = new Set(all.map(r => r.ip).filter(Boolean)).size;
-      $("#ll-tbody").innerHTML = rows.map(r => `<tr>
+      $("#ll-tbody").innerHTML = rows.map(r => {
+        const whoLbl = (r.display_name || "用户").slice(0, 20);
+        return `<tr>
         <td class="mono" style="white-space:nowrap;font-size:11.5px;">${fmtTimeShort(r.created_at)}</td>
         <td>
           <strong>${esc(r.display_name || "—")}</strong>
@@ -1332,10 +1335,15 @@
           <div class="mono">${esc(r.ip || "—")}</div>
           <div style="color:var(--ink-3);">${esc(r.region || "—")}</div>
         </td>
-        <td style="font-size:11.5px;">${esc(r.device || "—")}</td>
+        <td style="font-size:11.5px;">
+          <div>${esc(r.device || "—")}</div>
+          ${r.device_id ? `<div class="mono" style="font-size:10.5px;color:var(--ink-3);" title="设备ID: ${esc(r.device_id)}">${esc(r.device_id)}</div>` : ""}
+          ${r.device_fp ? `<div class="mono" style="font-size:10.5px;color:var(--ink-3);" title="浏览器指纹: ${esc(r.device_fp)}">${esc(r.device_fp)}</div>` : ""}
+        </td>
         <td class="mono" style="font-size:11px;color:var(--ink-2);">${esc(r.host || "—")}</td>
-        <td style="white-space:nowrap;">${r.ip ? `<button class="btn-edit" data-qban-ip="${esc(r.ip)}" data-qban-label="${esc((r.display_name || "") + " 登录IP")}">封IP</button>` : ""}${r.user_id ? `<button class="btn-edit" data-qban-user="${esc(r.user_id)}" data-qban-label="${esc(r.display_name || r.email || "")}" style="margin-left:4px;">限号</button>` : ""}<button class="btn-del" data-ll-del="${esc(r.id)}" style="margin-left:4px;">删除</button></td>
-      </tr>`).join("") || `<tr><td colspan="7" style="color:var(--ink-3);">暂无登录记录</td></tr>`;
+        <td style="white-space:nowrap;">${r.ip ? `<button class="btn-edit" data-qban-ip="${esc(r.ip)}" data-qban-label="${esc(whoLbl + " 登录IP")}">封IP</button>` : ""}${r.device_id ? `<button class="btn-edit" data-qban-device="${esc(r.device_id)}" data-qban-label="${esc(whoLbl + " 设备ID")}" style="margin-left:4px;">封设备</button>` : ""}${r.device_fp ? `<button class="btn-edit" data-qban-device="${esc(r.device_fp)}" data-qban-label="${esc(whoLbl + " 浏览器指纹")}" style="margin-left:4px;">封指纹</button>` : ""}${r.user_id ? `<button class="btn-edit" data-qban-user="${esc(r.user_id)}" data-qban-label="${esc(r.display_name || r.email || "")}" style="margin-left:4px;">限号</button>` : ""}<button class="btn-del" data-ll-del="${esc(r.id)}" style="margin-left:4px;">删除</button></td>
+      </tr>`;
+      }).join("") || `<tr><td colspan="7" style="color:var(--ink-3);">暂无登录记录</td></tr>`;
       $$("[data-ll-del]").forEach(btn => btn.addEventListener("click", async () => {
         const { error } = await A.sb.from("login_logs").delete().eq("id", btn.dataset.llDel);
         if (error) { toast("删除失败：" + error.message); return; }
@@ -1354,7 +1362,7 @@
         if (who === "auth" && !r.user_id) return false;
         if (who === "guest" && r.user_id) return false;
         if (!q) return true;
-        return [r.model_id, r.model_name, r.file_name, r.display_name, r.net_id, r.email, r.ip, r.region, r.channel, r.host]
+        return [r.model_id, r.model_name, r.file_name, r.display_name, r.net_id, r.email, r.ip, r.region, r.device, r.device_id, r.device_fp, r.channel, r.host]
           .some(v => String(v || "").toLowerCase().includes(q));
       });
     }
@@ -1381,7 +1389,9 @@
         $("#dl-q").value = b.dataset.dlPick;
         renderDownloadLogs();
       }));
-      $("#dl-tbody").innerHTML = rows.map(r => `<tr>
+      $("#dl-tbody").innerHTML = rows.map(r => {
+        const whoLbl = (r.display_name || "游客").slice(0, 20);
+        return `<tr>
         <td class="mono" style="white-space:nowrap;font-size:11.5px;">${fmtTimeShort(r.created_at)}</td>
         <td>
           <strong>${esc(r.display_name || "游客")}</strong>
@@ -1399,10 +1409,13 @@
         </td>
         <td style="font-size:11.5px;">
           <div>${esc(r.device || "—")}</div>
+          ${r.device_id ? `<div class="mono" style="font-size:10.5px;color:var(--ink-3);" title="设备ID: ${esc(r.device_id)}">${esc(r.device_id)}</div>` : ""}
+          ${r.device_fp ? `<div class="mono" style="font-size:10.5px;color:var(--ink-3);" title="浏览器指纹: ${esc(r.device_fp)}">${esc(r.device_fp)}</div>` : ""}
           <div class="mono" style="font-size:10.5px;color:var(--ink-3);">${esc(r.host || "—")}</div>
         </td>
-        <td style="white-space:nowrap;">${r.ip ? `<button class="btn-edit" data-qban-ip="${esc(r.ip)}" data-qban-label="${esc((r.display_name || "游客") + " 下载IP")}">封IP</button>` : ""}${r.user_id ? `<button class="btn-edit" data-qban-user="${esc(r.user_id)}" data-qban-label="${esc(r.display_name || r.email || "")}" style="margin-left:4px;">限号</button>` : ""}<button class="btn-del" data-dl-del="${esc(r.id)}" style="margin-left:4px;">删除</button></td>
-      </tr>`).join("") || `<tr><td colspan="7" style="color:var(--ink-3);">暂无下载记录</td></tr>`;
+        <td style="white-space:nowrap;">${r.ip ? `<button class="btn-edit" data-qban-ip="${esc(r.ip)}" data-qban-label="${esc(whoLbl + " 下载IP")}">封IP</button>` : ""}${r.device_id ? `<button class="btn-edit" data-qban-device="${esc(r.device_id)}" data-qban-label="${esc(whoLbl + " 设备ID")}" style="margin-left:4px;">封设备</button>` : ""}${r.device_fp ? `<button class="btn-edit" data-qban-device="${esc(r.device_fp)}" data-qban-label="${esc(whoLbl + " 浏览器指纹")}" style="margin-left:4px;">封指纹</button>` : ""}${r.user_id ? `<button class="btn-edit" data-qban-user="${esc(r.user_id)}" data-qban-label="${esc(r.display_name || r.email || "")}" style="margin-left:4px;">限号</button>` : ""}<button class="btn-del" data-dl-del="${esc(r.id)}" style="margin-left:4px;">删除</button></td>
+      </tr>`;
+      }).join("") || `<tr><td colspan="7" style="color:var(--ink-3);">暂无下载记录</td></tr>`;
       $$("[data-dl-del]").forEach(btn => btn.addEventListener("click", async () => {
         const { error } = await A.sb.from("download_logs").delete().eq("id", btn.dataset.dlDel);
         if (error) { toast("删除失败：" + error.message); return; }
@@ -1530,16 +1543,19 @@
       $("#ar-exp").value = "";
       $("#ar-reason").focus();
       $("#ar-form")?.scrollIntoView({ behavior: "smooth", block: "center" });
-      toast(`已预填${type === "ip" ? " IP " : "账号 "}限制信息，请确认原因后点击「添加限制规则」`);
+      const kindTxt = type === "ip" ? " IP " : (type === "device" ? "设备 / 指纹" : "账号 ");
+      toast(`已预填${kindTxt}限制信息，请确认原因后点击「添加限制规则」`);
     }
     function syncArTypeUI() {
-      const isUser = $("#ar-type")?.value === "user";
+      const t = $("#ar-type")?.value || "ip";
+      const isUser = t === "user";
+      const isDev = t === "device";
       const pickWrap = $("#ar-user-pick-wrap");
       const lbl = $("#ar-val-lbl");
       const inp = $("#ar-val");
       if (pickWrap) pickWrap.style.display = isUser ? "flex" : "none";
-      if (lbl) lbl.textContent = isUser ? "目标账号 UUID *" : "目标 IP / IP 段 *";
-      if (inp) inp.placeholder = isUser ? "从上方快捷选择或粘贴 user_id" : "如：203.0.113.10 或 203.0.113.";
+      if (lbl) lbl.textContent = isUser ? "目标账号 UUID *" : (isDev ? "目标设备 ID / 浏览器指纹 *" : "目标 IP / IP 段 *");
+      if (inp) inp.placeholder = isUser ? "从上方快捷选择或粘贴 user_id" : (isDev ? "如：dev_xxxxxxxxxxxxxxxx 或 fp_xxxxxxxxxxxxxxxx" : "如：203.0.113.10 或 203.0.113.");
     }
     function renderAccessControl() {
       const cfg = A.accessSettings || { downloads_enabled: true, require_login_to_download: false, guest_daily_limit: 0, user_daily_limit: 0, notice_text: "" };
@@ -1576,10 +1592,11 @@
         const live = r.active && !expired;
         const stTxt = live ? "生效中" : (expired ? "已过期" : "已停用");
         const limTxt = r.scope === "full_ban" ? "禁止访问全站" : (r.daily_limit && r.daily_limit > 0 ? `日限 ${r.daily_limit} 次` : "完全禁止下载");
+        const typeTxt = r.target_type === "ip" ? "IP / IP段" : (r.target_type === "device" ? (String(r.target_value || "").toLowerCase().startsWith("fp_") ? "浏览器指纹" : "设备 ID") : "注册账号");
         return `<tr>
           <td><span class="pill" style="${live ? "background:#141413;color:#fff;border-color:#141413;" : ""}">${stTxt}</span></td>
           <td>
-            <div style="font-size:11px;color:var(--ink-3);">${r.target_type === "ip" ? "IP / IP段" : "注册账号"}</div>
+            <div style="font-size:11px;color:var(--ink-3);">${typeTxt}</div>
             <div class="mono" style="font-size:12px;font-weight:600;word-break:break-all;">${esc(r.target_value)}</div>
             ${r.target_label ? `<div style="font-size:11.5px;color:var(--ink-2);">${esc(r.target_label)}</div>` : ""}
           </td>
@@ -2588,10 +2605,10 @@
       $("#ll-export")?.addEventListener("click", () => {
         const rows = filteredLoginLogs().map(r => [
           fmtTimeShort(r.created_at), r.display_name || "", r.net_id || "", r.email || "",
-          LOGIN_EV_LABEL[r.event_type] || r.event_type, r.ip || "", r.region || "", r.device || "", r.host || ""
+          LOGIN_EV_LABEL[r.event_type] || r.event_type, r.ip || "", r.region || "", r.device || "", r.device_id || "", r.device_fp || "", r.host || ""
         ]);
         downloadCsv(`login-logs-${new Date().toISOString().slice(0,10)}.csv`,
-          ["时间","昵称","NetID","邮箱","事件","IP","归属地","设备","来源站点"], rows);
+          ["时间","昵称","NetID","邮箱","事件","IP","归属地","设备","设备ID","浏览器指纹","来源站点"], rows);
       });
       $("#dl-refresh")?.addEventListener("click", refreshSupabaseData);
       $("#dl-q")?.addEventListener("input", renderDownloadLogs);
@@ -2600,10 +2617,10 @@
       $("#dl-export")?.addEventListener("click", () => {
         const rows = filteredDownloadLogs().map(r => [
           fmtTimeShort(r.created_at), r.display_name || "游客", r.net_id || "", r.email || "",
-          r.model_id || "", r.model_name || "", r.file_name || "", r.channel || "", r.ip || "", r.region || "", r.device || "", r.host || ""
+          r.model_id || "", r.model_name || "", r.file_name || "", r.channel || "", r.ip || "", r.region || "", r.device || "", r.device_id || "", r.device_fp || "", r.host || ""
         ]);
         downloadCsv(`download-logs-${new Date().toISOString().slice(0,10)}.csv`,
-          ["时间","下载人","NetID","邮箱","图纸编号","图纸名称","文件名","下载线路","IP","归属地","设备","来源站点"], rows);
+          ["时间","下载人","NetID","邮箱","图纸编号","图纸名称","文件名","下载线路","IP","归属地","设备","设备ID","浏览器指纹","来源站点"], rows);
       });
       $("#pl-refresh")?.addEventListener("click", refreshSupabaseData);
       $("#pl-q")?.addEventListener("input", renderProfileLogs);
@@ -2680,6 +2697,8 @@
       document.addEventListener("click", e => {
         const ipBtn = e.target.closest("[data-qban-ip]");
         if (ipBtn) { openQuickBan("ip", ipBtn.dataset.qbanIp, ipBtn.dataset.qbanLabel || ""); return; }
+        const devBtn = e.target.closest("[data-qban-device]");
+        if (devBtn) { openQuickBan("device", devBtn.dataset.qbanDevice, devBtn.dataset.qbanLabel || ""); return; }
         const uBtn = e.target.closest("[data-qban-user]");
         if (uBtn) { openQuickBan("user", uBtn.dataset.qbanUser, uBtn.dataset.qbanLabel || ""); return; }
       });

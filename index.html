@@ -2005,9 +2005,10 @@
     <div class="ban-card">
       <div style="width:44px;height:44px;border-radius:14px;background:var(--ink);color:#fff;display:grid;place-items:center;margin:0 auto 14px;font-size:18px;font-weight:700;">!</div>
       <h2>访问受限</h2>
-      <p id="ban-reason">你的账号或当前 IP 已被管理员限制访问。</p>
+      <p id="ban-reason">你的账号、设备或当前 IP 已被管理员限制访问。</p>
       <div class="ban-meta" id="ban-exp"></div>
       <div class="ban-meta" id="ban-ip" style="margin-top:4px;"></div>
+      <div class="ban-meta" id="ban-dev" style="margin-top:4px;"></div>
     </div>
   </div>
 
@@ -2093,9 +2094,14 @@
       const ov = $("#ban-overlay");
       if (!ov) return;
       if (S.access?.site_blocked) {
-        $("#ban-reason").textContent = S.access.site_reason || "你的账号或当前 IP 已被管理员限制访问。";
+        $("#ban-reason").textContent = S.access.site_reason || "你的账号、设备或当前 IP 已被管理员限制访问。";
         $("#ban-exp").textContent = S.access.site_expires_at ? `解除时间：${fmtDateTime(S.access.site_expires_at)}` : "限制状态：长期生效（如有误封请联系站长）";
         $("#ban-ip").textContent = S.netInfo?.ip ? `当前 IP：${S.netInfo.ip}` : "";
+        const banDev = $("#ban-dev");
+        if (banDev) {
+          const did = S.deviceIdentity?.deviceId || getGuestDeviceId();
+          banDev.textContent = did ? `设备 ID：${did}` : "";
+        }
         ov.classList.add("show");
         document.body.style.overflow = "hidden";
       } else {
@@ -2108,10 +2114,15 @@
       if (!S.sb || _accRefreshInFlight) return;
       _accRefreshInFlight = true;
       try {
-        if (!skipNetFetch && !S.netInfo?.ip) {
-          await detectClientNet().catch(() => null);
-        }
-        const { data, error } = await S.sb.rpc("check_access_status", { p_ip: S.netInfo?.ip || null });
+        const [devId] = await Promise.all([
+          ensureGuestDeviceIdentity().catch(() => ({ deviceId: getGuestDeviceId(), deviceFp: null })),
+          (!skipNetFetch && !S.netInfo?.ip) ? detectClientNet().catch(() => null) : Promise.resolve(null),
+        ]);
+        const { data, error } = await S.sb.rpc("check_access_status", {
+          p_ip: S.netInfo?.ip || null,
+          p_device_id: devId?.deviceId || null,
+          p_device_fp: devId?.deviceFp || null,
+        });
         if (!error && data) {
           const prevKey = JSON.stringify([S.access?.site_blocked, S.access?.can_download, S.access?.dl_block_code, S.access?.downloads_today, S.access?.daily_limit, S.access?.downloads_enabled]);
           S.access = { ...S.access, ...data };
@@ -2679,6 +2690,104 @@
       else if (/Safari\//i.test(ua) && !/Chrome\//i.test(ua)) br = "Safari";
       return `${os} · ${br}`;
     }
+    const GUEST_DID_KEY = "pc_guest_device_id";
+    const GUEST_DID_COOKIE = "pc_guest_did";
+    let _devFpPromise = null;
+    function readCookieVal(name) {
+      try {
+        const m = document.cookie.match(new RegExp("(?:^|; )" + name.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "=([^;]*)"));
+        return m ? decodeURIComponent(m[1]) : "";
+      } catch { return ""; }
+    }
+    function writeCookieVal(name, val, days = 400) {
+      try {
+        const exp = new Date(Date.now() + days * 86400000).toUTCString();
+        document.cookie = `${name}=${encodeURIComponent(val)}; expires=${exp}; path=/; SameSite=Lax`;
+      } catch {}
+    }
+    function randomHex(bytes = 8) {
+      const arr = new Uint8Array(bytes);
+      if (window.crypto?.getRandomValues) window.crypto.getRandomValues(arr);
+      else for (let i = 0; i < bytes; i++) arr[i] = Math.floor(Math.random() * 256);
+      return [...arr].map(b => b.toString(16).padStart(2, "0")).join("");
+    }
+    function getGuestDeviceId() {
+      const ok = (v) => /^dev_[a-f0-9]{12,32}$/i.test(String(v || "").trim());
+      let id = "";
+      try { id = (localStorage.getItem(GUEST_DID_KEY) || "").trim(); } catch {}
+      if (!ok(id)) id = readCookieVal(GUEST_DID_COOKIE).trim();
+      if (!ok(id)) id = `dev_${randomHex(8)}`;
+      try { localStorage.setItem(GUEST_DID_KEY, id); } catch {}
+      writeCookieVal(GUEST_DID_COOKIE, id, 400);
+      return id;
+    }
+    function fallbackHash64(str) {
+      let h1 = 0xdeadbeef ^ str.length, h2 = 0x41c6ce57 ^ str.length;
+      for (let i = 0; i < str.length; i++) {
+        const ch = str.charCodeAt(i);
+        h1 = Math.imul(h1 ^ ch, 2654435761);
+        h2 = Math.imul(h2 ^ ch, 1597334677);
+      }
+      h1 = Math.imul(h1 ^ (h1 >>> 16), 2246822507) ^ Math.imul(h2 ^ (h2 >>> 13), 3266489909);
+      h2 = Math.imul(h2 ^ (h2 >>> 16), 2246822507) ^ Math.imul(h1 ^ (h1 >>> 13), 3266489909);
+      return (h2 >>> 0).toString(16).padStart(8, "0") + (h1 >>> 0).toString(16).padStart(8, "0");
+    }
+    function getGuestDeviceFp() {
+      if (_devFpPromise) return _devFpPromise;
+      _devFpPromise = (async () => {
+        try {
+          const parts = [];
+          const sc = window.screen || {};
+          parts.push(`sc:${sc.width || 0}x${sc.height || 0}x${sc.colorDepth || 0}`);
+          parts.push(`av:${sc.availWidth || 0}x${sc.availHeight || 0}`);
+          parts.push(`dpr:${Math.round((window.devicePixelRatio || 1) * 100)}`);
+          parts.push(`tz:${Intl.DateTimeFormat().resolvedOptions().timeZone || ""}`);
+          parts.push(`lg:${navigator.language || ""}|${(navigator.languages || []).slice(0, 3).join(",")}`);
+          parts.push(`pf:${navigator.platform || ""}`);
+          parts.push(`hw:${navigator.hardwareConcurrency || 0}|${navigator.deviceMemory || 0}|${navigator.maxTouchPoints || 0}`);
+          try {
+            const c = document.createElement("canvas");
+            const gl = c.getContext("webgl") || c.getContext("experimental-webgl");
+            if (gl) {
+              const dbg = gl.getExtension("WEBGL_debug_renderer_info");
+              if (dbg) {
+                parts.push(`gl:${gl.getParameter(dbg.UNMASKED_VENDOR_WEBGL) || ""}|${gl.getParameter(dbg.UNMASKED_RENDERER_WEBGL) || ""}`);
+              }
+            }
+          } catch {}
+          try {
+            const c2 = document.createElement("canvas");
+            c2.width = 180; c2.height = 36;
+            const ctx = c2.getContext("2d");
+            if (ctx) {
+              ctx.textBaseline = "top";
+              ctx.font = "14px Arial, sans-serif";
+              ctx.fillStyle = "#141413";
+              ctx.fillText("Papercraft-FP-2026", 4, 8);
+              ctx.strokeStyle = "#888";
+              ctx.beginPath(); ctx.arc(150, 18, 10, 0, Math.PI * 1.5); ctx.stroke();
+              parts.push(`cv:${fallbackHash64(c2.toDataURL())}`);
+            }
+          } catch {}
+          const raw = parts.join("||");
+          if (window.crypto?.subtle && window.TextEncoder) {
+            const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(raw));
+            const hex = [...new Uint8Array(buf)].map(b => b.toString(16).padStart(2, "0")).join("").slice(0, 16);
+            return `fp_${hex}`;
+          }
+          return `fp_${fallbackHash64(raw)}`;
+        } catch {
+          return null;
+        }
+      })();
+      return _devFpPromise;
+    }
+    async function ensureGuestDeviceIdentity() {
+      const deviceId = getGuestDeviceId();
+      const deviceFp = await getGuestDeviceFp();
+      S.deviceIdentity = { deviceId, deviceFp };
+      return S.deviceIdentity;
+    }
     async function detectClientNet() {
       if (S.netInfo && S.netInfo.ip) return S.netInfo;
       const withTimeout = async (url) => {
@@ -2734,7 +2843,10 @@
         if (!S.sb) return;
         const u = userOverride || S.user;
         if (!u?.id) return;
-        const net = S.netInfo?.ip ? S.netInfo : await detectClientNet();
+        const [net, devId] = await Promise.all([
+          S.netInfo?.ip ? Promise.resolve(S.netInfo) : detectClientNet(),
+          ensureGuestDeviceIdentity().catch(() => ({ deviceId: getGuestDeviceId(), deviceFp: null })),
+        ]);
         const prof = S.profile && S.profile.id === u.id ? S.profile : null;
         await S.sb.from("login_logs").insert({
           user_id: u.id,
@@ -2745,6 +2857,8 @@
           ip: net?.ip || null,
           region: net?.region || null,
           device: detectDevice(),
+          device_id: devId?.deviceId || null,
+          device_fp: devId?.deviceFp || null,
           user_agent: String(navigator.userAgent || "").slice(0, 320),
           host: location.host || "",
         });
@@ -2772,6 +2886,8 @@
             ip: S.netInfo?.ip || null,
             region: S.netInfo?.region || null,
             device: detectDevice(),
+            device_id: S.deviceIdentity?.deviceId || getGuestDeviceId(),
+            device_fp: S.deviceIdentity?.deviceFp || null,
             host: location.host || "",
           };
           fetch(`${sbUrl}/rest/v1/download_logs`, {
@@ -4040,7 +4156,7 @@
           <div>
             <div class="m-author">${esc(p.author_name)}</div>
             <p class="m-text">${esc(p.content)}</p>
-            ${linked ? `<div class="m-model-card" data-open-model="${esc(linked.id)}"><img src="./${esc(linked.cover)}?v=20261237" alt="" loading="lazy" /><div>${esc(linked.id)} · ${esc(linked.name)}</div></div>` : ""}
+            ${linked ? `<div class="m-model-card" data-open-model="${esc(linked.id)}"><img src="./${esc(linked.cover)}?v=20261238" alt="" loading="lazy" /><div>${esc(linked.id)} · ${esc(linked.name)}</div></div>` : ""}
             <div class="m-meta-bar">
               <div class="m-time"><span>${relTime(p.created_at)}</span>${canDel ? `<button class="m-del" data-del-post="${esc(p.id)}">删除</button>` : ""}</div>
               <div class="m-popover" id="pop-${esc(p.id)}"><button data-like="${esc(p.id)}">${likedByMe ? "取消" : "赞"}</button><span class="sep"></span><button data-reply="${esc(p.id)}">评论</button></div>
@@ -4202,7 +4318,7 @@
       if (!hasRealCover(m)) return missingCoverHTML(!!opts.detail);
       const attrs = opts.lazy ? 'loading="lazy"' : '';
       const dims = opts.dims ? 'width="800" height="450"' : '';
-      return `<img src="./${esc(m.cover)}?v=20261237" alt="${esc(m.name)}" ${attrs} ${dims} onerror="this.parentNode.innerHTML=missingCoverHTML(${opts.detail ? "true" : "false"})" />`;
+      return `<img src="./${esc(m.cover)}?v=20261238" alt="${esc(m.name)}" ${attrs} ${dims} onerror="this.parentNode.innerHTML=missingCoverHTML(${opts.detail ? "true" : "false"})" />`;
     }
     function cardHTML(m) {
       const gate = getDownloadGate(m);
