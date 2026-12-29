@@ -946,12 +946,12 @@
     }
 
     @media (max-width: 640px) {
-      /* Apple HIG / Material 3 Bottom Sheet Modals */
-      #detail-modal, #tip-modal, #auth-modal, #dl-restrict-modal, #popup-modal {
+      /* Keep #tip-modal, #popup-modal, and #dl-restrict-modal centered; use bottom sheets for detail/auth */
+      #detail-modal, #auth-modal {
         padding: 0 !important;
         align-items: flex-end !important;
       }
-      #detail-modal > .modal, #tip-modal > .modal, #auth-modal > .modal, #dl-restrict-modal > .modal, #popup-modal > .modal {
+      #detail-modal > .modal, #auth-modal > .modal {
         width: 100%;
         max-width: 100% !important;
         max-height: 92dvh !important;
@@ -960,7 +960,7 @@
         box-shadow: 0 -10px 40px rgba(20, 20, 19, 0.16);
         animation: sheet-up .22s cubic-bezier(.22, 1, .36, 1);
       }
-      #detail-modal > .modal::before, #tip-modal > .modal::before, #auth-modal > .modal::before, #dl-restrict-modal > .modal::before, #popup-modal > .modal::before {
+      #detail-modal > .modal::before, #auth-modal > .modal::before {
         content: "";
         display: block;
         width: 38px;
@@ -970,10 +970,10 @@
         margin: 8px auto 0;
         flex-shrink: 0;
       }
-      #detail-modal .modal-hd, #tip-modal .modal-hd, #auth-modal .modal-hd, #dl-restrict-modal .modal-hd, #popup-modal .modal-hd {
+      #detail-modal .modal-hd, #auth-modal .modal-hd {
         padding: 10px 14px 10px 18px;
       }
-      #detail-modal .modal-bd, #tip-modal .modal-bd, #auth-modal .modal-bd, #dl-restrict-modal .modal-bd, #popup-modal .modal-bd {
+      #detail-modal .modal-bd, #auth-modal .modal-bd {
         padding-bottom: calc(18px + env(safe-area-inset-bottom, 0px)) !important;
       }
       .dd-btn-pri { height: 44px; }
