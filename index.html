@@ -943,6 +943,19 @@
       .mob-tab-btn.active { background: var(--ink); color: #fff; font-weight: 600; }
       .mob-tab-btn:active { transform: scale(0.94); }
       .modal-bd { -webkit-overflow-scrolling: touch; }
+      .hd-shell {
+        will-change: transform, opacity;
+        transition: transform .42s cubic-bezier(.22, 1, .36, 1), opacity .32s ease;
+      }
+      .hd-shell.hd-hidden {
+        transform: translateY(-108%);
+        opacity: 0;
+        transition: transform .26s cubic-bezier(.4, 0, .2, 1), opacity .22s ease;
+      }
+      .hd-shell.hd-hidden .hd { pointer-events: none; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .hd-shell { transition: none !important; }
     }
 
     @media (max-width: 640px) {
@@ -2582,9 +2595,16 @@
       }
     }
 
+    let hdLastY = 0, hdIdleTimer = null;
+    function revealMobileHeader() {
+      const hd = $(".hd-shell");
+      if (hd) hd.classList.remove("hd-hidden");
+      if (hdIdleTimer) { clearTimeout(hdIdleTimer); hdIdleTimer = null; }
+    }
     function setNavDrawer(open) {
       const dr = $("#nav-drawer"), btn = $("#nav-toggle"), icO = $("#nav-ic-open"), icC = $("#nav-ic-close");
       if (!dr || !btn) return;
+      if (open) revealMobileHeader();
       dr.classList.toggle("open", !!open);
       btn.setAttribute("aria-expanded", open ? "true" : "false");
       btn.setAttribute("aria-label", open ? "关闭菜单" : "打开菜单");
@@ -2600,6 +2620,8 @@
       $$(".comm-switch button").forEach(b => b.classList.toggle("active", b.dataset.tab === t));
       $$(".view").forEach(v => v.classList.toggle("active", v.id === "view-" + t));
       setNavDrawer(false);
+      revealMobileHeader();
+      hdLastY = 0;
       if (history.replaceState) history.replaceState(null, "", "#" + t);
       if (t === "moments" && S.sbReady) loadMoments();
       if (t === "chat" && S.sbReady) enterChatTab();
@@ -5114,6 +5136,32 @@
       $("#nav-toggle")?.addEventListener("click", e => { e.stopPropagation(); setNavDrawer(!$("#nav-drawer").classList.contains("open")); });
       document.addEventListener("click", e => { if (!e.target.closest(".hd")) setNavDrawer(false); });
       document.addEventListener("keydown", e => { if (e.key === "Escape") setNavDrawer(false); });
+      const hdEl = $(".hd-shell");
+      if (hdEl) {
+        let hdTick = false;
+        const handleHdScroll = () => {
+          hdTick = false;
+          if (window.innerWidth > 820) { revealMobileHeader(); return; }
+          if ($("#nav-drawer")?.classList.contains("open") || $(".backdrop.open")) { revealMobileHeader(); return; }
+          const y = Math.max(0, window.scrollY || window.pageYOffset || 0);
+          if (y <= 56) { revealMobileHeader(); hdLastY = y; return; }
+          const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+          if (maxScroll > 0 && y < maxScroll - 4) {
+            const dy = y - hdLastY;
+            if (dy > 6) hdEl.classList.add("hd-hidden");
+            else if (dy < -6) hdEl.classList.remove("hd-hidden");
+          }
+          hdLastY = y;
+          if (hdIdleTimer) clearTimeout(hdIdleTimer);
+          hdIdleTimer = setTimeout(() => { hdEl.classList.remove("hd-hidden"); hdIdleTimer = null; }, 480);
+        };
+        window.addEventListener("scroll", () => {
+          if (!hdTick) { hdTick = true; requestAnimationFrame(handleHdScroll); }
+        }, { passive: true });
+        window.addEventListener("resize", () => {
+          if (window.innerWidth > 820) revealMobileHeader();
+        }, { passive: true });
+      }
       const h = location.hash.replace("#", "");
       if (h === "orders") { switchTab("custom"); setCustomSub("track"); }
       else if (["archive","moments","chat","wish","custom","guide","profile"].includes(h)) switchTab(h);
