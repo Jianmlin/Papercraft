@@ -181,7 +181,7 @@
       .side-foot { margin-top: 12px; }
       .main { padding: 14px 12px calc(48px + env(safe-area-inset-bottom, 0px)); }
       .top-bar { flex-direction: column; align-items: stretch; gap: 10px; margin-bottom: 14px; }
-      .sub-nav { width: 100%; flex-wrap: nowrap; overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
+      .sub-nav { width: fit-content; max-width: 100%; flex-wrap: nowrap; overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
       .sub-nav::-webkit-scrollbar { display: none; }
       .sub-nav button { flex-shrink: 0; padding: 7px 13px; }
       .top-actions { margin-left: 0; width: 100%; justify-content: flex-start; }
@@ -190,7 +190,7 @@
       #ord-q, #m-search, #u-q, #ll-q, #dl-q, #pl-q { width: 100% !important; min-width: 0 !important; flex: 1 1 160px; }
       .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; margin-bottom: 14px; }
       .stat { padding: 13px 14px; }
-      .stat-v { font-size: 21px; }
+      .stat-v { font-size: 21px; font-variant-numeric: tabular-nums; }
       .card { padding: 15px 14px; }
       .card h3 { margin-bottom: 12px; }
       .fg, .fg.three { grid-template-columns: minmax(0, 1fr); }
@@ -204,6 +204,124 @@
       th, td { padding: 9px 11px; }
       .pop-hd { padding: 10px 12px; gap: 8px; }
       .pop-hd .btn-edit, .pop-hd .btn-del { padding: 3px 6px; font-size: 11.5px; }
+    }
+    .stat-v { font-variant-numeric: tabular-nums; }
+    @media (max-width: 640px) {
+      /* Search bar full row + balanced filter selects / buttons underneath */
+      #pane-download-logs .card > div:first-child,
+      #pane-login-logs .card > div:first-child,
+      #pane-profile-logs .card > div:first-child {
+        display: flex !important;
+        flex-wrap: wrap;
+        gap: 8px !important;
+      }
+      #ord-q, #m-search, #u-q, #ll-q, #dl-q, #pl-q {
+        flex: 1 1 100% !important;
+        width: 100% !important;
+        height: 40px !important;
+        border-radius: 12px !important;
+      }
+      #dl-ch, #dl-who, #ll-type, #pl-field, #pl-verify {
+        flex: 1 1 0 !important;
+        min-width: 0 !important;
+        height: 38px !important;
+        border-radius: 10px !important;
+      }
+      .top-actions .pane-head > div .btn-line,
+      .top-actions .pane-head > div .btn-ink {
+        flex: 1 1 auto;
+        justify-content: center;
+        text-align: center;
+        min-height: 36px;
+      }
+
+      /* Vercel / Linear inspired Table -> Card transformation on phones */
+      .tbl-wrap table.m-cards { min-width: 0 !important; width: 100%; border-collapse: separate; border-spacing: 0; }
+      .tbl-wrap table.m-cards thead { display: none; }
+      .tbl-wrap table.m-cards, .tbl-wrap table.m-cards tbody { display: block; width: 100%; }
+      .tbl-wrap table.m-cards tr {
+        display: block;
+        width: 100%;
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        padding: 11px 13px;
+        margin-bottom: 10px;
+        box-shadow: 0 1px 2px rgba(20, 20, 19, 0.03);
+      }
+      .tbl-wrap table.m-cards tr:last-child { margin-bottom: 0; }
+      .tbl-wrap table.m-cards td[colspan] {
+        display: block !important;
+        text-align: center !important;
+        border: 0 !important;
+        padding: 20px 10px !important;
+      }
+      .tbl-wrap table.m-cards td[colspan]::before { display: none !important; }
+      .tbl-wrap table.m-cards td {
+        position: relative;
+        display: block;
+        padding: 6px 0 6px 84px !important;
+        border: 0 !important;
+        border-bottom: 1px dashed rgba(20, 20, 19, 0.08) !important;
+        white-space: normal !important;
+        text-align: right;
+        word-break: break-word;
+        max-width: 100% !important;
+        min-height: 29px;
+      }
+      .tbl-wrap table.m-cards td > * { max-width: 100%; }
+      .tbl-wrap table.m-cards td::before {
+        content: attr(data-label);
+        position: absolute;
+        left: 0;
+        top: 7px;
+        width: 76px;
+        font-size: 11px;
+        font-weight: 500;
+        color: var(--ink-3);
+        text-align: left;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      .tbl-wrap table.m-cards td > div { min-width: 0; }
+      .tbl-wrap table.m-cards td[data-label=""] {
+        display: block;
+        text-align: left;
+        padding: 2px 0 8px 0 !important;
+        border-bottom: 1px solid var(--line) !important;
+      }
+      .tbl-wrap table.m-cards td[data-label=""]::before { display: none; }
+      .tbl-wrap table.m-cards td.m-actions {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: flex-start;
+        gap: 6px;
+        padding: 9px 0 2px 0 !important;
+        border-bottom: 0 !important;
+      }
+      .tbl-wrap table.m-cards td.m-actions::before { display: none; }
+      .tbl-wrap table.m-cards td.m-actions button {
+        margin-left: 0 !important;
+        min-height: 32px;
+        padding: 4px 11px;
+        font-size: 12px;
+        font-weight: 500;
+        text-decoration: none !important;
+        border-radius: 9px;
+        border: 1px solid var(--line);
+        background: var(--surface-2);
+      }
+      .tbl-wrap table.m-cards td[data-label="助力数"] > div:first-child { justify-content: flex-end; }
+      .tbl-wrap table.m-cards td.m-actions button.btn-del {
+        background: #fdf5f5;
+        border-color: #ecd4d4;
+      }
+      #pane-wishes .tbl-wrap { border: 0; background: transparent; }
+      #pane-download-logs .tbl-wrap table.m-cards td > div[style*="text-overflow:ellipsis"] {
+        max-width: none !important;
+        white-space: normal !important;
+      }
     }
     @media (max-width: 540px) {
       input, select, textarea { font-size: 16px !important; }
@@ -455,7 +573,7 @@
             </select>
           </div>
           <div class="tbl-wrap" style="border:0;">
-            <table>
+            <table class="m-cards">
               <thead><tr><th>时间</th><th>账号（昵称 / @NetID / 邮箱）</th><th>事件</th><th>IP / 归属地</th><th>设备 / 浏览器</th><th>来源站点</th><th>操作</th></tr></thead>
               <tbody id="ll-tbody"></tbody>
             </table>
@@ -511,7 +629,7 @@
             </select>
           </div>
           <div class="tbl-wrap" style="border:0;">
-            <table>
+            <table class="m-cards">
               <thead><tr><th>时间</th><th>下载人</th><th>图纸</th><th>下载线路</th><th>IP / 归属地</th><th>设备 / 站点</th><th>操作</th></tr></thead>
               <tbody id="dl-tbody"></tbody>
             </table>
@@ -695,7 +813,7 @@
         </div>
         <div class="card">
           <div class="tbl-wrap" style="border:0;">
-            <table>
+            <table class="m-cards">
               <thead><tr><th>单号 / 时间</th><th>定制机型与涂装</th><th>客户 / 接收邮箱</th><th>报价</th><th>状态 / 进度</th><th>操作</th></tr></thead>
               <tbody id="ord-tbody"></tbody>
             </table>
@@ -773,7 +891,7 @@
           <button class="btn-line" id="w-refresh">刷新</button>
         </div>
         <div class="tbl-wrap">
-          <table>
+          <table class="m-cards">
             <thead><tr><th>机型</th><th>航司 / 涂装</th><th>提交者</th><th>助力数</th><th>状态</th><th>操作</th></tr></thead>
             <tbody id="w-tbody"></tbody>
           </table>
@@ -1478,24 +1596,24 @@
       $("#ll-tbody").innerHTML = rows.map(r => {
         const whoLbl = (r.display_name || "用户").slice(0, 20);
         return `<tr>
-        <td class="mono" style="white-space:nowrap;font-size:11.5px;">${fmtTimeShort(r.created_at)}</td>
-        <td>
+        <td data-label="时间" class="mono" style="white-space:nowrap;font-size:11.5px;">${fmtTimeShort(r.created_at)}</td>
+        <td data-label="">
           <strong>${esc(r.display_name || "—")}</strong>
           ${r.net_id ? `<span class="mono" style="font-size:11px;color:var(--ink-3);margin-left:4px;">@${esc(r.net_id)}</span>` : ""}
           <div class="mono" style="font-size:11px;color:var(--ink-3);">${esc(r.email || "—")}</div>
         </td>
-        <td><span class="pill">${esc(LOGIN_EV_LABEL[r.event_type] || r.event_type)}</span></td>
-        <td style="font-size:11.5px;">
+        <td data-label="事件"><span class="pill">${esc(LOGIN_EV_LABEL[r.event_type] || r.event_type)}</span></td>
+        <td data-label="IP / 归属地" style="font-size:11.5px;">
           <div class="mono">${esc(r.ip || "—")}</div>
           <div style="color:var(--ink-3);">${esc(r.region || "—")}</div>
         </td>
-        <td style="font-size:11.5px;">
+        <td data-label="设备 / 浏览器" style="font-size:11.5px;">
           <div>${esc(r.device || "—")}</div>
           ${r.device_id ? `<div class="mono" style="font-size:10.5px;color:var(--ink-3);" title="设备ID: ${esc(r.device_id)}">${esc(r.device_id)}</div>` : ""}
           ${r.device_fp ? `<div class="mono" style="font-size:10.5px;color:var(--ink-3);" title="浏览器指纹: ${esc(r.device_fp)}">${esc(r.device_fp)}</div>` : ""}
         </td>
-        <td class="mono" style="font-size:11px;color:var(--ink-2);">${esc(r.host || "—")}</td>
-        <td style="white-space:nowrap;">${r.ip ? `<button class="btn-edit" data-qban-ip="${esc(r.ip)}" data-qban-label="${esc(whoLbl + " 登录IP")}">封IP</button>` : ""}${r.device_id ? `<button class="btn-edit" data-qban-device="${esc(r.device_id)}" data-qban-label="${esc(whoLbl + " 设备ID")}" style="margin-left:4px;">封设备</button>` : ""}${r.device_fp ? `<button class="btn-edit" data-qban-device="${esc(r.device_fp)}" data-qban-label="${esc(whoLbl + " 浏览器指纹")}" style="margin-left:4px;">封指纹</button>` : ""}${r.user_id ? `<button class="btn-edit" data-qban-user="${esc(r.user_id)}" data-qban-label="${esc(r.display_name || r.email || "")}" style="margin-left:4px;">限号</button>` : ""}<button class="btn-del" data-ll-del="${esc(r.id)}" style="margin-left:4px;">删除</button></td>
+        <td data-label="来源站点" class="mono" style="font-size:11px;color:var(--ink-2);">${esc(r.host || "—")}</td>
+        <td class="m-actions" style="white-space:nowrap;">${r.ip ? `<button class="btn-edit" data-qban-ip="${esc(r.ip)}" data-qban-label="${esc(whoLbl + " 登录IP")}">封IP</button>` : ""}${r.device_id ? `<button class="btn-edit" data-qban-device="${esc(r.device_id)}" data-qban-label="${esc(whoLbl + " 设备ID")}" style="margin-left:4px;">封设备</button>` : ""}${r.device_fp ? `<button class="btn-edit" data-qban-device="${esc(r.device_fp)}" data-qban-label="${esc(whoLbl + " 浏览器指纹")}" style="margin-left:4px;">封指纹</button>` : ""}${r.user_id ? `<button class="btn-edit" data-qban-user="${esc(r.user_id)}" data-qban-label="${esc(r.display_name || r.email || "")}" style="margin-left:4px;">限号</button>` : ""}<button class="btn-del" data-ll-del="${esc(r.id)}" style="margin-left:4px;">删除</button></td>
       </tr>`;
       }).join("") || `<tr><td colspan="7" style="color:var(--ink-3);">暂无登录记录</td></tr>`;
       $$("[data-ll-del]").forEach(btn => btn.addEventListener("click", async () => {
@@ -1564,28 +1682,28 @@
       $("#dl-tbody").innerHTML = rows.map(r => {
         const whoLbl = (r.display_name || "游客").slice(0, 20);
         return `<tr>
-        <td class="mono" style="white-space:nowrap;font-size:11.5px;">${fmtTimeShort(r.created_at)}</td>
-        <td>
+        <td data-label="时间" class="mono" style="white-space:nowrap;font-size:11.5px;">${fmtTimeShort(r.created_at)}</td>
+        <td data-label="下载人">
           <strong>${esc(r.display_name || "游客")}</strong>
           ${r.net_id ? `<span class="mono" style="font-size:11px;color:var(--ink-3);margin-left:4px;">@${esc(r.net_id)}</span>` : ""}
           ${r.email ? `<div class="mono" style="font-size:11px;color:var(--ink-3);">${esc(r.email)}</div>` : `<div style="font-size:11px;color:var(--ink-3);">未登录访客</div>`}
         </td>
-        <td>
+        <td data-label="图纸">
           <span class="mono" style="font-weight:600;">${esc(r.model_id)}</span>
           <div style="font-size:11.5px;color:var(--ink-2);max-width:220px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;" title="${esc(r.model_name || r.file_name || "")}">${esc(r.model_name || r.file_name || "—")}</div>
         </td>
-        <td><span class="pill">${esc(r.channel || "—")}</span></td>
-        <td style="font-size:11.5px;">
+        <td data-label="下载线路"><span class="pill">${esc(r.channel || "—")}</span></td>
+        <td data-label="IP / 归属地" style="font-size:11.5px;">
           <div class="mono">${esc(r.ip || "—")}</div>
           <div style="color:var(--ink-3);">${esc(r.region || "—")}</div>
         </td>
-        <td style="font-size:11.5px;">
+        <td data-label="设备 / 站点" style="font-size:11.5px;">
           <div>${esc(r.device || "—")}</div>
           ${r.device_id ? `<div class="mono" style="font-size:10.5px;color:var(--ink-3);" title="设备ID: ${esc(r.device_id)}">${esc(r.device_id)}</div>` : ""}
           ${r.device_fp ? `<div class="mono" style="font-size:10.5px;color:var(--ink-3);" title="浏览器指纹: ${esc(r.device_fp)}">${esc(r.device_fp)}</div>` : ""}
           <div class="mono" style="font-size:10.5px;color:var(--ink-3);">${esc(r.host || "—")}</div>
         </td>
-        <td style="white-space:nowrap;">${r.ip ? `<button class="btn-edit" data-qban-ip="${esc(r.ip)}" data-qban-label="${esc(whoLbl + " 下载IP")}">封IP</button>` : ""}${r.device_id ? `<button class="btn-edit" data-qban-device="${esc(r.device_id)}" data-qban-label="${esc(whoLbl + " 设备ID")}" style="margin-left:4px;">封设备</button>` : ""}${r.device_fp ? `<button class="btn-edit" data-qban-device="${esc(r.device_fp)}" data-qban-label="${esc(whoLbl + " 浏览器指纹")}" style="margin-left:4px;">封指纹</button>` : ""}${r.user_id ? `<button class="btn-edit" data-qban-user="${esc(r.user_id)}" data-qban-label="${esc(r.display_name || r.email || "")}" style="margin-left:4px;">限号</button>` : ""}<button class="btn-del" data-dl-del="${esc(r.id)}" style="margin-left:4px;">删除</button></td>
+        <td class="m-actions" style="white-space:nowrap;">${r.ip ? `<button class="btn-edit" data-qban-ip="${esc(r.ip)}" data-qban-label="${esc(whoLbl + " 下载IP")}">封IP</button>` : ""}${r.device_id ? `<button class="btn-edit" data-qban-device="${esc(r.device_id)}" data-qban-label="${esc(whoLbl + " 设备ID")}" style="margin-left:4px;">封设备</button>` : ""}${r.device_fp ? `<button class="btn-edit" data-qban-device="${esc(r.device_fp)}" data-qban-label="${esc(whoLbl + " 浏览器指纹")}" style="margin-left:4px;">封指纹</button>` : ""}${r.user_id ? `<button class="btn-edit" data-qban-user="${esc(r.user_id)}" data-qban-label="${esc(r.display_name || r.email || "")}" style="margin-left:4px;">限号</button>` : ""}<button class="btn-del" data-dl-del="${esc(r.id)}" style="margin-left:4px;">删除</button></td>
       </tr>`;
       }).join("") || `<tr><td colspan="7" style="color:var(--ink-3);">暂无下载记录</td></tr>`;
       $$("[data-dl-del]").forEach(btn => btn.addEventListener("click", async () => {
@@ -1920,28 +2038,28 @@
              <div class="mono" style="font-size:10.5px;color:var(--ink-3);margin-top:2px;">定${r.deposit_amount != null ? `¥${Number(r.deposit_amount).toFixed(0)}` : ""} ${r.deposit_paid_at ? "✓" : "待付"} · 尾${r.balance_amount != null ? `¥${Number(r.balance_amount).toFixed(0)}` : ""} ${r.balance_paid_at ? "✓" : "待付"}</div>`
           : `<div style="font-size:10.5px;color:var(--ink-3);margin-top:2px;">全款 ${r.deposit_paid_at ? "✓ 已收" : "待收"}</div>`;
         return `<tr>
-        <td>
+        <td data-label="">
           <div class="mono" style="font-weight:700;font-size:12px;">${esc(r.order_no)}</div>
           <div class="mono" style="font-size:11px;color:var(--ink-3);">${fmtTimeShort(r.created_at)}</div>
         </td>
-        <td style="font-size:12px;">
+        <td data-label="机型 / 涂装" style="font-size:12px;">
           <strong>${esc(r.aircraft)}</strong>
           <div>${esc(r.livery)}${r.registration ? ` · ${esc(r.registration)}` : ""}</div>
           <div style="color:var(--ink-3);">${esc(r.tier)} · ${esc(r.scale)} · ${esc(r.complexity)}</div>
         </td>
-        <td style="font-size:12px;">
+        <td data-label="客户 / 邮箱" style="font-size:12px;">
           <div>${esc(r.contact_name || "未填称呼")}</div>
           <div class="mono" style="font-size:11.5px;color:var(--ink-2);">${esc(r.contact_email)}</div>
         </td>
-        <td class="mono" style="font-size:12px;">
+        <td data-label="报价" class="mono" style="font-size:12px;">
           <div>${esc(r.total_amount != null ? `¥${Number(r.total_amount).toFixed(2).replace(/\.00$/, "")}` : (r.quoted_price || "—"))}</div>
           ${payMeta}
         </td>
-        <td>
+        <td data-label="状态 / 进度">
           <span class="pill" style="${r.status === "已通过邮件交付" ? "background:#141413;color:#fff;border-color:#141413;" : ""}">${esc(r.status)}</span>
           <div class="mono" style="font-size:11px;color:var(--ink-3);margin-top:3px;">${r.progress_pct ?? 0}%</div>
         </td>
-        <td style="white-space:nowrap;">
+        <td class="m-actions" style="white-space:nowrap;">
           <button class="btn-edit" data-ord-edit="${esc(r.order_no)}">编辑 / 更新</button>
           <button class="btn-edit" data-ord-mail="${esc(r.order_no)}" style="margin-left:4px;">发邮件</button>
           <button class="btn-del" data-ord-del="${esc(r.order_no)}" style="margin-left:4px;">删除</button>
@@ -2198,22 +2316,22 @@
         }).join("、");
         const suffix = voters.length > 2 ? ` 等 ${voters.length} 人` : "";
         return `<tr>
-        <td><strong>${esc(w.aircraft)}</strong></td>
-        <td>${esc(w.livery)}${w.note ? `<div style="font-size:11.5px;color:var(--ink-3);">${esc(w.note)}</div>` : ""}</td>
-        <td>${esc(w.author_name)}</td>
-        <td>
+        <td data-label=""><strong>${esc(w.aircraft)}</strong></td>
+        <td data-label="航司 / 涂装">${esc(w.livery)}${w.note ? `<div style="font-size:11.5px;color:var(--ink-3);">${esc(w.note)}</div>` : ""}</td>
+        <td data-label="提交者">${esc(w.author_name)}</td>
+        <td data-label="助力数">
           <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
             <strong class="mono">${w.votes_count}</strong>
-            <button type="button" class="btn-edit" data-w-voters="${esc(w.id)}" style="height:24px;padding:0 8px;font-size:11px;">名单 (${voters.length})</button>
+            <button type="button" class="btn-edit" data-w-voters="${esc(w.id)}" style="height:26px;padding:0 9px;font-size:11.5px;">名单 (${voters.length})</button>
           </div>
           ${voters.length ? `<div style="font-size:11px;color:var(--ink-3);margin-top:3px;max-width:170px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;" title="${esc(voters.map(v => (userMap[v.user_id]?.display_name || v.user_id)).join("、"))}">${esc(previewNames + suffix)}</div>` : ""}
         </td>
-        <td>
-          <select data-w-st="${esc(w.id)}" style="border:1px solid var(--line);border-radius:6px;padding:3px 6px;background:var(--bg);">
+        <td data-label="状态">
+          <select data-w-st="${esc(w.id)}" style="border:1px solid var(--line);border-radius:8px;padding:4px 8px;background:var(--bg);">
             ${["待评估", "排期中", "已发布"].map(s => `<option ${w.status === s ? "selected" : ""}>${s}</option>`).join("")}
           </select>
         </td>
-        <td style="white-space:nowrap;">
+        <td class="m-actions" style="white-space:nowrap;">
           <button class="btn-edit" data-w-edit="${esc(w.id)}">编辑</button>
           <button class="btn-del" data-w-del="${esc(w.id)}" style="margin-left:4px;">删除</button>
         </td>
