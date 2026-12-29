@@ -4605,14 +4605,14 @@
                    <span class="dd-btn-pri-l">${DL_ICON}<span>国内高速下载</span></span>
                    <span class="dd-btn-tag">推荐</span>
                  ${ok ? `</a>` : `</button>`}
-                 ${localDl.url ? (ok
-                   ? `<a class="dd-btn-sec" data-dl-id="${esc(m.id)}" data-dl-ch="本地下载" href="${esc(localDl.url)}" ${localDl.sameOrigin ? "" : 'target="_blank" rel="noopener"'} download="${esc(m.fileName)}">
+                 ${m.fileName ? (ok
+                   ? `<button type="button" class="dd-btn-sec" data-dl-protected="${esc(m.id)}">
                         <span class="dd-btn-pri-l">${DL_ICON}<span>本地下载</span></span>
-                        <span class="dd-btn-tag">站内直连</span>
-                      </a>`
+                        <span class="dd-btn-tag">加密直连</span>
+                      </button>`
                    : `<button type="button" class="dd-btn-sec" data-dl-gate="${esc(gate.code)}" data-gate-reason="${esc(gate.reason)}" data-gate-exp="${esc(gate.expiresAt || "")}">
                         <span class="dd-btn-pri-l">${DL_ICON}<span>本地下载</span></span>
-                        <span class="dd-btn-tag">站内直连</span>
+                        <span class="dd-btn-tag">加密直连</span>
                       </button>`) : ""}
                  ${altBtns.length ? `<div class="dd-alt-row" style="grid-template-columns:repeat(${Math.min(altBtns.length, 3)}, minmax(0, 1fr));">${altBtns.join("")}</div>` : ""}
                  ${inApp
@@ -5694,12 +5694,68 @@
       });
 
       // 访问限制门禁拦截 & 非阻塞记录每一次图纸下载
-      document.addEventListener("click", e => {
+      document.addEventListener("click", async e => {
         const gb = e.target.closest("[data-dl-gate]");
         if (gb) {
           e.preventDefault();
           e.stopPropagation();
           openDlRestrictModal(gb.dataset.dlGate, gb.dataset.gateReason, gb.dataset.gateExp);
+          return;
+        }
+        const pb = e.target.closest("[data-dl-protected]");
+        if (pb) {
+          e.preventDefault();
+          e.stopPropagation();
+          const m = S.models.find(x => x.id === pb.dataset.dlProtected);
+          if (!m) return;
+          const gate = getDownloadGate(m);
+          if (!gate.allowed) {
+            openDlRestrictModal(gate.code, gate.reason, gate.expiresAt);
+            return;
+          }
+          if (!S.sbReady || !S.sb) { toast("下载通道正在初始化，请稍后重试。"); return; }
+          if (pb.disabled) return;
+          const origTag = pb.querySelector(".dd-btn-tag");
+          const prevTagTxt = origTag ? origTag.textContent : "";
+          pb.disabled = true;
+          if (origTag) origTag.textContent = "获取中…";
+          try {
+            const net = await detectClientNet().catch(() => ({ ip: null }));
+            const devId = getGuestDeviceId();
+            const devFp = await getGuestDeviceFp().catch(() => null);
+            const { data, error } = await S.sb.rpc("get_download_url", {
+              p_model_id: m.id,
+              p_ip: net?.ip || null,
+              p_device_id: devId || null,
+              p_device_fp: devFp || null,
+            });
+            if (error) throw error;
+            if (!data?.ok || !data?.url) {
+              openDlRestrictModal(data?.code || "unavailable", data?.reason || "管理员已暂停该图纸下载。", data?.expiresAt || "");
+              return;
+            }
+            logDownload(m, "本地下载", data.url);
+            S.access.downloads_today = Number(S.access.downloads_today || 0) + 1;
+            setTimeout(() => refreshAccessStatus(true), 1200);
+            let sameOrigin = false;
+            try { sameOrigin = new URL(data.url, location.href).origin === location.origin; } catch {}
+            if (sameOrigin) {
+              const dl = document.createElement("a");
+              dl.href = data.url;
+              dl.download = data.fileName || m.fileName || `${m.id}.pdf`;
+              dl.style.display = "none";
+              document.body.appendChild(dl);
+              dl.click();
+              dl.remove();
+            } else {
+              window.location.href = data.url;
+            }
+          } catch (err) {
+            toast("获取下载链接失败：" + (err?.message || "请稍后重试"));
+          } finally {
+            pb.disabled = false;
+            if (origTag) origTag.textContent = prevTagTxt;
+          }
           return;
         }
         const a = e.target.closest("a[data-dl-id]");

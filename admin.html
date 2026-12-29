@@ -210,11 +210,11 @@
       .fld input, .fld select, .fld textarea { padding: 9px 12px; }
       .btn-ink, .btn-line { padding: 8px 13px; }
       .toast { max-width: calc(100vw - 24px); text-align: center; bottom: calc(16px + env(safe-area-inset-bottom, 0px)); }
-      #ord-edit-modal, #user-edit-modal, #post-edit-modal, #comment-edit-modal, #wish-edit-modal {
+      #ord-edit-modal, #user-edit-modal, #post-edit-modal, #comment-edit-modal, #wish-edit-modal, #wish-voters-modal {
         padding: 10px !important;
         align-items: flex-end !important;
       }
-      #ord-edit-modal > div, #user-edit-modal > div, #post-edit-modal > div, #comment-edit-modal > div, #wish-edit-modal > div {
+      #ord-edit-modal > div, #user-edit-modal > div, #post-edit-modal > div, #comment-edit-modal > div, #wish-edit-modal > div, #wish-voters-modal > div {
         max-height: 90dvh !important;
         border-radius: 16px !important;
       }
@@ -1044,6 +1044,24 @@
           <button type="submit" class="btn-ink" style="height:34px;padding:0 18px;">保存许愿</button>
         </div>
       </form>
+    </div>
+  </div>
+
+  <!-- 许愿助力名单弹窗 -->
+  <div id="wish-voters-modal" style="position:fixed;inset:0;background:rgba(20,20,19,.42);z-index:113;display:none;align-items:center;justify-content:center;padding:18px;">
+    <div style="background:#fff;border:1px solid #e8e8e3;border-radius:14px;width:100%;max-width:560px;max-height:85vh;display:flex;flex-direction:column;overflow:hidden;">
+      <div style="padding:14px 18px;border-bottom:1px solid #e8e8e3;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-shrink:0;">
+        <div style="min-width:0;">
+          <h3 id="wv-modal-title" style="margin:0;font-size:15px;">助力名单</h3>
+          <div id="wv-modal-sub" style="font-size:11.5px;color:var(--ink-3);margin-top:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;"></div>
+        </div>
+        <button type="button" data-close-adm="wish-voters-modal" style="border:0;background:transparent;font-size:20px;color:#555550;cursor:pointer;flex-shrink:0;">×</button>
+      </div>
+      <div id="wv-modal-body" style="padding:14px 18px;overflow-y:auto;flex:1;"></div>
+      <div style="padding:12px 18px;border-top:1px solid #e8e8e3;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-shrink:0;background:#fafaf8;">
+        <span id="wv-modal-note" style="font-size:11.5px;color:var(--ink-3);"></span>
+        <button type="button" class="btn-line" data-close-adm="wish-voters-modal" style="height:32px;padding:0 14px;">关闭</button>
+      </div>
     </div>
   </div>
 
@@ -2007,8 +2025,9 @@
         const uRes = await A.sb.from("profiles").select("*").order("created_at", { ascending: false });
         users = uRes.data || [];
       }
-      const [wRes, pRes, cRes, lRes, chRes, frRes, llRes, dlRes, ssRes, plRes, asRes, arRes, ordRes, emRes] = await Promise.all([
+      const [wRes, wvRes, pRes, cRes, lRes, chRes, frRes, llRes, dlRes, ssRes, plRes, asRes, arRes, ordRes, emRes] = await Promise.all([
         A.sb.from("wishes").select("*").order("votes_count", { ascending: false }),
+        A.sb.from("wish_votes").select("*").order("created_at", { ascending: false }).limit(2000),
         A.sb.from("moments_posts").select("*").order("created_at", { ascending: false }),
         A.sb.from("moments_comments").select("*").order("created_at", { ascending: true }),
         A.sb.from("moments_likes").select("post_id"),
@@ -2024,6 +2043,7 @@
         A.sb.from("email_logs").select("*").order("created_at", { ascending: false }).limit(200),
       ]);
       const wishes = wRes.data || [];
+      A.wishVotes = wvRes.data || [];
       const posts = pRes.data || [];
       const comments = cRes.data || [];
       const likes = lRes.data || [];
@@ -2051,12 +2071,74 @@
       renderOrders();
       renderEmailLogs();
 
-      // Wishes table (full edit + quick status + delete)
-      $("#w-tbody").innerHTML = wishes.map(w => `<tr>
+      const openWishVotersModal = (wishId) => {
+        const w = (A.wishes || []).find(x => x.id === wishId);
+        if (!w) return;
+        const rows = (A.wishVotes || []).filter(v => v.wish_id === wishId);
+        const uMap = Object.fromEntries((A.users || []).map(u => [u.id, u]));
+        $("#wv-modal-title").textContent = `助力名单（${rows.length} 人）`;
+        $("#wv-modal-sub").textContent = `${w.aircraft} · ${w.livery}`;
+        $("#wv-modal-note").textContent = rows.length !== Number(w.votes_count || 0)
+          ? `实际记录 ${rows.length} 人（显示总数 ${w.votes_count || 0}）`
+          : `共 ${rows.length} 条真实助力记录`;
+        const body = $("#wv-modal-body");
+        if (!rows.length) {
+          body.innerHTML = `<div style="padding:28px 12px;text-align:center;color:var(--ink-3);font-size:13px;">暂无真实助力记录</div>`;
+        } else {
+          body.innerHTML = rows.map(v => {
+            const u = uMap[v.user_id] || {};
+            const name = u.display_name || "已注销用户";
+            const nid = u.net_id ? "@" + u.net_id : "";
+            const av = u.avatar_url && /^https:\/\//i.test(u.avatar_url)
+              ? `<img src="${esc(u.avatar_url)}" alt="" style="width:100%;height:100%;object-fit:cover;display:block;" />`
+              : esc(name.slice(0, 1).toUpperCase());
+            return `<div style="display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);">
+              <div style="display:flex;align-items:center;gap:10px;min-width:0;flex:1;">
+                <span style="width:32px;height:32px;border-radius:9px;background:${esc(u.avatar_color || "#141413")};color:#fff;font-size:12px;font-weight:600;display:grid;place-items:center;overflow:hidden;flex-shrink:0;">${av}</span>
+                <div style="min-width:0;flex:1;">
+                  <div style="font-size:13px;font-weight:600;color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${esc(name)} ${nid ? `<span class="mono" style="font-weight:400;color:var(--ink-3);font-size:11.5px;">${esc(nid)}</span>` : ""}</div>
+                  <div class="mono" style="font-size:11.5px;color:var(--ink-3);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${esc(u.email || v.user_id)} · ${fmtTimeShort(v.created_at)}</div>
+                </div>
+              </div>
+              <button type="button" class="btn-del" data-wv-rm-wish="${esc(wishId)}" data-wv-rm-user="${esc(v.user_id)}" style="flex-shrink:0;">移除</button>
+            </div>`;
+          }).join("");
+          body.querySelectorAll("[data-wv-rm-user]").forEach(rmBtn => rmBtn.addEventListener("click", async () => {
+            if (!confirm("确定移除该用户的助力记录吗？")) return;
+            const { data: res, error } = await A.sb.rpc("admin_remove_wish_vote", {
+              p_wish_id: rmBtn.dataset.wvRmWish,
+              p_user_id: rmBtn.dataset.wvRmUser,
+            });
+            if (error) { toast("移除失败：" + error.message); return; }
+            A.wishVotes = (A.wishVotes || []).filter(x => !(x.wish_id === rmBtn.dataset.wvRmWish && x.user_id === rmBtn.dataset.wvRmUser));
+            if (res && typeof res.votes_count === "number") w.votes_count = res.votes_count;
+            toast("已移除该助力");
+            openWishVotersModal(wishId);
+            refreshSupabaseData();
+          }));
+        }
+        openAdmModal("wish-voters-modal");
+      };
+
+      // Wishes table (full edit + voter list + quick status + delete)
+      $("#w-tbody").innerHTML = wishes.map(w => {
+        const voters = (A.wishVotes || []).filter(v => v.wish_id === w.id);
+        const previewNames = voters.slice(0, 2).map(v => {
+          const u = userMap[v.user_id];
+          return u ? (u.display_name || (u.net_id ? "@" + u.net_id : u.email || "飞友")) : "飞友";
+        }).join("、");
+        const suffix = voters.length > 2 ? ` 等 ${voters.length} 人` : "";
+        return `<tr>
         <td><strong>${esc(w.aircraft)}</strong></td>
         <td>${esc(w.livery)}${w.note ? `<div style="font-size:11.5px;color:var(--ink-3);">${esc(w.note)}</div>` : ""}</td>
         <td>${esc(w.author_name)}</td>
-        <td class="mono">${w.votes_count}</td>
+        <td>
+          <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+            <strong class="mono">${w.votes_count}</strong>
+            <button type="button" class="btn-edit" data-w-voters="${esc(w.id)}" style="height:24px;padding:0 8px;font-size:11px;">名单 (${voters.length})</button>
+          </div>
+          ${voters.length ? `<div style="font-size:11px;color:var(--ink-3);margin-top:3px;max-width:170px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;" title="${esc(voters.map(v => (userMap[v.user_id]?.display_name || v.user_id)).join("、"))}">${esc(previewNames + suffix)}</div>` : ""}
+        </td>
         <td>
           <select data-w-st="${esc(w.id)}" style="border:1px solid var(--line);border-radius:6px;padding:3px 6px;background:var(--bg);">
             ${["待评估", "排期中", "已发布"].map(s => `<option ${w.status === s ? "selected" : ""}>${s}</option>`).join("")}
@@ -2066,7 +2148,9 @@
           <button class="btn-edit" data-w-edit="${esc(w.id)}">编辑</button>
           <button class="btn-del" data-w-del="${esc(w.id)}" style="margin-left:4px;">删除</button>
         </td>
-      </tr>`).join("") || `<tr><td colspan="6" style="color:var(--ink-3);">暂无许愿</td></tr>`;
+      </tr>`;
+      }).join("") || `<tr><td colspan="6" style="color:var(--ink-3);">暂无许愿</td></tr>`;
+      $$("[data-w-voters]").forEach(btn => btn.addEventListener("click", () => openWishVotersModal(btn.dataset.wVoters)));
       $$("[data-w-st]").forEach(sel => sel.addEventListener("change", async () => {
         const { error } = await A.sb.from("wishes").update({ status: sel.value }).eq("id", sel.dataset.wSt);
         toast(error ? error.message : "状态已更新");
@@ -2225,14 +2309,16 @@
         const m = A.models.find(x => x.id === btn.dataset.mDl);
         if (!m) return;
         m.downloadStatus = m.downloadStatus === "unavailable" ? "available" : "unavailable";
+        if (m.downloadStatus === "unavailable") { m.fileUrl = ""; m.backupUrl = ""; }
         if (!A.catalogOverrides) A.catalogOverrides = normalizeCatalogOverrides(null);
         A.catalogOverrides.status[m.id] = m.downloadStatus;
         if (A.catalogOverrides.upserted[m.id]) A.catalogOverrides.upserted[m.id].downloadStatus = m.downloadStatus;
+        A.sb?.rpc("admin_set_pdf_asset_status", { p_model_id: m.id, p_active: m.downloadStatus !== "unavailable" }).then(() => {}).catch(() => {});
         renderModelsTable();
         updateOverviewCounts();
         scheduleSiteAutoSave(120);
         scheduleModelsGithubAutoPush(1800);
-        setSt("m-status", `已将 ${m.id} 设为「${m.downloadStatus === "unavailable" ? "暂时不可用" : "允许下载"}」，正在自动同步到双端…`, "ok");
+        setSt("m-status", `已将 ${m.id} 设为「${m.downloadStatus === "unavailable" ? "暂时不可用（加密直链已实时拦截）" : "允许下载（加密直链已恢复）"}」，正在自动同步…`, "ok");
       }));
       $$("[data-m-edit]").forEach(btn => btn.addEventListener("click", () => {
         const m = A.models.find(x => x.id === btn.dataset.mEdit);
@@ -3317,8 +3403,8 @@
           hasRealCover: idx >= 0 ? !!prev.hasRealCover : false,
           coverType: idx >= 0 ? (prev.coverType || "blueprint") : "blueprint",
           fileName,
-          fileUrl: cdn + fileName,
-          backupUrl: bak + fileName,
+          fileUrl: ($("#mf-dl-status").value === "unavailable") ? "" : (cdn + fileName),
+          backupUrl: ($("#mf-dl-status").value === "unavailable") ? "" : (bak + fileName),
         };
         if (idx >= 0) A.models[idx] = entry;
         else A.models.unshift(entry);
@@ -3326,6 +3412,7 @@
         A.catalogOverrides.upserted[id] = { ...entry };
         A.catalogOverrides.status[id] = entry.downloadStatus;
         A.catalogOverrides.deleted = A.catalogOverrides.deleted.filter(x => x !== id);
+        A.sb?.rpc("admin_set_pdf_asset_status", { p_model_id: id, p_active: entry.downloadStatus !== "unavailable" }).then(() => {}).catch(() => {});
         renderModelsTable();
         updateOverviewCounts();
         scheduleSiteAutoSave(120);
@@ -3503,7 +3590,7 @@
 
       // Close modal helpers
       $$("[data-close-adm]").forEach(btn => btn.addEventListener("click", () => closeAdmModal(btn.dataset.closeAdm)));
-      ["user-edit-modal", "post-edit-modal", "comment-edit-modal", "wish-edit-modal"].forEach(id => {
+      ["user-edit-modal", "post-edit-modal", "comment-edit-modal", "wish-edit-modal", "wish-voters-modal"].forEach(id => {
         $("#" + id)?.addEventListener("click", e => { if (e.target.id === id) closeAdmModal(id); });
       });
 
