@@ -516,6 +516,10 @@
               <tbody id="dl-tbody"></tbody>
             </table>
           </div>
+          <div id="dl-more-bar" style="display:none;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:12px 4px 2px;border-top:1px solid var(--line);margin-top:8px;font-size:12px;color:var(--ink-3);">
+            <span id="dl-more-text"></span>
+            <button type="button" class="btn-line" id="dl-load-all" style="height:30px;padding:0 12px;font-size:12px;">加载全部明细</button>
+          </div>
         </div>
       </section>
 
@@ -1435,6 +1439,10 @@
       const d = new Date(iso), now = new Date();
       return d.getFullYear() === now.getFullYear() && d.getMonth() === now.getMonth() && d.getDate() === now.getDate();
     }
+    function localTodayStartIso() {
+      const now = new Date();
+      return new Date(now.getFullYear(), now.getMonth(), now.getDate()).toISOString();
+    }
     function csvCell(v) {
       const s = String(v ?? "").replace(/"/g, '""');
       return `"${s}"`;
@@ -1515,18 +1523,27 @@
     function renderDownloadLogs() {
       const all = A.downloadLogs || [];
       const rows = filteredDownloadLogs();
-      $("#dl-total").textContent = all.length;
-      $("#dl-today").textContent = all.filter(r => isSameLocalDay(r.created_at)).length;
-      $("#dl-auth-cnt").textContent = all.filter(r => !!r.user_id).length;
-      const counts = new Map();
-      all.forEach(r => {
-        const k = r.model_id;
-        if (!k) return;
-        const cur = counts.get(k) || { id: k, name: r.model_name || k, cnt: 0 };
-        cur.cnt += 1;
-        counts.set(k, cur);
-      });
-      const top5 = [...counts.values()].sort((a, b) => b.cnt - a.cnt).slice(0, 5);
+      const st = A.downloadStats;
+      const totalCnt = st && typeof st.total === "number" ? st.total : all.length;
+      const todayCnt = st && typeof st.today === "number" ? st.today : all.filter(r => isSameLocalDay(r.created_at)).length;
+      const authCnt = st && typeof st.auth_count === "number" ? st.auth_count : all.filter(r => !!r.user_id).length;
+      let top5;
+      if (st && Array.isArray(st.top5)) {
+        top5 = st.top5.map(x => ({ id: x.id, name: x.name || x.id, cnt: Number(x.cnt || 0) }));
+      } else {
+        const counts = new Map();
+        all.forEach(r => {
+          const k = r.model_id;
+          if (!k) return;
+          const cur = counts.get(k) || { id: k, name: r.model_name || k, cnt: 0 };
+          cur.cnt += 1;
+          counts.set(k, cur);
+        });
+        top5 = [...counts.values()].sort((a, b) => b.cnt - a.cnt).slice(0, 5);
+      }
+      $("#dl-total").textContent = totalCnt;
+      $("#dl-today").textContent = todayCnt;
+      $("#dl-auth-cnt").textContent = authCnt;
       $("#dl-top-id").textContent = top5[0] ? `${top5[0].id} (${top5[0].cnt})` : "—";
       $("#dl-top-list").innerHTML = top5.length
         ? top5.map((x, i) => `<button type="button" class="pill" data-dl-pick="${esc(x.id)}" style="cursor:pointer;background:var(--bg);border:1px solid var(--line);color:var(--ink);">${i + 1}. ${esc(x.id)} · ${esc(x.name)} <strong>(${x.cnt})</strong></button>`).join("")
@@ -1535,6 +1552,15 @@
         $("#dl-q").value = b.dataset.dlPick;
         renderDownloadLogs();
       }));
+      const moreBar = $("#dl-more-bar");
+      if (moreBar) {
+        if (totalCnt > all.length) {
+          moreBar.style.display = "flex";
+          $("#dl-more-text").textContent = `当前仅加载最近 ${all.length} 条明细（累计共 ${totalCnt} 条；顶部统计与 Top 5 已为全量准确数据）`;
+        } else {
+          moreBar.style.display = "none";
+        }
+      }
       $("#dl-tbody").innerHTML = rows.map(r => {
         const whoLbl = (r.display_name || "游客").slice(0, 20);
         return `<tr>
@@ -1563,12 +1589,53 @@
       </tr>`;
       }).join("") || `<tr><td colspan="7" style="color:var(--ink-3);">暂无下载记录</td></tr>`;
       $$("[data-dl-del]").forEach(btn => btn.addEventListener("click", async () => {
+        const delRow = (A.downloadLogs || []).find(x => x.id === btn.dataset.dlDel);
         const { error } = await A.sb.from("download_logs").delete().eq("id", btn.dataset.dlDel);
         if (error) { toast("删除失败：" + error.message); return; }
         A.downloadLogs = (A.downloadLogs || []).filter(x => x.id !== btn.dataset.dlDel);
+        if (A.downloadStats && delRow) {
+          A.downloadStats.total = Math.max(0, Number(A.downloadStats.total || 0) - 1);
+          if (isSameLocalDay(delRow.created_at)) A.downloadStats.today = Math.max(0, Number(A.downloadStats.today || 0) - 1);
+          if (delRow.user_id) A.downloadStats.auth_count = Math.max(0, Number(A.downloadStats.auth_count || 0) - 1);
+        }
         renderDownloadLogs();
+        A.sb.rpc("admin_get_download_stats", { p_today_start: localTodayStartIso() }).then(res => {
+          if (res?.data && typeof res.data.total === "number") { A.downloadStats = res.data; renderDownloadLogs(); }
+        }).catch(() => {});
         toast("已删除下载记录");
       }));
+    }
+
+    async function loadAllDownloadLogs() {
+      if (!A.sb) return;
+      const btn = $("#dl-load-all");
+      if (btn) { btn.disabled = true; btn.textContent = "加载中…"; }
+      try {
+        const pageSize = 1000;
+        const maxRows = 50000;
+        const seen = new Set();
+        const collected = [];
+        for (let from = 0; from < maxRows; from += pageSize) {
+          const { data, error } = await A.sb.from("download_logs")
+            .select("*")
+            .order("created_at", { ascending: false })
+            .order("id", { ascending: false })
+            .range(from, from + pageSize - 1);
+          if (error) throw error;
+          const chunk = data || [];
+          for (const row of chunk) {
+            if (!seen.has(row.id)) { seen.add(row.id); collected.push(row); }
+          }
+          if (chunk.length < pageSize) break;
+        }
+        A.downloadLogs = collected;
+        renderDownloadLogs();
+        toast(`已加载全部 ${collected.length} 条下载记录`);
+      } catch (err) {
+        toast("加载全部明细失败：" + (err?.message || "请重试"));
+      } finally {
+        if (btn) { btn.disabled = false; btn.textContent = "加载全部明细"; }
+      }
     }
 
     const SESS_ST_LABEL = { active: "活跃中", expired: "已过期(1h)", idle_logout: "闲置退出(30m)", manual_logout: "主动退出", revoked: "已被下线" };
@@ -2025,7 +2092,7 @@
         const uRes = await A.sb.from("profiles").select("*").order("created_at", { ascending: false });
         users = uRes.data || [];
       }
-      const [wRes, wvRes, pRes, cRes, lRes, chRes, frRes, llRes, dlRes, ssRes, plRes, asRes, arRes, ordRes, emRes] = await Promise.all([
+      const [wRes, wvRes, pRes, cRes, lRes, chRes, frRes, llRes, dlRes, dlStRes, ssRes, plRes, asRes, arRes, ordRes, emRes] = await Promise.all([
         A.sb.from("wishes").select("*").order("votes_count", { ascending: false }),
         A.sb.from("wish_votes").select("*").order("created_at", { ascending: false }).limit(2000),
         A.sb.from("moments_posts").select("*").order("created_at", { ascending: false }),
@@ -2034,7 +2101,8 @@
         A.sb.from("chat_messages").select("*").order("created_at", { ascending: false }).limit(200),
         A.sb.from("friendships").select("*").order("updated_at", { ascending: false }).limit(200),
         A.sb.from("login_logs").select("*").order("created_at", { ascending: false }).limit(500),
-        A.sb.from("download_logs").select("*").order("created_at", { ascending: false }).limit(1000),
+        A.sb.from("download_logs").select("*").order("created_at", { ascending: false }).order("id", { ascending: false }).limit(1000),
+        A.sb.rpc("admin_get_download_stats", { p_today_start: localTodayStartIso() }),
         A.sb.from("user_sessions").select("*").order("created_at", { ascending: false }).limit(300),
         A.sb.from("profile_change_logs").select("*").order("created_at", { ascending: false }).limit(500),
         A.sb.from("access_settings").select("*").eq("id", 1).maybeSingle(),
@@ -2051,6 +2119,7 @@
       const friendships = frRes.data || [];
       A.loginLogs = llRes.data || [];
       A.downloadLogs = dlRes.data || [];
+      A.downloadStats = (dlStRes && !dlStRes.error && dlStRes.data && typeof dlStRes.data.total === "number") ? dlStRes.data : null;
       A.userSessions = ssRes.data || [];
       A.profileLogs = plRes.data || [];
       A.accessSettings = asRes.data || null;
@@ -3014,10 +3083,16 @@
           ["时间","昵称","NetID","邮箱","事件","IP","归属地","设备","设备ID","浏览器指纹","来源站点"], rows);
       });
       $("#dl-refresh")?.addEventListener("click", refreshSupabaseData);
+      $("#dl-load-all")?.addEventListener("click", loadAllDownloadLogs);
       $("#dl-q")?.addEventListener("input", renderDownloadLogs);
       $("#dl-ch")?.addEventListener("change", renderDownloadLogs);
       $("#dl-who")?.addEventListener("change", renderDownloadLogs);
-      $("#dl-export")?.addEventListener("click", () => {
+      $("#dl-export")?.addEventListener("click", async () => {
+        const total = Number(A.downloadStats?.total || 0);
+        if (total > (A.downloadLogs || []).length) {
+          toast(`正在拉取全部 ${total} 条记录用于导出…`);
+          await loadAllDownloadLogs();
+        }
         const rows = filteredDownloadLogs().map(r => [
           fmtTimeShort(r.created_at), r.display_name || "游客", r.net_id || "", r.email || "",
           r.model_id || "", r.model_name || "", r.file_name || "", r.channel || "", r.ip || "", r.region || "", r.device || "", r.device_id || "", r.device_fp || "", r.host || ""
