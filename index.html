@@ -1067,38 +1067,39 @@
     @keyframes wish-in { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: translateY(0); } }
     .wish-bar { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 10px; font-size: 12.5px; color: var(--ink-2); }
 
-    /* Mobile-only Community Switcher (留言板 / 聊天 merged under 社区 bottom tab) */
-    .comm-switch { display: none; }
+    /* Unified Community Switcher (留言板 / 聊天 merged under 社区 on desktop & mobile) */
+    .comm-switch {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      padding: 3px;
+      margin: 0 0 14px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      box-shadow: 0 1px 2px rgba(20, 20, 19, 0.03);
+    }
+    .comm-switch button {
+      border: 0;
+      background: transparent;
+      color: var(--ink-2);
+      height: 32px;
+      padding: 0 16px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background .14s var(--ease), color .14s var(--ease);
+      -webkit-tap-highlight-color: transparent;
+    }
+    .comm-switch button:hover:not(.active) { color: var(--ink); }
+    .comm-switch button.active {
+      background: var(--ink);
+      color: #fff;
+      font-weight: 600;
+    }
     @media (max-width: 820px) {
-      .comm-switch {
-        display: inline-flex;
-        align-items: center;
-        gap: 3px;
-        padding: 3px;
-        margin: 0 0 12px;
-        background: var(--surface);
-        border: 1px solid var(--line);
-        border-radius: 999px;
-        box-shadow: 0 1px 2px rgba(20, 20, 19, 0.03);
-      }
-      .comm-switch button {
-        border: 0;
-        background: transparent;
-        color: var(--ink-2);
-        height: 32px;
-        padding: 0 16px;
-        border-radius: 999px;
-        font-size: 13px;
-        font-weight: 500;
-        cursor: pointer;
-        transition: background .14s var(--ease), color .14s var(--ease);
-        -webkit-tap-highlight-color: transparent;
-      }
-      .comm-switch button.active {
-        background: var(--ink);
-        color: #fff;
-        font-weight: 600;
-      }
+      .comm-switch { margin-bottom: 12px; }
     }
   </style>
 </head>
@@ -1122,11 +1123,11 @@
 
       <nav class="nav" aria-label="主导航">
         <button class="nav-btn active" data-tab="archive">档案库</button>
-        <button class="nav-btn" data-tab="moments">留言板</button>
-        <button class="nav-btn" data-tab="chat">聊天</button>
+        <button class="nav-btn" data-tab="community">社区</button>
         <button class="nav-btn" data-tab="wish">许愿池</button>
         <button class="nav-btn" data-tab="custom">定制</button>
         <button class="nav-btn" data-tab="guide">指南</button>
+        <button class="nav-btn" data-tab="profile">我</button>
       </nav>
 
       <div class="hd-right">
@@ -1141,11 +1142,11 @@
 
       <nav class="nav-drawer" id="nav-drawer" aria-label="移动端菜单">
         <button class="nav-btn active" data-tab="archive">档案库</button>
-        <button class="nav-btn" data-tab="moments">留言板</button>
-        <button class="nav-btn" data-tab="chat">聊天</button>
+        <button class="nav-btn" data-tab="community">社区</button>
         <button class="nav-btn" data-tab="wish">许愿池</button>
         <button class="nav-btn" data-tab="custom">定制</button>
         <button class="nav-btn" data-tab="guide">指南</button>
+        <button class="nav-btn" data-tab="profile">我</button>
       </nav>
     </header>
   </div>
@@ -2595,8 +2596,7 @@
     function switchTab(t) {
       if (t === "community") t = lastCommunityTab;
       if (t === "moments" || t === "chat") lastCommunityTab = t;
-      $$(".nav-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === t));
-      $$(".mob-tab-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === ((t === "moments" || t === "chat") ? "community" : t)));
+      $$(".nav-btn, .mob-tab-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === ((t === "moments" || t === "chat") ? "community" : t)));
       $$(".comm-switch button").forEach(b => b.classList.toggle("active", b.dataset.tab === t));
       $$(".view").forEach(v => v.classList.toggle("active", v.id === "view-" + t));
       setNavDrawer(false);
