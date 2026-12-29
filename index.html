@@ -1049,6 +1049,23 @@
       .gd-tbl td:first-child { min-width: 132px; }
       .gd-tbl { font-size: 12.5px; }
     }
+
+    /* Collapsible Wish Pool composer */
+    .wish-shell { max-width: 780px; margin: 0 auto; }
+    .wish-fold { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-card); overflow: hidden; margin-bottom: 16px; transition: border-color .16s var(--ease), box-shadow .16s var(--ease); }
+    .wish-fold.open { border-color: rgba(20, 20, 19, 0.2); box-shadow: 0 4px 18px rgba(20, 20, 19, 0.05); }
+    .wish-fold-hd { width: 100%; border: 0; background: transparent; padding: 13px 16px; display: flex; align-items: center; justify-content: space-between; gap: 12px; cursor: pointer; text-align: left; color: var(--ink); -webkit-tap-highlight-color: transparent; }
+    .wish-fold-hd:hover { background: var(--surface-2); }
+    .wish-fold-txt { min-width: 0; }
+    .wish-fold-txt strong { display: block; font-size: 14.5px; font-weight: 600; letter-spacing: -0.01em; line-height: 1.3; }
+    .wish-fold-txt span { display: block; font-size: 12px; color: var(--ink-3); margin-top: 2px; line-height: 1.35; }
+    .wish-fold-plus { width: 34px; height: 34px; border-radius: 999px; background: var(--ink); color: #fff; display: grid; place-items: center; flex-shrink: 0; transition: transform .22s cubic-bezier(.22, 1, .36, 1), background .16s; }
+    .wish-fold-plus svg { width: 17px; height: 17px; stroke-width: 2.2; }
+    .wish-fold.open .wish-fold-plus { transform: rotate(45deg); background: var(--surface-2); color: var(--ink); border: 1px solid var(--line-2); }
+    .wish-fold-body { display: none; padding: 0 16px 16px; border-top: 1px solid var(--line); }
+    .wish-fold.open .wish-fold-body { display: block; padding-top: 14px; animation: wish-in .18s var(--ease); }
+    @keyframes wish-in { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: translateY(0); } }
+    .wish-bar { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 10px; font-size: 12.5px; color: var(--ink-2); }
   </style>
 </head>
 <body>
@@ -1256,20 +1273,33 @@
 
     <!-- ========== 涂装许愿池 ========== -->
     <section class="view" id="view-wish">
-      <div class="two">
-        <div class="panel">
-          <h3>提交新许愿</h3>
-          <form id="wish-form" class="fg" style="grid-template-columns:1fr;">
-            <div class="fld"><label>机型 *</label><input id="w-ac" required placeholder="如：COMAC C919 / Airbus A350-900" /></div>
-            <div class="fld"><label>航司与涂装名称 *</label><input id="w-liv" required placeholder="如：东方航空 · 全球首架 B-919A" /></div>
-            <div class="fld"><label>参考描述（可选）</label><textarea id="w-note" placeholder="注册号、比例偏好（1:100 / 1:120）或涂装亮点"></textarea></div>
-            <button class="btn-ink" type="submit" style="height:36px;">投递许愿</button>
-          </form>
+      <div class="wish-shell">
+        <div class="wish-fold" id="wish-fold">
+          <button type="button" class="wish-fold-hd" id="wish-fold-toggle" aria-expanded="false" aria-controls="wish-fold-body">
+            <span class="wish-fold-txt">
+              <strong>提交新许愿</strong>
+              <span>想看哪架机型涂装？点右侧 + 填写投递</span>
+            </span>
+            <span class="wish-fold-plus" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round"><path d="M12 5v14"/><path d="M5 12h14"/></svg>
+            </span>
+          </button>
+          <div class="wish-fold-body" id="wish-fold-body">
+            <form id="wish-form" class="fg" style="grid-template-columns:1fr;">
+              <div class="fld"><label>机型 *</label><input id="w-ac" required placeholder="如：COMAC C919 / Airbus A350-900" /></div>
+              <div class="fld"><label>航司与涂装名称 *</label><input id="w-liv" required placeholder="如：东方航空 · 全球首架 B-919A" /></div>
+              <div class="fld"><label>参考描述（可选）</label><textarea id="w-note" placeholder="注册号、比例偏好（1:100 / 1:120）或涂装亮点"></textarea></div>
+              <div style="display:flex;gap:8px;align-items:center;">
+                <button class="btn-ink" type="submit" style="height:38px;flex:1;">投递许愿</button>
+                <button class="btn-line" type="button" id="wish-fold-cancel" style="height:38px;padding:0 16px;">收起</button>
+              </div>
+            </form>
+          </div>
         </div>
         <div>
-          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;font-size:12.5px;color:var(--ink-2);">
+          <div class="wish-bar">
             <span>共 <strong id="wish-count">0</strong> 条许愿</span>
-            <select class="sel" id="wish-sort" style="height:30px;font-size:12px;">
+            <select class="sel" id="wish-sort" style="height:32px;font-size:12px;">
               <option value="votes">按助力数排序</option>
               <option value="newest">按最新提交</option>
             </select>
@@ -5966,6 +5996,17 @@
         $("#moment-text").value = ""; $("#moment-model").value = ""; toast("已发布"); loadMoments();
       });
       $("#wish-sort").addEventListener("change", renderWishes);
+      const setWishFold = open => {
+        const box = $("#wish-fold"), btn = $("#wish-fold-toggle");
+        if (!box || !btn) return;
+        box.classList.toggle("open", open);
+        btn.setAttribute("aria-expanded", String(open));
+        if (open) setTimeout(() => $("#w-ac")?.focus(), 60);
+      };
+      $("#wish-fold-toggle")?.addEventListener("click", () => {
+        setWishFold(!$("#wish-fold")?.classList.contains("open"));
+      });
+      $("#wish-fold-cancel")?.addEventListener("click", () => setWishFold(false));
       $("#wish-form").addEventListener("submit", async e => {
         e.preventDefault();
         if (!S.sbReady) { toast("许愿池正在准备中"); return; }
@@ -5975,7 +6016,7 @@
           aircraft: $("#w-ac").value.trim(), livery: $("#w-liv").value.trim(), note: $("#w-note").value.trim() || null, votes_count: 0,
         });
         if (error) { toast("提交失败：" + error.message); return; }
-        e.target.reset(); toast("许愿已提交"); loadWishes();
+        e.target.reset(); setWishFold(false); toast("许愿已提交"); loadWishes();
       });
 
       $$("[data-open-tip]").forEach(el => el.addEventListener("click", () => { renderTipQR(tipChannel); openModal("tip-modal"); }));
