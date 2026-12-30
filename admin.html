@@ -2712,7 +2712,7 @@
         $("#mf-dl-status").value = m.downloadStatus === "unavailable" ? "unavailable" : "available";
         $("#mf-file").value = m.fileName || "";
         const pv = $("#mf-cover-preview");
-        pv.src = `./${m.cover || `covers/${m.id}.png`}?v=${Date.now()}`;
+        pv.src = `./${m.cover || `covers/${m.id}.jpg`}?v=${Date.now()}`;
         pv.style.display = "block";
         $("#m-form-title").textContent = `编辑条目：${m.id}`;
         window.scrollTo({ top: 0, behavior: "smooth" });
@@ -3218,7 +3218,7 @@
           const scale = Math.min(752 / img.width, 386 / img.height);
           const dw = img.width * scale, dh = img.height * scale;
           ctx.drawImage(img, (800 - dw) / 2, (450 - dh) / 2, dw, dh);
-          const dataUrl = canvas.toDataURL("image/png");
+          const dataUrl = canvas.toDataURL("image/jpeg", 0.85);
           resolve({ dataUrl, b64: dataUrl.split(",")[1] });
         };
         img.onerror = () => reject(new Error("无法读取图片文件"));
@@ -3744,11 +3744,11 @@
           const { dataUrl, b64 } = await fileTo800x450PngBase64(file);
           $("#mf-cover-preview").src = dataUrl;
           $("#mf-cover-preview").style.display = "block";
-          const ok = await pushGithubRaw(`covers/${id}.png`, b64, "m-status", `chore(admin): update cover ${id}`);
+          const ok = await pushGithubRaw(`covers/${id}.jpg`, b64, "m-status", `chore(admin): update cover ${id}`);
           if (ok) {
             const m = A.models.find(x => x.id === id);
             if (m) {
-              m.cover = `covers/${id}.png`; m.hasRealCover = true; m.coverType = "real";
+              m.cover = `covers/${id}.jpg`; m.hasRealCover = true; m.coverType = "real";
               if (!A.catalogOverrides) A.catalogOverrides = normalizeCatalogOverrides(null);
               A.catalogOverrides.upserted[id] = { ...m };
               A.catalogOverrides.deleted = A.catalogOverrides.deleted.filter(x => x !== id);
@@ -3786,7 +3786,7 @@
           designer: $("#mf-designer").value.trim(),
           isOriginal: $("#mf-orig").value === "true",
           downloadStatus: $("#mf-dl-status").value === "unavailable" ? "unavailable" : "available",
-          cover: prev.cover || `covers/${id}.png`,
+          cover: prev.cover || `covers/${id}.jpg`,
           hasRealCover: idx >= 0 ? !!prev.hasRealCover : false,
           coverType: idx >= 0 ? (prev.coverType || "blueprint") : "blueprint",
           fileName,
