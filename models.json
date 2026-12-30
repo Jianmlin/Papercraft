@@ -7,13 +7,13 @@
     "repo": "Jianmlin/Papercraft",
     "releaseTag": "v1.0",
     "cdnPrefix": "https://gh-proxy.com/https://github.com/Jianmlin/Papercraft/releases/download/v1.0/",
-    "total": 390,
-    "realCovers": 386,
+    "total": 391,
+    "realCovers": 387,
     "placeholderCovers": 1,
     "tierRule": "≤12 页归为简模，≥13 页归为精模",
     "blueprintCovers": 3,
     "originalCount": 22,
-    "communityCount": 368
+    "communityCount": 369
   },
   "models": [
     {
@@ -42,7 +42,8 @@
       ],
       "designer": "谁说这豆老啊（原创）",
       "coverType": "real",
-      "downloadStatus": "available"
+      "downloadStatus": "available",
+      "category": "客机"
     },
     {
       "id": "PM-002",
@@ -70,7 +71,8 @@
       ],
       "designer": "谁说这豆老啊（原创）",
       "coverType": "real",
-      "downloadStatus": "unavailable"
+      "downloadStatus": "unavailable",
+      "category": "客机"
     },
     {
       "id": "PM-003",
@@ -98,7 +100,8 @@
       ],
       "designer": "谁说这豆老啊（原创）",
       "coverType": "real",
-      "downloadStatus": "unavailable"
+      "downloadStatus": "unavailable",
+      "category": "客机"
     },
     {
       "id": "PM-004",
@@ -126,7 +129,8 @@
       ],
       "designer": "谁说这豆老啊（原创）",
       "coverType": "real",
-      "downloadStatus": "available"
+      "downloadStatus": "available",
+      "category": "客机"
     },
     {
       "id": "PM-005",
@@ -153,7 +157,8 @@
         "原创涂装"
       ],
       "designer": "谁说这豆老啊（原创）",
-      "coverType": "real"
+      "coverType": "real",
+      "category": "客机"
     },
     {
       "id": "PM-006",
@@ -181,7 +186,8 @@
       ],
       "designer": "谁说这豆老啊（原创）",
       "coverType": "real",
-      "downloadStatus": "available"
+      "downloadStatus": "available",
+      "category": "客机"
     },
     {
       "id": "PM-007",
@@ -209,7 +215,8 @@
       ],
       "designer": "谁说这豆老啊（原创）",
       "coverType": "real",
-      "downloadStatus": "unavailable"
+      "downloadStatus": "unavailable",
+      "category": "客机"
     },
     {
       "id": "PM-008",
@@ -237,7 +244,8 @@
       ],
       "designer": "谁说这豆老啊（原创）",
       "coverType": "real",
-      "downloadStatus": "unavailable"
+      "downloadStatus": "unavailable",
+      "category": "客机"
     },
     {
       "id": "PM-009",
@@ -265,7 +273,8 @@
       ],
       "designer": "谁说这豆老啊（原创）",
       "coverType": "real",
-      "downloadStatus": "available"
+      "downloadStatus": "available",
+      "category": "公务机"
     },
     {
       "id": "PM-010",
@@ -293,7 +302,8 @@
       ],
       "designer": "谁说这豆老啊（原创）",
       "coverType": "real",
-      "downloadStatus": "unavailable"
+      "downloadStatus": "unavailable",
+      "category": "客机"
     },
     {
       "id": "PM-011",
@@ -321,7 +331,8 @@
       ],
       "designer": "谁说这豆老啊（原创）",
       "coverType": "real",
-      "downloadStatus": "available"
+      "downloadStatus": "available",
+      "category": "货机"
     },
     {
       "id": "PM-012",
@@ -349,7 +360,8 @@
       ],
       "designer": "谁说这豆老啊（原创）",
       "coverType": "real",
-      "downloadStatus": "unavailable"
+      "downloadStatus": "unavailable",
+      "category": "客机"
     },
     {
       "id": "PM-013",
@@ -376,7 +388,8 @@
         "原创涂装"
       ],
       "designer": "谁说这豆老啊（原创）",
-      "coverType": "real"
+      "coverType": "real",
+      "category": "客机"
     },
     {
       "id": "PM-014",
@@ -403,7 +416,8 @@
         "原创涂装"
       ],
       "designer": "谁说这豆老啊（原创）",
-      "coverType": "real"
+      "coverType": "real",
+      "category": "客机"
     },
     {
       "id": "PM-015",
@@ -431,7 +445,8 @@
       ],
       "designer": "谁说这豆老啊（原创）",
       "coverType": "real",
-      "downloadStatus": "unavailable"
+      "downloadStatus": "unavailable",
+      "category": "客机"
     },
     {
       "id": "PM-016",
@@ -459,7 +474,8 @@
       ],
       "designer": "谁说这豆老啊（原创）",
       "coverType": "real",
-      "downloadStatus": "available"
+      "downloadStatus": "available",
+      "category": "客机"
     },
     {
       "id": "PM-017",
@@ -487,7 +503,8 @@
       ],
       "designer": "谁说这豆老啊（原创）",
       "coverType": "real",
-      "downloadStatus": "available"
+      "downloadStatus": "available",
+      "category": "货机"
     },
     {
       "id": "PM-018",
@@ -514,7 +531,8 @@
       ],
       "designer": "社区设计者",
       "coverType": "real",
-      "downloadStatus": "available"
+      "downloadStatus": "available",
+      "category": "客机"
     },
     {
       "id": "PM-019",
@@ -544,7 +562,8 @@
       "parts": 314,
       "designer": "CityCraft / Mario Solorzano",
       "coverType": "real",
-      "downloadStatus": "available"
+      "downloadStatus": "available",
+      "category": "客机"
     },
     {
       "id": "PM-020",
@@ -574,7 +593,8 @@
       "parts": 315,
       "designer": "CityCraft / Mario Solorzano",
       "coverType": "real",
-      "downloadStatus": "available"
+      "downloadStatus": "available",
+      "category": "客机"
     },
     {
       "id": "PM-021",
@@ -604,7 +624,8 @@
       "parts": 315,
       "designer": "CityCraft / Mario Solorzano",
       "coverType": "real",
-      "downloadStatus": "available"
+      "downloadStatus": "available",
+      "category": "客机"
     },
     {
       "id": "PM-022",
@@ -634,7 +655,8 @@
       "parts": 316,
       "designer": "CityCraft / Mario Solorzano",
       "coverType": "real",
-      "downloadStatus": "available"
+      "downloadStatus": "available",
+      "category": "客机"
     },
     {
       "id": "PM-023",
@@ -664,7 +686,8 @@
       "parts": 316,
       "designer": "CityCraft / Mario Solorzano",
       "coverType": "real",
-      "downloadStatus": "available"
+      "downloadStatus": "available",
+      "category": "客机"
     },
     {
       "id": "PM-024",
@@ -693,7 +716,8 @@
       "widthMm": 468,
       "parts": 300,
       "designer": "CityCraft / Mario Solorzano",
-      "coverType": "real"
+      "coverType": "real",
+      "category": "客机"
     },
     {
       "id": "PM-025",
@@ -723,7 +747,8 @@
       "parts": 316,
       "designer": "CityCraft / Mario Solorzano",
       "coverType": "real",
-      "downloadStatus": "available"
+      "downloadStatus": "available",
+      "category": "客机"
     },
     {
       "id": "PM-026",
@@ -753,7 +778,8 @@
       "parts": 314,
       "designer": "CityCraft / Mario Solorzano",
       "coverType": "real",
-      "downloadStatus": "available"
+      "downloadStatus": "available",
+      "category": "客机"
     },
     {
       "id": "PM-027",
@@ -783,7 +809,8 @@
       "parts": 316,
       "designer": "CityCraft / Mario Solorzano",
       "coverType": "real",
-      "downloadStatus": "available"
+      "downloadStatus": "available",
+      "category": "客机"
     },
     {
       "id": "PM-028",
@@ -813,7 +840,8 @@
       "parts": 305,
       "designer": "CityCraft / Mario Solorzano",
       "coverType": "real",
-      "downloadStatus": "available"
+      "downloadStatus": "available",
+      "category": "客机"
     },
     {
       "id": "PM-029",
@@ -843,7 +871,8 @@
       "parts": 316,
       "designer": "CityCraft / Mario Solorzano",
       "coverType": "real",
-      "downloadStatus": "available"
+      "downloadStatus": "available",
+      "category": "客机"
     },
     {
       "id": "PM-030",
@@ -873,7 +902,8 @@
       "parts": 302,
       "designer": "CityCraft / Mario Solorzano",
       "coverType": "real",
-      "downloadStatus": "available"
+      "downloadStatus": "available",
+      "category": "客机"
     },
     {
       "id": "PM-031",
@@ -903,7 +933,8 @@
       "parts": 316,
       "designer": "CityCraft / Mario Solorzano",
       "coverType": "real",
-      "downloadStatus": "available"
+      "downloadStatus": "available",
+      "category": "客机"
     },
     {
       "id": "PM-032",
@@ -933,7 +964,8 @@
       "parts": 315,
       "designer": "CityCraft / Mario Solorzano",
       "coverType": "real",
-      "downloadStatus": "available"
+      "downloadStatus": "available",
+      "category": "客机"
     },
     {
       "id": "PM-033",
@@ -963,7 +995,8 @@
       "parts": 319,
       "designer": "CityCraft / Mario Solorzano",
       "coverType": "real",
-      "downloadStatus": "available"
+      "downloadStatus": "available",
+      "category": "客机"
     },
     {
       "id": "PM-034",
@@ -993,7 +1026,8 @@
       "parts": 307,
       "designer": "CityCraft / Mario Solorzano",
       "coverType": "real",
-      "downloadStatus": "available"
+      "downloadStatus": "available",
+      "category": "客机"
     },
     {
       "id": "PM-035",
@@ -1023,7 +1057,8 @@
       "parts": 316,
       "designer": "CityCraft / Mario Solorzano",
       "coverType": "real",
-      "downloadStatus": "available"
+      "downloadStatus": "available",
+      "category": "客机"
     },
     {
       "id": "PM-036",
@@ -1053,7 +1088,8 @@
       "parts": 315,
       "designer": "CityCraft / Mario Solorzano",
       "coverType": "real",
-      "downloadStatus": "available"
+      "downloadStatus": "available",
+      "category": "客机"
     },
     {
       "id": "PM-037",
@@ -1083,7 +1119,8 @@
       "parts": 319,
       "designer": "CityCraft / Mario Solorzano",
       "coverType": "real",
-      "downloadStatus": "available"
+      "downloadStatus": "available",
+      "category": "客机"
     },
     {
       "id": "PM-038",
@@ -1113,7 +1150,8 @@
       "parts": 319,
       "designer": "CityCraft / Mario Solorzano",
       "coverType": "real",
-      "downloadStatus": "available"
+      "downloadStatus": "available",
+      "category": "客机"
     },
     {
       "id": "PM-039",
@@ -1143,7 +1181,8 @@
       "parts": 315,
       "designer": "CityCraft / Mario Solorzano",
       "coverType": "real",
-      "downloadStatus": "available"
+      "downloadStatus": "available",
+      "category": "客机"
     },
     {
       "id": "PM-040",
@@ -1173,7 +1212,8 @@
       "parts": 304,
       "designer": "CityCraft / Mario Solorzano",
       "coverType": "real",
-      "downloadStatus": "available"
+      "downloadStatus": "available",
+      "category": "客机"
     },
     {
       "id": "PM-041",
@@ -1203,7 +1243,8 @@
       "parts": 304,
       "designer": "CityCraft / Mario Solorzano",
       "coverType": "real",
-      "downloadStatus": "available"
+      "downloadStatus": "available",
+      "category": "客机"
     },
     {
       "id": "PM-042",
@@ -1233,7 +1274,8 @@
       "parts": 316,
       "designer": "CityCraft / Mario Solorzano",
       "coverType": "real",
-      "downloadStatus": "available"
+      "downloadStatus": "available",
+      "category": "客机"
     },
     {
       "id": "PM-043",
@@ -1263,7 +1305,8 @@
       "parts": 316,
       "designer": "CityCraft / Mario Solorzano",
       "coverType": "real",
-      "downloadStatus": "available"
+      "downloadStatus": "available",
+      "category": "客机"
     },
     {
       "id": "PM-044",
@@ -1293,7 +1336,8 @@
       "parts": 302,
       "designer": "CityCraft / Mario Solorzano",
       "coverType": "real",
-      "downloadStatus": "available"
+      "downloadStatus": "available",
+      "category": "客机"
     },
     {
       "id": "PM-045",
@@ -1323,7 +1367,8 @@
       "parts": 307,
       "designer": "CityCraft / Mario Solorzano",
       "coverType": "real",
-      "downloadStatus": "available"
+      "downloadStatus": "available",
+      "category": "客机"
     },
     {
       "id": "PM-046",
@@ -1353,7 +1398,8 @@
       "parts": 316,
       "designer": "CityCraft / Mario Solorzano",
       "coverType": "real",
-      "downloadStatus": "available"
+      "downloadStatus": "available",
+      "category": "客机"
     },
     {
       "id": "PM-047",
@@ -1383,7 +1429,8 @@
       "parts": 316,
       "designer": "CityCraft / Mario Solorzano",
       "coverType": "real",
-      "downloadStatus": "available"
+      "downloadStatus": "available",
+      "category": "客机"
     },
     {
       "id": "PM-048",
@@ -1413,7 +1460,8 @@
       "parts": 315,
       "designer": "CityCraft / Mario Solorzano",
       "coverType": "real",
-      "downloadStatus": "available"
+      "downloadStatus": "available",
+      "category": "客机"
     },
     {
       "id": "PM-049",
@@ -1443,7 +1491,8 @@
       "parts": 327,
       "designer": "CityCraft / Mario Solorzano",
       "coverType": "real",
-      "downloadStatus": "available"
+      "downloadStatus": "available",
+      "category": "客机"
     },
     {
       "id": "PM-050",
@@ -1473,7 +1522,8 @@
       "parts": 330,
       "designer": "CityCraft / Mario Solorzano",
       "coverType": "real",
-      "downloadStatus": "available"
+      "downloadStatus": "available",
+      "category": "客机"
     },
     {
       "id": "PM-051",
@@ -1503,7 +1553,8 @@
       "parts": 330,
       "designer": "CityCraft / Mario Solorzano",
       "coverType": "real",
-      "downloadStatus": "available"
+      "downloadStatus": "available",
+      "category": "客机"
     },
     {
       "id": "PM-052",
@@ -1533,7 +1584,8 @@
       "parts": 304,
       "designer": "CityCraft / Mario Solorzano",
       "coverType": "real",
-      "downloadStatus": "available"
+      "downloadStatus": "available",
+      "category": "客机"
     },
     {
       "id": "PM-053",
@@ -1563,7 +1615,8 @@
       "parts": 308,
       "designer": "CityCraft / Mario Solorzano",
       "coverType": "real",
-      "downloadStatus": "available"
+      "downloadStatus": "available",
+      "category": "客机"
     },
     {
       "id": "PM-054",
@@ -1593,7 +1646,8 @@
       "parts": 307,
       "designer": "CityCraft / Mario Solorzano",
       "coverType": "real",
-      "downloadStatus": "available"
+      "downloadStatus": "available",
+      "category": "客机"
     },
     {
       "id": "PM-055",
@@ -1623,7 +1677,8 @@
       "parts": 311,
       "designer": "CityCraft / Mario Solorzano",
       "coverType": "real",
-      "downloadStatus": "available"
+      "downloadStatus": "available",
+      "category": "客机"
     },
     {
       "id": "PM-056",
@@ -1653,7 +1708,8 @@
       "parts": 315,
       "designer": "CityCraft / Mario Solorzano",
       "coverType": "real",
-      "downloadStatus": "available"
+      "downloadStatus": "available",
+      "category": "客机"
     },
     {
       "id": "PM-057",
@@ -1683,7 +1739,8 @@
       "parts": 311,
       "designer": "CityCraft / Mario Solorzano",
       "coverType": "real",
-      "downloadStatus": "available"
+      "downloadStatus": "available",
+      "category": "客机"
     },
     {
       "id": "PM-058",
@@ -1713,7 +1770,8 @@
       "parts": 315,
       "designer": "CityCraft / Mario Solorzano",
       "coverType": "real",
-      "downloadStatus": "available"
+      "downloadStatus": "available",
+      "category": "客机"
     },
     {
       "id": "PM-059",
@@ -1743,7 +1801,8 @@
       "parts": 315,
       "designer": "CityCraft / Mario Solorzano",
       "coverType": "real",
-      "downloadStatus": "available"
+      "downloadStatus": "available",
+      "category": "客机"
     },
     {
       "id": "PM-060",
@@ -1773,7 +1832,8 @@
       "parts": 315,
       "designer": "CityCraft / Mario Solorzano",
       "coverType": "real",
-      "downloadStatus": "available"
+      "downloadStatus": "available",
+      "category": "客机"
     },
     {
       "id": "PM-061",
@@ -1803,7 +1863,8 @@
       "parts": 301,
       "designer": "CityCraft / Mario Solorzano",
       "coverType": "real",
-      "downloadStatus": "available"
+      "downloadStatus": "available",
+      "category": "客机"
     },
     {
       "id": "PM-062",
@@ -1833,7 +1894,8 @@
       "parts": 301,
       "designer": "CityCraft / Mario Solorzano",
       "coverType": "real",
-      "downloadStatus": "available"
+      "downloadStatus": "available",
+      "category": "客机"
     },
     {
       "id": "PM-063",
@@ -1863,7 +1925,8 @@
       "parts": 301,
       "designer": "CityCraft / Mario Solorzano",
       "coverType": "real",
-      "downloadStatus": "available"
+      "downloadStatus": "available",
+      "category": "客机"
     },
     {
       "id": "PM-064",
@@ -1892,7 +1955,8 @@
       "widthMm": 285,
       "designer": "CityCraft / Mario Solorzano",
       "coverType": "real",
-      "downloadStatus": "unavailable"
+      "downloadStatus": "unavailable",
+      "category": "客机"
     },
     {
       "id": "PM-065",
@@ -1922,7 +1986,8 @@
       "parts": 311,
       "designer": "CityCraft / Mario Solorzano",
       "coverType": "real",
-      "downloadStatus": "available"
+      "downloadStatus": "available",
+      "category": "客机"
     },
     {
       "id": "PM-066",
@@ -1952,7 +2017,8 @@
       "parts": 313,
       "designer": "CityCraft / Mario Solorzano",
       "coverType": "real",
-      "downloadStatus": "available"
+      "downloadStatus": "available",
+      "category": "客机"
     },
     {
       "id": "PM-067",
@@ -1982,7 +2048,8 @@
       "parts": 311,
       "designer": "CityCraft / Mario Solorzano",
       "coverType": "real",
-      "downloadStatus": "available"
+      "downloadStatus": "available",
+      "category": "客机"
     },
     {
       "id": "PM-068",
@@ -2012,7 +2079,8 @@
       "parts": 313,
       "designer": "CityCraft / Mario Solorzano",
       "coverType": "real",
-      "downloadStatus": "available"
+      "downloadStatus": "available",
+      "category": "客机"
     },
     {
       "id": "PM-069",
@@ -2042,7 +2110,8 @@
       "parts": 303,
       "designer": "CityCraft / Mario Solorzano",
       "coverType": "real",
-      "downloadStatus": "available"
+      "downloadStatus": "available",
+      "category": "客机"
     },
     {
       "id": "PM-070",
@@ -2072,7 +2141,8 @@
       "parts": 313,
       "designer": "CityCraft / Mario Solorzano",
       "coverType": "real",
-      "downloadStatus": "available"
+      "downloadStatus": "available",
+      "category": "客机"
     },
     {
       "id": "PM-071",
@@ -2102,7 +2172,8 @@
       "parts": 313,
       "designer": "CityCraft / Mario Solorzano",
       "coverType": "real",
-      "downloadStatus": "available"
+      "downloadStatus": "available",
+      "category": "客机"
     },
     {
       "id": "PM-072",
@@ -2132,7 +2203,8 @@
       "parts": 303,
       "designer": "CityCraft / Mario Solorzano",
       "coverType": "real",
-      "downloadStatus": "available"
+      "downloadStatus": "available",
+      "category": "客机"
     },
     {
       "id": "PM-073",
@@ -2162,7 +2234,8 @@
       "parts": 303,
       "designer": "CityCraft / Mario Solorzano",
       "coverType": "real",
-      "downloadStatus": "available"
+      "downloadStatus": "available",
+      "category": "客机"
     },
     {
       "id": "PM-074",
@@ -2192,7 +2265,8 @@
       "parts": 315,
       "designer": "CityCraft / Mario Solorzano",
       "coverType": "real",
-      "downloadStatus": "available"
+      "downloadStatus": "available",
+      "category": "客机"
     },
     {
       "id": "PM-075",
@@ -2222,7 +2296,8 @@
       "parts": 307,
       "designer": "CityCraft / Mario Solorzano",
       "coverType": "real",
-      "downloadStatus": "available"
+      "downloadStatus": "available",
+      "category": "客机"
     },
     {
       "id": "PM-076",
@@ -2252,7 +2327,8 @@
       "parts": 311,
       "designer": "CityCraft / Mario Solorzano",
       "coverType": "real",
-      "downloadStatus": "available"
+      "downloadStatus": "available",
+      "category": "客机"
     },
     {
       "id": "PM-077",
@@ -2282,7 +2358,8 @@
       "parts": 313,
       "designer": "CityCraft / Mario Solorzano",
       "coverType": "real",
-      "downloadStatus": "available"
+      "downloadStatus": "available",
+      "category": "客机"
     },
     {
       "id": "PM-078",
@@ -2312,7 +2389,8 @@
       "parts": 313,
       "designer": "CityCraft / Mario Solorzano",
       "coverType": "real",
-      "downloadStatus": "available"
+      "downloadStatus": "available",
+      "category": "客机"
     },
     {
       "id": "PM-079",
@@ -2342,7 +2420,8 @@
       "parts": 307,
       "designer": "CityCraft / Mario Solorzano",
       "coverType": "real",
-      "downloadStatus": "available"
+      "downloadStatus": "available",
+      "category": "客机"
     },
     {
       "id": "PM-080",
@@ -2372,7 +2451,8 @@
       "parts": 313,
       "designer": "CityCraft / Mario Solorzano",
       "coverType": "real",
-      "downloadStatus": "available"
+      "downloadStatus": "available",
+      "category": "货机"
     },
     {
       "id": "PM-081",
@@ -2402,7 +2482,8 @@
       "parts": 313,
       "designer": "CityCraft / Mario Solorzano",
       "coverType": "real",
-      "downloadStatus": "available"
+      "downloadStatus": "available",
+      "category": "客机"
     },
     {
       "id": "PM-082",
@@ -2432,7 +2513,8 @@
       "parts": 313,
       "designer": "CityCraft / Mario Solorzano",
       "coverType": "real",
-      "downloadStatus": "available"
+      "downloadStatus": "available",
+      "category": "客机"
     },
     {
       "id": "PM-083",
@@ -2461,7 +2543,8 @@
       "widthMm": 358,
       "designer": "CityCraft / Mario Solorzano",
       "coverType": "real",
-      "downloadStatus": "available"
+      "downloadStatus": "available",
+      "category": "客机"
     },
     {
       "id": "PM-084",
@@ -2491,7 +2574,8 @@
       "parts": 300,
       "designer": "CityCraft / Mario Solorzano",
       "coverType": "real",
-      "downloadStatus": "available"
+      "downloadStatus": "available",
+      "category": "客机"
     },
     {
       "id": "PM-085",
@@ -2521,7 +2605,8 @@
       "parts": 300,
       "designer": "CityCraft / Mario Solorzano",
       "coverType": "real",
-      "downloadStatus": "available"
+      "downloadStatus": "available",
+      "category": "客机"
     },
     {
       "id": "PM-086",
@@ -2551,7 +2636,8 @@
       "parts": 300,
       "designer": "CityCraft / Mario Solorzano",
       "coverType": "real",
-      "downloadStatus": "available"
+      "downloadStatus": "available",
+      "category": "客机"
     },
     {
       "id": "PM-087",
@@ -2581,7 +2667,8 @@
       "parts": 300,
       "designer": "CityCraft / Mario Solorzano",
       "coverType": "real",
-      "downloadStatus": "available"
+      "downloadStatus": "available",
+      "category": "客机"
     },
     {
       "id": "PM-088",
@@ -2611,7 +2698,8 @@
       "parts": 300,
       "designer": "CityCraft / Mario Solorzano",
       "coverType": "real",
-      "downloadStatus": "available"
+      "downloadStatus": "available",
+      "category": "客机"
     },
     {
       "id": "PM-089",
@@ -2641,7 +2729,8 @@
       "parts": 300,
       "designer": "CityCraft / Mario Solorzano",
       "coverType": "real",
-      "downloadStatus": "available"
+      "downloadStatus": "available",
+      "category": "客机"
     },
     {
       "id": "PM-090",
@@ -2671,7 +2760,8 @@
       "parts": 300,
       "designer": "CityCraft / Mario Solorzano",
       "coverType": "real",
-      "downloadStatus": "available"
+      "downloadStatus": "available",
+      "category": "客机"
     },
     {
       "id": "PM-091",
@@ -2701,7 +2791,8 @@
       "parts": 300,
       "designer": "CityCraft / Mario Solorzano",
       "coverType": "real",
-      "downloadStatus": "available"
+      "downloadStatus": "available",
+      "category": "客机"
     },
     {
       "id": "PM-092",
@@ -2731,7 +2822,8 @@
       "parts": 300,
       "designer": "CityCraft / Mario Solorzano",
       "coverType": "real",
-      "downloadStatus": "available"
+      "downloadStatus": "available",
+      "category": "客机"
     },
     {
       "id": "PM-093",
@@ -2761,7 +2853,8 @@
       "parts": 300,
       "designer": "CityCraft / Mario Solorzano",
       "coverType": "real",
-      "downloadStatus": "available"
+      "downloadStatus": "available",
+      "category": "客机"
     },
     {
       "id": "PM-094",
@@ -2791,7 +2884,8 @@
       "parts": 300,
       "designer": "CityCraft / Mario Solorzano",
       "coverType": "real",
-      "downloadStatus": "available"
+      "downloadStatus": "available",
+      "category": "客机"
     },
     {
       "id": "PM-095",
@@ -2821,7 +2915,8 @@
       "parts": 300,
       "designer": "CityCraft / Mario Solorzano",
       "coverType": "real",
-      "downloadStatus": "available"
+      "downloadStatus": "available",
+      "category": "客机"
     },
     {
       "id": "PM-096",
@@ -2851,7 +2946,8 @@
       "parts": 300,
       "designer": "CityCraft / Mario Solorzano",
       "coverType": "real",
-      "downloadStatus": "available"
+      "downloadStatus": "available",
+      "category": "客机"
     },
     {
       "id": "PM-097",
@@ -2881,7 +2977,8 @@
       "parts": 300,
       "designer": "CityCraft / Mario Solorzano",
       "coverType": "real",
-      "downloadStatus": "available"
+      "downloadStatus": "available",
+      "category": "客机"
     },
     {
       "id": "PM-098",
@@ -2910,7 +3007,8 @@
       "widthMm": 358,
       "designer": "CityCraft / Mario Solorzano",
       "coverType": "real",
-      "downloadStatus": "available"
+      "downloadStatus": "available",
+      "category": "客机"
     },
     {
       "id": "PM-099",
@@ -2940,7 +3038,8 @@
       "parts": 300,
       "designer": "CityCraft / Mario Solorzano",
       "coverType": "real",
-      "downloadStatus": "available"
+      "downloadStatus": "available",
+      "category": "客机"
     },
     {
       "id": "PM-100",
@@ -2970,7 +3069,8 @@
       "parts": 300,
       "designer": "CityCraft / Mario Solorzano",
       "coverType": "real",
-      "downloadStatus": "available"
+      "downloadStatus": "available",
+      "category": "客机"
     },
     {
       "id": "PM-101",
@@ -2998,7 +3098,8 @@
       ],
       "designer": "谁说这豆老啊（原创）",
       "coverType": "real",
-      "downloadStatus": "unavailable"
+      "downloadStatus": "unavailable",
+      "category": "客机"
     },
     {
       "id": "PM-102",
@@ -3026,7 +3127,8 @@
       ],
       "designer": "谁说这豆老啊（原创）",
       "coverType": "real",
-      "downloadStatus": "unavailable"
+      "downloadStatus": "unavailable",
+      "category": "客机"
     },
     {
       "id": "PM-103",
@@ -3053,7 +3155,8 @@
       ],
       "designer": "LiveryCraft / 社区重绘",
       "coverType": "real",
-      "downloadStatus": "available"
+      "downloadStatus": "available",
+      "category": "客机"
     },
     {
       "id": "PM-104",
@@ -3080,7 +3183,8 @@
       ],
       "designer": "LiveryCraft / Jeferson Buitrago",
       "coverType": "real",
-      "downloadStatus": "available"
+      "downloadStatus": "available",
+      "category": "客机"
     },
     {
       "id": "PM-105",
@@ -3107,7 +3211,8 @@
       ],
       "designer": "LiveryCraft / Jeferson Buitrago",
       "coverType": "real",
-      "downloadStatus": "available"
+      "downloadStatus": "available",
+      "category": "客机"
     },
     {
       "id": "PM-106",
@@ -3134,7 +3239,8 @@
       ],
       "designer": "LiveryCraft / Jeferson Buitrago",
       "coverType": "real",
-      "downloadStatus": "available"
+      "downloadStatus": "available",
+      "category": "客机"
     },
     {
       "id": "PM-107",
@@ -3161,7 +3267,8 @@
       ],
       "designer": "LiveryCraft / 社区重绘",
       "coverType": "real",
-      "downloadStatus": "available"
+      "downloadStatus": "available",
+      "category": "客机"
     },
     {
       "id": "PM-108",
@@ -3188,7 +3295,8 @@
       ],
       "designer": "LiveryCraft / 社区重绘",
       "coverType": "real",
-      "downloadStatus": "available"
+      "downloadStatus": "available",
+      "category": "客机"
     },
     {
       "id": "PM-109",
@@ -3215,7 +3323,8 @@
       ],
       "designer": "LiveryCraft / 社区重绘",
       "coverType": "real",
-      "downloadStatus": "available"
+      "downloadStatus": "available",
+      "category": "客机"
     },
     {
       "id": "PM-110",
@@ -3242,7 +3351,8 @@
       ],
       "designer": "LiveryCraft / Jeferson Buitrago",
       "coverType": "real",
-      "downloadStatus": "available"
+      "downloadStatus": "available",
+      "category": "客机"
     },
     {
       "id": "PM-111",
@@ -3269,7 +3379,8 @@
       ],
       "designer": "LiveryCraft / 社区重绘",
       "coverType": "real",
-      "downloadStatus": "available"
+      "downloadStatus": "available",
+      "category": "客机"
     },
     {
       "id": "PM-112",
@@ -3296,7 +3407,8 @@
       ],
       "designer": "LiveryCraft / 社区重绘",
       "coverType": "real",
-      "downloadStatus": "available"
+      "downloadStatus": "available",
+      "category": "客机"
     },
     {
       "id": "PM-113",
@@ -3323,7 +3435,8 @@
       ],
       "designer": "LiveryCraft / 社区重绘",
       "coverType": "real",
-      "downloadStatus": "available"
+      "downloadStatus": "available",
+      "category": "客机"
     },
     {
       "id": "PM-114",
@@ -3350,7 +3463,8 @@
       ],
       "designer": "LiveryCraft / 社区重绘",
       "coverType": "real",
-      "downloadStatus": "available"
+      "downloadStatus": "available",
+      "category": "客机"
     },
     {
       "id": "PM-115",
@@ -3377,7 +3491,8 @@
       ],
       "designer": "LiveryCraft / Jeferson Buitrago",
       "coverType": "real",
-      "downloadStatus": "available"
+      "downloadStatus": "available",
+      "category": "客机"
     },
     {
       "id": "PM-116",
@@ -3404,7 +3519,8 @@
       ],
       "designer": "LiveryCraft / 社区重绘",
       "coverType": "real",
-      "downloadStatus": "available"
+      "downloadStatus": "available",
+      "category": "客机"
     },
     {
       "id": "PM-117",
@@ -3431,7 +3547,8 @@
       ],
       "designer": "LiveryCraft / 社区重绘",
       "coverType": "real",
-      "downloadStatus": "available"
+      "downloadStatus": "available",
+      "category": "客机"
     },
     {
       "id": "PM-118",
@@ -3458,7 +3575,8 @@
       ],
       "designer": "LiveryCraft / Jeferson Buitrago",
       "coverType": "real",
-      "downloadStatus": "available"
+      "downloadStatus": "available",
+      "category": "客机"
     },
     {
       "id": "PM-119",
@@ -3485,7 +3603,8 @@
       ],
       "designer": "LiveryCraft / Jeferson Buitrago",
       "coverType": "real",
-      "downloadStatus": "available"
+      "downloadStatus": "available",
+      "category": "客机"
     },
     {
       "id": "PM-120",
@@ -3512,7 +3631,8 @@
       ],
       "designer": "LiveryCraft / 社区重绘",
       "coverType": "real",
-      "downloadStatus": "available"
+      "downloadStatus": "available",
+      "category": "客机"
     },
     {
       "id": "PM-121",
@@ -3539,7 +3659,8 @@
       ],
       "designer": "社区设计者",
       "coverType": "real",
-      "downloadStatus": "available"
+      "downloadStatus": "available",
+      "category": "客机"
     },
     {
       "id": "PM-122",
@@ -3566,7 +3687,8 @@
       ],
       "designer": "社区设计者",
       "coverType": "real",
-      "downloadStatus": "available"
+      "downloadStatus": "available",
+      "category": "客机"
     },
     {
       "id": "PM-123",
@@ -3593,7 +3715,8 @@
       ],
       "designer": "CityCraft / Mario Solorzano",
       "coverType": "real",
-      "downloadStatus": "available"
+      "downloadStatus": "available",
+      "category": "客机"
     },
     {
       "id": "PM-124",
@@ -3619,7 +3742,8 @@
         "1:72"
       ],
       "designer": "Papercraft Nony",
-      "coverType": "real"
+      "coverType": "real",
+      "category": "客机"
     },
     {
       "id": "PM-125",
@@ -3645,7 +3769,8 @@
         "1:72"
       ],
       "designer": "社区设计者",
-      "coverType": "real"
+      "coverType": "real",
+      "category": "客机"
     },
     {
       "id": "PM-126",
@@ -3672,7 +3797,8 @@
       ],
       "designer": "社区设计者",
       "coverType": "real",
-      "downloadStatus": "available"
+      "downloadStatus": "available",
+      "category": "客机"
     },
     {
       "id": "PM-127",
@@ -3699,7 +3825,8 @@
       ],
       "designer": "CityCraft / Mario Solorzano",
       "coverType": "real",
-      "downloadStatus": "available"
+      "downloadStatus": "available",
+      "category": "客机"
     },
     {
       "id": "PM-128",
@@ -3726,7 +3853,8 @@
       ],
       "designer": "社区设计者",
       "coverType": "real",
-      "downloadStatus": "unavailable"
+      "downloadStatus": "unavailable",
+      "category": "客机"
     },
     {
       "id": "PM-129",
@@ -3753,7 +3881,8 @@
       ],
       "designer": "CityCraft / Mario Solorzano",
       "coverType": "real",
-      "downloadStatus": "available"
+      "downloadStatus": "available",
+      "category": "客机"
     },
     {
       "id": "PM-130",
@@ -3780,7 +3909,8 @@
       ],
       "designer": "Canon Creative Park",
       "coverType": "real",
-      "downloadStatus": "available"
+      "downloadStatus": "available",
+      "category": "客机"
     },
     {
       "id": "PM-131",
@@ -3806,7 +3936,8 @@
         "1:100"
       ],
       "designer": "社区设计者",
-      "coverType": "real"
+      "coverType": "real",
+      "category": "客机"
     },
     {
       "id": "PM-132",
@@ -3832,7 +3963,8 @@
         "1:120"
       ],
       "designer": "社区设计者",
-      "coverType": "real"
+      "coverType": "real",
+      "category": "客机"
     },
     {
       "id": "PM-133",
@@ -3858,7 +3990,8 @@
         "1:120"
       ],
       "designer": "HermerCraft / 社区重绘",
-      "coverType": "real"
+      "coverType": "real",
+      "category": "货机"
     },
     {
       "id": "PM-134",
@@ -3884,7 +4017,8 @@
         "1:120"
       ],
       "designer": "HermerCraft / Edwin Rodríguez",
-      "coverType": "real"
+      "coverType": "real",
+      "category": "客机"
     },
     {
       "id": "PM-135",
@@ -3910,7 +4044,8 @@
         "1:120"
       ],
       "designer": "HermerCraft / Edwin Rodríguez",
-      "coverType": "real"
+      "coverType": "real",
+      "category": "客机"
     },
     {
       "id": "PM-136",
@@ -3936,7 +4071,8 @@
         "1:120"
       ],
       "designer": "HermerCraft / Edwin Rodríguez",
-      "coverType": "real"
+      "coverType": "real",
+      "category": "客机"
     },
     {
       "id": "PM-137",
@@ -3962,7 +4098,8 @@
         "1:120"
       ],
       "designer": "HermerCraft / Edwin Rodríguez",
-      "coverType": "real"
+      "coverType": "real",
+      "category": "客机"
     },
     {
       "id": "PM-138",
@@ -3988,7 +4125,8 @@
         "1:120"
       ],
       "designer": "HermerCraft / Edwin Rodríguez",
-      "coverType": "real"
+      "coverType": "real",
+      "category": "客机"
     },
     {
       "id": "PM-139",
@@ -4014,7 +4152,8 @@
         "1:120"
       ],
       "designer": "HermerCraft / Edwin Rodríguez",
-      "coverType": "real"
+      "coverType": "real",
+      "category": "客机"
     },
     {
       "id": "PM-140",
@@ -4040,7 +4179,8 @@
         "1:120"
       ],
       "designer": "HermerCraft / Edwin Rodríguez",
-      "coverType": "real"
+      "coverType": "real",
+      "category": "客机"
     },
     {
       "id": "PM-141",
@@ -4066,7 +4206,8 @@
         "1:120"
       ],
       "designer": "HermerCraft / Edwin Rodríguez",
-      "coverType": "real"
+      "coverType": "real",
+      "category": "客机"
     },
     {
       "id": "PM-142",
@@ -4092,7 +4233,8 @@
         "1:120"
       ],
       "designer": "HermerCraft / Edwin Rodríguez",
-      "coverType": "real"
+      "coverType": "real",
+      "category": "客机"
     },
     {
       "id": "PM-143",
@@ -4118,7 +4260,8 @@
         "1:120"
       ],
       "designer": "HermerCraft / Edwin Rodríguez",
-      "coverType": "real"
+      "coverType": "real",
+      "category": "公务机"
     },
     {
       "id": "PM-144",
@@ -4144,7 +4287,8 @@
         "1:120"
       ],
       "designer": "HermerCraft / Edwin Rodríguez",
-      "coverType": "real"
+      "coverType": "real",
+      "category": "客机"
     },
     {
       "id": "PM-145",
@@ -4170,7 +4314,8 @@
         "1:120"
       ],
       "designer": "HermerCraft / Edwin Rodríguez",
-      "coverType": "real"
+      "coverType": "real",
+      "category": "客机"
     },
     {
       "id": "PM-146",
@@ -4196,7 +4341,8 @@
         "1:120"
       ],
       "designer": "HermerCraft / Edwin Rodríguez",
-      "coverType": "real"
+      "coverType": "real",
+      "category": "客机"
     },
     {
       "id": "PM-147",
@@ -4222,7 +4368,8 @@
         "1:120"
       ],
       "designer": "HermerCraft / Edwin Rodríguez",
-      "coverType": "real"
+      "coverType": "real",
+      "category": "客机"
     },
     {
       "id": "PM-148",
@@ -4248,7 +4395,8 @@
         "1:120"
       ],
       "designer": "HermerCraft / Edwin Rodríguez",
-      "coverType": "real"
+      "coverType": "real",
+      "category": "客机"
     },
     {
       "id": "PM-149",
@@ -4274,7 +4422,8 @@
         "1:120"
       ],
       "designer": "HermerCraft / Edwin Rodríguez",
-      "coverType": "real"
+      "coverType": "real",
+      "category": "客机"
     },
     {
       "id": "PM-150",
@@ -4300,7 +4449,8 @@
         "1:120"
       ],
       "designer": "HermerCraft / Edwin Rodríguez",
-      "coverType": "real"
+      "coverType": "real",
+      "category": "客机"
     },
     {
       "id": "PM-151",
@@ -4326,7 +4476,8 @@
         "1:120"
       ],
       "designer": "HermerCraft / Edwin Rodríguez",
-      "coverType": "real"
+      "coverType": "real",
+      "category": "客机"
     },
     {
       "id": "PM-152",
@@ -4352,7 +4503,8 @@
         "1:120"
       ],
       "designer": "HermerCraft / Edwin Rodríguez",
-      "coverType": "real"
+      "coverType": "real",
+      "category": "客机"
     },
     {
       "id": "PM-153",
@@ -4378,7 +4530,8 @@
         "1:120"
       ],
       "designer": "HermerCraft / Edwin Rodríguez",
-      "coverType": "real"
+      "coverType": "real",
+      "category": "客机"
     },
     {
       "id": "PM-154",
@@ -4404,7 +4557,8 @@
         "1:120"
       ],
       "designer": "HermerCraft / Edwin Rodríguez",
-      "coverType": "real"
+      "coverType": "real",
+      "category": "客机"
     },
     {
       "id": "PM-155",
@@ -4430,7 +4584,8 @@
         "1:120"
       ],
       "designer": "HermerCraft / Edwin Rodríguez",
-      "coverType": "real"
+      "coverType": "real",
+      "category": "客机"
     },
     {
       "id": "PM-156",
@@ -4456,7 +4611,8 @@
         "1:120"
       ],
       "designer": "HermerCraft / Edwin Rodríguez",
-      "coverType": "real"
+      "coverType": "real",
+      "category": "客机"
     },
     {
       "id": "PM-157",
@@ -4482,7 +4638,8 @@
         "1:120"
       ],
       "designer": "HermerCraft / Edwin Rodríguez",
-      "coverType": "real"
+      "coverType": "real",
+      "category": "客机"
     },
     {
       "id": "PM-158",
@@ -4508,7 +4665,8 @@
         "1:120"
       ],
       "designer": "HermerCraft / Edwin Rodríguez",
-      "coverType": "real"
+      "coverType": "real",
+      "category": "客机"
     },
     {
       "id": "PM-159",
@@ -4534,7 +4692,8 @@
         "1:120"
       ],
       "designer": "HermerCraft / Edwin Rodríguez",
-      "coverType": "real"
+      "coverType": "real",
+      "category": "客机"
     },
     {
       "id": "PM-160",
@@ -4560,7 +4719,8 @@
         "1:120"
       ],
       "designer": "HermerCraft / Edwin Rodríguez",
-      "coverType": "real"
+      "coverType": "real",
+      "category": "客机"
     },
     {
       "id": "PM-161",
@@ -4586,7 +4746,8 @@
         "1:120"
       ],
       "designer": "HermerCraft / Edwin Rodríguez",
-      "coverType": "real"
+      "coverType": "real",
+      "category": "客机"
     },
     {
       "id": "PM-162",
@@ -4612,7 +4773,8 @@
         "1:120"
       ],
       "designer": "HermerCraft / Edwin Rodríguez",
-      "coverType": "real"
+      "coverType": "real",
+      "category": "客机"
     },
     {
       "id": "PM-163",
@@ -4639,7 +4801,8 @@
       ],
       "designer": "HermerCraft / Edwin Rodríguez",
       "coverType": "real",
-      "downloadStatus": "unavailable"
+      "downloadStatus": "unavailable",
+      "category": "客机"
     },
     {
       "id": "PM-164",
@@ -4665,7 +4828,8 @@
         "1:120"
       ],
       "designer": "HermerCraft / Edwin Rodríguez",
-      "coverType": "real"
+      "coverType": "real",
+      "category": "客机"
     },
     {
       "id": "PM-165",
@@ -4691,7 +4855,8 @@
         "1:120"
       ],
       "designer": "HermerCraft / Edwin Rodríguez",
-      "coverType": "real"
+      "coverType": "real",
+      "category": "客机"
     },
     {
       "id": "PM-166",
@@ -4717,7 +4882,8 @@
         "1:120"
       ],
       "designer": "HermerCraft / 社区重绘",
-      "coverType": "real"
+      "coverType": "real",
+      "category": "客机"
     },
     {
       "id": "PM-167",
@@ -4743,7 +4909,8 @@
         "1:120"
       ],
       "designer": "HermerCraft / Edwin Rodríguez",
-      "coverType": "real"
+      "coverType": "real",
+      "category": "客机"
     },
     {
       "id": "PM-168",
@@ -4769,7 +4936,8 @@
         "1:120"
       ],
       "designer": "HermerCraft / Edwin Rodríguez",
-      "coverType": "real"
+      "coverType": "real",
+      "category": "客机"
     },
     {
       "id": "PM-169",
@@ -4796,7 +4964,8 @@
       ],
       "designer": "HermerCraft / Edwin Rodríguez",
       "coverType": "real",
-      "downloadStatus": "unavailable"
+      "downloadStatus": "unavailable",
+      "category": "客机"
     },
     {
       "id": "PM-170",
@@ -4822,7 +4991,8 @@
         "1:120"
       ],
       "designer": "HermerCraft / Edwin Rodríguez",
-      "coverType": "real"
+      "coverType": "real",
+      "category": "客机"
     },
     {
       "id": "PM-171",
@@ -4848,7 +5018,8 @@
         "1:120"
       ],
       "designer": "HermerCraft / Edwin Rodríguez",
-      "coverType": "real"
+      "coverType": "real",
+      "category": "客机"
     },
     {
       "id": "PM-172",
@@ -4874,7 +5045,8 @@
         "1:120"
       ],
       "designer": "HermerCraft / 社区重绘",
-      "coverType": "real"
+      "coverType": "real",
+      "category": "客机"
     },
     {
       "id": "PM-173",
@@ -4900,7 +5072,8 @@
         "1:120"
       ],
       "designer": "HermerCraft / Edwin Rodríguez",
-      "coverType": "real"
+      "coverType": "real",
+      "category": "客机"
     },
     {
       "id": "PM-174",
@@ -4926,7 +5099,8 @@
         "1:120"
       ],
       "designer": "CityCraft / Mario Solorzano",
-      "coverType": "real"
+      "coverType": "real",
+      "category": "客机"
     },
     {
       "id": "PM-175",
@@ -4952,7 +5126,8 @@
         "1:120"
       ],
       "designer": "CityCraft / Mario Solorzano",
-      "coverType": "real"
+      "coverType": "real",
+      "category": "客机"
     },
     {
       "id": "PM-176",
@@ -4978,7 +5153,8 @@
         "1:120"
       ],
       "designer": "HermerCraft / 社区重绘",
-      "coverType": "real"
+      "coverType": "real",
+      "category": "客机"
     },
     {
       "id": "PM-177",
@@ -5004,7 +5180,8 @@
         "1:120"
       ],
       "designer": "HermerCraft / Edwin Rodríguez",
-      "coverType": "real"
+      "coverType": "real",
+      "category": "客机"
     },
     {
       "id": "PM-178",
@@ -5031,7 +5208,8 @@
         "重复副本"
       ],
       "designer": "HermerCraft / Edwin Rodríguez",
-      "coverType": "real"
+      "coverType": "real",
+      "category": "客机"
     },
     {
       "id": "PM-179",
@@ -5057,7 +5235,8 @@
         "1:120"
       ],
       "designer": "HermerCraft / 社区重绘",
-      "coverType": "real"
+      "coverType": "real",
+      "category": "客机"
     },
     {
       "id": "PM-180",
@@ -5083,7 +5262,8 @@
         "1:120"
       ],
       "designer": "HermerCraft / 社区重绘",
-      "coverType": "real"
+      "coverType": "real",
+      "category": "客机"
     },
     {
       "id": "PM-181",
@@ -5109,7 +5289,8 @@
         "1:120"
       ],
       "designer": "HermerCraft / Edwin Rodríguez",
-      "coverType": "real"
+      "coverType": "real",
+      "category": "客机"
     },
     {
       "id": "PM-182",
@@ -5135,7 +5316,8 @@
         "1:120"
       ],
       "designer": "CityCraft / Mario Solorzano",
-      "coverType": "real"
+      "coverType": "real",
+      "category": "客机"
     },
     {
       "id": "PM-183",
@@ -5161,7 +5343,8 @@
         "1:120"
       ],
       "designer": "HermerCraft / 社区重绘",
-      "coverType": "real"
+      "coverType": "real",
+      "category": "客机"
     },
     {
       "id": "PM-184",
@@ -5187,7 +5370,8 @@
         "1:120"
       ],
       "designer": "HermerCraft / Edwin Rodríguez",
-      "coverType": "real"
+      "coverType": "real",
+      "category": "客机"
     },
     {
       "id": "PM-185",
@@ -5214,7 +5398,8 @@
       ],
       "designer": "社区设计者",
       "coverType": "real",
-      "downloadStatus": "available"
+      "downloadStatus": "available",
+      "category": "客机"
     },
     {
       "id": "PM-186",
@@ -5240,7 +5425,8 @@
         "1:120"
       ],
       "designer": "CityCraft / Mario Solorzano",
-      "coverType": "blueprint"
+      "coverType": "blueprint",
+      "category": "客机"
     },
     {
       "id": "PM-187",
@@ -5267,7 +5453,8 @@
       ],
       "designer": "社区设计者",
       "coverType": "real",
-      "downloadStatus": "available"
+      "downloadStatus": "available",
+      "category": "客机"
     },
     {
       "id": "PM-188",
@@ -5294,7 +5481,8 @@
       ],
       "designer": "CityCraft / Mario Solorzano",
       "coverType": "real",
-      "downloadStatus": "available"
+      "downloadStatus": "available",
+      "category": "客机"
     },
     {
       "id": "PM-189",
@@ -5321,7 +5509,8 @@
       ],
       "designer": "社区设计者",
       "coverType": "real",
-      "downloadStatus": "available"
+      "downloadStatus": "available",
+      "category": "客机"
     },
     {
       "id": "PM-190",
@@ -5347,7 +5536,8 @@
         "1:120"
       ],
       "designer": "Canon Creative Park",
-      "coverType": "real"
+      "coverType": "real",
+      "category": "客机"
     },
     {
       "id": "PM-191",
@@ -5373,7 +5563,8 @@
         "1:144"
       ],
       "designer": "社区设计者",
-      "coverType": "real"
+      "coverType": "real",
+      "category": "客机"
     },
     {
       "id": "PM-192",
@@ -5399,7 +5590,8 @@
         "1:144"
       ],
       "designer": "Canon Creative Park",
-      "coverType": "real"
+      "coverType": "real",
+      "category": "客机"
     },
     {
       "id": "PM-193",
@@ -5425,7 +5617,8 @@
         "1:120"
       ],
       "designer": "Canon Creative Park",
-      "coverType": "real"
+      "coverType": "real",
+      "category": "客机"
     },
     {
       "id": "PM-194",
@@ -5451,7 +5644,8 @@
         "1:120"
       ],
       "designer": "Canon Creative Park",
-      "coverType": "real"
+      "coverType": "real",
+      "category": "客机"
     },
     {
       "id": "PM-195",
@@ -5477,7 +5671,8 @@
         "1:50"
       ],
       "designer": "社区设计者",
-      "coverType": "real"
+      "coverType": "real",
+      "category": "客机"
     },
     {
       "id": "PM-196",
@@ -5503,7 +5698,8 @@
         "1:120"
       ],
       "designer": "Canon Creative Park",
-      "coverType": "real"
+      "coverType": "real",
+      "category": "客机"
     },
     {
       "id": "PM-197",
@@ -5530,7 +5726,8 @@
       ],
       "designer": "社区设计者",
       "coverType": "real",
-      "downloadStatus": "unavailable"
+      "downloadStatus": "unavailable",
+      "category": "货机"
     },
     {
       "id": "PM-198",
@@ -5557,7 +5754,8 @@
       ],
       "designer": "Canon Creative Park",
       "coverType": "real",
-      "downloadStatus": "available"
+      "downloadStatus": "available",
+      "category": "客机"
     },
     {
       "id": "PM-199",
@@ -5583,7 +5781,8 @@
         "1:120"
       ],
       "designer": "社区设计者",
-      "coverType": "real"
+      "coverType": "real",
+      "category": "客机"
     },
     {
       "id": "PM-200",
@@ -5610,7 +5809,8 @@
       ],
       "designer": "Canon Creative Park",
       "coverType": "real",
-      "downloadStatus": "available"
+      "downloadStatus": "available",
+      "category": "客机"
     },
     {
       "id": "PM-201",
@@ -5637,7 +5837,8 @@
       ],
       "designer": "Papercraft Nony",
       "coverType": "placeholder",
-      "downloadStatus": "unavailable"
+      "downloadStatus": "unavailable",
+      "category": "其他"
     },
     {
       "id": "PM-202",
@@ -5664,7 +5865,8 @@
       ],
       "designer": "HermerCraft / Edwin Rodríguez",
       "coverType": "real",
-      "downloadStatus": "available"
+      "downloadStatus": "available",
+      "category": "客机"
     },
     {
       "id": "PM-203",
@@ -5691,7 +5893,8 @@
       ],
       "designer": "CityCraft / Mario Solorzano",
       "coverType": "real",
-      "downloadStatus": "available"
+      "downloadStatus": "available",
+      "category": "客机"
     },
     {
       "id": "PM-204",
@@ -5718,7 +5921,8 @@
       ],
       "designer": "HermerCraft / Edwin Rodríguez",
       "coverType": "real",
-      "downloadStatus": "available"
+      "downloadStatus": "available",
+      "category": "客机"
     },
     {
       "id": "PM-205",
@@ -5745,7 +5949,8 @@
       ],
       "designer": "HermerCraft / Edwin Rodríguez",
       "coverType": "blueprint",
-      "downloadStatus": "available"
+      "downloadStatus": "available",
+      "category": "客机"
     },
     {
       "id": "PM-206",
@@ -5772,7 +5977,8 @@
       ],
       "designer": "HermerCraft / Edwin Rodríguez",
       "coverType": "real",
-      "downloadStatus": "available"
+      "downloadStatus": "available",
+      "category": "客机"
     },
     {
       "id": "PM-207",
@@ -5799,7 +6005,8 @@
       ],
       "designer": "HermerCraft / Edwin Rodríguez",
       "coverType": "real",
-      "downloadStatus": "available"
+      "downloadStatus": "available",
+      "category": "客机"
     },
     {
       "id": "PM-208",
@@ -5826,7 +6033,8 @@
       ],
       "designer": "CityCraft / Mario Solorzano",
       "coverType": "real",
-      "downloadStatus": "available"
+      "downloadStatus": "available",
+      "category": "客机"
     },
     {
       "id": "PM-209",
@@ -5853,7 +6061,8 @@
       ],
       "designer": "CityCraft / Mario Solorzano",
       "coverType": "real",
-      "downloadStatus": "available"
+      "downloadStatus": "available",
+      "category": "客机"
     },
     {
       "id": "PM-210",
@@ -5880,7 +6089,8 @@
       ],
       "designer": "CityCraft / Mario Solorzano",
       "coverType": "real",
-      "downloadStatus": "available"
+      "downloadStatus": "available",
+      "category": "客机"
     },
     {
       "id": "PM-211",
@@ -5907,7 +6117,8 @@
       ],
       "designer": "HermerCraft / Edwin Rodríguez",
       "coverType": "real",
-      "downloadStatus": "available"
+      "downloadStatus": "available",
+      "category": "货机"
     },
     {
       "id": "PM-212",
@@ -5934,7 +6145,8 @@
       ],
       "designer": "HermerCraft / Edwin Rodríguez",
       "coverType": "real",
-      "downloadStatus": "available"
+      "downloadStatus": "available",
+      "category": "货机"
     },
     {
       "id": "PM-213",
@@ -5961,7 +6173,8 @@
       ],
       "designer": "CityCraft / Mario Solorzano",
       "coverType": "real",
-      "downloadStatus": "available"
+      "downloadStatus": "available",
+      "category": "货机"
     },
     {
       "id": "PM-214",
@@ -5988,7 +6201,8 @@
       ],
       "designer": "HermerCraft / Edwin Rodríguez",
       "coverType": "real",
-      "downloadStatus": "available"
+      "downloadStatus": "available",
+      "category": "货机"
     },
     {
       "id": "PM-215",
@@ -6015,7 +6229,8 @@
       ],
       "designer": "社区设计者",
       "coverType": "real",
-      "downloadStatus": "unavailable"
+      "downloadStatus": "unavailable",
+      "category": "客机"
     },
     {
       "id": "PM-216",
@@ -6041,7 +6256,8 @@
         "1:72"
       ],
       "designer": "社区设计者",
-      "coverType": "real"
+      "coverType": "real",
+      "category": "客机"
     },
     {
       "id": "PM-217",
@@ -6068,7 +6284,8 @@
       ],
       "designer": "Bagas Ramadhani",
       "coverType": "real",
-      "downloadStatus": "unavailable"
+      "downloadStatus": "unavailable",
+      "category": "客机"
     },
     {
       "id": "PM-218",
@@ -6095,7 +6312,8 @@
         "重复副本"
       ],
       "designer": "社区设计者",
-      "coverType": "real"
+      "coverType": "real",
+      "category": "客机"
     },
     {
       "id": "PM-219",
@@ -6121,7 +6339,8 @@
         "1:120"
       ],
       "designer": "HermerCraft / Edwin Rodríguez",
-      "coverType": "real"
+      "coverType": "real",
+      "category": "客机"
     },
     {
       "id": "PM-220",
@@ -6147,7 +6366,8 @@
         "1:120"
       ],
       "designer": "HermerCraft / Edwin Rodríguez",
-      "coverType": "real"
+      "coverType": "real",
+      "category": "客机"
     },
     {
       "id": "PM-221",
@@ -6173,7 +6393,8 @@
         "1:120"
       ],
       "designer": "HermerCraft / Edwin Rodríguez",
-      "coverType": "real"
+      "coverType": "real",
+      "category": "客机"
     },
     {
       "id": "PM-222",
@@ -6199,7 +6420,8 @@
         "1:120"
       ],
       "designer": "HermerCraft / Edwin Rodríguez",
-      "coverType": "real"
+      "coverType": "real",
+      "category": "客机"
     },
     {
       "id": "PM-223",
@@ -6225,7 +6447,8 @@
         "1:120"
       ],
       "designer": "HermerCraft / Edwin Rodríguez",
-      "coverType": "real"
+      "coverType": "real",
+      "category": "客机"
     },
     {
       "id": "PM-224",
@@ -6251,7 +6474,8 @@
         "1:120"
       ],
       "designer": "HermerCraft / Edwin Rodríguez",
-      "coverType": "real"
+      "coverType": "real",
+      "category": "客机"
     },
     {
       "id": "PM-225",
@@ -6277,7 +6501,8 @@
         "1:120"
       ],
       "designer": "HermerCraft / 社区重绘",
-      "coverType": "real"
+      "coverType": "real",
+      "category": "客机"
     },
     {
       "id": "PM-226",
@@ -6303,7 +6528,8 @@
         "1:120"
       ],
       "designer": "HermerCraft / Edwin Rodríguez",
-      "coverType": "real"
+      "coverType": "real",
+      "category": "客机"
     },
     {
       "id": "PM-227",
@@ -6329,7 +6555,8 @@
         "1:120"
       ],
       "designer": "HermerCraft / Edwin Rodríguez",
-      "coverType": "real"
+      "coverType": "real",
+      "category": "客机"
     },
     {
       "id": "PM-228",
@@ -6355,7 +6582,8 @@
         "1:120"
       ],
       "designer": "HermerCraft / Edwin Rodríguez",
-      "coverType": "real"
+      "coverType": "real",
+      "category": "客机"
     },
     {
       "id": "PM-229",
@@ -6381,7 +6609,8 @@
         "1:120"
       ],
       "designer": "HermerCraft / Edwin Rodríguez",
-      "coverType": "real"
+      "coverType": "real",
+      "category": "客机"
     },
     {
       "id": "PM-230",
@@ -6408,7 +6637,8 @@
       ],
       "designer": "HermerCraft / Edwin Rodríguez",
       "coverType": "real",
-      "downloadStatus": "unavailable"
+      "downloadStatus": "unavailable",
+      "category": "客机"
     },
     {
       "id": "PM-231",
@@ -6434,7 +6664,8 @@
         "1:120"
       ],
       "designer": "HermerCraft / Edwin Rodríguez",
-      "coverType": "real"
+      "coverType": "real",
+      "category": "客机"
     },
     {
       "id": "PM-232",
@@ -6460,7 +6691,8 @@
         "1:120"
       ],
       "designer": "HermerCraft / Edwin Rodríguez",
-      "coverType": "real"
+      "coverType": "real",
+      "category": "客机"
     },
     {
       "id": "PM-233",
@@ -6486,7 +6718,8 @@
         "1:120"
       ],
       "designer": "HermerCraft / Edwin Rodríguez",
-      "coverType": "real"
+      "coverType": "real",
+      "category": "客机"
     },
     {
       "id": "PM-234",
@@ -6512,7 +6745,8 @@
         "1:120"
       ],
       "designer": "HermerCraft / Edwin Rodríguez",
-      "coverType": "real"
+      "coverType": "real",
+      "category": "客机"
     },
     {
       "id": "PM-235",
@@ -6539,7 +6773,8 @@
       ],
       "designer": "HermerCraft / Edwin Rodríguez",
       "coverType": "real",
-      "downloadStatus": "unavailable"
+      "downloadStatus": "unavailable",
+      "category": "客机"
     },
     {
       "id": "PM-236",
@@ -6565,7 +6800,8 @@
         "1:120"
       ],
       "designer": "HermerCraft / Edwin Rodríguez",
-      "coverType": "real"
+      "coverType": "real",
+      "category": "客机"
     },
     {
       "id": "PM-237",
@@ -6591,7 +6827,8 @@
         "1:120"
       ],
       "designer": "HermerCraft / Edwin Rodríguez",
-      "coverType": "real"
+      "coverType": "real",
+      "category": "客机"
     },
     {
       "id": "PM-238",
@@ -6618,7 +6855,8 @@
       ],
       "designer": "HermerCraft / Edwin Rodríguez",
       "coverType": "real",
-      "downloadStatus": "unavailable"
+      "downloadStatus": "unavailable",
+      "category": "客机"
     },
     {
       "id": "PM-239",
@@ -6644,7 +6882,8 @@
         "1:120"
       ],
       "designer": "HermerCraft / Edwin Rodríguez",
-      "coverType": "real"
+      "coverType": "real",
+      "category": "客机"
     },
     {
       "id": "PM-240",
@@ -6670,7 +6909,8 @@
         "1:120"
       ],
       "designer": "HermerCraft / Edwin Rodríguez",
-      "coverType": "real"
+      "coverType": "real",
+      "category": "客机"
     },
     {
       "id": "PM-241",
@@ -6696,7 +6936,8 @@
         "1:120"
       ],
       "designer": "HermerCraft / Edwin Rodríguez",
-      "coverType": "real"
+      "coverType": "real",
+      "category": "客机"
     },
     {
       "id": "PM-242",
@@ -6722,7 +6963,8 @@
         "1:120"
       ],
       "designer": "HermerCraft / Edwin Rodríguez",
-      "coverType": "real"
+      "coverType": "real",
+      "category": "客机"
     },
     {
       "id": "PM-243",
@@ -6748,7 +6990,8 @@
         "1:120"
       ],
       "designer": "HermerCraft / Edwin Rodríguez",
-      "coverType": "real"
+      "coverType": "real",
+      "category": "客机"
     },
     {
       "id": "PM-244",
@@ -6774,7 +7017,8 @@
         "1:120"
       ],
       "designer": "HermerCraft / Edwin Rodríguez",
-      "coverType": "real"
+      "coverType": "real",
+      "category": "客机"
     },
     {
       "id": "PM-245",
@@ -6800,7 +7044,8 @@
         "1:120"
       ],
       "designer": "HermerCraft / Edwin Rodríguez",
-      "coverType": "real"
+      "coverType": "real",
+      "category": "客机"
     },
     {
       "id": "PM-246",
@@ -6826,7 +7071,8 @@
         "1:120"
       ],
       "designer": "CityCraft / Mario Solorzano",
-      "coverType": "real"
+      "coverType": "real",
+      "category": "客机"
     },
     {
       "id": "PM-247",
@@ -6852,7 +7098,8 @@
         "1:120"
       ],
       "designer": "HermerCraft / Edwin Rodríguez",
-      "coverType": "real"
+      "coverType": "real",
+      "category": "客机"
     },
     {
       "id": "PM-248",
@@ -6878,7 +7125,8 @@
         "1:120"
       ],
       "designer": "HermerCraft / Edwin Rodríguez",
-      "coverType": "real"
+      "coverType": "real",
+      "category": "客机"
     },
     {
       "id": "PM-249",
@@ -6904,7 +7152,8 @@
         "1:120"
       ],
       "designer": "HermerCraft / Edwin Rodríguez",
-      "coverType": "real"
+      "coverType": "real",
+      "category": "客机"
     },
     {
       "id": "PM-250",
@@ -6930,7 +7179,8 @@
         "1:120"
       ],
       "designer": "HermerCraft / Edwin Rodríguez",
-      "coverType": "real"
+      "coverType": "real",
+      "category": "客机"
     },
     {
       "id": "PM-251",
@@ -6956,7 +7206,8 @@
         "1:120"
       ],
       "designer": "CityCraft / Mario Solorzano",
-      "coverType": "real"
+      "coverType": "real",
+      "category": "客机"
     },
     {
       "id": "PM-252",
@@ -6982,7 +7233,8 @@
         "1:120"
       ],
       "designer": "HermerCraft / 社区重绘",
-      "coverType": "real"
+      "coverType": "real",
+      "category": "客机"
     },
     {
       "id": "PM-253",
@@ -7008,7 +7260,8 @@
         "1:120"
       ],
       "designer": "HermerCraft / Edwin Rodríguez",
-      "coverType": "real"
+      "coverType": "real",
+      "category": "客机"
     },
     {
       "id": "PM-254",
@@ -7034,7 +7287,8 @@
         "1:120"
       ],
       "designer": "HermerCraft / Edwin Rodríguez",
-      "coverType": "real"
+      "coverType": "real",
+      "category": "客机"
     },
     {
       "id": "PM-255",
@@ -7060,7 +7314,8 @@
         "1:120"
       ],
       "designer": "HermerCraft / Edwin Rodríguez",
-      "coverType": "real"
+      "coverType": "real",
+      "category": "客机"
     },
     {
       "id": "PM-256",
@@ -7086,7 +7341,8 @@
         "1:120"
       ],
       "designer": "HermerCraft / Edwin Rodríguez",
-      "coverType": "real"
+      "coverType": "real",
+      "category": "客机"
     },
     {
       "id": "PM-257",
@@ -7112,7 +7368,8 @@
         "1:120"
       ],
       "designer": "HermerCraft / Edwin Rodríguez",
-      "coverType": "real"
+      "coverType": "real",
+      "category": "货机"
     },
     {
       "id": "PM-258",
@@ -7138,7 +7395,8 @@
         "1:120"
       ],
       "designer": "HermerCraft / Edwin Rodríguez",
-      "coverType": "real"
+      "coverType": "real",
+      "category": "货机"
     },
     {
       "id": "PM-259",
@@ -7164,7 +7422,8 @@
         "1:120"
       ],
       "designer": "HermerCraft / Edwin Rodríguez",
-      "coverType": "real"
+      "coverType": "real",
+      "category": "货机"
     },
     {
       "id": "PM-260",
@@ -7190,7 +7449,8 @@
         "1:120"
       ],
       "designer": "HermerCraft / Edwin Rodríguez",
-      "coverType": "real"
+      "coverType": "real",
+      "category": "货机"
     },
     {
       "id": "PM-261",
@@ -7216,7 +7476,8 @@
         "1:120"
       ],
       "designer": "HermerCraft / 社区重绘",
-      "coverType": "real"
+      "coverType": "real",
+      "category": "货机"
     },
     {
       "id": "PM-262",
@@ -7243,7 +7504,8 @@
       ],
       "designer": "HermerCraft / Edwin Rodríguez",
       "coverType": "real",
-      "downloadStatus": "unavailable"
+      "downloadStatus": "unavailable",
+      "category": "货机"
     },
     {
       "id": "PM-263",
@@ -7269,7 +7531,8 @@
         "1:120"
       ],
       "designer": "HermerCraft / 社区重绘",
-      "coverType": "real"
+      "coverType": "real",
+      "category": "客机"
     },
     {
       "id": "PM-264",
@@ -7295,7 +7558,8 @@
         "1:120"
       ],
       "designer": "HermerCraft / Edwin Rodríguez",
-      "coverType": "real"
+      "coverType": "real",
+      "category": "客机"
     },
     {
       "id": "PM-265",
@@ -7321,7 +7585,8 @@
         "1:120"
       ],
       "designer": "HermerCraft / Edwin Rodríguez",
-      "coverType": "real"
+      "coverType": "real",
+      "category": "客机"
     },
     {
       "id": "PM-266",
@@ -7347,7 +7612,8 @@
         "1:120"
       ],
       "designer": "HermerCraft / Edwin Rodríguez",
-      "coverType": "real"
+      "coverType": "real",
+      "category": "客机"
     },
     {
       "id": "PM-267",
@@ -7373,7 +7639,8 @@
         "1:120"
       ],
       "designer": "HermerCraft / Edwin Rodríguez",
-      "coverType": "real"
+      "coverType": "real",
+      "category": "客机"
     },
     {
       "id": "PM-268",
@@ -7399,7 +7666,8 @@
         "1:120"
       ],
       "designer": "HermerCraft / 社区重绘",
-      "coverType": "real"
+      "coverType": "real",
+      "category": "客机"
     },
     {
       "id": "PM-269",
@@ -7425,7 +7693,8 @@
         "1:120"
       ],
       "designer": "CityCraft / Mario Solorzano",
-      "coverType": "real"
+      "coverType": "real",
+      "category": "客机"
     },
     {
       "id": "PM-270",
@@ -7451,7 +7720,8 @@
         "1:120"
       ],
       "designer": "HermerCraft / Edwin Rodríguez",
-      "coverType": "real"
+      "coverType": "real",
+      "category": "客机"
     },
     {
       "id": "PM-271",
@@ -7477,7 +7747,8 @@
         "1:120"
       ],
       "designer": "HermerCraft / 社区重绘",
-      "coverType": "real"
+      "coverType": "real",
+      "category": "客机"
     },
     {
       "id": "PM-272",
@@ -7503,7 +7774,8 @@
         "1:120"
       ],
       "designer": "HermerCraft / Edwin Rodríguez",
-      "coverType": "real"
+      "coverType": "real",
+      "category": "客机"
     },
     {
       "id": "PM-273",
@@ -7529,7 +7801,8 @@
         "1:120"
       ],
       "designer": "HermerCraft / Edwin Rodríguez",
-      "coverType": "real"
+      "coverType": "real",
+      "category": "客机"
     },
     {
       "id": "PM-274",
@@ -7555,7 +7828,8 @@
         "1:120"
       ],
       "designer": "HermerCraft / Edwin Rodríguez",
-      "coverType": "real"
+      "coverType": "real",
+      "category": "客机"
     },
     {
       "id": "PM-275",
@@ -7581,7 +7855,8 @@
         "1:120"
       ],
       "designer": "HermerCraft / Edwin Rodríguez",
-      "coverType": "real"
+      "coverType": "real",
+      "category": "客机"
     },
     {
       "id": "PM-276",
@@ -7607,7 +7882,8 @@
         "1:120"
       ],
       "designer": "HermerCraft / Edwin Rodríguez",
-      "coverType": "real"
+      "coverType": "real",
+      "category": "客机"
     },
     {
       "id": "PM-277",
@@ -7633,7 +7909,8 @@
         "1:120"
       ],
       "designer": "HermerCraft / Edwin Rodríguez",
-      "coverType": "real"
+      "coverType": "real",
+      "category": "公务机"
     },
     {
       "id": "PM-278",
@@ -7659,7 +7936,8 @@
         "1:120"
       ],
       "designer": "HermerCraft / Edwin Rodríguez",
-      "coverType": "real"
+      "coverType": "real",
+      "category": "客机"
     },
     {
       "id": "PM-279",
@@ -7685,7 +7963,8 @@
         "1:120"
       ],
       "designer": "HermerCraft / Edwin Rodríguez",
-      "coverType": "real"
+      "coverType": "real",
+      "category": "客机"
     },
     {
       "id": "PM-280",
@@ -7711,7 +7990,8 @@
         "1:120"
       ],
       "designer": "HermerCraft / 社区重绘",
-      "coverType": "real"
+      "coverType": "real",
+      "category": "客机"
     },
     {
       "id": "PM-281",
@@ -7737,7 +8017,8 @@
         "1:120"
       ],
       "designer": "HermerCraft / 社区重绘",
-      "coverType": "real"
+      "coverType": "real",
+      "category": "客机"
     },
     {
       "id": "PM-282",
@@ -7763,7 +8044,8 @@
         "1:120"
       ],
       "designer": "HermerCraft / Edwin Rodríguez",
-      "coverType": "real"
+      "coverType": "real",
+      "category": "客机"
     },
     {
       "id": "PM-283",
@@ -7789,7 +8071,8 @@
         "1:120"
       ],
       "designer": "HermerCraft / Edwin Rodríguez",
-      "coverType": "real"
+      "coverType": "real",
+      "category": "客机"
     },
     {
       "id": "PM-284",
@@ -7815,7 +8098,8 @@
         "1:120"
       ],
       "designer": "HermerCraft / Edwin Rodríguez",
-      "coverType": "real"
+      "coverType": "real",
+      "category": "客机"
     },
     {
       "id": "PM-285",
@@ -7841,7 +8125,8 @@
         "1:120"
       ],
       "designer": "HermerCraft / Edwin Rodríguez",
-      "coverType": "real"
+      "coverType": "real",
+      "category": "客机"
     },
     {
       "id": "PM-286",
@@ -7867,7 +8152,8 @@
         "1:120"
       ],
       "designer": "HermerCraft / Edwin Rodríguez",
-      "coverType": "real"
+      "coverType": "real",
+      "category": "客机"
     },
     {
       "id": "PM-287",
@@ -7893,7 +8179,8 @@
         "1:120"
       ],
       "designer": "HermerCraft / Edwin Rodríguez",
-      "coverType": "real"
+      "coverType": "real",
+      "category": "客机"
     },
     {
       "id": "PM-288",
@@ -7919,7 +8206,8 @@
         "1:120"
       ],
       "designer": "HermerCraft / 社区重绘",
-      "coverType": "real"
+      "coverType": "real",
+      "category": "客机"
     },
     {
       "id": "PM-289",
@@ -7945,7 +8233,8 @@
         "1:120"
       ],
       "designer": "HermerCraft / Edwin Rodríguez",
-      "coverType": "real"
+      "coverType": "real",
+      "category": "客机"
     },
     {
       "id": "PM-290",
@@ -7971,7 +8260,8 @@
         "1:120"
       ],
       "designer": "HermerCraft / Edwin Rodríguez",
-      "coverType": "real"
+      "coverType": "real",
+      "category": "客机"
     },
     {
       "id": "PM-291",
@@ -7997,7 +8287,8 @@
         "1:120"
       ],
       "designer": "HermerCraft / Edwin Rodríguez",
-      "coverType": "real"
+      "coverType": "real",
+      "category": "客机"
     },
     {
       "id": "PM-292",
@@ -8023,7 +8314,8 @@
         "1:120"
       ],
       "designer": "HermerCraft / Edwin Rodríguez",
-      "coverType": "real"
+      "coverType": "real",
+      "category": "客机"
     },
     {
       "id": "PM-293",
@@ -8049,7 +8341,8 @@
         "1:120"
       ],
       "designer": "HermerCraft / Edwin Rodríguez",
-      "coverType": "real"
+      "coverType": "real",
+      "category": "客机"
     },
     {
       "id": "PM-294",
@@ -8075,7 +8368,8 @@
         "1:120"
       ],
       "designer": "HermerCraft / Edwin Rodríguez",
-      "coverType": "real"
+      "coverType": "real",
+      "category": "客机"
     },
     {
       "id": "PM-295",
@@ -8101,7 +8395,8 @@
         "1:120"
       ],
       "designer": "HermerCraft / Edwin Rodríguez",
-      "coverType": "real"
+      "coverType": "real",
+      "category": "客机"
     },
     {
       "id": "PM-296",
@@ -8127,7 +8422,8 @@
         "1:120"
       ],
       "designer": "HermerCraft / Edwin Rodríguez",
-      "coverType": "real"
+      "coverType": "real",
+      "category": "客机"
     },
     {
       "id": "PM-297",
@@ -8153,7 +8449,8 @@
         "1:120"
       ],
       "designer": "HermerCraft / Edwin Rodríguez",
-      "coverType": "real"
+      "coverType": "real",
+      "category": "客机"
     },
     {
       "id": "PM-298",
@@ -8179,7 +8476,8 @@
         "1:120"
       ],
       "designer": "HermerCraft / Edwin Rodríguez",
-      "coverType": "real"
+      "coverType": "real",
+      "category": "客机"
     },
     {
       "id": "PM-299",
@@ -8205,7 +8503,8 @@
         "1:120"
       ],
       "designer": "HermerCraft / Edwin Rodríguez",
-      "coverType": "real"
+      "coverType": "real",
+      "category": "客机"
     },
     {
       "id": "PM-300",
@@ -8231,7 +8530,8 @@
         "1:120"
       ],
       "designer": "HermerCraft / Edwin Rodríguez",
-      "coverType": "real"
+      "coverType": "real",
+      "category": "客机"
     },
     {
       "id": "PM-301",
@@ -8257,7 +8557,8 @@
         "1:120"
       ],
       "designer": "HermerCraft / Edwin Rodríguez",
-      "coverType": "real"
+      "coverType": "real",
+      "category": "客机"
     },
     {
       "id": "PM-302",
@@ -8283,7 +8584,8 @@
         "1:120"
       ],
       "designer": "HermerCraft / Edwin Rodríguez",
-      "coverType": "real"
+      "coverType": "real",
+      "category": "客机"
     },
     {
       "id": "PM-303",
@@ -8309,7 +8611,8 @@
         "1:120"
       ],
       "designer": "HermerCraft / Edwin Rodríguez",
-      "coverType": "real"
+      "coverType": "real",
+      "category": "客机"
     },
     {
       "id": "PM-304",
@@ -8335,7 +8638,8 @@
         "1:120"
       ],
       "designer": "HermerCraft / 社区重绘",
-      "coverType": "real"
+      "coverType": "real",
+      "category": "客机"
     },
     {
       "id": "PM-305",
@@ -8361,7 +8665,8 @@
         "1:120"
       ],
       "designer": "HermerCraft / Edwin Rodríguez",
-      "coverType": "real"
+      "coverType": "real",
+      "category": "客机"
     },
     {
       "id": "PM-306",
@@ -8387,7 +8692,8 @@
         "1:120"
       ],
       "designer": "HermerCraft / Edwin Rodríguez",
-      "coverType": "real"
+      "coverType": "real",
+      "category": "客机"
     },
     {
       "id": "PM-307",
@@ -8413,7 +8719,8 @@
         "1:120"
       ],
       "designer": "HermerCraft / Edwin Rodríguez",
-      "coverType": "real"
+      "coverType": "real",
+      "category": "客机"
     },
     {
       "id": "PM-308",
@@ -8439,7 +8746,8 @@
         "1:120"
       ],
       "designer": "HermerCraft / Edwin Rodríguez",
-      "coverType": "real"
+      "coverType": "real",
+      "category": "客机"
     },
     {
       "id": "PM-309",
@@ -8465,7 +8773,8 @@
         "1:120"
       ],
       "designer": "HermerCraft / Edwin Rodríguez",
-      "coverType": "real"
+      "coverType": "real",
+      "category": "客机"
     },
     {
       "id": "PM-310",
@@ -8491,7 +8800,8 @@
         "1:120"
       ],
       "designer": "HermerCraft / 社区重绘",
-      "coverType": "real"
+      "coverType": "real",
+      "category": "客机"
     },
     {
       "id": "PM-311",
@@ -8517,7 +8827,8 @@
         "1:120"
       ],
       "designer": "HermerCraft / 社区重绘",
-      "coverType": "real"
+      "coverType": "real",
+      "category": "客机"
     },
     {
       "id": "PM-312",
@@ -8543,7 +8854,8 @@
         "1:120"
       ],
       "designer": "HermerCraft / Edwin Rodríguez",
-      "coverType": "real"
+      "coverType": "real",
+      "category": "客机"
     },
     {
       "id": "PM-313",
@@ -8569,7 +8881,8 @@
         "1:120"
       ],
       "designer": "HermerCraft / Edwin Rodríguez",
-      "coverType": "real"
+      "coverType": "real",
+      "category": "客机"
     },
     {
       "id": "PM-314",
@@ -8595,7 +8908,8 @@
         "1:120"
       ],
       "designer": "HermerCraft / Edwin Rodríguez",
-      "coverType": "real"
+      "coverType": "real",
+      "category": "客机"
     },
     {
       "id": "PM-315",
@@ -8621,7 +8935,8 @@
         "1:120"
       ],
       "designer": "CityCraft / Mario Solorzano",
-      "coverType": "real"
+      "coverType": "real",
+      "category": "客机"
     },
     {
       "id": "PM-316",
@@ -8647,7 +8962,8 @@
         "1:120"
       ],
       "designer": "CityCraft / Mario Solorzano",
-      "coverType": "real"
+      "coverType": "real",
+      "category": "客机"
     },
     {
       "id": "PM-317",
@@ -8673,7 +8989,8 @@
         "1:120"
       ],
       "designer": "HermerCraft / Edwin Rodríguez",
-      "coverType": "real"
+      "coverType": "real",
+      "category": "客机"
     },
     {
       "id": "PM-318",
@@ -8699,7 +9016,8 @@
         "1:120"
       ],
       "designer": "HermerCraft / Edwin Rodríguez",
-      "coverType": "real"
+      "coverType": "real",
+      "category": "客机"
     },
     {
       "id": "PM-319",
@@ -8725,7 +9043,8 @@
         "1:120"
       ],
       "designer": "HermerCraft / Edwin Rodríguez",
-      "coverType": "real"
+      "coverType": "real",
+      "category": "客机"
     },
     {
       "id": "PM-320",
@@ -8751,7 +9070,8 @@
         "1:120"
       ],
       "designer": "HermerCraft / Edwin Rodríguez",
-      "coverType": "real"
+      "coverType": "real",
+      "category": "客机"
     },
     {
       "id": "PM-321",
@@ -8777,7 +9097,8 @@
         "1:120"
       ],
       "designer": "HermerCraft / Edwin Rodríguez",
-      "coverType": "real"
+      "coverType": "real",
+      "category": "客机"
     },
     {
       "id": "PM-322",
@@ -8803,7 +9124,8 @@
         "1:120"
       ],
       "designer": "HermerCraft / Edwin Rodríguez",
-      "coverType": "real"
+      "coverType": "real",
+      "category": "客机"
     },
     {
       "id": "PM-323",
@@ -8829,7 +9151,8 @@
         "1:120"
       ],
       "designer": "HermerCraft / Edwin Rodríguez",
-      "coverType": "real"
+      "coverType": "real",
+      "category": "客机"
     },
     {
       "id": "PM-324",
@@ -8855,7 +9178,8 @@
         "1:120"
       ],
       "designer": "HermerCraft / Edwin Rodríguez",
-      "coverType": "real"
+      "coverType": "real",
+      "category": "客机"
     },
     {
       "id": "PM-325",
@@ -8881,7 +9205,8 @@
         "1:120"
       ],
       "designer": "HermerCraft / Edwin Rodríguez",
-      "coverType": "real"
+      "coverType": "real",
+      "category": "客机"
     },
     {
       "id": "PM-326",
@@ -8907,7 +9232,8 @@
         "1:120"
       ],
       "designer": "HermerCraft / Edwin Rodríguez",
-      "coverType": "real"
+      "coverType": "real",
+      "category": "客机"
     },
     {
       "id": "PM-327",
@@ -8933,7 +9259,8 @@
         "1:120"
       ],
       "designer": "HermerCraft / Edwin Rodríguez",
-      "coverType": "real"
+      "coverType": "real",
+      "category": "客机"
     },
     {
       "id": "PM-328",
@@ -8959,7 +9286,8 @@
         "1:120"
       ],
       "designer": "HermerCraft / Edwin Rodríguez",
-      "coverType": "real"
+      "coverType": "real",
+      "category": "客机"
     },
     {
       "id": "PM-329",
@@ -8985,7 +9313,8 @@
         "1:120"
       ],
       "designer": "HermerCraft / Edwin Rodríguez",
-      "coverType": "real"
+      "coverType": "real",
+      "category": "客机"
     },
     {
       "id": "PM-330",
@@ -9011,7 +9340,8 @@
         "1:120"
       ],
       "designer": "HermerCraft / Edwin Rodríguez",
-      "coverType": "real"
+      "coverType": "real",
+      "category": "客机"
     },
     {
       "id": "PM-331",
@@ -9038,7 +9368,8 @@
       ],
       "designer": "Everton Ribeiro",
       "coverType": "real",
-      "downloadStatus": "available"
+      "downloadStatus": "available",
+      "category": "客机"
     },
     {
       "id": "PM-332",
@@ -9065,7 +9396,8 @@
       ],
       "designer": "Everton Ribeiro",
       "coverType": "real",
-      "downloadStatus": "available"
+      "downloadStatus": "available",
+      "category": "客机"
     },
     {
       "id": "PM-333",
@@ -9092,7 +9424,8 @@
       ],
       "designer": "Everton Ribeiro",
       "coverType": "real",
-      "downloadStatus": "unavailable"
+      "downloadStatus": "unavailable",
+      "category": "客机"
     },
     {
       "id": "PM-334",
@@ -9119,7 +9452,8 @@
       ],
       "designer": "Everton Ribeiro",
       "coverType": "real",
-      "downloadStatus": "unavailable"
+      "downloadStatus": "unavailable",
+      "category": "客机"
     },
     {
       "id": "PM-335",
@@ -9146,7 +9480,8 @@
       ],
       "designer": "Everton Ribeiro",
       "coverType": "real",
-      "downloadStatus": "available"
+      "downloadStatus": "available",
+      "category": "客机"
     },
     {
       "id": "PM-336",
@@ -9173,7 +9508,8 @@
       ],
       "designer": "Everton Ribeiro",
       "coverType": "blueprint",
-      "downloadStatus": "available"
+      "downloadStatus": "available",
+      "category": "客机"
     },
     {
       "id": "PM-337",
@@ -9200,7 +9536,8 @@
       ],
       "designer": "Everton Ribeiro",
       "coverType": "real",
-      "downloadStatus": "unavailable"
+      "downloadStatus": "unavailable",
+      "category": "客机"
     },
     {
       "id": "PM-338",
@@ -9227,7 +9564,8 @@
       ],
       "designer": "Everton Ribeiro",
       "coverType": "real",
-      "downloadStatus": "available"
+      "downloadStatus": "available",
+      "category": "客机"
     },
     {
       "id": "PM-339",
@@ -9254,7 +9592,8 @@
       ],
       "designer": "Everton Ribeiro",
       "coverType": "real",
-      "downloadStatus": "available"
+      "downloadStatus": "available",
+      "category": "客机"
     },
     {
       "id": "PM-340",
@@ -9281,7 +9620,8 @@
       ],
       "designer": "Everton Ribeiro",
       "coverType": "real",
-      "downloadStatus": "available"
+      "downloadStatus": "available",
+      "category": "客机"
     },
     {
       "id": "PM-341",
@@ -9308,7 +9648,8 @@
       ],
       "designer": "Everton Ribeiro",
       "coverType": "real",
-      "downloadStatus": "unavailable"
+      "downloadStatus": "unavailable",
+      "category": "客机"
     },
     {
       "id": "PM-342",
@@ -9335,7 +9676,8 @@
       ],
       "designer": "HermerCraft / Edwin Rodríguez",
       "coverType": "real",
-      "downloadStatus": "available"
+      "downloadStatus": "available",
+      "category": "客机"
     },
     {
       "id": "PM-343",
@@ -9362,7 +9704,8 @@
       ],
       "designer": "HermerCraft / Edwin Rodríguez",
       "coverType": "real",
-      "downloadStatus": "unavailable"
+      "downloadStatus": "unavailable",
+      "category": "客机"
     },
     {
       "id": "PM-344",
@@ -9393,7 +9736,8 @@
       "parts": 307,
       "designer": "CityCraft / Mario Solorzano",
       "coverType": "real",
-      "downloadStatus": "available"
+      "downloadStatus": "available",
+      "category": "客机"
     },
     {
       "id": "PM-345",
@@ -9421,7 +9765,8 @@
       ],
       "designer": "HermerCraft / Edwin Rodríguez (Andrey Klochko)",
       "coverType": "real",
-      "downloadStatus": "available"
+      "downloadStatus": "available",
+      "category": "客机"
     },
     {
       "id": "PM-346",
@@ -9449,7 +9794,8 @@
       ],
       "designer": "HermerCraft / Edwin Rodríguez (Mario Solorzano)",
       "coverType": "real",
-      "downloadStatus": "available"
+      "downloadStatus": "available",
+      "category": "客机"
     },
     {
       "id": "PM-347",
@@ -9477,7 +9823,8 @@
       ],
       "designer": "HermerCraft / Edwin Rodríguez",
       "coverType": "real",
-      "downloadStatus": "available"
+      "downloadStatus": "available",
+      "category": "客机"
     },
     {
       "id": "PM-348",
@@ -9505,7 +9852,8 @@
       ],
       "designer": "HermerCraft / Edwin Rodríguez",
       "coverType": "real",
-      "downloadStatus": "available"
+      "downloadStatus": "available",
+      "category": "客机"
     },
     {
       "id": "PM-349",
@@ -9533,7 +9881,8 @@
       ],
       "designer": "HermerCraft / Edwin Rodríguez (Mario Solorzano)",
       "coverType": "real",
-      "downloadStatus": "available"
+      "downloadStatus": "available",
+      "category": "客机"
     },
     {
       "id": "PM-350",
@@ -9563,7 +9912,8 @@
       ],
       "designer": "HermerCraft / Edwin Rodríguez",
       "coverType": "real",
-      "downloadStatus": "available"
+      "downloadStatus": "available",
+      "category": "货机"
     },
     {
       "id": "PM-351",
@@ -9593,7 +9943,8 @@
       ],
       "designer": "HermerCraft / Edwin Rodríguez",
       "coverType": "real",
-      "downloadStatus": "available"
+      "downloadStatus": "available",
+      "category": "货机"
     },
     {
       "id": "PM-352",
@@ -9623,7 +9974,8 @@
       ],
       "designer": "HermerCraft / Edwin Rodríguez",
       "coverType": "real",
-      "downloadStatus": "available"
+      "downloadStatus": "available",
+      "category": "货机"
     },
     {
       "id": "PM-353",
@@ -9653,7 +10005,8 @@
       ],
       "designer": "HermerCraft / Edwin Rodríguez (Mario Solorzano)",
       "coverType": "real",
-      "downloadStatus": "available"
+      "downloadStatus": "available",
+      "category": "货机"
     },
     {
       "id": "PM-354",
@@ -9686,7 +10039,8 @@
       "downloadStatus": "available",
       "lengthMm": 189,
       "widthMm": 205,
-      "parts": 190
+      "parts": 190,
+      "category": "货机"
     },
     {
       "id": "PM-355",
@@ -9719,7 +10073,8 @@
       "downloadStatus": "available",
       "lengthMm": 314,
       "widthMm": 341,
-      "parts": 190
+      "parts": 190,
+      "category": "货机"
     },
     {
       "id": "PM-356",
@@ -9752,7 +10107,8 @@
       "downloadStatus": "available",
       "lengthMm": 189,
       "widthMm": 205,
-      "parts": 191
+      "parts": 191,
+      "category": "货机"
     },
     {
       "id": "PM-357",
@@ -9785,7 +10141,8 @@
       "downloadStatus": "available",
       "lengthMm": 314,
       "widthMm": 341,
-      "parts": 191
+      "parts": 191,
+      "category": "货机"
     },
     {
       "id": "PM-358",
@@ -9814,7 +10171,8 @@
       ],
       "designer": "CityCraft / Hermercraft (Liêu Dông Khoa & AVELO7137)",
       "coverType": "real",
-      "downloadStatus": "available"
+      "downloadStatus": "available",
+      "category": "客机"
     },
     {
       "id": "PM-359",
@@ -9843,7 +10201,8 @@
       ],
       "designer": "CityCraft / Hermercraft (Liêu Dông Khoa & AVELO7137)",
       "coverType": "real",
-      "downloadStatus": "available"
+      "downloadStatus": "available",
+      "category": "客机"
     },
     {
       "id": "PM-360",
@@ -9876,7 +10235,8 @@
       "downloadStatus": "available",
       "lengthMm": 226,
       "widthMm": 225,
-      "parts": 194
+      "parts": 194,
+      "category": "货机"
     },
     {
       "id": "PM-361",
@@ -9909,7 +10269,8 @@
       "downloadStatus": "available",
       "lengthMm": 377,
       "widthMm": 375,
-      "parts": 194
+      "parts": 194,
+      "category": "货机"
     },
     {
       "id": "PM-362",
@@ -9941,7 +10302,8 @@
       "downloadStatus": "available",
       "lengthMm": 226,
       "widthMm": 225,
-      "parts": 195
+      "parts": 195,
+      "category": "客机"
     },
     {
       "id": "PM-363",
@@ -9973,7 +10335,8 @@
       "downloadStatus": "available",
       "lengthMm": 377,
       "widthMm": 337,
-      "parts": 195
+      "parts": 195,
+      "category": "客机"
     },
     {
       "id": "PM-364",
@@ -10005,7 +10368,8 @@
       "downloadStatus": "available",
       "lengthMm": 226,
       "widthMm": 225,
-      "parts": 198
+      "parts": 198,
+      "category": "客机"
     },
     {
       "id": "PM-365",
@@ -10037,7 +10401,8 @@
       "downloadStatus": "available",
       "lengthMm": 377,
       "widthMm": 375,
-      "parts": 198
+      "parts": 198,
+      "category": "客机"
     },
     {
       "id": "PM-366",
@@ -10069,7 +10434,8 @@
       "downloadStatus": "available",
       "lengthMm": 226,
       "widthMm": 225,
-      "parts": 198
+      "parts": 198,
+      "category": "客机"
     },
     {
       "id": "PM-367",
@@ -10101,7 +10467,8 @@
       "downloadStatus": "available",
       "lengthMm": 377,
       "widthMm": 375,
-      "parts": 198
+      "parts": 198,
+      "category": "客机"
     },
     {
       "id": "PM-368",
@@ -10132,7 +10499,8 @@
       "coverType": "real",
       "downloadStatus": "available",
       "lengthMm": 226,
-      "widthMm": 225
+      "widthMm": 225,
+      "category": "客机"
     },
     {
       "id": "PM-369",
@@ -10161,7 +10529,8 @@
       ],
       "designer": "CityCraft / Hermercraft (Edwin Rodriguez)",
       "coverType": "real",
-      "downloadStatus": "available"
+      "downloadStatus": "available",
+      "category": "客机"
     },
     {
       "id": "PM-370",
@@ -10193,7 +10562,8 @@
       "downloadStatus": "available",
       "lengthMm": 226,
       "widthMm": 225,
-      "parts": 199
+      "parts": 199,
+      "category": "客机"
     },
     {
       "id": "PM-371",
@@ -10225,7 +10595,8 @@
       "downloadStatus": "available",
       "lengthMm": 377,
       "widthMm": 375,
-      "parts": 199
+      "parts": 199,
+      "category": "客机"
     },
     {
       "id": "PM-372",
@@ -10257,7 +10628,8 @@
       "downloadStatus": "available",
       "lengthMm": 226,
       "widthMm": 225,
-      "parts": 199
+      "parts": 199,
+      "category": "客机"
     },
     {
       "id": "PM-373",
@@ -10289,7 +10661,8 @@
       "downloadStatus": "available",
       "lengthMm": 377,
       "widthMm": 375,
-      "parts": 199
+      "parts": 199,
+      "category": "客机"
     },
     {
       "id": "PM-374",
@@ -10321,7 +10694,8 @@
       "downloadStatus": "available",
       "lengthMm": 226,
       "widthMm": 225,
-      "parts": 199
+      "parts": 199,
+      "category": "客机"
     },
     {
       "id": "PM-375",
@@ -10353,7 +10727,8 @@
       "downloadStatus": "available",
       "lengthMm": 377,
       "widthMm": 375,
-      "parts": 199
+      "parts": 199,
+      "category": "客机"
     },
     {
       "id": "PM-376",
@@ -10385,7 +10760,8 @@
       "downloadStatus": "available",
       "lengthMm": 226,
       "widthMm": 225,
-      "parts": 199
+      "parts": 199,
+      "category": "客机"
     },
     {
       "id": "PM-377",
@@ -10417,7 +10793,8 @@
       "downloadStatus": "available",
       "lengthMm": 377,
       "widthMm": 375,
-      "parts": 199
+      "parts": 199,
+      "category": "客机"
     },
     {
       "id": "PM-378",
@@ -10450,7 +10827,8 @@
       "downloadStatus": "available",
       "lengthMm": 226,
       "widthMm": 225,
-      "parts": 199
+      "parts": 199,
+      "category": "客机"
     },
     {
       "id": "PM-379",
@@ -10483,7 +10861,8 @@
       "downloadStatus": "available",
       "lengthMm": 377,
       "widthMm": 375,
-      "parts": 199
+      "parts": 199,
+      "category": "客机"
     },
     {
       "id": "PM-380",
@@ -10515,7 +10894,8 @@
       "downloadStatus": "available",
       "lengthMm": 226,
       "widthMm": 225,
-      "parts": 195
+      "parts": 195,
+      "category": "客机"
     },
     {
       "id": "PM-381",
@@ -10547,7 +10927,8 @@
       "downloadStatus": "available",
       "lengthMm": 377,
       "widthMm": 375,
-      "parts": 194
+      "parts": 194,
+      "category": "客机"
     },
     {
       "id": "PM-382",
@@ -10579,7 +10960,8 @@
       "downloadStatus": "available",
       "lengthMm": 226,
       "widthMm": 225,
-      "parts": 194
+      "parts": 194,
+      "category": "客机"
     },
     {
       "id": "PM-383",
@@ -10611,7 +10993,8 @@
       "downloadStatus": "available",
       "lengthMm": 377,
       "widthMm": 375,
-      "parts": 194
+      "parts": 194,
+      "category": "客机"
     },
     {
       "id": "PM-384",
@@ -10642,7 +11025,8 @@
       ],
       "designer": "谁说这豆老啊（原创）",
       "coverType": "real",
-      "downloadStatus": "available"
+      "downloadStatus": "available",
+      "category": "货机"
     },
     {
       "id": "PM-385",
@@ -10672,7 +11056,8 @@
       ],
       "designer": "谁说这豆老啊（原创）",
       "coverType": "real",
-      "downloadStatus": "available"
+      "downloadStatus": "available",
+      "category": "客机"
     },
     {
       "id": "PM-386",
@@ -10702,7 +11087,8 @@
       ],
       "designer": "谁说这豆老啊（原创）",
       "coverType": "real",
-      "downloadStatus": "available"
+      "downloadStatus": "available",
+      "category": "客机"
     },
     {
       "id": "PM-387",
@@ -10732,7 +11118,8 @@
       ],
       "designer": "LiveryCraft / Murph's Models",
       "coverType": "real",
-      "downloadStatus": "available"
+      "downloadStatus": "available",
+      "category": "运输机"
     },
     {
       "id": "PM-388",
@@ -10762,7 +11149,8 @@
       ],
       "designer": "Edy",
       "coverType": "real",
-      "downloadStatus": "available"
+      "downloadStatus": "available",
+      "category": "运输机"
     },
     {
       "id": "PM-389",
@@ -10793,7 +11181,8 @@
       ],
       "designer": "CityCraft / Mario Solorzano (@Jaeseopapercraft)",
       "coverType": "real",
-      "downloadStatus": "available"
+      "downloadStatus": "available",
+      "category": "军用 / 特种"
     },
     {
       "id": "PM-390",
@@ -10826,6 +11215,39 @@
         "USAF"
       ],
       "designer": "Scissors & Planes / Bruno Vanhecke",
+      "coverType": "real",
+      "downloadStatus": "available",
+      "category": "运输机"
+    },
+    {
+      "id": "PM-391",
+      "name": "Sukhoi Superjet 100 (RA-97004 · 1:100)",
+      "aircraft": "Sukhoi Superjet 100",
+      "airline": "苏霍伊原厂",
+      "series": "其他",
+      "family": "SSJ100",
+      "category": "客机",
+      "tier": "简模",
+      "scale": "1:100",
+      "pages": 6,
+      "sizeMB": 0.41,
+      "sizeBytes": 425524,
+      "cover": "covers/PM-391.png",
+      "hasRealCover": true,
+      "isOriginal": false,
+      "fileName": "PM-391-Sukhoi-Superjet-100-RA-97004-1-100.pdf",
+      "fileUrl": "https://gh-proxy.com/https://github.com/Jianmlin/Papercraft/releases/download/v1.0/PM-391-Sukhoi-Superjet-100-RA-97004-1-100.pdf",
+      "backupUrl": "https://github.com/Jianmlin/Papercraft/releases/download/v1.0/PM-391-Sukhoi-Superjet-100-RA-97004-1-100.pdf",
+      "originalName": "sukhoi_superjet100.pdf",
+      "tags": [
+        "SSJ100",
+        "Superjet 100",
+        "Sukhoi",
+        "1:100",
+        "RA-97004",
+        "苏霍伊"
+      ],
+      "designer": "Paper-Replika / Julius Perdana",
       "coverType": "real",
       "downloadStatus": "available"
     }

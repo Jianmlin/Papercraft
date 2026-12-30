@@ -476,6 +476,9 @@
             <div class="fld"><label>系列</label>
               <select id="mf-series"><option>波音</option><option>空客</option><option>麦道</option><option>巴西航空工业</option><option>ATR</option><option>国产客机</option><option>其他</option></select>
             </div>
+            <div class="fld"><label>类型</label>
+              <select id="mf-category"><option>客机</option><option>货机</option><option>运输机</option><option>公务机</option><option>军用 / 特种</option><option>水上飞机</option><option>其他</option></select>
+            </div>
             <div class="fld"><label>细分机型</label><input id="mf-family" placeholder="C919" /></div>
             <div class="fld"><label>规格</label>
               <select id="mf-tier"><option>简模</option><option>精模</option></select>
@@ -2698,6 +2701,7 @@
         $("#mf-aircraft").value = m.aircraft || "";
         $("#mf-airline").value = m.airline || "";
         $("#mf-series").value = m.series || "波音";
+        $("#mf-category").value = m.category || "客机";
         $("#mf-family").value = m.family || "";
         $("#mf-tier").value = m.tier || "简模";
         $("#mf-scale").value = m.scale || "1:100";
@@ -3773,6 +3777,7 @@
           aircraft: $("#mf-aircraft").value.trim(),
           airline: $("#mf-airline").value.trim(),
           series: $("#mf-series").value,
+          category: $("#mf-category").value || "客机",
           family: $("#mf-family").value.trim() || $("#mf-series").value,
           tier: $("#mf-tier").value,
           scale: $("#mf-scale").value.trim() || "1:100",
