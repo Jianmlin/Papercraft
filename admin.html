@@ -1078,7 +1078,7 @@
             <select id="ue-banned"><option value="false">正常允许登录</option><option value="true">已封禁（禁止登录）</option></select>
           </div>
           <div class="fld"><label>邮箱双重验证（2FA）</label>
-            <select id="ue-2fa" disabled><option value="true" selected>已强制开启（全站登录均需邮箱验证码）</option></select>
+            <select id="ue-2fa"><option value="false">未开启</option><option value="true">已开启（登录需邮箱验证码）</option></select>
           </div>
           <div class="fld"><label>头像底色（十六进制）</label><input id="ue-color" placeholder="#141413" /></div>
           <div class="fld"><label>访问设备</label><input id="ue-device" placeholder="iPhone · Safari" /></div>
@@ -1422,10 +1422,10 @@
         setSt("l-status", "当前账号无管理员权限。", "err");
         return;
       }
-      if (!sessionHasOtpAmr(data.session.access_token)) {
+      if (prof?.email_2fa_enabled && !sessionHasOtpAmr(data.session.access_token)) {
         await A.sb.auth.signOut({ scope: "local" }).catch(() => {});
         A.user = null; A.profile = null;
-        setSt("l-status", "全站已开启强制邮箱双重验证，请重新登录并完成 6 位邮箱验证码校验。", "err");
+        setSt("l-status", "当前管理员账号已开启双重验证，请重新登录并完成邮箱验证码校验。", "err");
         return;
       }
       enterShell();
@@ -1568,7 +1568,7 @@
         $("#ue-pwd-lbl").textContent = "重置密码（留空则不修改）";
         $("#ue-role").value = u.role === "admin" ? "admin" : "user";
         $("#ue-banned").value = isBanned ? "true" : "false";
-        $("#ue-2fa").value = "true";
+        $("#ue-2fa").value = u.email_2fa_enabled ? "true" : "false";
         $("#ue-color").value = u.avatar_color || "#141413";
         $("#ue-device").value = u.last_device || "";
         $("#ue-sip").value = u.signup_ip || "";
@@ -3324,17 +3324,27 @@
             await tmpSb.auth.signOut({ scope: "local" }).catch(() => {});
             throw new Error("此账号无管理员权限。");
           }
-          await tmpSb.auth.signOut({ scope: "local" }).catch(() => {});
-          const { error: otpErr } = await A.sb.auth.signInWithOtp({ email, options: { shouldCreateUser: false } });
-          if (otpErr) throw otpErr;
-          adm2fa.email = email;
-          $("#l2f-email").textContent = ident.includes("@") ? email : maskAdmEmail(email);
-          $("#l2f-code").value = "";
-          $("#login-form").style.display = "none";
-          $("#login-2fa-form").style.display = "grid";
-          startAdm2faCooldown(60);
-          setSt("l-status", "密码已校验，6 位登录验证码已发送至管理员邮箱，请输入完成登录。", "ok");
-          return;
+          if (prof?.email_2fa_enabled === true) {
+            await tmpSb.auth.signOut({ scope: "local" }).catch(() => {});
+            const { error: otpErr } = await A.sb.auth.signInWithOtp({ email, options: { shouldCreateUser: false } });
+            if (otpErr) throw otpErr;
+            adm2fa.email = email;
+            $("#l2f-email").textContent = ident.includes("@") ? email : maskAdmEmail(email);
+            $("#l2f-code").value = "";
+            $("#login-form").style.display = "none";
+            $("#login-2fa-form").style.display = "grid";
+            startAdm2faCooldown(60);
+            setSt("l-status", "已开启双重验证，6 位安全验证码已发送至管理员邮箱。", "ok");
+            return;
+          }
+          const { data: applied, error: sessErr } = await A.sb.auth.setSession({
+            access_token: data.session.access_token,
+            refresh_token: data.session.refresh_token,
+          });
+          if (sessErr) throw sessErr;
+          A.user = applied?.user || data.user;
+          A.profile = prof;
+          enterShell();
         } catch (err) {
           setSt("l-status", err.message, "err");
         }
@@ -4020,7 +4030,7 @@
         $("#ue-pwd-lbl").textContent = "初始密码 *（至少 6 位）";
         $("#ue-role").value = "user";
         $("#ue-banned").value = "false";
-        $("#ue-2fa").value = "true";
+        $("#ue-2fa").value = "false";
         $("#ue-color").value = "#141413";
         $("#ue-del-btn").style.display = "none";
         $("#ue-status").style.display = "none";
@@ -4041,7 +4051,7 @@
               net_id: $("#ue-netid").value.trim() || null,
               display_name: $("#ue-nick").value.trim(),
               role: $("#ue-role").value,
-              email_2fa_enabled: true,
+              email_2fa_enabled: $("#ue-2fa").value === "true",
               avatar_color: $("#ue-color").value.trim() || "#141413",
               bio: $("#ue-bio").value.trim() || null,
             });
@@ -4055,7 +4065,7 @@
               email: $("#ue-email").value.trim(),
               role: $("#ue-role").value,
               banned: $("#ue-banned").value === "true",
-              email_2fa_enabled: true,
+              email_2fa_enabled: $("#ue-2fa").value === "true",
               avatar_color: $("#ue-color").value.trim() || "#141413",
               last_device: $("#ue-device").value.trim() || null,
               signup_ip: $("#ue-sip").value.trim() || null,
