@@ -2355,7 +2355,7 @@
       meta: {},
       models: [],
       downloadsEnabled: true,
-      access: { site_blocked: false, can_download: true, dl_block_code: "", dl_reason: "", dl_expires_at: null, downloads_enabled: true, require_login: false, downloads_today: 0, daily_limit: 0, notice_text: "", bypass_maintenance: false },
+      access: { site_blocked: false, can_download: true, dl_block_code: "", dl_reason: "", dl_expires_at: null, downloads_enabled: true, require_login: false, downloads_today: 0, daily_limit: 0, notice_text: "", bypass_maintenance: false, whitelisted_models: [] },
       scope: "all",
       series: "全部",
       tier: "all",
@@ -2411,17 +2411,24 @@
         document.body.style.overflow = "";
       }
     }
-    function canDownload(m) { return !!S.access?.bypass_maintenance || (S.downloadsEnabled && S.access?.downloads_enabled !== false && m.downloadStatus !== "unavailable"); }
+    function isModelWhitelisted(m) {
+      return !!m && Array.isArray(S.access?.whitelisted_models) && S.access.whitelisted_models.includes(m.id);
+    }
+    function canDownload(m) { return !!S.access?.bypass_maintenance || isModelWhitelisted(m) || (S.downloadsEnabled && S.access?.downloads_enabled !== false && m.downloadStatus !== "unavailable"); }
     function getDownloadGate(m) {
       const hasBypass = !!S.access?.bypass_maintenance;
+      const modelWl = isModelWhitelisted(m);
       if (S.access && S.access.can_download === false) {
         const code = S.access.dl_block_code || "banned";
-        const label = code === "login_required" ? "登录后下载" : (code === "quota_exceeded" ? "今日已达上限" : (code === "paused" ? "全站暂停" : "已限制下载"));
-        const reason = S.access.dl_reason || (code === "login_required" ? "请先登录或注册账号后再下载图纸。" : "当前无法下载图纸。");
-        return { allowed: false, code, label, reason, expiresAt: S.access.dl_expires_at || null };
+        if (!(modelWl && code === "paused")) {
+          const label = code === "login_required" ? "登录后下载" : (code === "quota_exceeded" ? "今日已达上限" : (code === "paused" ? "全站暂停" : "已限制下载"));
+          const reason = S.access.dl_reason || (code === "login_required" ? "请先登录或注册账号后再下载图纸。" : "当前无法下载图纸。");
+          return { allowed: false, code, label, reason, expiresAt: S.access.dl_expires_at || null };
+        }
       }
-      if (hasBypass) {
-        return { allowed: true, code: "", label: (m.downloadStatus === "unavailable" || !S.downloadsEnabled || S.access?.downloads_enabled === false) ? "白名单放行" : "允许下载", reason: "", expiresAt: null, bypass: true };
+      if (hasBypass || modelWl) {
+        const isMaint = m.downloadStatus === "unavailable" || !S.downloadsEnabled || S.access?.downloads_enabled === false;
+        return { allowed: true, code: "", label: isMaint ? (modelWl && !hasBypass ? "专属白名单" : "白名单放行") : "允许下载", reason: "", expiresAt: null, bypass: true, modelBypass: modelWl };
       }
       if (m.downloadStatus === "unavailable") return { allowed: false, code: "unavailable", label: "暂不可用", reason: "管理员已暂停该图纸下载，请稍后再来查看。" };
       if (!S.downloadsEnabled || S.access?.downloads_enabled === false) {
@@ -2486,7 +2493,7 @@
           const wasLoaded = !!S._accessLoaded;
           const wasBlocked = !!S.access?.site_blocked;
           const wasCanDl = S.access?.can_download !== false;
-          const prevKey = JSON.stringify([S.access?.site_blocked, S.access?.can_download, S.access?.dl_block_code, S.access?.downloads_today, S.access?.daily_limit, S.access?.downloads_enabled, !!S.access?.bypass_maintenance]);
+          const prevKey = JSON.stringify([S.access?.site_blocked, S.access?.can_download, S.access?.dl_block_code, S.access?.downloads_today, S.access?.daily_limit, S.access?.downloads_enabled, !!S.access?.bypass_maintenance, (S.access?.whitelisted_models || []).join(",")]);
           S.access = { ...S.access, ...data };
           S._accessLoaded = true;
           const nowBlocked = !!S.access.site_blocked;
@@ -2512,7 +2519,7 @@
               toast("你的下载权限已恢复");
             }
           }
-          const nextKey = JSON.stringify([S.access?.site_blocked, S.access?.can_download, S.access?.dl_block_code, S.access?.downloads_today, S.access?.daily_limit, S.access?.downloads_enabled, !!S.access?.bypass_maintenance]);
+          const nextKey = JSON.stringify([S.access?.site_blocked, S.access?.can_download, S.access?.dl_block_code, S.access?.downloads_today, S.access?.daily_limit, S.access?.downloads_enabled, !!S.access?.bypass_maintenance, (S.access?.whitelisted_models || []).join(",")]);
           if (prevKey !== nextKey) {
             renderCatalog();
             if ($("#detail-modal")?.classList.contains("open") && S.activeDetailId) openDetail(S.activeDetailId);

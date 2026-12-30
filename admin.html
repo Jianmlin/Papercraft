@@ -328,13 +328,16 @@
       .fld input, .fld select, .fld textarea { padding: 9px 12px; }
       .btn-ink, .btn-line { padding: 8px 13px; }
       .toast { max-width: calc(100vw - 24px); text-align: center; bottom: calc(16px + env(safe-area-inset-bottom, 0px)); }
-      #ord-edit-modal, #user-edit-modal, #post-edit-modal, #comment-edit-modal, #wish-edit-modal, #wish-voters-modal {
+      #ord-edit-modal, #user-edit-modal, #post-edit-modal, #comment-edit-modal, #wish-edit-modal, #wish-voters-modal, #model-wl-modal {
         padding: 10px !important;
         align-items: flex-end !important;
       }
-      #ord-edit-modal > div, #user-edit-modal > div, #post-edit-modal > div, #comment-edit-modal > div, #wish-edit-modal > div, #wish-voters-modal > div {
+      #ord-edit-modal > div, #user-edit-modal > div, #post-edit-modal > div, #comment-edit-modal > div, #wish-edit-modal > div, #wish-voters-modal > div, #model-wl-modal > div {
         max-height: 90dvh !important;
         border-radius: 16px !important;
+      }
+      .mwl-grid {
+        grid-template-columns: minmax(0, 1fr) !important;
       }
     }
   </style>
@@ -1184,6 +1187,54 @@
       <div style="padding:12px 18px;border-top:1px solid #e8e8e3;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-shrink:0;background:#fafaf8;">
         <span id="wv-modal-note" style="font-size:11.5px;color:var(--ink-3);"></span>
         <button type="button" class="btn-line" data-close-adm="wish-voters-modal" style="height:32px;padding:0 14px;">关闭</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 单图专属白名单弹窗（图纸与 PDF 内管理） -->
+  <div id="model-wl-modal" style="position:fixed;inset:0;background:rgba(20,20,19,.42);z-index:114;display:none;align-items:center;justify-content:center;padding:18px;">
+    <div style="background:#fff;border:1px solid #e8e8e3;border-radius:16px;width:100%;max-width:560px;max-height:88vh;display:flex;flex-direction:column;overflow:hidden;">
+      <div style="padding:14px 18px;border-bottom:1px solid #e8e8e3;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-shrink:0;">
+        <div style="min-width:0;">
+          <h3 id="mwl-modal-title" style="margin:0;font-size:15px;">图纸白名单</h3>
+          <div id="mwl-modal-sub" style="font-size:11.5px;color:var(--ink-3);margin-top:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;"></div>
+        </div>
+        <div style="display:flex;align-items:center;gap:8px;flex-shrink:0;">
+          <button type="button" class="pill" id="mwl-status-toggle" style="cursor:pointer;" title="点击切换此图纸允许下载 / 暂时不可用">—</button>
+          <button type="button" data-close-adm="model-wl-modal" style="border:0;background:transparent;font-size:20px;color:#555550;cursor:pointer;">×</button>
+        </div>
+      </div>
+      <div style="padding:14px 18px;overflow-y:auto;flex:1;display:flex;flex-direction:column;gap:14px;">
+        <form id="mwl-form" style="background:#fafaf8;border:1px solid #e8e8e3;border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:9px;">
+          <div class="fld">
+            <label style="font-size:12px;font-weight:600;color:var(--ink-2);">选择例外放行的注册用户 *</label>
+            <select id="mwl-user-sel" required style="height:36px;border:1px solid var(--line-2);border-radius:9px;padding:0 10px;background:#fff;width:100%;">
+              <option value="">— 选择一个注册账号 —</option>
+            </select>
+          </div>
+          <div class="mwl-grid" style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;">
+            <div class="fld">
+              <label style="font-size:11.5px;color:var(--ink-3);">备注（可选）</label>
+              <input id="mwl-note" placeholder="如：定制买家 / 测试" style="height:34px;border:1px solid var(--line-2);border-radius:9px;padding:0 10px;background:#fff;" />
+            </div>
+            <div class="fld">
+              <label style="font-size:11.5px;color:var(--ink-3);">过期时间（留空永久）</label>
+              <input id="mwl-exp" type="datetime-local" style="height:34px;border:1px solid var(--line-2);border-radius:9px;padding:0 8px;background:#fff;" />
+            </div>
+          </div>
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+            <button type="submit" class="btn-ink" id="mwl-add-btn" style="height:34px;padding:0 14px;">+ 添加到此图纸白名单</button>
+            <span id="mwl-form-st" style="font-size:12px;color:var(--ink-3);"></span>
+          </div>
+        </form>
+        <div>
+          <div style="font-size:12px;font-weight:600;color:var(--ink-2);margin-bottom:6px;" id="mwl-list-hd">已放行用户（0 人）</div>
+          <div id="mwl-list"></div>
+        </div>
+      </div>
+      <div style="padding:11px 18px;border-top:1px solid #e8e8e3;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-shrink:0;background:#fafaf8;">
+        <span style="font-size:11.5px;color:var(--ink-3);">仅对此图纸生效，其他维护中的图纸仍会被拦截</span>
+        <button type="button" class="btn-line" data-close-adm="model-wl-modal" style="height:32px;padding:0 14px;">关闭</button>
       </div>
     </div>
   </div>
@@ -2249,7 +2300,7 @@
         const uRes = await A.sb.from("profiles").select("*").order("created_at", { ascending: false });
         users = uRes.data || [];
       }
-      const [wRes, wvRes, pRes, cRes, lRes, chRes, frRes, llRes, dlRes, dlStRes, ssRes, plRes, asRes, arRes, ordRes, emRes] = await Promise.all([
+      const [wRes, wvRes, pRes, cRes, lRes, chRes, frRes, llRes, dlRes, dlStRes, ssRes, plRes, asRes, arRes, mwlRes, ordRes, emRes] = await Promise.all([
         A.sb.from("wishes").select("*").order("votes_count", { ascending: false }),
         A.sb.from("wish_votes").select("*").order("created_at", { ascending: false }).limit(2000),
         A.sb.from("moments_posts").select("*").order("created_at", { ascending: false }),
@@ -2264,6 +2315,7 @@
         A.sb.from("profile_change_logs").select("*").order("created_at", { ascending: false }).limit(500),
         A.sb.from("access_settings").select("*").eq("id", 1).maybeSingle(),
         A.sb.from("access_rules").select("*").order("created_at", { ascending: false }).limit(300),
+        A.sb.from("model_whitelist").select("*").order("created_at", { ascending: false }).limit(1000),
         A.sb.from("custom_orders").select("*").order("created_at", { ascending: false }).limit(300),
         A.sb.from("email_logs").select("*").order("created_at", { ascending: false }).limit(200),
       ]);
@@ -2281,6 +2333,7 @@
       A.profileLogs = plRes.data || [];
       A.accessSettings = asRes.data || null;
       A.accessRules = arRes.data || [];
+      A.modelWhitelist = mwlRes.data || [];
       A.customOrders = ordRes.data || [];
       A.emailLogs = emRes.data || [];
       const userMap = Object.fromEntries(users.map(u => [u.id, u]));
@@ -2289,6 +2342,7 @@
       $("#ov-posts").textContent = posts.length;
 
       renderUsersTable();
+      renderModelsTable();
       renderLoginLogs();
       renderUserSessions();
       renderDownloadLogs();
@@ -2504,9 +2558,91 @@
       updateOverviewCounts();
     }
 
+    let _accSyncCh = null;
+    function broadcastAccessSync() {
+      try {
+        if (!A.sb) return;
+        if (!_accSyncCh) {
+          _accSyncCh = A.sb.channel("access-control-sync", { config: { broadcast: { ack: false } } });
+          _accSyncCh.subscribe(st => {
+            if (st === "SUBSCRIBED") _accSyncCh.send({ type: "broadcast", event: "refresh", payload: { ts: Date.now() } }).catch(() => {});
+          });
+        } else {
+          _accSyncCh.send({ type: "broadcast", event: "refresh", payload: { ts: Date.now() } }).catch(() => {});
+        }
+      } catch {}
+    }
+
+    function openModelWhitelistModal(modelId) {
+      const m = A.models.find(x => x.id === modelId);
+      if (!m) return;
+      A.activeWlModelId = modelId;
+      const now = Date.now();
+      const unavail = m.downloadStatus === "unavailable";
+      $("#mwl-modal-title").textContent = `${m.id} · 白名单`;
+      $("#mwl-modal-sub").textContent = m.name || m.aircraft || modelId;
+      const stBtn = $("#mwl-status-toggle");
+      if (stBtn) {
+        stBtn.className = `pill ${unavail ? "off" : "ok"}`;
+        stBtn.textContent = unavail ? "暂时不可用" : "允许下载";
+      }
+      const sel = $("#mwl-user-sel");
+      if (sel) {
+        const cur = sel.value;
+        sel.innerHTML = `<option value="">— 选择一个注册账号 —</option>` + (A.users || []).map(u =>
+          `<option value="${esc(u.id)}">${esc(u.display_name || "—")}${u.net_id ? " (@" + esc(u.net_id) + ")" : ""} · ${esc(u.email || "")}</option>`
+        ).join("");
+        if (cur && (A.users || []).some(u => u.id === cur)) sel.value = cur;
+      }
+      const rows = (A.modelWhitelist || []).filter(r => r.model_id === modelId);
+      const uMap = Object.fromEntries((A.users || []).map(u => [u.id, u]));
+      const activeCnt = rows.filter(r => !r.expires_at || new Date(r.expires_at).getTime() > now).length;
+      $("#mwl-list-hd").textContent = activeCnt !== rows.length
+        ? `已放行用户（生效 ${activeCnt} / 共 ${rows.length} 人）`
+        : `已放行用户（${rows.length} 人）`;
+      const list = $("#mwl-list");
+      if (!rows.length) {
+        list.innerHTML = `<div style="padding:20px 10px;text-align:center;color:var(--ink-3);font-size:12.5px;border:1px dashed var(--line);border-radius:10px;">暂无例外放行用户（维护时所有人均无法下载此图纸）</div>`;
+      } else {
+        list.innerHTML = rows.map(r => {
+          const u = uMap[r.user_id] || {};
+          const expired = r.expires_at && new Date(r.expires_at).getTime() <= now;
+          const name = u.display_name || "已注销用户";
+          const nid = u.net_id ? "@" + u.net_id : "";
+          const expTxt = r.expires_at ? (expired ? `已过期 ${fmtTimeShort(r.expires_at)}` : `至 ${fmtTimeShort(r.expires_at)}`) : "永久有效";
+          return `<div style="display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px solid var(--line);opacity:${expired ? ".58" : "1"};">
+            <div style="display:flex;align-items:center;gap:9px;min-width:0;flex:1;">
+              <span style="width:30px;height:30px;border-radius:8px;background:${esc(u.avatar_color || "#141413")};color:#fff;font-size:11.5px;font-weight:600;display:grid;place-items:center;flex-shrink:0;">${esc(name.slice(0, 1).toUpperCase())}</span>
+              <div style="min-width:0;flex:1;">
+                <div style="font-size:13px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${esc(name)} ${nid ? `<span class="mono" style="font-weight:400;color:var(--ink-3);font-size:11.5px;">${esc(nid)}</span>` : ""}</div>
+                <div class="mono" style="font-size:11px;color:var(--ink-3);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${esc(u.email || r.user_id)} · ${esc(expTxt)}${r.note ? " · " + esc(r.note) : ""}</div>
+              </div>
+            </div>
+            <button type="button" class="btn-del" data-mwl-rm="${esc(r.id)}" style="flex-shrink:0;">移除</button>
+          </div>`;
+        }).join("");
+        list.querySelectorAll("[data-mwl-rm]").forEach(rmBtn => rmBtn.addEventListener("click", async () => {
+          const { error } = await A.sb.from("model_whitelist").delete().eq("id", rmBtn.dataset.mwlRm);
+          if (error) { toast("移除失败：" + error.message); return; }
+          A.modelWhitelist = (A.modelWhitelist || []).filter(x => x.id !== rmBtn.dataset.mwlRm);
+          broadcastAccessSync();
+          renderModelsTable();
+          openModelWhitelistModal(modelId);
+          toast("已移出此图纸白名单");
+        }));
+      }
+      openAdmModal("model-wl-modal");
+    }
+
     function renderModelsTable() {
       syncGlobalDlUI();
       const q = ($("#m-search").value || "").trim().toLowerCase();
+      const now = Date.now();
+      const wlCountMap = {};
+      (A.modelWhitelist || []).forEach(r => {
+        if (r.expires_at && new Date(r.expires_at).getTime() <= now) return;
+        wlCountMap[r.model_id] = (wlCountMap[r.model_id] || 0) + 1;
+      });
       const filtered = A.models.filter(m => {
         if (A.modelFilter === "orig" && !m.isOriginal) return false;
         if (A.modelFilter === "comm" && m.isOriginal) return false;
@@ -2516,6 +2652,10 @@
       $("#m-count").textContent = `共 ${filtered.length} 条（显示前 200 条）`;
       $("#m-tbody").innerHTML = filtered.slice(0, 200).map(m => {
         const unavail = m.downloadStatus === "unavailable";
+        const wlCnt = wlCountMap[m.id] || 0;
+        const wlStyle = wlCnt > 0
+          ? "height:24px;padding:0 8px;font-size:11px;border-radius:999px;border:1px solid #cfe8d6;background:#f3faf5;color:#1d6b38;text-decoration:none;cursor:pointer;"
+          : "height:24px;padding:0 8px;font-size:11px;border-radius:999px;border:1px solid var(--line);background:var(--surface-2);color:var(--ink-2);text-decoration:none;cursor:pointer;";
         return `<tr>
           <td class="mono">${esc(m.id)}</td>
           <td>${esc(m.name)}</td>
@@ -2523,7 +2663,10 @@
           <td>${esc(m.series)} / ${esc(m.tier)}</td>
           <td class="mono">${m.pages}</td>
           <td>
-            <button class="pill ${unavail ? "off" : "ok"}" data-m-dl="${esc(m.id)}" style="cursor:pointer;" title="点击切换允许下载 / 暂时不可用">${unavail ? "暂时不可用" : "允许下载"}</button>
+            <div style="display:flex;align-items:center;gap:5px;flex-wrap:wrap;">
+              <button class="pill ${unavail ? "off" : "ok"}" data-m-dl="${esc(m.id)}" style="cursor:pointer;" title="点击切换允许下载 / 暂时不可用">${unavail ? "暂时不可用" : "允许下载"}</button>
+              <button type="button" class="btn-edit" data-m-wl="${esc(m.id)}" style="${wlStyle}" title="设置此图纸的例外白名单用户">${wlCnt > 0 ? `白名单 (${wlCnt})` : "白名单"}</button>
+            </div>
           </td>
           <td style="white-space:nowrap;">
             <button class="btn-edit" data-m-edit="${esc(m.id)}">编辑</button>
@@ -2531,6 +2674,7 @@
           </td>
         </tr>`;
       }).join("") || `<tr><td colspan="7" style="color:var(--ink-3);">无匹配条目</td></tr>`;
+      $$("[data-m-wl]").forEach(btn => btn.addEventListener("click", () => openModelWhitelistModal(btn.dataset.mWl)));
       $$("[data-m-dl]").forEach(btn => btn.addEventListener("click", () => {
         const m = A.models.find(x => x.id === btn.dataset.mDl);
         if (!m) return;
@@ -3828,8 +3972,52 @@
 
       // Close modal helpers
       $$("[data-close-adm]").forEach(btn => btn.addEventListener("click", () => closeAdmModal(btn.dataset.closeAdm)));
-      ["user-edit-modal", "post-edit-modal", "comment-edit-modal", "wish-edit-modal", "wish-voters-modal"].forEach(id => {
+      ["user-edit-modal", "post-edit-modal", "comment-edit-modal", "wish-edit-modal", "wish-voters-modal", "model-wl-modal"].forEach(id => {
         $("#" + id)?.addEventListener("click", e => { if (e.target.id === id) closeAdmModal(id); });
+      });
+      $("#mwl-status-toggle")?.addEventListener("click", () => {
+        const mid = A.activeWlModelId;
+        if (!mid) return;
+        const m = A.models.find(x => x.id === mid);
+        if (!m) return;
+        m.downloadStatus = m.downloadStatus === "unavailable" ? "available" : "unavailable";
+        if (m.downloadStatus === "unavailable") { m.fileUrl = ""; m.backupUrl = ""; }
+        if (!A.catalogOverrides) A.catalogOverrides = normalizeCatalogOverrides(null);
+        A.catalogOverrides.status[m.id] = m.downloadStatus;
+        if (A.catalogOverrides.upserted[m.id]) A.catalogOverrides.upserted[m.id].downloadStatus = m.downloadStatus;
+        A.sb?.rpc("admin_set_pdf_asset_status", { p_model_id: m.id, p_active: m.downloadStatus !== "unavailable" }).then(() => {}).catch(() => {});
+        renderModelsTable();
+        updateOverviewCounts();
+        scheduleSiteAutoSave(120);
+        scheduleModelsGithubAutoPush(1800);
+        openModelWhitelistModal(mid);
+        toast(`已将 ${m.id} 设为「${m.downloadStatus === "unavailable" ? "暂时不可用（维护中）" : "允许下载"}」`);
+      });
+      $("#mwl-form")?.addEventListener("submit", async e => {
+        e.preventDefault();
+        const mid = A.activeWlModelId;
+        const uid = $("#mwl-user-sel")?.value;
+        const st = $("#mwl-form-st");
+        if (!mid || !uid) { if (st) { st.style.color = "var(--danger)"; st.textContent = "请先选择注册账号"; } return; }
+        const expRaw = $("#mwl-exp")?.value;
+        const row = {
+          model_id: mid,
+          user_id: uid,
+          note: $("#mwl-note")?.value.trim() || null,
+          expires_at: expRaw ? new Date(expRaw).toISOString() : null,
+          created_by: A.user?.id || null,
+        };
+        if (st) { st.style.color = "var(--ink-3)"; st.textContent = "保存中..."; }
+        const { data, error } = await A.sb.from("model_whitelist").upsert(row, { onConflict: "model_id,user_id" }).select("*").maybeSingle();
+        if (error) { if (st) { st.style.color = "var(--danger)"; st.textContent = "添加失败：" + error.message; } return; }
+        const saved = data || row;
+        A.modelWhitelist = [saved, ...(A.modelWhitelist || []).filter(x => !(x.model_id === mid && x.user_id === uid))];
+        e.target.reset();
+        broadcastAccessSync();
+        renderModelsTable();
+        openModelWhitelistModal(mid);
+        if (st) { st.style.color = "var(--ok)"; st.textContent = "已添加并实时生效"; }
+        toast(`已将用户加入 ${mid} 专属白名单`);
       });
 
       // Users search & create
