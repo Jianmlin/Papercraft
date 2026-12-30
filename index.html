@@ -4732,7 +4732,7 @@
       return S.models;
     }
     function renderSeriesChips() {
-      const list = ["全部", "波音", "空客", "国产客机", "其他"];
+      const list = ["全部", "波音", "空客", "麦道", "巴西航空工业", "国产客机", "其他"];
       $("#series-chips").innerHTML = list.map(s => `<button class="chip ${S.series === s ? "active" : ""}" data-series="${s}">${s}</button>`).join("");
       $$("[data-series]").forEach(b => b.addEventListener("click", () => { S.series = b.dataset.series; S.family = "all"; S.limit = 24; renderSeriesChips(); renderFamilyChips(); renderCatalog(); }));
     }
