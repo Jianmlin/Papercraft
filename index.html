@@ -338,6 +338,38 @@
     .chip-sm { font-family: var(--mono); font-size: 11px; padding: 3px 9px; border: 1px solid var(--line); background: var(--surface-2); color: var(--ink-2); }
     .chip-sm:hover { border-color: var(--line-2); color: var(--ink); }
     .chip-sm.active { border-color: var(--ink); background: var(--ink); color: #fff; font-weight: 500; }
+    .chips-scroll-wrap { position: relative; min-width: 0; max-width: 100%; display: flex; align-items: center; }
+    .chips-scroll-wrap::before,
+    .chips-scroll-wrap::after {
+      content: ""; position: absolute; top: 0; bottom: 0; width: 42px;
+      pointer-events: none; opacity: 0; transition: opacity .18s var(--ease); z-index: 2;
+    }
+    .chips-scroll-wrap::before {
+      left: 0; background: linear-gradient(to right, var(--surface) 40%, rgba(255, 255, 255, 0) 100%);
+    }
+    .chips-scroll-wrap::after {
+      right: 0; background: linear-gradient(to left, var(--surface) 40%, rgba(255, 255, 255, 0) 100%);
+    }
+    .chips-scroll-wrap.can-left::before { opacity: 1; }
+    .chips-scroll-wrap.can-right::after { opacity: 1; }
+    .chips-arrow {
+      position: absolute; top: 50%; transform: translateY(-50%);
+      width: 24px; height: 24px; padding: 0; border-radius: 999px;
+      border: 1px solid var(--line); background: var(--surface); color: var(--ink);
+      display: inline-flex; align-items: center; justify-content: center;
+      box-shadow: 0 2px 6px rgba(20, 20, 19, 0.10);
+      cursor: pointer; z-index: 3;
+      opacity: 0; pointer-events: none;
+      transition: opacity .18s var(--ease), transform .14s var(--ease), background .14s, border-color .14s;
+    }
+    .chips-arrow:hover { background: var(--bg); border-color: var(--line-2); }
+    .chips-arrow:active { transform: translateY(-50%) scale(0.92); }
+    .chips-arrow.prev { left: 0; }
+    .chips-arrow.next { right: 0; }
+    .chips-scroll-wrap.can-left .chips-arrow.prev,
+    .chips-scroll-wrap.can-right .chips-arrow.next {
+      opacity: 1; pointer-events: auto;
+    }
 
     .search-line { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
     .search-wrap { position: relative; width: 264px; max-width: 100%; }
@@ -678,7 +710,7 @@
     .dd-spec-cell { padding: 8px 12px 8px 0; border-bottom: 1px solid var(--line); min-width: 0; }
     .dd-spec-cell:nth-child(2n) { padding-left: 16px; padding-right: 0; border-left: 1px solid var(--line); }
     .dd-spec-cell span { display: block; font-size: 10.5px; color: var(--ink-3); letter-spacing: 0.02em; margin-bottom: 2px; }
-    .dd-spec-cell strong { display: flex; align-items: center; gap: 6px; font-family: var(--mono); font-size: 12.5px; font-weight: 500; color: var(--ink); line-height: 1.35; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-variant-numeric: tabular-nums; }
+    .dd-spec-cell strong { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 6px; font-family: var(--mono); font-size: 12.5px; font-weight: 500; color: var(--ink); line-height: 1.35; overflow-wrap: anywhere; white-space: normal; font-variant-numeric: tabular-nums; }
     .dd-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--ok); flex-shrink: 0; }
     .dd-dot.off { background: var(--ink-3); }
     .dd-dl-box { background: var(--surface-2); border: 1px solid var(--line); border-radius: 16px; padding: 16px; display: flex; flex-direction: column; gap: 9px; }
@@ -1002,18 +1034,18 @@
         -webkit-overflow-scrolling: touch;
         scrollbar-width: none;
         width: 100%;
-        padding-bottom: 2px;
+        padding: 1px 2px 2px;
         scroll-snap-type: x proximity;
-        -webkit-mask-image: linear-gradient(to right, #000 90%, transparent 100%);
-        mask-image: linear-gradient(to right, #000 90%, transparent 100%);
-        padding-right: 16px;
+        scroll-padding-inline: 28px;
       }
       .chips::-webkit-scrollbar { display: none; }
+      .chips-scroll-wrap { width: 100%; }
+      .chips-scroll-wrap .chips { padding-right: 30px; }
       .chip { flex-shrink: 0; white-space: nowrap; scroll-snap-align: start; padding: 5px 12px; font-size: 12.5px; }
       .chip-sm { padding: 4px 10px; font-size: 11.5px; }
       #controls-tier-wrap, #tier-chips { width: auto; }
       .ctrl-row:nth-child(2) { flex-direction: column; align-items: stretch; gap: 7px; }
-      .ctrl-row:nth-child(2) .chips { width: 100%; }
+      .ctrl-row:nth-child(2) .chips, .ctrl-row:nth-child(2) .chips-scroll-wrap { width: 100%; }
 
       /* Tighter card foot & comfortable list rows */
       .card-foot { padding-top: 7px; gap: 4px; }
@@ -1213,14 +1245,30 @@
         </div>
 
         <div class="ctrl-row">
-          <div class="chips" id="series-chips"></div>
+          <div class="chips-scroll-wrap" id="series-chips-wrap">
+            <button type="button" class="chips-arrow prev" aria-label="向左滑动">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+            </button>
+            <div class="chips" id="series-chips"></div>
+            <button type="button" class="chips-arrow next" aria-label="向右滑动">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+            </button>
+          </div>
           <div class="chips" id="tier-chips">
             <button class="chip active" data-tier="all">全部规格</button>
             <button class="chip" data-tier="简模">简模</button>
             <button class="chip" data-tier="精模">精模</button>
           </div>
         </div>
-        <div class="chips" id="family-chips"></div>
+        <div class="chips-scroll-wrap" id="family-chips-wrap">
+          <button type="button" class="chips-arrow prev" aria-label="向左滑动">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+          </button>
+          <div class="chips" id="family-chips"></div>
+          <button type="button" class="chips-arrow next" aria-label="向右滑动">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+          </button>
+        </div>
       </div>
 
       <div id="catalog-root"></div>
@@ -4731,20 +4779,65 @@
       if (S.scope === "community") return S.models.filter(m => !m.isOriginal);
       return S.models;
     }
+    function updateChipScrollHint(outer) {
+      if (!outer) return;
+      const scroller = outer.querySelector(".chips");
+      if (!scroller) return;
+      const maxScroll = scroller.scrollWidth - scroller.clientWidth;
+      outer.classList.toggle("can-left", maxScroll > 2 && scroller.scrollLeft > 2);
+      outer.classList.toggle("can-right", maxScroll > 2 && scroller.scrollLeft < maxScroll - 2);
+    }
+    function initChipScrollHints() {
+      $$(".chips-scroll-wrap").forEach(outer => {
+        const scroller = outer.querySelector(".chips");
+        if (!scroller) return;
+        if (!outer.dataset.scrollInit) {
+          outer.dataset.scrollInit = "1";
+          scroller.addEventListener("scroll", () => updateChipScrollHint(outer), { passive: true });
+          const prev = outer.querySelector(".chips-arrow.prev");
+          const next = outer.querySelector(".chips-arrow.next");
+          if (prev) prev.addEventListener("click", () => scroller.scrollBy({ left: -180, behavior: "smooth" }));
+          if (next) next.addEventListener("click", () => scroller.scrollBy({ left: 180, behavior: "smooth" }));
+          if (window.ResizeObserver) {
+            const ro = new ResizeObserver(() => updateChipScrollHint(outer));
+            ro.observe(scroller);
+            ro.observe(outer);
+          }
+        }
+        requestAnimationFrame(() => updateChipScrollHint(outer));
+      });
+    }
+    window.addEventListener("resize", () => $$(".chips-scroll-wrap").forEach(updateChipScrollHint), { passive: true });
     function renderSeriesChips() {
-      const list = ["全部", "波音", "空客", "麦道", "巴西航空工业", "国产客机", "其他"];
-      $("#series-chips").innerHTML = list.map(s => `<button class="chip ${S.series === s ? "active" : ""}" data-series="${s}">${s}</button>`).join("");
-      $$("[data-series]").forEach(b => b.addEventListener("click", () => { S.series = b.dataset.series; S.family = "all"; S.limit = 24; renderSeriesChips(); renderFamilyChips(); renderCatalog(); }));
+      const list = ["全部", "波音", "空客", "麦道", "巴西航空工业", "ATR", "国产客机", "其他"];
+      const el = $("#series-chips");
+      el.innerHTML = list.map(s => `<button class="chip ${S.series === s ? "active" : ""}" data-series="${s}">${s}</button>`).join("");
+      $$("[data-series]", el).forEach(b => b.addEventListener("click", () => {
+        const changed = S.series !== b.dataset.series;
+        S.series = b.dataset.series; S.family = "all"; S.limit = 24;
+        if (changed) { const fam = $("#family-chips"); if (fam) fam.scrollLeft = 0; }
+        renderSeriesChips(); renderFamilyChips(); renderCatalog();
+      }));
+      initChipScrollHints();
+      requestAnimationFrame(() => updateChipScrollHint($("#series-chips-wrap")));
     }
     function renderFamilyChips() {
       const base = scopedBase().filter(m => S.series === "全部" || m.series === S.series);
       const map = new Map();
       base.forEach(m => map.set(m.family, (map.get(m.family) || 0) + 1));
       const wrap = $("#family-chips");
-      if (map.size <= 1) { wrap.innerHTML = ""; return; }
+      const outer = $("#family-chips-wrap");
+      if (map.size <= 1) {
+        wrap.innerHTML = "";
+        if (outer) { outer.style.display = "none"; outer.classList.remove("can-left", "can-right"); }
+        return;
+      }
+      if (outer) outer.style.display = "";
       const arr = Array.from(map.entries()).sort((a, b) => a[0].localeCompare(b[0]));
       wrap.innerHTML = `<button class="chip chip-sm ${S.family === "all" ? "active" : ""}" data-fam="all">全部机型</button>` + arr.map(([f, c]) => `<button class="chip chip-sm ${S.family === f ? "active" : ""}" data-fam="${esc(f)}">${esc(f)} ${c}</button>`).join("");
       $$("[data-fam]", wrap).forEach(b => b.addEventListener("click", () => { S.family = b.dataset.fam; S.limit = 24; renderFamilyChips(); renderCatalog(); }));
+      initChipScrollHints();
+      requestAnimationFrame(() => updateChipScrollHint(outer));
     }
     function filterAndSort(arr) {
       const q = S.q.trim().toLowerCase();
