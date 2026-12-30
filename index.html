@@ -2355,7 +2355,7 @@
       meta: {},
       models: [],
       downloadsEnabled: true,
-      access: { site_blocked: false, can_download: true, dl_block_code: "", dl_reason: "", dl_expires_at: null, downloads_enabled: true, require_login: false, downloads_today: 0, daily_limit: 0, notice_text: "" },
+      access: { site_blocked: false, can_download: true, dl_block_code: "", dl_reason: "", dl_expires_at: null, downloads_enabled: true, require_login: false, downloads_today: 0, daily_limit: 0, notice_text: "", bypass_maintenance: false },
       scope: "all",
       series: "全部",
       tier: "all",
@@ -2411,17 +2411,21 @@
         document.body.style.overflow = "";
       }
     }
-    function canDownload(m) { return S.downloadsEnabled && S.access?.downloads_enabled !== false && m.downloadStatus !== "unavailable"; }
+    function canDownload(m) { return !!S.access?.bypass_maintenance || (S.downloadsEnabled && S.access?.downloads_enabled !== false && m.downloadStatus !== "unavailable"); }
     function getDownloadGate(m) {
-      if (m.downloadStatus === "unavailable") return { allowed: false, code: "unavailable", label: "暂不可用", reason: "管理员已暂停该图纸下载，请稍后再来查看。" };
-      if (!S.downloadsEnabled || S.access?.downloads_enabled === false) {
-        return { allowed: false, code: "paused", label: "全站暂停", reason: S.access?.notice_text || "管理员已暂停全站图纸下载，请稍后再试。" };
-      }
+      const hasBypass = !!S.access?.bypass_maintenance;
       if (S.access && S.access.can_download === false) {
         const code = S.access.dl_block_code || "banned";
         const label = code === "login_required" ? "登录后下载" : (code === "quota_exceeded" ? "今日已达上限" : (code === "paused" ? "全站暂停" : "已限制下载"));
         const reason = S.access.dl_reason || (code === "login_required" ? "请先登录或注册账号后再下载图纸。" : "当前无法下载图纸。");
         return { allowed: false, code, label, reason, expiresAt: S.access.dl_expires_at || null };
+      }
+      if (hasBypass) {
+        return { allowed: true, code: "", label: (m.downloadStatus === "unavailable" || !S.downloadsEnabled || S.access?.downloads_enabled === false) ? "白名单放行" : "允许下载", reason: "", expiresAt: null, bypass: true };
+      }
+      if (m.downloadStatus === "unavailable") return { allowed: false, code: "unavailable", label: "暂不可用", reason: "管理员已暂停该图纸下载，请稍后再来查看。" };
+      if (!S.downloadsEnabled || S.access?.downloads_enabled === false) {
+        return { allowed: false, code: "paused", label: "全站暂停", reason: S.access?.notice_text || "管理员已暂停全站图纸下载，请稍后再试。" };
       }
       return { allowed: true, code: "", label: "允许下载", reason: "", expiresAt: null };
     }
@@ -2482,7 +2486,7 @@
           const wasLoaded = !!S._accessLoaded;
           const wasBlocked = !!S.access?.site_blocked;
           const wasCanDl = S.access?.can_download !== false;
-          const prevKey = JSON.stringify([S.access?.site_blocked, S.access?.can_download, S.access?.dl_block_code, S.access?.downloads_today, S.access?.daily_limit, S.access?.downloads_enabled]);
+          const prevKey = JSON.stringify([S.access?.site_blocked, S.access?.can_download, S.access?.dl_block_code, S.access?.downloads_today, S.access?.daily_limit, S.access?.downloads_enabled, !!S.access?.bypass_maintenance]);
           S.access = { ...S.access, ...data };
           S._accessLoaded = true;
           const nowBlocked = !!S.access.site_blocked;
@@ -2508,7 +2512,7 @@
               toast("你的下载权限已恢复");
             }
           }
-          const nextKey = JSON.stringify([S.access?.site_blocked, S.access?.can_download, S.access?.dl_block_code, S.access?.downloads_today, S.access?.daily_limit, S.access?.downloads_enabled]);
+          const nextKey = JSON.stringify([S.access?.site_blocked, S.access?.can_download, S.access?.dl_block_code, S.access?.downloads_today, S.access?.daily_limit, S.access?.downloads_enabled, !!S.access?.bypass_maintenance]);
           if (prevKey !== nextKey) {
             renderCatalog();
             if ($("#detail-modal")?.classList.contains("open") && S.activeDetailId) openDetail(S.activeDetailId);
@@ -4742,8 +4746,11 @@
     function cardHTML(m) {
       const gate = getDownloadGate(m);
       const primaryUrl = getPrimaryDownloadUrl(m);
+      const useProtected = gate.allowed && (!primaryUrl || m.downloadStatus === "unavailable");
       const btnHtml = gate.allowed
-        ? `<a class="dl-btn" data-dl-id="${esc(m.id)}" data-dl-ch="国内高速下载" href="${esc(primaryUrl)}" target="_blank" rel="noopener" download="${esc(m.fileName)}">${DL_ICON}<span>下载</span></a>`
+        ? (useProtected && m.fileName
+            ? `<button type="button" class="dl-btn" data-dl-protected="${esc(m.id)}">${DL_ICON}<span>下载</span></button>`
+            : `<a class="dl-btn" data-dl-id="${esc(m.id)}" data-dl-ch="国内高速下载" href="${esc(primaryUrl)}" target="_blank" rel="noopener" download="${esc(m.fileName)}">${DL_ICON}<span>下载</span></a>`)
         : (gate.code === "unavailable"
             ? `<span class="dl-btn-off">暂不可用</span>`
             : `<button type="button" class="dl-btn" data-dl-gate="${esc(gate.code)}" data-gate-reason="${esc(gate.reason)}" data-gate-exp="${esc(gate.expiresAt || "")}">${DL_ICON}<span>下载</span></button>`);
@@ -4762,8 +4769,11 @@
     function listRowHTML(m) {
       const gate = getDownloadGate(m);
       const primaryUrl = getPrimaryDownloadUrl(m);
+      const useProtected = gate.allowed && (!primaryUrl || m.downloadStatus === "unavailable");
       const btnHtml = gate.allowed
-        ? `<a class="dl-btn" data-dl-id="${esc(m.id)}" data-dl-ch="国内高速下载" style="height:30px;padding:0 13px;font-size:12px;" href="${esc(primaryUrl)}" target="_blank" rel="noopener" download="${esc(m.fileName)}">${DL_ICON}<span>下载</span></a>`
+        ? (useProtected && m.fileName
+            ? `<button type="button" class="dl-btn" data-dl-protected="${esc(m.id)}" style="height:30px;padding:0 13px;font-size:12px;">${DL_ICON}<span>下载</span></button>`
+            : `<a class="dl-btn" data-dl-id="${esc(m.id)}" data-dl-ch="国内高速下载" style="height:30px;padding:0 13px;font-size:12px;" href="${esc(primaryUrl)}" target="_blank" rel="noopener" download="${esc(m.fileName)}">${DL_ICON}<span>下载</span></a>`)
         : (gate.code === "unavailable"
             ? `<button class="dl-btn-off" style="height:30px;padding:0 11px;" disabled>暂不可用</button>`
             : `<button type="button" class="dl-btn" style="height:30px;padding:0 13px;font-size:12px;" data-dl-gate="${esc(gate.code)}" data-gate-reason="${esc(gate.reason)}" data-gate-exp="${esc(gate.expiresAt || "")}">${DL_ICON}<span>下载</span></button>`);
@@ -4798,7 +4808,7 @@
         root.innerHTML = `<div class="sec-head"><h2>${title}</h2><span>${all.length} 份</span></div>` + renderGroup(all.slice(0, S.limit));
         $("#load-more-wrap").style.display = all.length > S.limit ? "block" : "none";
       }
-      $$("[data-detail]", root).forEach(el => el.addEventListener("click", e => { if (e.target.closest("a,button[data-dl-gate]")) return; openDetail(el.dataset.detail); }));
+      $$("[data-detail]", root).forEach(el => el.addEventListener("click", e => { if (e.target.closest("a,button[data-dl-gate],button[data-dl-protected]")) return; openDetail(el.dataset.detail); }));
     }
 
     function openDetail(id) {
@@ -4816,20 +4826,23 @@
       const backupUrl = getBackupDownloadUrl(m);
       const localDl = getLocalDownloadInfo(m);
       const inApp = isInAppBrowser();
+      const bypassOnlyProtected = ok && (!primary.url || m.downloadStatus === "unavailable");
       $("#dm-id-tag").textContent = m.id;
       $("#dm-src-tag").textContent = m.isOriginal ? "原创设计 · Self" : "社区精选";
       const altBtns = [];
-      extras.forEach((x, i) => {
-        const ch = x.label || `国内线路 ${i + 2}`;
-        const shortLbl = ch.replace(/^国内/, "");
-        altBtns.push(ok
-          ? `<a class="dd-alt-btn" data-dl-id="${esc(m.id)}" data-dl-ch="${esc(ch)}" href="${esc(x.url)}" target="_blank" rel="noopener" download="${esc(m.fileName)}">${esc(shortLbl)}</a>`
-          : `<button type="button" class="dd-alt-btn" data-dl-gate="${esc(gate.code)}" data-gate-reason="${esc(gate.reason)}" data-gate-exp="${esc(gate.expiresAt || "")}">${esc(shortLbl)}</button>`);
-      });
-      if (backupUrl && backupUrl !== primary.url) {
-        altBtns.push(ok
-          ? `<a class="dd-alt-btn" data-dl-id="${esc(m.id)}" data-dl-ch="GitHub 原址" href="${esc(backupUrl)}" target="_blank" rel="noopener">GitHub</a>`
-          : `<button type="button" class="dd-alt-btn" data-dl-gate="${esc(gate.code)}" data-gate-reason="${esc(gate.reason)}" data-gate-exp="${esc(gate.expiresAt || "")}">GitHub</button>`);
+      if (!bypassOnlyProtected) {
+        extras.forEach((x, i) => {
+          const ch = x.label || `国内线路 ${i + 2}`;
+          const shortLbl = ch.replace(/^国内/, "");
+          altBtns.push(ok
+            ? `<a class="dd-alt-btn" data-dl-id="${esc(m.id)}" data-dl-ch="${esc(ch)}" href="${esc(x.url)}" target="_blank" rel="noopener" download="${esc(m.fileName)}">${esc(shortLbl)}</a>`
+            : `<button type="button" class="dd-alt-btn" data-dl-gate="${esc(gate.code)}" data-gate-reason="${esc(gate.reason)}" data-gate-exp="${esc(gate.expiresAt || "")}">${esc(shortLbl)}</button>`);
+        });
+        if (backupUrl && backupUrl !== primary.url) {
+          altBtns.push(ok
+            ? `<a class="dd-alt-btn" data-dl-id="${esc(m.id)}" data-dl-ch="GitHub 原址" href="${esc(backupUrl)}" target="_blank" rel="noopener">GitHub</a>`
+            : `<button type="button" class="dd-alt-btn" data-dl-gate="${esc(gate.code)}" data-gate-reason="${esc(gate.reason)}" data-gate-exp="${esc(gate.expiresAt || "")}">GitHub</button>`);
+        }
       }
       $("#dm-body").innerHTML = `
         <div class="dd-stage">
@@ -4848,7 +4861,7 @@
               <div class="dd-spec-cell"><span>航司</span><strong>${esc(m.airline || "—")}</strong></div>
               <div class="dd-spec-cell"><span>设计作者</span><strong>${esc(m.designer || (m.isOriginal ? "谁说这豆老啊" : "社区"))}</strong></div>
               <div class="dd-spec-cell"><span>来源区分</span><strong>${m.isOriginal ? "原创设计" : "其他设计者"}</strong></div>
-              <div class="dd-spec-cell"><span>下载状态</span><strong><i class="dd-dot ${ok ? "" : "off"}"></i>${ok ? "允许下载" : esc(gate.label)}</strong></div>
+              <div class="dd-spec-cell"><span>下载状态</span><strong><i class="dd-dot ${ok ? "" : "off"}"></i>${ok ? esc(gate.label || "允许下载") : esc(gate.label)}</strong></div>
             </div>
           </div>
           <div class="dd-dl-box">
@@ -4856,25 +4869,31 @@
             ${gate.code === "unavailable"
               ? `<button class="dd-dl-off" disabled>暂时不可用（维护中）</button>
                  <p class="dd-note">管理员已暂停该图纸下载，请稍后再来查看。</p>`
-              : `${ok
-                   ? `<a class="dd-btn-pri" data-dl-id="${esc(m.id)}" data-dl-ch="国内高速下载" href="${esc(primary.url)}" target="_blank" rel="noopener" download="${esc(m.fileName)}">`
-                   : `<button type="button" class="dd-btn-pri" data-dl-gate="${esc(gate.code)}" data-gate-reason="${esc(gate.reason)}" data-gate-exp="${esc(gate.expiresAt || "")}">`}
-                   <span class="dd-btn-pri-l">${DL_ICON}<span>国内高速下载</span></span>
-                   <span class="dd-btn-tag">推荐</span>
-                 ${ok ? `</a>` : `</button>`}
-                 ${m.fileName ? (ok
-                   ? `<button type="button" class="dd-btn-sec" data-dl-protected="${esc(m.id)}">
-                        <span class="dd-btn-pri-l">${DL_ICON}<span>本地下载</span></span>
-                        <span class="dd-btn-tag">加密直连</span>
-                      </button>`
-                   : `<button type="button" class="dd-btn-sec" data-dl-gate="${esc(gate.code)}" data-gate-reason="${esc(gate.reason)}" data-gate-exp="${esc(gate.expiresAt || "")}">
-                        <span class="dd-btn-pri-l">${DL_ICON}<span>本地下载</span></span>
-                        <span class="dd-btn-tag">加密直连</span>
-                      </button>`) : ""}
-                 ${altBtns.length ? `<div class="dd-alt-row" style="grid-template-columns:repeat(${Math.min(altBtns.length, 3)}, minmax(0, 1fr));">${altBtns.join("")}</div>` : ""}
-                 ${inApp
-                   ? `<div class="dd-inapp">当前在 App 内置浏览器中打开，如无法下载请点右上角 <strong>⋯</strong> 选择「在浏览器打开」。</div>`
-                   : `<p class="dd-note">${quotaHint ? esc(quotaHint) : "国内站内直连共享每月 100GB 流量，如线路较慢可切换备用线路。"}</p>`}`}
+              : (bypassOnlyProtected && m.fileName
+                ? `<button type="button" class="dd-btn-pri" data-dl-protected="${esc(m.id)}">
+                     <span class="dd-btn-pri-l">${DL_ICON}<span>本地下载</span></span>
+                     <span class="dd-btn-tag">白名单加密直连</span>
+                   </button>
+                   <p class="dd-note">${quotaHint ? esc(quotaHint) : "该图纸当前处于维护中，已为你的白名单账号单独开放加密直连下载。"}</p>`
+                : `${ok
+                     ? `<a class="dd-btn-pri" data-dl-id="${esc(m.id)}" data-dl-ch="国内高速下载" href="${esc(primary.url)}" target="_blank" rel="noopener" download="${esc(m.fileName)}">`
+                     : `<button type="button" class="dd-btn-pri" data-dl-gate="${esc(gate.code)}" data-gate-reason="${esc(gate.reason)}" data-gate-exp="${esc(gate.expiresAt || "")}">`}
+                     <span class="dd-btn-pri-l">${DL_ICON}<span>国内高速下载</span></span>
+                     <span class="dd-btn-tag">推荐</span>
+                   ${ok ? `</a>` : `</button>`}
+                   ${m.fileName ? (ok
+                     ? `<button type="button" class="dd-btn-sec" data-dl-protected="${esc(m.id)}">
+                          <span class="dd-btn-pri-l">${DL_ICON}<span>本地下载</span></span>
+                          <span class="dd-btn-tag">加密直连</span>
+                        </button>`
+                     : `<button type="button" class="dd-btn-sec" data-dl-gate="${esc(gate.code)}" data-gate-reason="${esc(gate.reason)}" data-gate-exp="${esc(gate.expiresAt || "")}">
+                          <span class="dd-btn-pri-l">${DL_ICON}<span>本地下载</span></span>
+                          <span class="dd-btn-tag">加密直连</span>
+                        </button>`) : ""}
+                   ${altBtns.length ? `<div class="dd-alt-row" style="grid-template-columns:repeat(${Math.min(altBtns.length, 3)}, minmax(0, 1fr));">${altBtns.join("")}</div>` : ""}
+                   ${inApp
+                     ? `<div class="dd-inapp">当前在 App 内置浏览器中打开，如无法下载请点右上角 <strong>⋯</strong> 选择「在浏览器打开」。</div>`
+                     : `<p class="dd-note">${quotaHint ? esc(quotaHint) : "国内站内直连共享每月 100GB 流量，如线路较慢可切换备用线路。"}</p>`}`)}
           </div>
         </div>
       `;

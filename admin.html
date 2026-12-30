@@ -732,7 +732,7 @@
         </div>
 
         <div class="card">
-          <h3 style="margin-bottom:10px;">新增账号 / 设备 / IP 限制或封禁</h3>
+          <h3 style="margin-bottom:10px;">新增账号 / 设备 / IP 限制或白名单放行</h3>
           <form id="ar-form" class="fg">
             <div class="fld">
               <label>目标类型</label>
@@ -752,17 +752,18 @@
             </div>
             <div class="fld">
               <label>备注标签（可选）</label>
-              <input id="ar-label" placeholder="如：高频刷下载 / 恶意评论" />
+              <input id="ar-label" placeholder="如：高频刷下载 / 恶意评论 / 白名单客户" />
             </div>
             <div class="fld">
-              <label>限制范围</label>
+              <label>规则类型 / 范围</label>
               <select id="ar-scope">
                 <option value="download">仅限制 / 禁止下载图纸</option>
                 <option value="full_ban">全站封禁（禁止打开网站）</option>
+                <option value="allow_bypass">白名单放行（维护 / 暂停下载时除外）</option>
               </select>
             </div>
             <div class="fld">
-              <label>自定义每日下载上限（0/留空 = 完全禁止下载）</label>
+              <label id="ar-limit-lbl">自定义每日下载上限（0/留空 = 完全禁止下载）</label>
               <input id="ar-limit" type="number" min="0" step="1" placeholder="留空表示完全禁止" />
             </div>
             <div class="fld">
@@ -770,7 +771,7 @@
               <input id="ar-exp" type="datetime-local" />
             </div>
             <div class="fld full">
-              <label>原因说明（用户受限时会看到）</label>
+              <label id="ar-reason-lbl">原因说明（用户受限时会看到）</label>
               <input id="ar-reason" placeholder="如：检测到异常高频下载，暂时限制 24 小时" />
             </div>
             <div class="fld full" style="flex-direction:row;gap:8px;align-items:center;flex-wrap:wrap;">
@@ -1497,7 +1498,7 @@
           <td class="mono" style="font-size:11.5px;">${String(u.created_at || "").slice(0, 10)}</td>
           <td style="white-space:nowrap;">
             <button class="btn-edit" data-u-edit="${esc(u.id)}">编辑</button>
-            ${isSelf ? "" : `<button class="btn-edit" data-qban-user="${esc(u.id)}" data-qban-label="${esc((u.display_name || u.email || "") + (u.net_id ? " @" + u.net_id : ""))}" style="margin-left:4px;">限下载</button><button class="btn-del" data-u-del="${esc(u.id)}" style="margin-left:4px;">删除</button>`}
+            ${isSelf ? "" : `<button class="btn-edit" data-qallow-user="${esc(u.id)}" data-qallow-label="${esc((u.display_name || u.email || "") + (u.net_id ? " @" + u.net_id : ""))}" style="margin-left:4px;color:#1d6b38;">放行</button><button class="btn-edit" data-qban-user="${esc(u.id)}" data-qban-label="${esc((u.display_name || u.email || "") + (u.net_id ? " @" + u.net_id : ""))}" style="margin-left:4px;">限下载</button><button class="btn-del" data-u-del="${esc(u.id)}" style="margin-left:4px;">删除</button>`}
           </td>
         </tr>`;
       }).join("") || `<tr><td colspan="7" style="color:var(--ink-3);">暂无匹配用户</td></tr>`;
@@ -1870,12 +1871,27 @@
       $("#ar-val").value = value || "";
       $("#ar-label").value = label || "";
       $("#ar-scope").value = "download";
+      syncArScopeUI();
       $("#ar-limit").value = "0";
       $("#ar-exp").value = "";
       $("#ar-reason").focus();
       $("#ar-form")?.scrollIntoView({ behavior: "smooth", block: "center" });
       const kindTxt = type === "ip" ? " IP " : (type === "device" ? "设备 / 指纹" : "账号 ");
       toast(`已预填${kindTxt}限制信息，请确认原因后点击「添加限制规则」`);
+    }
+    function openQuickAllow(type, value, label) {
+      switchPane("access-control");
+      $("#ar-type").value = type;
+      syncArTypeUI();
+      $("#ar-val").value = value || "";
+      $("#ar-label").value = label || "";
+      $("#ar-scope").value = "allow_bypass";
+      syncArScopeUI();
+      $("#ar-limit").value = "";
+      $("#ar-exp").value = "";
+      $("#ar-reason").focus();
+      $("#ar-form")?.scrollIntoView({ behavior: "smooth", block: "center" });
+      toast("已预填白名单放行账号，确认后点击「添加白名单放行」即可在维护/暂停时单独开放下载");
     }
     function syncArTypeUI() {
       const t = $("#ar-type")?.value || "ip";
@@ -1888,18 +1904,36 @@
       if (lbl) lbl.textContent = isUser ? "目标账号 UUID *" : (isDev ? "目标设备 ID / 浏览器指纹 *" : "目标 IP / IP 段 *");
       if (inp) inp.placeholder = isUser ? "从上方快捷选择或粘贴 user_id" : (isDev ? "如：dev_xxxxxxxxxxxxxxxx 或 fp_xxxxxxxxxxxxxxxx" : "如：203.0.113.10 或 203.0.113.");
     }
+    function syncArScopeUI() {
+      const s = $("#ar-scope")?.value || "download";
+      const isAllow = s === "allow_bypass";
+      const isFull = s === "full_ban";
+      const limLbl = $("#ar-limit-lbl");
+      const limInp = $("#ar-limit");
+      const rsnLbl = $("#ar-reason-lbl");
+      const rsnInp = $("#ar-reason");
+      const btn = $("#ar-add-btn");
+      if (limLbl) limLbl.textContent = isAllow
+        ? "放行时每日下载上限（0/留空 = 不限次放行）"
+        : (isFull ? "下载上限（全站封禁无需填写）" : "自定义每日下载上限（0/留空 = 完全禁止下载）");
+      if (limInp) limInp.placeholder = isAllow ? "留空表示不限次放行" : "留空表示完全禁止";
+      if (rsnLbl) rsnLbl.textContent = isAllow ? "备注说明（仅后台可见）" : "原因说明（用户受限时会看到）";
+      if (rsnInp) rsnInp.placeholder = isAllow ? "如：VIP 定制客户 / 内部测试，维护期间单独开放" : "如：检测到异常高频下载，暂时限制 24 小时";
+      if (btn) btn.textContent = isAllow ? "添加白名单放行" : "添加限制规则";
+    }
     function renderAccessControl() {
       const cfg = A.accessSettings || { downloads_enabled: true, require_login_to_download: false, guest_daily_limit: 0, user_daily_limit: 0, notice_text: "" };
       const rules = A.accessRules || [];
       const now = Date.now();
       const activeRules = rules.filter(r => r.active && (!r.expires_at || new Date(r.expires_at).getTime() > now));
+      const bypassActiveCnt = activeRules.filter(r => r.scope === "allow_bypass").length;
       if ($("#ac-st-dl")) $("#ac-st-dl").textContent = cfg.downloads_enabled ? "允许" : "已暂停";
       if ($("#ac-st-guest")) {
         $("#ac-st-guest").textContent = cfg.require_login_to_download ? "禁止游客" : (cfg.guest_daily_limit > 0 ? `日限 ${cfg.guest_daily_limit}` : "允许 · 不限");
       }
       if ($("#ac-st-user")) $("#ac-st-user").textContent = cfg.user_daily_limit > 0 ? `日限 ${cfg.user_daily_limit}` : "不限";
       if ($("#ac-st-rules")) $("#ac-st-rules").textContent = activeRules.length;
-      if ($("#ar-cnt")) $("#ar-cnt").textContent = `${rules.length} 条`;
+      if ($("#ar-cnt")) $("#ar-cnt").textContent = bypassActiveCnt > 0 ? `${rules.length} 条（含 ${bypassActiveCnt} 条白名单）` : `${rules.length} 条`;
 
       if ($("#ac-enabled")) $("#ac-enabled").value = String(!!cfg.downloads_enabled);
       if ($("#ac-req-login")) $("#ac-req-login").value = String(!!cfg.require_login_to_download);
@@ -1921,8 +1955,13 @@
       tb.innerHTML = rules.map(r => {
         const expired = r.expires_at && new Date(r.expires_at).getTime() <= now;
         const live = r.active && !expired;
+        const isAllow = r.scope === "allow_bypass";
         const stTxt = live ? "生效中" : (expired ? "已过期" : "已停用");
-        const limTxt = r.scope === "full_ban" ? "禁止访问全站" : (r.daily_limit && r.daily_limit > 0 ? `日限 ${r.daily_limit} 次` : "完全禁止下载");
+        const scopeTxt = isAllow ? "白名单放行" : (r.scope === "full_ban" ? "全站封禁" : "下载限制");
+        const scopeStyle = isAllow ? "background:#f3faf5;border-color:#cfe8d6;color:#1d6b38;" : "";
+        const limTxt = isAllow
+          ? (r.daily_limit && r.daily_limit > 0 ? `维护/暂停除外 · 日限 ${r.daily_limit} 次` : "维护/暂停除外 · 不限次")
+          : (r.scope === "full_ban" ? "禁止访问全站" : (r.daily_limit && r.daily_limit > 0 ? `日限 ${r.daily_limit} 次` : "完全禁止下载"));
         const typeTxt = r.target_type === "ip" ? "IP / IP段" : (r.target_type === "device" ? (String(r.target_value || "").toLowerCase().startsWith("fp_") ? "浏览器指纹" : "设备 ID") : "注册账号");
         return `<tr>
           <td><span class="pill" style="${live ? "background:#141413;color:#fff;border-color:#141413;" : ""}">${stTxt}</span></td>
@@ -1931,7 +1970,7 @@
             <div class="mono" style="font-size:12px;font-weight:600;word-break:break-all;">${esc(r.target_value)}</div>
             ${r.target_label ? `<div style="font-size:11.5px;color:var(--ink-2);">${esc(r.target_label)}</div>` : ""}
           </td>
-          <td><span class="pill">${r.scope === "full_ban" ? "全站封禁" : "下载限制"}</span></td>
+          <td><span class="pill" style="${scopeStyle}">${scopeTxt}</span></td>
           <td style="font-size:12px;max-width:240px;word-break:break-word;">
             <strong>${limTxt}</strong>
             ${r.reason ? `<div style="color:var(--ink-3);margin-top:2px;">${esc(r.reason)}</div>` : ""}
@@ -1942,7 +1981,7 @@
             <button class="btn-del" data-ar-del="${esc(r.id)}" style="margin-left:4px;">删除</button>
           </td>
         </tr>`;
-      }).join("") || `<tr><td colspan="6" style="color:var(--ink-3);">暂无封禁或限制规则</td></tr>`;
+      }).join("") || `<tr><td colspan="6" style="color:var(--ink-3);">暂无封禁、限制或白名单规则</td></tr>`;
       $$("[data-ar-toggle]").forEach(btn => btn.addEventListener("click", async () => {
         const nextActive = btn.dataset.arActive !== "1";
         const { error } = await A.sb.from("access_rules").update({ active: nextActive }).eq("id", btn.dataset.arToggle);
@@ -3233,6 +3272,7 @@
       });
       $("#ac-refresh")?.addEventListener("click", refreshSupabaseData);
       $("#ar-type")?.addEventListener("change", syncArTypeUI);
+      $("#ar-scope")?.addEventListener("change", syncArScopeUI);
       $("#ar-user-pick")?.addEventListener("change", () => {
         const opt = $("#ar-user-pick").selectedOptions[0];
         if (opt && opt.value) {
@@ -3240,7 +3280,7 @@
           if (!$("#ar-label").value.trim()) $("#ar-label").value = opt.dataset.label || "";
         }
       });
-      $("#ar-reset-btn")?.addEventListener("click", () => { $("#ar-form").reset(); syncArTypeUI(); $("#ar-form-st").textContent = ""; });
+      $("#ar-reset-btn")?.addEventListener("click", () => { $("#ar-form").reset(); syncArTypeUI(); syncArScopeUI(); $("#ar-form-st").textContent = ""; });
       $("#ac-settings-form")?.addEventListener("submit", async e => {
         e.preventDefault();
         const st = $("#ac-settings-st");
@@ -3269,11 +3309,12 @@
         if (!target_value) { st.style.color = "var(--danger)"; st.textContent = "请填写目标值"; return; }
         const rawLim = $("#ar-limit").value.trim();
         const expRaw = $("#ar-exp").value;
+        const scope = $("#ar-scope").value;
         const row = {
           target_type,
           target_value,
           target_label: $("#ar-label").value.trim() || null,
-          scope: $("#ar-scope").value,
+          scope,
           daily_limit: rawLim === "" ? 0 : Math.max(0, parseInt(rawLim, 10) || 0),
           reason: $("#ar-reason").value.trim() || null,
           expires_at: expRaw ? new Date(expRaw).toISOString() : null,
@@ -3286,11 +3327,15 @@
         A.accessRules = [data || row, ...(A.accessRules || [])];
         $("#ar-form").reset();
         syncArTypeUI();
+        syncArScopeUI();
         renderAccessControl();
-        st.style.color = "var(--ok)"; st.textContent = "规则已生效";
-        toast("已添加限制规则");
+        const isAllow = scope === "allow_bypass";
+        st.style.color = "var(--ok)"; st.textContent = isAllow ? "白名单放行已生效" : "规则已生效";
+        toast(isAllow ? "已添加白名单放行规则（维护/暂停时除外）" : "已添加限制规则");
       });
       document.addEventListener("click", e => {
+        const allowBtn = e.target.closest("[data-qallow-user]");
+        if (allowBtn) { openQuickAllow("user", allowBtn.dataset.qallowUser, allowBtn.dataset.qallowLabel || ""); return; }
         const ipBtn = e.target.closest("[data-qban-ip]");
         if (ipBtn) { openQuickBan("ip", ipBtn.dataset.qbanIp, ipBtn.dataset.qbanLabel || ""); return; }
         const devBtn = e.target.closest("[data-qban-device]");
