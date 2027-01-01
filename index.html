@@ -566,13 +566,125 @@
     .ul { margin: 0; padding-left: 18px; color: var(--ink-2); display: flex; flex-direction: column; gap: 7px; font-size: 13.5px; }
     .ul strong { color: var(--ink); }
 
-    .wish-row { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-card); padding: 15px 18px; display: flex; justify-content: space-between; align-items: center; gap: 14px; margin-bottom: 10px; }
-    .wish-status { display: inline-block; font-size: 10.5px; padding: 1px 6px; border-radius: 4px; background: var(--soft); color: var(--ink-2); margin-left: 6px; font-weight: 500; }
-    .vote-btn { min-width: 64px; border: 1px solid var(--line-2); background: var(--bg); border-radius: 9px; padding: 7px 10px; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 1px; }
-    .vote-btn strong { font-family: var(--mono); font-size: 15px; line-height: 1.1; }
+    .wish-row {
+      position: relative; overflow: hidden;
+      background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-card);
+      padding: 15px 18px 15px 16px; display: flex; align-items: center; gap: 14px; margin-bottom: 10px;
+      transition: transform .16s var(--ease), border-color .16s var(--ease), box-shadow .16s var(--ease);
+    }
+    .wish-row::before {
+      content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 4px;
+      background: var(--w-accent, #cbd5e1);
+    }
+    .wish-row:hover {
+      border-color: var(--w-border, var(--line-2));
+      box-shadow: 0 6px 18px var(--w-glow, rgba(20, 20, 19, 0.05));
+      transform: translateY(-1px);
+    }
+    .wish-row.st-scheduled {
+      --w-accent: #3b82f6; --w-soft: #eff6ff; --w-text: #1d4ed8; --w-border: #bfdbfe;
+      --w-glow: rgba(59, 130, 246, 0.09);
+      background: linear-gradient(90deg, rgba(239, 246, 255, 0.55) 0%, #ffffff 30%);
+    }
+    .wish-row.st-review {
+      --w-accent: #f59e0b; --w-soft: #fffbeb; --w-text: #b45309; --w-border: #fde68a;
+      --w-glow: rgba(245, 158, 11, 0.09);
+      background: linear-gradient(90deg, rgba(255, 251, 235, 0.62) 0%, #ffffff 30%);
+    }
+    .wish-row.st-done {
+      --w-accent: #10b981; --w-soft: #ecfdf5; --w-text: #047857; --w-border: #a7f3d0;
+      --w-glow: rgba(16, 185, 129, 0.10);
+      background: linear-gradient(90deg, rgba(236, 253, 245, 0.72) 0%, #ffffff 36%);
+    }
+    .wish-rank {
+      width: 28px; height: 28px; border-radius: 9px; flex-shrink: 0;
+      display: grid; place-items: center; font-family: var(--mono); font-size: 12px; font-weight: 700;
+      background: var(--bg); color: var(--ink-3); border: 1px solid var(--line);
+      font-variant-numeric: tabular-nums;
+    }
+    .wish-rank.r-1 { background: #fef3c7; color: #b45309; border-color: #fcd34d; }
+    .wish-rank.r-2 { background: #f1f5f9; color: #475569; border-color: #cbd5e1; }
+    .wish-rank.r-3 { background: #ffedd5; color: #c2410c; border-color: #fdba74; }
+    .wish-main { flex: 1; min-width: 0; }
+    .wish-head { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 8px; }
+    .wish-title { font-weight: 600; font-size: 14.5px; color: var(--ink); letter-spacing: -0.01em; line-height: 1.35; }
+    .wish-status {
+      display: inline-flex; align-items: center; gap: 5px;
+      font-size: 10.5px; padding: 2px 8px; border-radius: 999px; font-weight: 600; line-height: 1.35;
+      background: var(--w-soft, var(--soft)); color: var(--w-text, var(--ink-2));
+      border: 1px solid var(--w-border, var(--line)); white-space: nowrap;
+    }
+    .wish-status::before {
+      content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--w-accent, var(--ink-3));
+    }
+    .wish-note { font-size: 12.5px; color: var(--ink-2); margin-top: 4px; line-height: 1.45; }
+    .wish-meta {
+      display: flex; align-items: center; flex-wrap: wrap; gap: 6px 8px;
+      font-size: 11.5px; color: var(--ink-3); font-family: var(--mono); margin-top: 7px;
+    }
+    .wish-avatar {
+      width: 18px; height: 18px; border-radius: 50%; display: inline-grid; place-items: center;
+      font-family: var(--sans); font-size: 10px; font-weight: 700;
+      background: var(--w-soft, var(--bg)); color: var(--w-text, var(--ink-2));
+      border: 1px solid var(--w-border, var(--line)); flex-shrink: 0;
+    }
+    .wish-meter {
+      flex: 1; max-width: 120px; min-width: 48px; height: 4px; border-radius: 999px;
+      background: #ecece6; overflow: hidden; margin-left: 4px;
+    }
+    .wish-meter > i {
+      display: block; height: 100%; border-radius: 999px;
+      background: var(--w-accent, var(--ink)); transition: width .35s var(--ease);
+    }
+    .vote-btn {
+      min-width: 62px; flex-shrink: 0; border: 1px solid var(--line-2); background: var(--bg);
+      border-radius: 12px; padding: 7px 10px; text-align: center;
+      display: flex; flex-direction: column; align-items: center; gap: 1px; cursor: pointer;
+      color: var(--ink); transition: all .15s var(--ease);
+    }
+    .vote-btn:hover { background: var(--w-soft, var(--soft)); border-color: var(--w-border, var(--ink-2)); color: var(--w-text, var(--ink)); transform: translateY(-1px); }
+    .vote-btn svg { width: 11px; height: 11px; opacity: 0.65; margin-bottom: 1px; }
+    .vote-btn:hover svg { opacity: 1; }
+    .vote-btn strong { font-family: var(--mono); font-size: 15px; line-height: 1.05; font-variant-numeric: tabular-nums; }
     .vote-btn span { font-size: 10px; color: var(--ink-3); }
-    .vote-btn.voted { background: var(--ink); border-color: var(--ink); color: #fff; }
-    .vote-btn.voted span { color: rgba(255,255,255,0.8); }
+    .vote-btn.voted { background: var(--w-accent, var(--ink)); border-color: var(--w-accent, var(--ink)); color: #fff; box-shadow: 0 3px 10px var(--w-glow, rgba(20, 20, 19, 0.14)); }
+    .vote-btn.voted svg { opacity: 1; }
+    .vote-btn.voted span { color: rgba(255, 255, 255, 0.88); }
+    .wish-filters { display: flex; align-items: center; gap: 6px; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; min-width: 0; padding: 1px 0; }
+    .wish-filters::-webkit-scrollbar { display: none; }
+    .wf-pill {
+      display: inline-flex; align-items: center; gap: 5px; flex-shrink: 0; white-space: nowrap;
+      height: 30px; padding: 0 11px; border-radius: 999px; font-size: 12px; font-weight: 500;
+      border: 1px solid var(--line); background: var(--surface); color: var(--ink-2);
+      cursor: pointer; transition: all .14s var(--ease);
+    }
+    .wf-pill:hover { border-color: var(--line-2); color: var(--ink); }
+    .wf-pill .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--dot, var(--ink-3)); }
+    .wf-pill .cnt { font-family: var(--mono); font-size: 11px; opacity: 0.72; font-variant-numeric: tabular-nums; }
+    .wf-pill.active { background: var(--ink); border-color: var(--ink); color: #fff; }
+    .wf-pill.active .cnt { opacity: 0.82; }
+    .wf-pill.st-scheduled.active { background: #2563eb; border-color: #2563eb; color: #fff; }
+    .wf-pill.st-scheduled.active .dot { background: #fff; }
+    .wf-pill.st-review.active { background: #d97706; border-color: #d97706; color: #fff; }
+    .wf-pill.st-review.active .dot { background: #fff; }
+    .wf-pill.st-done.active { background: #059669; border-color: #059669; color: #fff; }
+    .wf-pill.st-done.active .dot { background: #fff; }
+    .wish-fold-ic {
+      width: 34px; height: 34px; border-radius: 10px; flex-shrink: 0;
+      display: grid; place-items: center;
+      background: linear-gradient(135deg, #2563eb 0%, #0ea5e9 100%);
+      color: #fff; box-shadow: 0 3px 10px rgba(37, 99, 235, 0.22);
+    }
+    .wish-fold-hd-left { display: flex; align-items: center; gap: 12px; min-width: 0; }
+    @media (max-width: 540px) {
+      .wish-row { padding: 13px 13px 13px 13px; gap: 10px; }
+      .wish-rank { width: 24px; height: 24px; font-size: 11px; border-radius: 7px; }
+      .wish-title { font-size: 13.5px; }
+      .wish-meter { max-width: 72px; }
+      .vote-btn { min-width: 54px; padding: 6px 8px; border-radius: 10px; }
+      .wish-bar { flex-wrap: wrap; }
+      .wish-filters { width: 100%; }
+    }
 
     /* Minimalist Editorial Footer */
     footer { border-top: 1px solid var(--line); padding: 48px 24px 36px; background: var(--surface); margin-top: auto; flex-shrink: 0; }
@@ -1084,10 +1196,10 @@
 
     /* Collapsible Wish Pool composer */
     .wish-shell { max-width: 780px; margin: 0 auto; }
-    .wish-fold { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-card); overflow: hidden; margin-bottom: 16px; transition: border-color .16s var(--ease), box-shadow .16s var(--ease); }
-    .wish-fold.open { border-color: rgba(20, 20, 19, 0.2); box-shadow: 0 4px 18px rgba(20, 20, 19, 0.05); }
-    .wish-fold-hd { width: 100%; border: 0; background: transparent; padding: 13px 16px; display: flex; align-items: center; justify-content: space-between; gap: 12px; cursor: pointer; text-align: left; color: var(--ink); -webkit-tap-highlight-color: transparent; }
-    .wish-fold-hd:hover { background: var(--surface-2); }
+    .wish-fold { background: linear-gradient(135deg, #f0f6ff 0%, #ffffff 56%, #fefaf2 100%); border: 1px solid #d7e4f6; border-radius: var(--r-card); overflow: hidden; margin-bottom: 16px; transition: border-color .16s var(--ease), box-shadow .16s var(--ease); }
+    .wish-fold.open { border-color: #93c5fd; box-shadow: 0 6px 22px rgba(37, 99, 235, 0.08); }
+    .wish-fold-hd { width: 100%; border: 0; background: transparent; padding: 14px 16px; display: flex; align-items: center; justify-content: space-between; gap: 12px; cursor: pointer; text-align: left; color: var(--ink); -webkit-tap-highlight-color: transparent; transition: background .15s var(--ease); }
+    .wish-fold-hd:hover { background: rgba(239, 246, 255, 0.55); }
     .wish-fold-txt { min-width: 0; }
     .wish-fold-txt strong { display: block; font-size: 14.5px; font-weight: 600; letter-spacing: -0.01em; line-height: 1.3; }
     .wish-fold-txt span { display: block; font-size: 12px; color: var(--ink-3); margin-top: 2px; line-height: 1.35; }
@@ -1376,9 +1488,14 @@
       <div class="wish-shell">
         <div class="wish-fold" id="wish-fold">
           <button type="button" class="wish-fold-hd" id="wish-fold-toggle" aria-expanded="false" aria-controls="wish-fold-body">
-            <span class="wish-fold-txt">
-              <strong>提交新许愿</strong>
-              <span>想看哪架机型涂装？点右侧 + 填写投递</span>
+            <span class="wish-fold-hd-left">
+              <span class="wish-fold-ic" aria-hidden="true">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2 11 13"/><path d="m22 2-7 20-4-9-9-4 20-7z"/></svg>
+              </span>
+              <span class="wish-fold-txt">
+                <strong>提交新许愿</strong>
+                <span>想看哪架机型涂装？点右侧 + 填写投递</span>
+              </span>
             </span>
             <span class="wish-fold-plus" aria-hidden="true">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round"><path d="M12 5v14"/><path d="M5 12h14"/></svg>
@@ -1398,7 +1515,9 @@
         </div>
         <div>
           <div class="wish-bar">
-            <span>共 <strong id="wish-count">0</strong> 条许愿</span>
+            <div class="wish-filters" id="wish-filters">
+              <span style="font-size:12.5px;color:var(--ink-2);">共 <strong id="wish-count">0</strong> 条许愿</span>
+            </div>
             <select class="sel" id="wish-sort" style="height:32px;font-size:12px;">
               <option value="votes">按助力数排序</option>
               <option value="newest">按最新提交</option>
@@ -4611,25 +4730,69 @@
 
     function renderWishes() {
       const box = $("#wish-list");
+      const filterBar = $("#wish-filters");
       if (!S.sbReady) {
-        $("#wish-count").textContent = "0";
+        if (filterBar) filterBar.innerHTML = `<span style="font-size:12.5px;color:var(--ink-2);">共 <strong id="wish-count">0</strong> 条许愿</span>`;
         box.innerHTML = `<div class="empty">许愿池即将开放，敬请期待。</div>`;
         return;
       }
-      const list = S.wishes.slice();
-      if ($("#wish-sort").value === "newest") list.sort((a, b) => String(b.created_at).localeCompare(String(a.created_at)));
-      else list.sort((a, b) => (b.votes_count - a.votes_count));
-      $("#wish-count").textContent = list.length;
-      if (!list.length) { box.innerHTML = `<div class="empty">暂无许愿记录，来提交第一个吧。</div>`; return; }
-      box.innerHTML = list.map(w => {
+      const stKey = st => st === "排期中" ? "st-scheduled" : (st === "已发布" ? "st-done" : "st-review");
+      const stDot = st => st === "排期中" ? "#3b82f6" : (st === "已发布" ? "#10b981" : "#f59e0b");
+      const all = S.wishes.slice();
+      const counts = { "全部": all.length, "排期中": 0, "待评估": 0, "已发布": 0 };
+      all.forEach(w => {
+        const s = w.status || "待评估";
+        counts[s] = (counts[s] || 0) + 1;
+      });
+      if (!S.wishFilter) S.wishFilter = "全部";
+      if (filterBar) {
+        filterBar.innerHTML = ["全部", "排期中", "待评估", "已发布"].map(label => {
+          const active = S.wishFilter === label ? "active" : "";
+          const cls = label === "全部" ? "" : stKey(label);
+          const dot = label === "全部" ? "" : `<span class="dot" style="--dot:${stDot(label)}"></span>`;
+          return `<button type="button" class="wf-pill ${cls} ${active}" data-wf="${label}">${dot}${label}<span class="cnt">${counts[label] || 0}</span></button>`;
+        }).join("");
+        $$("[data-wf]", filterBar).forEach(b => b.addEventListener("click", () => {
+          S.wishFilter = b.dataset.wf;
+          renderWishes();
+        }));
+      }
+      const sortMode = $("#wish-sort").value;
+      const list = all.filter(w => S.wishFilter === "全部" || (w.status || "待评估") === S.wishFilter);
+      if (sortMode === "newest") list.sort((a, b) => String(b.created_at).localeCompare(String(a.created_at)));
+      else list.sort((a, b) => (b.votes_count || 0) - (a.votes_count || 0));
+      if (!list.length) { box.innerHTML = `<div class="empty">${S.wishFilter === "全部" ? "暂无许愿记录，来提交第一个吧。" : `当前暂无「${esc(S.wishFilter)}」状态的许愿。`}</div>`; return; }
+      const maxVotes = Math.max(1, ...all.map(w => w.votes_count || 0));
+      box.innerHTML = list.map((w, idx) => {
         const voted = S.wishVoted.has(w.id);
-        return `<div class="wish-row">
-          <div>
-            <div style="font-weight:600;font-size:14.5px;">${esc(w.aircraft)} · ${esc(w.livery)}<span class="wish-status">${esc(w.status || "待评估")}</span></div>
-            ${w.note ? `<div style="font-size:12.5px;color:var(--ink-2);margin-top:3px;">${esc(w.note)}</div>` : ""}
-            <div style="font-size:11.5px;color:var(--ink-3);font-family:var(--mono);margin-top:4px;">${esc(w.author_name || "飞友")} · ${String(w.created_at || "").slice(0, 10)}</div>
+        const status = w.status || "待评估";
+        const cls = stKey(status);
+        const author = w.author_name || "飞友";
+        const initial = Array.from(author.trim())[0] || "飞";
+        const pct = Math.max(6, Math.round(((w.votes_count || 0) / maxVotes) * 100));
+        const rankCls = sortMode === "votes" ? (idx === 0 ? "r-1" : (idx === 1 ? "r-2" : (idx === 2 ? "r-3" : ""))) : "";
+        const rankHtml = sortMode === "votes" ? `<div class="wish-rank ${rankCls}">${idx + 1}</div>` : "";
+        return `<div class="wish-row ${cls}">
+          ${rankHtml}
+          <div class="wish-main">
+            <div class="wish-head">
+              <span class="wish-title">${esc(w.aircraft)} · ${esc(w.livery)}</span>
+              <span class="wish-status">${esc(status)}</span>
+            </div>
+            ${w.note ? `<div class="wish-note">${esc(w.note)}</div>` : ""}
+            <div class="wish-meta">
+              <span class="wish-avatar">${esc(initial)}</span>
+              <span>${esc(author)}</span>
+              <span>·</span>
+              <span>${String(w.created_at || "").slice(0, 10)}</span>
+              <span class="wish-meter" aria-hidden="true"><i style="width:${pct}%"></i></span>
+            </div>
           </div>
-          <button class="vote-btn ${voted ? "voted" : ""}" data-wv="${esc(w.id)}"><strong>${w.votes_count || 0}</strong><span>${voted ? "已助力" : "助力"}</span></button>
+          <button type="button" class="vote-btn ${voted ? "voted" : ""}" data-wv="${esc(w.id)}" aria-label="${voted ? "取消助力" : "助力此许愿"}">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 5l9 12H3z"/></svg>
+            <strong>${w.votes_count || 0}</strong>
+            <span>${voted ? "已助力" : "助力"}</span>
+          </button>
         </div>`;
       }).join("");
       $$("[data-wv]", box).forEach(btn => btn.addEventListener("click", async () => {
