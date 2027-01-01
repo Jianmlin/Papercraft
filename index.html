@@ -2581,7 +2581,7 @@
       meta: {},
       models: [],
       downloadsEnabled: true,
-      access: { site_blocked: false, can_download: true, dl_block_code: "", dl_reason: "", dl_expires_at: null, downloads_enabled: true, require_login: false, downloads_today: 0, daily_limit: 0, notice_text: "", bypass_maintenance: false, whitelisted_models: [] },
+      access: { site_blocked: false, can_download: true, dl_block_code: "", dl_reason: "", dl_expires_at: null, downloads_enabled: true, require_login: false, downloads_today: 0, daily_limit: 0, notice_text: "", bypass_maintenance: false, whitelisted_models: [], login_required_models: [] },
       scope: "all",
       series: "全部",
       category: "全部类型",
@@ -2644,10 +2644,17 @@
     function isModelWhitelisted(m) {
       return !!m && Array.isArray(S.access?.whitelisted_models) && S.access.whitelisted_models.includes(m.id);
     }
-    function canDownload(m) { return !!S.access?.bypass_maintenance || isModelWhitelisted(m) || (S.downloadsEnabled && S.access?.downloads_enabled !== false && m.downloadStatus !== "unavailable"); }
+    function isModelLoginRequired(m) {
+      return !!m && Array.isArray(S.access?.login_required_models) && S.access.login_required_models.includes(m.id);
+    }
+    function canDownload(m) {
+      if (isModelLoginRequired(m) && !S.user) return false;
+      return !!S.access?.bypass_maintenance || isModelWhitelisted(m) || (S.downloadsEnabled && S.access?.downloads_enabled !== false && m.downloadStatus !== "unavailable");
+    }
     function getDownloadGate(m) {
       const hasBypass = !!S.access?.bypass_maintenance;
       const modelWl = isModelWhitelisted(m);
+      const reqLogin = isModelLoginRequired(m);
       if (S.access && S.access.can_download === false) {
         const code = S.access.dl_block_code || "banned";
         if (!(modelWl && code === "paused")) {
@@ -2656,15 +2663,20 @@
           return { allowed: false, code, label, reason, expiresAt: S.access.dl_expires_at || null };
         }
       }
+      if (!hasBypass && !modelWl) {
+        if (m.downloadStatus === "unavailable") return { allowed: false, code: "unavailable", label: "暂不可用", reason: "管理员已暂停该图纸下载，请稍后再来查看。" };
+        if (!S.downloadsEnabled || S.access?.downloads_enabled === false) {
+          return { allowed: false, code: "paused", label: "全站暂停", reason: S.access?.notice_text || "管理员已暂停全站图纸下载，请稍后再试。" };
+        }
+      }
+      if (reqLogin && !S.user) {
+        return { allowed: false, code: "login_required", label: "登录后下载", reason: "该图纸仅限注册账号下载，请先登录或注册账号后再下载。", expiresAt: null };
+      }
       if (hasBypass || modelWl) {
         const isMaint = m.downloadStatus === "unavailable" || !S.downloadsEnabled || S.access?.downloads_enabled === false;
-        return { allowed: true, code: "", label: isMaint ? (modelWl && !hasBypass ? "专属白名单" : "白名单放行") : "允许下载", reason: "", expiresAt: null, bypass: true, modelBypass: modelWl };
+        return { allowed: true, code: "", label: isMaint ? (modelWl && !hasBypass ? "专属白名单" : "白名单放行") : (reqLogin ? "已登录可下载" : "允许下载"), reason: "", expiresAt: null, bypass: true, modelBypass: modelWl };
       }
-      if (m.downloadStatus === "unavailable") return { allowed: false, code: "unavailable", label: "暂不可用", reason: "管理员已暂停该图纸下载，请稍后再来查看。" };
-      if (!S.downloadsEnabled || S.access?.downloads_enabled === false) {
-        return { allowed: false, code: "paused", label: "全站暂停", reason: S.access?.notice_text || "管理员已暂停全站图纸下载，请稍后再试。" };
-      }
-      return { allowed: true, code: "", label: "允许下载", reason: "", expiresAt: null };
+      return { allowed: true, code: "", label: reqLogin ? "已登录可下载" : "允许下载", reason: "", expiresAt: null };
     }
     function applySiteBanOverlay() {
       const ov = $("#ban-overlay");
@@ -2726,7 +2738,7 @@
           const wasLoaded = !!S._accessLoaded;
           const wasBlocked = !!S.access?.site_blocked;
           const wasCanDl = S.access?.can_download !== false;
-          const prevKey = JSON.stringify([S.access?.site_blocked, S.access?.can_download, S.access?.dl_block_code, S.access?.downloads_today, S.access?.daily_limit, S.access?.downloads_enabled, !!S.access?.bypass_maintenance, (S.access?.whitelisted_models || []).join(",")]);
+          const prevKey = JSON.stringify([S.access?.site_blocked, S.access?.can_download, S.access?.dl_block_code, S.access?.downloads_today, S.access?.daily_limit, S.access?.downloads_enabled, !!S.access?.bypass_maintenance, (S.access?.whitelisted_models || []).join(","), (S.access?.login_required_models || []).join(",")]);
           S.access = { ...S.access, ...data };
           S._accessLoaded = true;
           const nowBlocked = !!S.access.site_blocked;
@@ -2752,7 +2764,7 @@
               toast("你的下载权限已恢复");
             }
           }
-          const nextKey = JSON.stringify([S.access?.site_blocked, S.access?.can_download, S.access?.dl_block_code, S.access?.downloads_today, S.access?.daily_limit, S.access?.downloads_enabled, !!S.access?.bypass_maintenance, (S.access?.whitelisted_models || []).join(",")]);
+          const nextKey = JSON.stringify([S.access?.site_blocked, S.access?.can_download, S.access?.dl_block_code, S.access?.downloads_today, S.access?.daily_limit, S.access?.downloads_enabled, !!S.access?.bypass_maintenance, (S.access?.whitelisted_models || []).join(","), (S.access?.login_required_models || []).join(",")]);
           if (prevKey !== nextKey) {
             renderCatalog();
             if ($("#detail-modal")?.classList.contains("open") && S.activeDetailId) openDetail(S.activeDetailId);
@@ -3307,7 +3319,7 @@
           } else {
             stopSessionMonitor();
           }
-          renderAuthArea(); renderMoments(); loadWishes();
+          renderAuthArea(); renderCatalog(); if ($("#detail-modal")?.classList.contains("open") && S.activeDetailId) openDetail(S.activeDetailId); renderMoments(); loadWishes();
           resetChatStateForAuth();
           if ($("#view-chat")?.classList.contains("active")) enterChatTab();
           else if (S.user) loadFriendships();
@@ -5457,6 +5469,7 @@
     }
 
     const DL_ICON = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="m7 10 5 5 5-5"/><path d="M5 19h14"/></svg>`;
+    const LOCK_ICON = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>`;
     const IMG_OFF_ICON = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="2" y1="2" x2="22" y2="22"/><path d="M10.41 10.41a2 2 0 1 1-2.83-2.83"/><path d="M21 15l-3.09-3.09a2 2 0 0 0-2.82 0L14 13"/><path d="M3 7v11a2 2 0 0 0 2 2h13"/><path d="M9.5 4H19a2 2 0 0 1 2 2v10"/></svg>`;
     function hasRealCover(m) { return !!(m && m.hasRealCover && m.coverType === "real" && m.cover); }
     function missingCoverHTML(detail) {
@@ -5478,7 +5491,7 @@
             : `<a class="dl-btn" data-dl-id="${esc(m.id)}" data-dl-ch="国内高速下载" href="${esc(primaryUrl)}" target="_blank" rel="noopener" download="${esc(m.fileName)}">${DL_ICON}<span>下载</span></a>`)
         : (gate.code === "unavailable"
             ? `<span class="dl-btn-off">暂不可用</span>`
-            : `<button type="button" class="dl-btn" data-dl-gate="${esc(gate.code)}" data-gate-reason="${esc(gate.reason)}" data-gate-exp="${esc(gate.expiresAt || "")}">${DL_ICON}<span>下载</span></button>`);
+            : `<button type="button" class="dl-btn" data-dl-gate="${esc(gate.code)}" data-gate-reason="${esc(gate.reason)}" data-gate-exp="${esc(gate.expiresAt || "")}">${gate.code === "login_required" ? LOCK_ICON : DL_ICON}<span>${gate.code === "login_required" ? "登录下载" : "下载"}</span></button>`);
       return `<article class="card" data-detail="${esc(m.id)}">
         <div class="card-img">${renderCoverHTML(m, { lazy: true, dims: true })}</div>
         <div class="card-txt">
@@ -5501,7 +5514,7 @@
             : `<a class="dl-btn" data-dl-id="${esc(m.id)}" data-dl-ch="国内高速下载" style="height:30px;padding:0 13px;font-size:12px;" href="${esc(primaryUrl)}" target="_blank" rel="noopener" download="${esc(m.fileName)}">${DL_ICON}<span>下载</span></a>`)
         : (gate.code === "unavailable"
             ? `<button class="dl-btn-off" style="height:30px;padding:0 11px;" disabled>暂不可用</button>`
-            : `<button type="button" class="dl-btn" style="height:30px;padding:0 13px;font-size:12px;" data-dl-gate="${esc(gate.code)}" data-gate-reason="${esc(gate.reason)}" data-gate-exp="${esc(gate.expiresAt || "")}">${DL_ICON}<span>下载</span></button>`);
+            : `<button type="button" class="dl-btn" style="height:30px;padding:0 13px;font-size:12px;" data-dl-gate="${esc(gate.code)}" data-gate-reason="${esc(gate.reason)}" data-gate-exp="${esc(gate.expiresAt || "")}">${gate.code === "login_required" ? LOCK_ICON : DL_ICON}<span>${gate.code === "login_required" ? "登录下载" : "下载"}</span></button>`);
       return `<article class="lrow" data-detail="${esc(m.id)}">
         <div class="lthumb">${renderCoverHTML(m, { lazy: true })}</div>
         <div style="min-width:0;">
@@ -5618,7 +5631,7 @@
                    ${altBtns.length ? `<div class="dd-alt-row" style="grid-template-columns:repeat(${Math.min(altBtns.length, 3)}, minmax(0, 1fr));">${altBtns.join("")}</div>` : ""}
                    ${inApp
                      ? `<div class="dd-inapp">当前在 App 内置浏览器中打开，如无法下载请点右上角 <strong>⋯</strong> 选择「在浏览器打开」。</div>`
-                     : `<p class="dd-note">${quotaHint ? esc(quotaHint) : "国内站内直连共享每月 100GB 流量，如线路较慢可切换备用线路。"}</p>`}`)}
+                     : `<p class="dd-note">${gate.code === "login_required" ? esc(gate.reason || "该图纸仅限注册账号下载，点击任意下载按钮可登录或免费注册。") : (quotaHint ? esc(quotaHint) : "国内站内直连共享每月 100GB 流量，如线路较慢可切换备用线路。")}</p>`}`)}
           </div>
         </div>
       `;

@@ -125,6 +125,7 @@
     .pill.admin { background: var(--ink); border-color: var(--ink); color: #fff; }
     .pill.ok { color: var(--ok); border-color: #c6decb; background: #f3faf5; }
     .pill.off { color: var(--danger); border-color: #e5c5c5; background: #fdf4f4; }
+    .pill.warn { color: #8a5a14; border-color: #dfd0b2; background: #fbf6ec; }
     .status { font-size: 12.5px; padding: 9px 12px; border-radius: 8px; background: var(--bg); color: var(--ink-2); margin-top: 12px; }
     .status.ok { background: #f3faf5; color: var(--ok); }
     .status.err { background: #fdf4f4; color: var(--danger); }
@@ -520,6 +521,7 @@
                 <button class="f-chip" data-mf="orig">原创</button>
                 <button class="f-chip" data-mf="comm">社区</button>
                 <button class="f-chip" data-mf="unavail">暂时不可用</button>
+                <button class="f-chip" data-mf="loginreq">仅限登录</button>
               </div>
             </div>
             <span id="m-count" style="font-size:12px;color:var(--ink-3);">0 条</span>
@@ -1328,6 +1330,13 @@
         </div>
       </div>
       <div style="padding:14px 18px;overflow-y:auto;flex:1;display:flex;flex-direction:column;gap:14px;">
+        <div style="background:#fafaf8;border:1px solid #e8e8e3;border-radius:12px;padding:11px 12px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;">
+          <div style="min-width:0;flex:1;">
+            <div style="font-size:12.5px;font-weight:600;color:var(--ink);">仅限注册账号下载</div>
+            <div id="mwl-login-desc" style="font-size:11.5px;color:var(--ink-3);margin-top:2px;">关闭时游客与注册用户均可下载</div>
+          </div>
+          <button type="button" class="pill" id="mwl-login-toggle" style="cursor:pointer;flex-shrink:0;" title="点击切换是否限制仅注册账号下载">—</button>
+        </div>
         <form id="mwl-form" style="background:#fafaf8;border:1px solid #e8e8e3;border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:9px;">
           <div class="fld">
             <label style="font-size:12px;font-weight:600;color:var(--ink-2);">选择例外放行的注册用户 *</label>
@@ -1356,7 +1365,7 @@
         </div>
       </div>
       <div style="padding:11px 18px;border-top:1px solid #e8e8e3;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-shrink:0;background:#fafaf8;">
-        <span style="font-size:11.5px;color:var(--ink-3);">仅对此图纸生效，其他维护中的图纸仍会被拦截</span>
+        <span style="font-size:11.5px;color:var(--ink-3);">白名单仅在维护时放行；「仅限注册账号」实时拦截未登录下载</span>
         <button type="button" class="btn-line" data-close-adm="model-wl-modal" style="height:32px;padding:0 14px;">关闭</button>
       </div>
     </div>
@@ -1392,6 +1401,7 @@
       modelsMeta: {},
       models: [],
       modelFilter: "all",
+      pdfLoginReq: new Set(),
       sb: null,
       user: null,
       profile: null,
@@ -2423,7 +2433,7 @@
         const uRes = await A.sb.from("profiles").select("*").order("created_at", { ascending: false });
         users = uRes.data || [];
       }
-      const [wRes, wvRes, pRes, cRes, lRes, chRes, frRes, llRes, dlRes, dlStRes, ssRes, plRes, asRes, arRes, mwlRes, ordRes, emRes] = await Promise.all([
+      const [wRes, wvRes, pRes, cRes, lRes, chRes, frRes, llRes, dlRes, dlStRes, ssRes, plRes, asRes, arRes, mwlRes, pdfFlagsRes, ordRes, emRes] = await Promise.all([
         A.sb.from("wishes").select("*").order("votes_count", { ascending: false }),
         A.sb.from("wish_votes").select("*").order("created_at", { ascending: false }).limit(2000),
         A.sb.from("moments_posts").select("*").order("created_at", { ascending: false }),
@@ -2439,6 +2449,7 @@
         A.sb.from("access_settings").select("*").eq("id", 1).maybeSingle(),
         A.sb.from("access_rules").select("*").order("created_at", { ascending: false }).limit(300),
         A.sb.from("model_whitelist").select("*").order("created_at", { ascending: false }).limit(1000),
+        A.sb.rpc("admin_get_pdf_asset_flags"),
         A.sb.from("custom_orders").select("*").order("created_at", { ascending: false }).limit(300),
         A.sb.from("email_logs").select("*").order("created_at", { ascending: false }).limit(200),
       ]);
@@ -2457,6 +2468,8 @@
       A.accessSettings = asRes.data || null;
       A.accessRules = arRes.data || [];
       A.modelWhitelist = mwlRes.data || [];
+      const pdfFlags = (!pdfFlagsRes.error && Array.isArray(pdfFlagsRes.data)) ? pdfFlagsRes.data : [];
+      A.pdfLoginReq = new Set(pdfFlags.filter(r => r && r.require_login).map(r => r.model_id));
       A.customOrders = ordRes.data || [];
       A.emailLogs = emRes.data || [];
       const userMap = Object.fromEntries(users.map(u => [u.id, u]));
@@ -2709,6 +2722,18 @@
         stBtn.className = `pill ${unavail ? "off" : "ok"}`;
         stBtn.textContent = unavail ? "暂时不可用" : "允许下载";
       }
+      const reqLogin = !!(A.pdfLoginReq && A.pdfLoginReq.has(modelId));
+      const loginBtn = $("#mwl-login-toggle");
+      const loginDesc = $("#mwl-login-desc");
+      if (loginBtn) {
+        loginBtn.className = `pill ${reqLogin ? "warn" : ""}`;
+        loginBtn.textContent = reqLogin ? "已开启 · 仅登录" : "已关闭 · 开放下载";
+      }
+      if (loginDesc) {
+        loginDesc.textContent = reqLogin
+          ? "游客点击下载会提示登录或注册，加密直链后端同步拦截"
+          : "关闭时游客与注册用户均可下载";
+      }
       const sel = $("#mwl-user-sel");
       if (sel) {
         const cur = sel.value;
@@ -2770,11 +2795,13 @@
         if (A.modelFilter === "orig" && !m.isOriginal) return false;
         if (A.modelFilter === "comm" && m.isOriginal) return false;
         if (A.modelFilter === "unavail" && m.downloadStatus !== "unavailable") return false;
+        if (A.modelFilter === "loginreq" && !(A.pdfLoginReq && A.pdfLoginReq.has(m.id))) return false;
         return !q || [m.id, m.name, m.aircraft, m.designer, m.family, m.airline].join(" ").toLowerCase().includes(q);
       });
       $("#m-count").textContent = `共 ${filtered.length} 条（显示前 200 条）`;
       $("#m-tbody").innerHTML = filtered.slice(0, 200).map(m => {
         const unavail = m.downloadStatus === "unavailable";
+        const reqLogin = !!(A.pdfLoginReq && A.pdfLoginReq.has(m.id));
         const wlCnt = wlCountMap[m.id] || 0;
         const wlStyle = wlCnt > 0
           ? "height:24px;padding:0 8px;font-size:11px;border-radius:999px;border:1px solid #cfe8d6;background:#f3faf5;color:#1d6b38;text-decoration:none;cursor:pointer;"
@@ -2788,7 +2815,7 @@
           <td>
             <div style="display:flex;align-items:center;gap:5px;flex-wrap:wrap;">
               <button class="pill ${unavail ? "off" : "ok"}" data-m-dl="${esc(m.id)}" style="cursor:pointer;" title="点击切换允许下载 / 暂时不可用">${unavail ? "暂时不可用" : "允许下载"}</button>
-              <button type="button" class="btn-edit" data-m-wl="${esc(m.id)}" style="${wlStyle}" title="设置此图纸的例外白名单用户">${wlCnt > 0 ? `白名单 (${wlCnt})` : "白名单"}</button>
+              <button type="button" class="btn-edit" data-m-wl="${esc(m.id)}" style="${wlStyle}" title="设置此图纸的例外白名单与登录限制">${wlCnt > 0 ? `白名单 (${wlCnt})` : "白名单"}</button>${reqLogin ? `<span class="pill warn" title="仅限注册账号下载">仅限登录</span>` : ""}
             </div>
           </td>
           <td style="white-space:nowrap;">
@@ -4188,6 +4215,32 @@
         scheduleModelsGithubAutoPush(1800);
         openModelWhitelistModal(mid);
         toast(`已将 ${m.id} 设为「${m.downloadStatus === "unavailable" ? "暂时不可用（维护中）" : "允许下载"}」`);
+      });
+      $("#mwl-login-toggle")?.addEventListener("click", async e => {
+        const mid = A.activeWlModelId;
+        if (!mid) return;
+        const btn = e.currentTarget;
+        if (!(A.pdfLoginReq instanceof Set)) A.pdfLoginReq = new Set();
+        const nextVal = !A.pdfLoginReq.has(mid);
+        btn.disabled = true;
+        try {
+          const { data, error } = await A.sb.rpc("admin_set_pdf_asset_login", {
+            p_model_id: mid,
+            p_require_login: nextVal,
+          });
+          if (error) throw error;
+          if (!data?.ok) throw new Error(data?.reason || "更新失败");
+          if (nextVal) A.pdfLoginReq.add(mid);
+          else A.pdfLoginReq.delete(mid);
+          broadcastAccessSync();
+          renderModelsTable();
+          openModelWhitelistModal(mid);
+          toast(nextVal ? `已开启 ${mid}「仅限注册账号下载」` : `已关闭 ${mid} 登录限制，恢复游客下载`);
+        } catch (err) {
+          toast("设置失败：" + (err?.message || "请重试"));
+        } finally {
+          btn.disabled = false;
+        }
       });
       $("#mwl-form")?.addEventListener("submit", async e => {
         e.preventDefault();
