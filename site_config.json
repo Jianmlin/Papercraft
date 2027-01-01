@@ -117,5 +117,29 @@
       "prefix": "https://gh.monlor.com/https://github.com/Jianmlin/Papercraft/releases/download/v1.0/"
     }
   ],
-  "localAssetBase": "https://dou-papercraft.netlify.app/pdfs/"
+  "localAssetBase": "https://dou-papercraft.netlify.app/pdfs/",
+  "securityGate": {
+    "enabled": false,
+    "mode": "auto",
+    "passHours": 12,
+    "delayMs": 1400,
+    "title": "Dou Papercraft",
+    "subtitle": "正在检查连接",
+    "boxLabel": "确认连接安全",
+    "boxBrand": "DOU PAPERCRAFT",
+    "boxSub": "连接检查",
+    "description": "Dou Papercraft 正在检查当前网络环境与访问策略，验证通过后将自动进入。",
+    "checkingText": "正在检查连接…",
+    "passedText": "验证已通过，正在进入…",
+    "blockedTitle": "当前网络或地区暂不支持访问",
+    "blockedBody": "根据站点访问策略，你当前的 IP、地区或国家暂不在允许范围内。如有疑问请联系站长。",
+    "policyMode": "off",
+    "blockedCountries": "",
+    "allowedCountries": "",
+    "blockedRegions": "",
+    "allowedRegions": "",
+    "blockedIps": "",
+    "allowedIps": "",
+    "failClosed": false
+  }
 }

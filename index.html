@@ -410,6 +410,72 @@
     .dl-btn-lock:hover { border-color: var(--ink); color: var(--ink); }
     .ban-overlay { position: fixed; inset: 0; z-index: 9999; background: var(--bg); display: none; align-items: center; justify-content: center; padding: 20px; }
     .ban-overlay.show { display: flex; }
+
+    /* First-party Dou Papercraft connection check & geo/IP gate (default OFF) */
+    .sec-gate {
+      position: fixed; inset: 0; z-index: 9998; background: #ffffff; color: #1d1d1b;
+      display: none; flex-direction: column; overflow-y: auto;
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", "Segoe UI", sans-serif;
+    }
+    .sec-gate.show { display: flex; }
+    .sg-in {
+      width: 100%; max-width: 640px; margin: 0 auto; padding: clamp(56px, 14vh, 132px) 24px 48px;
+      flex: 1; display: flex; flex-direction: column; align-items: flex-start;
+    }
+    .sg-title { margin: 0; font-size: clamp(26px, 5vw, 38px); font-weight: 500; letter-spacing: -0.025em; line-height: 1.2; color: #1d1d1b; }
+    .sg-sub { margin: 8px 0 28px; font-size: clamp(16px, 3vw, 20px); font-weight: 400; color: #3a3a36; line-height: 1.45; }
+    .sg-box {
+      width: 312px; max-width: 100%; min-height: 66px; background: #fafafa;
+      border: 1px solid #d9d9d5; border-radius: 3px; padding: 11px 14px;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03);
+    }
+    .sg-box.is-blocked { border-color: #f3c6c6; background: #fffafa; }
+    .sg-left { display: flex; align-items: center; gap: 11px; min-width: 0; flex: 1; background: transparent; border: 0; padding: 4px 0; cursor: pointer; text-align: left; color: #1d1d1b; font-size: 14px; font-weight: 400; }
+    .sg-left:disabled { cursor: default; }
+    .sg-check-slot { width: 24px; height: 24px; flex-shrink: 0; display: grid; place-items: center; position: relative; }
+    .sg-checkbox {
+      width: 22px; height: 22px; border: 2px solid #9a9a94; border-radius: 2px; background: #ffffff;
+      transition: border-color .14s;
+    }
+    .sg-left:not(:disabled):hover .sg-checkbox { border-color: #3a3a36; }
+    .sg-spin {
+      width: 22px; height: 22px; border: 2.5px solid #e5e5e0; border-top-color: #141413;
+      border-radius: 50%; animation: sg-rot .78s linear infinite;
+    }
+    @keyframes sg-rot { to { transform: rotate(360deg); } }
+    .sg-ok-ic { width: 24px; height: 24px; border-radius: 50%; background: #059669; color: #fff; display: grid; place-items: center; }
+    .sg-err-ic { width: 24px; height: 24px; border-radius: 50%; background: #dc2626; color: #fff; display: grid; place-items: center; }
+    .sg-label { line-height: 1.3; word-break: break-word; }
+    .sg-brand { display: flex; flex-direction: column; align-items: flex-end; gap: 2px; flex-shrink: 0; text-align: right; color: #1d1d1b; }
+    .sg-brand-mark { display: inline-flex; align-items: center; gap: 4px; font-size: 9px; font-weight: 700; letter-spacing: 0.06em; color: #1d1d1b; }
+    .sg-brand-sub { font-size: 9.5px; color: #7a7a75; line-height: 1.2; }
+    .sg-desc { margin: 26px 0 0; font-size: 14.5px; color: #3a3a36; line-height: 1.65; max-width: 560px; }
+    .sg-block-box {
+      display: none; width: 100%; margin-top: 22px; padding-top: 18px;
+      border-top: 1px solid #e8e8e4;
+    }
+    .sg-block-box.show { display: block; }
+    .sg-block-title { margin: 0 0 6px; font-size: 16px; font-weight: 600; color: #1d1d1b; }
+    .sg-block-body { margin: 0 0 12px; font-size: 13.5px; color: #52524e; line-height: 1.6; }
+    .sg-meta { font-family: var(--mono); font-size: 11.5px; color: #73736e; line-height: 1.65; word-break: break-all; }
+    .sg-actions { display: flex; gap: 10px; margin-top: 14px; flex-wrap: wrap; }
+    .sg-btn {
+      height: 34px; padding: 0 14px; border-radius: 6px; font-size: 13px; cursor: pointer;
+      border: 1px solid #d4d4ce; background: #fff; color: #1d1d1b;
+      display: inline-flex; align-items: center; justify-content: center;
+    }
+    .sg-btn:hover { background: #f6f6f4; }
+    .sg-foot {
+      width: 100%; max-width: 640px; margin: 0 auto; padding: 18px 24px 28px;
+      border-top: 1px solid #efefef; display: flex; justify-content: space-between; align-items: center;
+      flex-wrap: wrap; gap: 8px; font-family: var(--mono); font-size: 11px; color: #8c8c86;
+    }
+    .sg-preview-pill {
+      display: none; margin-bottom: 14px; font-family: var(--mono); font-size: 11px;
+      color: #52524e; background: #f4f4f1; border: 1px solid #e2e2dd; border-radius: 4px; padding: 3px 8px;
+    }
+    .sg-preview-pill.show { display: inline-block; }
     .ban-card { width: 100%; max-width: 420px; background: var(--surface); border: 1px solid var(--line); border-radius: 20px; padding: 28px 24px; text-align: center; box-shadow: 0 18px 48px rgba(20,20,19,0.08); }
     .ban-card h2 { margin: 0 0 8px; font-size: 20px; font-weight: 600; letter-spacing: -0.02em; }
     .ban-card p { margin: 0 0 10px; font-size: 13.5px; color: var(--ink-2); line-height: 1.6; word-break: break-word; }
@@ -567,121 +633,68 @@
     .ul strong { color: var(--ink); }
 
     .wish-row {
-      position: relative; overflow: hidden;
       background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-card);
-      padding: 15px 18px 15px 16px; display: flex; align-items: center; gap: 14px; margin-bottom: 10px;
-      transition: transform .16s var(--ease), border-color .16s var(--ease), box-shadow .16s var(--ease);
+      padding: 15px 18px; display: flex; align-items: center; gap: 14px; margin-bottom: 10px;
+      transition: border-color .14s var(--ease), background .14s var(--ease);
     }
-    .wish-row::before {
-      content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 4px;
-      background: var(--w-accent, #cbd5e1);
-    }
-    .wish-row:hover {
-      border-color: var(--w-border, var(--line-2));
-      box-shadow: 0 6px 18px var(--w-glow, rgba(20, 20, 19, 0.05));
-      transform: translateY(-1px);
-    }
-    .wish-row.st-scheduled {
-      --w-accent: #3b82f6; --w-soft: #eff6ff; --w-text: #1d4ed8; --w-border: #bfdbfe;
-      --w-glow: rgba(59, 130, 246, 0.09);
-      background: linear-gradient(90deg, rgba(239, 246, 255, 0.55) 0%, #ffffff 30%);
-    }
-    .wish-row.st-review {
-      --w-accent: #f59e0b; --w-soft: #fffbeb; --w-text: #b45309; --w-border: #fde68a;
-      --w-glow: rgba(245, 158, 11, 0.09);
-      background: linear-gradient(90deg, rgba(255, 251, 235, 0.62) 0%, #ffffff 30%);
-    }
-    .wish-row.st-done {
-      --w-accent: #10b981; --w-soft: #ecfdf5; --w-text: #047857; --w-border: #a7f3d0;
-      --w-glow: rgba(16, 185, 129, 0.10);
-      background: linear-gradient(90deg, rgba(236, 253, 245, 0.72) 0%, #ffffff 36%);
-    }
+    .wish-row:hover { border-color: var(--line-2); background: #fcfcfa; }
     .wish-rank {
-      width: 28px; height: 28px; border-radius: 9px; flex-shrink: 0;
-      display: grid; place-items: center; font-family: var(--mono); font-size: 12px; font-weight: 700;
-      background: var(--bg); color: var(--ink-3); border: 1px solid var(--line);
-      font-variant-numeric: tabular-nums;
+      width: 24px; flex-shrink: 0; font-family: var(--mono); font-size: 12px; font-weight: 500;
+      color: var(--ink-3); text-align: center; font-variant-numeric: tabular-nums;
     }
-    .wish-rank.r-1 { background: #fef3c7; color: #b45309; border-color: #fcd34d; }
-    .wish-rank.r-2 { background: #f1f5f9; color: #475569; border-color: #cbd5e1; }
-    .wish-rank.r-3 { background: #ffedd5; color: #c2410c; border-color: #fdba74; }
     .wish-main { flex: 1; min-width: 0; }
     .wish-head { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 8px; }
     .wish-title { font-weight: 600; font-size: 14.5px; color: var(--ink); letter-spacing: -0.01em; line-height: 1.35; }
     .wish-status {
       display: inline-flex; align-items: center; gap: 5px;
-      font-size: 10.5px; padding: 2px 8px; border-radius: 999px; font-weight: 600; line-height: 1.35;
-      background: var(--w-soft, var(--soft)); color: var(--w-text, var(--ink-2));
-      border: 1px solid var(--w-border, var(--line)); white-space: nowrap;
+      font-size: 11px; padding: 1px 7px; border-radius: 999px; font-weight: 500; line-height: 1.45;
+      background: var(--bg); color: var(--ink-2); border: 1px solid var(--line); white-space: nowrap;
     }
     .wish-status::before {
-      content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--w-accent, var(--ink-3));
+      content: ""; width: 5px; height: 5px; border-radius: 50%; background: var(--w-dot, var(--ink-3));
     }
-    .wish-note { font-size: 12.5px; color: var(--ink-2); margin-top: 4px; line-height: 1.45; }
+    .wish-row.st-scheduled .wish-status { --w-dot: #2563eb; color: #1e40af; border-color: #dbeafe; background: #f8fbff; }
+    .wish-row.st-review .wish-status { --w-dot: #b45309; color: #92400e; border-color: #f3e8d2; background: #fdfaf3; }
+    .wish-row.st-done .wish-status { --w-dot: #047857; color: #065f46; border-color: #d1fae5; background: #f6fcf9; }
+    .wish-note { font-size: 12.5px; color: var(--ink-2); margin-top: 3px; line-height: 1.45; }
     .wish-meta {
-      display: flex; align-items: center; flex-wrap: wrap; gap: 6px 8px;
-      font-size: 11.5px; color: var(--ink-3); font-family: var(--mono); margin-top: 7px;
-    }
-    .wish-avatar {
-      width: 18px; height: 18px; border-radius: 50%; display: inline-grid; place-items: center;
-      font-family: var(--sans); font-size: 10px; font-weight: 700;
-      background: var(--w-soft, var(--bg)); color: var(--w-text, var(--ink-2));
-      border: 1px solid var(--w-border, var(--line)); flex-shrink: 0;
-    }
-    .wish-meter {
-      flex: 1; max-width: 120px; min-width: 48px; height: 4px; border-radius: 999px;
-      background: #ecece6; overflow: hidden; margin-left: 4px;
-    }
-    .wish-meter > i {
-      display: block; height: 100%; border-radius: 999px;
-      background: var(--w-accent, var(--ink)); transition: width .35s var(--ease);
+      display: flex; align-items: center; flex-wrap: wrap; gap: 6px;
+      font-size: 11.5px; color: var(--ink-3); font-family: var(--mono); margin-top: 5px;
     }
     .vote-btn {
-      min-width: 62px; flex-shrink: 0; border: 1px solid var(--line-2); background: var(--bg);
-      border-radius: 12px; padding: 7px 10px; text-align: center;
+      min-width: 60px; flex-shrink: 0; border: 1px solid var(--line); background: var(--bg);
+      border-radius: 10px; padding: 7px 10px; text-align: center;
       display: flex; flex-direction: column; align-items: center; gap: 1px; cursor: pointer;
-      color: var(--ink); transition: all .15s var(--ease);
+      color: var(--ink); transition: all .14s var(--ease);
     }
-    .vote-btn:hover { background: var(--w-soft, var(--soft)); border-color: var(--w-border, var(--ink-2)); color: var(--w-text, var(--ink)); transform: translateY(-1px); }
-    .vote-btn svg { width: 11px; height: 11px; opacity: 0.65; margin-bottom: 1px; }
+    .vote-btn:hover { background: var(--surface); border-color: var(--ink-2); }
+    .vote-btn svg { width: 9px; height: 9px; opacity: 0.55; margin-bottom: 1px; }
     .vote-btn:hover svg { opacity: 1; }
-    .vote-btn strong { font-family: var(--mono); font-size: 15px; line-height: 1.05; font-variant-numeric: tabular-nums; }
+    .vote-btn strong { font-family: var(--mono); font-size: 14.5px; line-height: 1.05; font-variant-numeric: tabular-nums; }
     .vote-btn span { font-size: 10px; color: var(--ink-3); }
-    .vote-btn.voted { background: var(--w-accent, var(--ink)); border-color: var(--w-accent, var(--ink)); color: #fff; box-shadow: 0 3px 10px var(--w-glow, rgba(20, 20, 19, 0.14)); }
+    .vote-btn.voted { background: var(--ink); border-color: var(--ink); color: #fff; }
     .vote-btn.voted svg { opacity: 1; }
-    .vote-btn.voted span { color: rgba(255, 255, 255, 0.88); }
+    .vote-btn.voted span { color: rgba(255, 255, 255, 0.82); }
     .wish-filters { display: flex; align-items: center; gap: 6px; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; min-width: 0; padding: 1px 0; }
     .wish-filters::-webkit-scrollbar { display: none; }
     .wf-pill {
       display: inline-flex; align-items: center; gap: 5px; flex-shrink: 0; white-space: nowrap;
-      height: 30px; padding: 0 11px; border-radius: 999px; font-size: 12px; font-weight: 500;
+      height: 29px; padding: 0 11px; border-radius: 999px; font-size: 12px; font-weight: 500;
       border: 1px solid var(--line); background: var(--surface); color: var(--ink-2);
       cursor: pointer; transition: all .14s var(--ease);
     }
     .wf-pill:hover { border-color: var(--line-2); color: var(--ink); }
-    .wf-pill .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--dot, var(--ink-3)); }
-    .wf-pill .cnt { font-family: var(--mono); font-size: 11px; opacity: 0.72; font-variant-numeric: tabular-nums; }
+    .wf-pill .dot { width: 5px; height: 5px; border-radius: 50%; background: var(--dot, var(--ink-3)); }
+    .wf-pill .cnt { font-family: var(--mono); font-size: 11px; opacity: 0.65; font-variant-numeric: tabular-nums; }
     .wf-pill.active { background: var(--ink); border-color: var(--ink); color: #fff; }
-    .wf-pill.active .cnt { opacity: 0.82; }
-    .wf-pill.st-scheduled.active { background: #2563eb; border-color: #2563eb; color: #fff; }
-    .wf-pill.st-scheduled.active .dot { background: #fff; }
-    .wf-pill.st-review.active { background: #d97706; border-color: #d97706; color: #fff; }
-    .wf-pill.st-review.active .dot { background: #fff; }
-    .wf-pill.st-done.active { background: #059669; border-color: #059669; color: #fff; }
-    .wf-pill.st-done.active .dot { background: #fff; }
-    .wish-fold-ic {
-      width: 34px; height: 34px; border-radius: 10px; flex-shrink: 0;
-      display: grid; place-items: center;
-      background: linear-gradient(135deg, #2563eb 0%, #0ea5e9 100%);
-      color: #fff; box-shadow: 0 3px 10px rgba(37, 99, 235, 0.22);
-    }
+    .wf-pill.active .cnt { opacity: 0.8; }
+    .wf-pill.active .dot { background: rgba(255, 255, 255, 0.9); }
     .wish-fold-hd-left { display: flex; align-items: center; gap: 12px; min-width: 0; }
     @media (max-width: 540px) {
-      .wish-row { padding: 13px 13px 13px 13px; gap: 10px; }
-      .wish-rank { width: 24px; height: 24px; font-size: 11px; border-radius: 7px; }
+      .wish-row { padding: 13px 14px; gap: 10px; }
+      .wish-rank { width: 20px; font-size: 11px; }
       .wish-title { font-size: 13.5px; }
-      .wish-meter { max-width: 72px; }
-      .vote-btn { min-width: 54px; padding: 6px 8px; border-radius: 10px; }
+      .vote-btn { min-width: 54px; padding: 6px 8px; }
       .wish-bar { flex-wrap: wrap; }
       .wish-filters { width: 100%; }
     }
@@ -1196,10 +1209,10 @@
 
     /* Collapsible Wish Pool composer */
     .wish-shell { max-width: 780px; margin: 0 auto; }
-    .wish-fold { background: linear-gradient(135deg, #f0f6ff 0%, #ffffff 56%, #fefaf2 100%); border: 1px solid #d7e4f6; border-radius: var(--r-card); overflow: hidden; margin-bottom: 16px; transition: border-color .16s var(--ease), box-shadow .16s var(--ease); }
-    .wish-fold.open { border-color: #93c5fd; box-shadow: 0 6px 22px rgba(37, 99, 235, 0.08); }
-    .wish-fold-hd { width: 100%; border: 0; background: transparent; padding: 14px 16px; display: flex; align-items: center; justify-content: space-between; gap: 12px; cursor: pointer; text-align: left; color: var(--ink); -webkit-tap-highlight-color: transparent; transition: background .15s var(--ease); }
-    .wish-fold-hd:hover { background: rgba(239, 246, 255, 0.55); }
+    .wish-fold { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-card); overflow: hidden; margin-bottom: 16px; transition: border-color .16s var(--ease), box-shadow .16s var(--ease); }
+    .wish-fold.open { border-color: rgba(20, 20, 19, 0.2); box-shadow: 0 4px 18px rgba(20, 20, 19, 0.05); }
+    .wish-fold-hd { width: 100%; border: 0; background: transparent; padding: 13px 16px; display: flex; align-items: center; justify-content: space-between; gap: 12px; cursor: pointer; text-align: left; color: var(--ink); -webkit-tap-highlight-color: transparent; }
+    .wish-fold-hd:hover { background: var(--surface-2); }
     .wish-fold-txt { min-width: 0; }
     .wish-fold-txt strong { display: block; font-size: 14.5px; font-weight: 600; letter-spacing: -0.01em; line-height: 1.3; }
     .wish-fold-txt span { display: block; font-size: 12px; color: var(--ink-3); margin-top: 2px; line-height: 1.35; }
@@ -1488,14 +1501,9 @@
       <div class="wish-shell">
         <div class="wish-fold" id="wish-fold">
           <button type="button" class="wish-fold-hd" id="wish-fold-toggle" aria-expanded="false" aria-controls="wish-fold-body">
-            <span class="wish-fold-hd-left">
-              <span class="wish-fold-ic" aria-hidden="true">
-                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2 11 13"/><path d="m22 2-7 20-4-9-9-4 20-7z"/></svg>
-              </span>
-              <span class="wish-fold-txt">
-                <strong>提交新许愿</strong>
-                <span>想看哪架机型涂装？点右侧 + 填写投递</span>
-              </span>
+            <span class="wish-fold-txt">
+              <strong>提交新许愿</strong>
+              <span>想看哪架机型涂装？点右侧 + 填写投递</span>
             </span>
             <span class="wish-fold-plus" aria-hidden="true">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round"><path d="M12 5v14"/><path d="M5 12h14"/></svg>
@@ -2516,6 +2524,44 @@
     </div>
   </div>
 
+  <div class="sec-gate" id="sec-gate" role="dialog" aria-modal="true" aria-labelledby="sg-title">
+    <div class="sg-in">
+      <div class="sg-preview-pill" id="sg-preview-pill">预览模式（当前对访客未生效）</div>
+      <h1 class="sg-title" id="sg-title">Dou Papercraft</h1>
+      <p class="sg-sub" id="sg-sub">正在检查连接</p>
+      <div class="sg-box" id="sg-box">
+        <button type="button" class="sg-left" id="sg-check-btn">
+          <span class="sg-check-slot" id="sg-check-slot"><span class="sg-spin"></span></span>
+          <span class="sg-label" id="sg-box-label">正在检查连接…</span>
+        </button>
+        <div class="sg-brand">
+          <span class="sg-brand-mark">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 2 11 13"/><path d="m22 2-7 20-4-9-9-4 20-7z"/></svg>
+            <span id="sg-box-brand">DOU PAPERCRAFT</span>
+          </span>
+          <span class="sg-brand-sub" id="sg-box-sub">连接检查</span>
+        </div>
+      </div>
+      <p class="sg-desc" id="sg-desc">Dou Papercraft 正在检查当前网络环境与访问策略，验证通过后将自动进入。</p>
+      <div class="sg-block-box" id="sg-block-box">
+        <h2 class="sg-block-title" id="sg-block-title">当前网络或地区暂不支持访问</h2>
+        <p class="sg-block-body" id="sg-block-body">根据站点访问策略，你当前的 IP、地区或国家暂不在允许范围内。如有疑问请联系站长。</p>
+        <div class="sg-meta" id="sg-block-meta"></div>
+        <div class="sg-actions">
+          <button type="button" class="sg-btn" id="sg-retry-btn">重新检查</button>
+          <button type="button" class="sg-btn" id="sg-preview-close" style="display:none;">退出预览</button>
+        </div>
+      </div>
+      <div class="sg-actions" id="sg-preview-actions" style="display:none;margin-top:22px;">
+        <button type="button" class="sg-btn" id="sg-preview-exit">退出预览</button>
+      </div>
+    </div>
+    <div class="sg-foot">
+      <span id="sg-ray">Ray ID: —</span>
+      <span id="sg-foot-brand">Dou Papercraft · Connection Check</span>
+    </div>
+  </div>
+
   <div class="ban-overlay" id="ban-overlay" role="alertdialog" aria-modal="true">
     <div class="ban-card">
       <div style="width:44px;height:44px;border-radius:14px;background:var(--ink);color:#fff;display:grid;place-items:center;margin:0 auto 14px;font-size:18px;font-weight:700;">!</div>
@@ -2654,7 +2700,10 @@
         _accChannel = S.sb.channel("access-control-sync", { config: { broadcast: { ack: false } } })
           .on("broadcast", { event: "refresh" }, () => {
             clearTimeout(_accPushTimer);
-            _accPushTimer = setTimeout(() => refreshAccessStatus(true, "push"), 120);
+            _accPushTimer = setTimeout(() => {
+              refreshAccessStatus(true, "push");
+              if (typeof loadSiteConfig === "function") loadSiteConfig().catch(() => {});
+            }, 120);
           })
           .subscribe();
       } catch {}
@@ -3124,6 +3173,7 @@
                   banner: { ...(c.banner || {}), ...(live.banner || {}) },
                   tip: { ...(c.tip || {}), ...(live.tip || {}) },
                   supabase: { ...(c.supabase || {}), ...(live.supabase || {}) },
+                  securityGate: { ...(c.securityGate || {}), ...(live.securityGate || {}) },
                   popups: Array.isArray(live.popups) ? live.popups : (c.popups || []),
                 };
               }
@@ -3131,6 +3181,7 @@
           } catch {}
         }
         S.config = c;
+        if (typeof evaluateSecurityGate === "function") evaluateSecurityGate(false);
         S.downloadsEnabled = c.downloadsEnabled !== false;
         if (c.globalDisabledNotice) $("#global-dl-note").textContent = c.globalDisabledNotice;
         $("#global-dl-note").classList.toggle("show", !S.downloadsEnabled);
@@ -3405,10 +3456,10 @@
       return S.deviceIdentity;
     }
     async function detectClientNet() {
-      if (S.netInfo && S.netInfo.ip) return S.netInfo;
+      if (S.netInfo && S.netInfo.ip && (S.netInfo.countryCode || S.netInfo.geoChecked)) return S.netInfo;
       const withTimeout = async (url) => {
         const ctl = new AbortController();
-        const tid = setTimeout(() => ctl.abort(), 3500);
+        const tid = setTimeout(() => ctl.abort(), 3800);
         try {
           const r = await fetch(url, { signal: ctl.signal, cache: "no-store" });
           if (!r.ok) return null;
@@ -3419,15 +3470,370 @@
       const j = await withTimeout("https://ipwho.is/");
       if (j && j.success !== false && j.ip) {
         const parts = [j.country, j.region, j.city].filter(Boolean);
-        S.netInfo = { ip: String(j.ip).slice(0, 64), region: parts.join(" · ").slice(0, 100) || "" };
+        S.netInfo = {
+          ip: String(j.ip).slice(0, 64),
+          region: parts.join(" · ").slice(0, 100) || "",
+          countryCode: String(j.country_code || "").toUpperCase().slice(0, 8),
+          country: String(j.country || "").slice(0, 64),
+          regionName: String(j.region || "").slice(0, 64),
+          regionCode: String(j.region_code || "").toUpperCase().slice(0, 16),
+          city: String(j.city || "").slice(0, 64),
+          geoChecked: true,
+        };
+        return S.netInfo;
+      }
+      const j1 = await withTimeout("https://ipapi.co/json/");
+      if (j1 && !j1.error && j1.ip) {
+        const parts = [j1.country_name, j1.region, j1.city].filter(Boolean);
+        S.netInfo = {
+          ip: String(j1.ip).slice(0, 64),
+          region: parts.join(" · ").slice(0, 100) || "",
+          countryCode: String(j1.country_code || "").toUpperCase().slice(0, 8),
+          country: String(j1.country_name || "").slice(0, 64),
+          regionName: String(j1.region || "").slice(0, 64),
+          regionCode: String(j1.region_code || "").toUpperCase().slice(0, 16),
+          city: String(j1.city || "").slice(0, 64),
+          geoChecked: true,
+        };
         return S.netInfo;
       }
       const j2 = await withTimeout("https://api.ipify.org?format=json");
       if (j2 && j2.ip) {
-        S.netInfo = { ip: String(j2.ip).slice(0, 64), region: "" };
+        S.netInfo = { ip: String(j2.ip).slice(0, 64), region: "", countryCode: "", country: "", regionName: "", regionCode: "", city: "", geoChecked: true };
         return S.netInfo;
       }
-      return { ip: "", region: "" };
+      return { ip: "", region: "", countryCode: "", country: "", regionName: "", regionCode: "", city: "", geoChecked: true };
+    }
+
+    const GATE_PASS_KEY = "pc_gate_pass_v1";
+    const SG_DEFAULTS = {
+      enabled: false,
+      mode: "auto",
+      passHours: 12,
+      delayMs: 1400,
+      title: "Dou Papercraft",
+      subtitle: "正在检查连接",
+      boxLabel: "确认连接安全",
+      boxBrand: "DOU PAPERCRAFT",
+      boxSub: "连接检查",
+      description: "Dou Papercraft 正在检查当前网络环境与访问策略，验证通过后将自动进入。",
+      checkingText: "正在检查连接…",
+      passedText: "验证已通过，正在进入…",
+      blockedTitle: "当前网络或地区暂不支持访问",
+      blockedBody: "根据站点访问策略，你当前的 IP、地区或国家暂不在允许范围内。如有疑问请联系站长。",
+      policyMode: "off",
+      blockedCountries: "",
+      allowedCountries: "",
+      blockedRegions: "",
+      allowedRegions: "",
+      blockedIps: "",
+      allowedIps: "",
+      failClosed: false,
+    };
+    function normalizeSecurityGate(raw) {
+      const r = raw && typeof raw === "object" ? raw : {};
+      return {
+        enabled: r.enabled === true,
+        mode: r.mode === "checkbox" ? "checkbox" : "auto",
+        passHours: Math.max(0, Math.min(720, Number.isFinite(Number(r.passHours)) ? Number(r.passHours) : 12)),
+        delayMs: Math.max(300, Math.min(8000, Number.isFinite(Number(r.delayMs)) ? Number(r.delayMs) : 1400)),
+        title: String(r.title || "").trim() || SG_DEFAULTS.title,
+        subtitle: String(r.subtitle || "").trim() || SG_DEFAULTS.subtitle,
+        boxLabel: String(r.boxLabel || "").trim() || SG_DEFAULTS.boxLabel,
+        boxBrand: String(r.boxBrand || "").trim() || SG_DEFAULTS.boxBrand,
+        boxSub: String(r.boxSub || "").trim() || SG_DEFAULTS.boxSub,
+        description: String(r.description || "").trim() || SG_DEFAULTS.description,
+        checkingText: String(r.checkingText || "").trim() || SG_DEFAULTS.checkingText,
+        passedText: String(r.passedText || "").trim() || SG_DEFAULTS.passedText,
+        blockedTitle: String(r.blockedTitle || "").trim() || SG_DEFAULTS.blockedTitle,
+        blockedBody: String(r.blockedBody || "").trim() || SG_DEFAULTS.blockedBody,
+        policyMode: (r.policyMode === "blocklist" || r.policyMode === "allowlist") ? r.policyMode : "off",
+        blockedCountries: String(r.blockedCountries || ""),
+        allowedCountries: String(r.allowedCountries || ""),
+        blockedRegions: String(r.blockedRegions || ""),
+        allowedRegions: String(r.allowedRegions || ""),
+        blockedIps: String(r.blockedIps || ""),
+        allowedIps: String(r.allowedIps || ""),
+        failClosed: r.failClosed === true,
+      };
+    }
+    function _sgSplitList(str) {
+      return String(str || "").split(/[\n\r,;，；]+/).map(s => s.trim()).filter(Boolean);
+    }
+    function _ipv4ToInt(ip) {
+      const m = /^(\d{1,3})\.(\d{1,3})\.(\d{1,3})\.(\d{1,3})$/.exec(String(ip || "").trim());
+      if (!m) return null;
+      const nums = m.slice(1).map(Number);
+      if (nums.some(n => n < 0 || n > 255)) return null;
+      return ((nums[0] << 24) >>> 0) + (nums[1] << 16) + (nums[2] << 8) + nums[3];
+    }
+    function _sgMatchIp(ip, ruleStr) {
+      const list = _sgSplitList(ruleStr);
+      const cur = String(ip || "").trim().toLowerCase();
+      if (!cur || !list.length) return false;
+      const curInt = _ipv4ToInt(cur);
+      return list.some(raw => {
+        const pat = raw.toLowerCase();
+        if (pat === cur) return true;
+        if (pat.includes("/")) {
+          const [base, bitsStr] = pat.split("/");
+          const bits = parseInt(bitsStr, 10);
+          const baseInt = _ipv4ToInt(base);
+          if (curInt !== null && baseInt !== null && bits >= 0 && bits <= 32) {
+            const mask = bits === 0 ? 0 : ((~0 << (32 - bits)) >>> 0);
+            return ((curInt & mask) >>> 0) === ((baseInt & mask) >>> 0);
+          }
+          return false;
+        }
+        if (pat.endsWith(".")) return cur.startsWith(pat);
+        if (pat.endsWith("*")) return cur.startsWith(pat.slice(0, -1));
+        return false;
+      });
+    }
+    function _sgMatchCountry(net, ruleStr) {
+      const list = _sgSplitList(ruleStr);
+      if (!list.length) return false;
+      const cc = String(net?.countryCode || "").toLowerCase();
+      const cn = String(net?.country || "").toLowerCase();
+      if (!cc && !cn) return false;
+      return list.some(raw => {
+        const p = raw.toLowerCase();
+        return (cc && p === cc) || (cn && (cn === p || cn.includes(p)));
+      });
+    }
+    function _sgMatchRegion(net, ruleStr) {
+      const list = _sgSplitList(ruleStr);
+      if (!list.length) return false;
+      const rc = String(net?.regionCode || "").toLowerCase();
+      const hay = [net?.regionName, net?.city, net?.region].filter(Boolean).join(" ").toLowerCase();
+      if (!rc && !hay) return false;
+      return list.some(raw => {
+        const p = raw.toLowerCase();
+        return (rc && p === rc) || (hay && hay.includes(p));
+      });
+    }
+    function evaluateSecurityGatePolicy(cfg, net) {
+      if (cfg.policyMode === "off") return { allowed: true, reason: "" };
+      const hasInfo = !!(net?.ip || net?.countryCode || net?.regionName);
+      if (!hasInfo) {
+        return cfg.failClosed
+          ? { allowed: false, reason: "无法识别当前网络或地区信息（严格模式已拦截）" }
+          : { allowed: true, reason: "" };
+      }
+      if (cfg.policyMode === "blocklist") {
+        if (_sgMatchIp(net.ip, cfg.blockedIps)) return { allowed: false, reason: `IP 命中封禁规则：${net.ip}` };
+        if (_sgMatchCountry(net, cfg.blockedCountries)) return { allowed: false, reason: `国家/地区命中限制：${net.country || net.countryCode}` };
+        if (_sgMatchRegion(net, cfg.blockedRegions)) return { allowed: false, reason: `区域命中限制：${net.regionName || net.city || net.regionCode}` };
+        return { allowed: true, reason: "" };
+      }
+      // allowlist mode
+      const anyRule = _sgSplitList(cfg.allowedIps).length || _sgSplitList(cfg.allowedCountries).length || _sgSplitList(cfg.allowedRegions).length;
+      if (!anyRule) return { allowed: true, reason: "" }; // safety guard: empty allowlist won't lock out everyone
+      if (_sgMatchIp(net.ip, cfg.allowedIps) || _sgMatchCountry(net, cfg.allowedCountries) || _sgMatchRegion(net, cfg.allowedRegions)) {
+        return { allowed: true, reason: "" };
+      }
+      return { allowed: false, reason: `当前网络（${net.countryCode || net.country || "未知"}${net.regionName ? " / " + net.regionName : ""}）不在允许访问列表内` };
+    }
+    function _sgRayId() {
+      const a = new Uint8Array(8);
+      if (window.crypto?.getRandomValues) window.crypto.getRandomValues(a);
+      else for (let i = 0; i < 8; i++) a[i] = Math.floor(Math.random() * 256);
+      return Array.from(a).map(b => b.toString(16).padStart(2, "0")).join("");
+    }
+    function _sgHasValidPass(cfg) {
+      if (cfg.passHours <= 0) return false;
+      try {
+        const raw = JSON.parse(localStorage.getItem(GATE_PASS_KEY) || "null");
+        if (!raw || !raw.ts) return false;
+        return (Date.now() - raw.ts) < cfg.passHours * 3600 * 1000;
+      } catch { return false; }
+    }
+    function _sgWritePass() {
+      try { localStorage.setItem(GATE_PASS_KEY, JSON.stringify({ ts: Date.now() })); } catch {}
+    }
+    let _sgRunning = false;
+    let _sgCompleted = false;
+    let _sgBound = false;
+    function _sgRenderText(cfg, previewKind) {
+      $("#sg-title").textContent = cfg.title;
+      $("#sg-sub").textContent = cfg.subtitle;
+      $("#sg-box-brand").textContent = cfg.boxBrand;
+      $("#sg-box-sub").textContent = cfg.boxSub;
+      $("#sg-desc").textContent = cfg.description;
+      $("#sg-block-title").textContent = cfg.blockedTitle;
+      $("#sg-block-body").textContent = cfg.blockedBody;
+      $("#sg-ray").textContent = `Ray ID: ${_sgRayId()}`;
+      $("#sg-foot-brand").textContent = `${cfg.title} · Connection Check`;
+      const isPrev = !!previewKind;
+      $("#sg-preview-pill").classList.toggle("show", isPrev);
+      $("#sg-preview-actions").style.display = (isPrev && previewKind !== "block") ? "flex" : "none";
+      $("#sg-preview-close").style.display = (isPrev && previewKind === "block") ? "inline-flex" : "none";
+    }
+    function _sgSetBoxState(state, text) {
+      const slot = $("#sg-check-slot");
+      const box = $("#sg-box");
+      const btn = $("#sg-check-btn");
+      const lbl = $("#sg-box-label");
+      box.classList.toggle("is-blocked", state === "blocked");
+      if (lbl) lbl.textContent = text;
+      if (state === "idle") {
+        btn.disabled = false;
+        slot.innerHTML = `<span class="sg-checkbox" aria-hidden="true"></span>`;
+      } else if (state === "checking") {
+        btn.disabled = true;
+        slot.innerHTML = `<span class="sg-spin" aria-hidden="true"></span>`;
+      } else if (state === "passed") {
+        btn.disabled = true;
+        slot.innerHTML = `<span class="sg-ok-ic" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>`;
+      } else {
+        btn.disabled = true;
+        slot.innerHTML = `<span class="sg-err-ic" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></span>`;
+      }
+    }
+    function _sgHideGate() {
+      const ov = $("#sec-gate");
+      if (!ov) return;
+      ov.classList.remove("show");
+      if (!S.access?.site_blocked && !document.querySelector(".backdrop.open")) document.body.style.overflow = "";
+    }
+    function _sgShowBlocked(cfg, reason, net, previewKind) {
+      const ov = $("#sec-gate");
+      ov.classList.add("show");
+      document.body.style.overflow = "hidden";
+      _sgSetBoxState("blocked", "访问已受限");
+      $("#sg-block-box").classList.add("show");
+      const info = [];
+      if (reason) info.push(`原因：${reason}`);
+      if (net?.ip) info.push(`IP：${net.ip}`);
+      if (net?.countryCode || net?.country) info.push(`国家/地区：${[net.country, net.countryCode].filter(Boolean).join(" / ")}`);
+      if (net?.regionName || net?.city) info.push(`区域：${[net.regionName, net.city].filter(Boolean).join(" · ")}`);
+      if (previewKind === "block" && !info.length) info.push("预览示例：IP 203.0.113.10 · 国家/地区 CN · 区域 广东");
+      $("#sg-block-meta").textContent = info.join("  |  ");
+    }
+    async function _sgRunVerification(cfg, previewKind) {
+      if (_sgRunning) return;
+      _sgRunning = true;
+      $("#sg-block-box").classList.remove("show");
+      _sgSetBoxState("checking", cfg.checkingText);
+      const t0 = Date.now();
+      const net = (cfg.policyMode !== "off" || previewKind === "block") ? await detectClientNet() : (S.netInfo || {});
+      const remain = Math.max(0, cfg.delayMs - (Date.now() - t0));
+      if (remain > 0) await new Promise(r => setTimeout(r, remain));
+      _sgRunning = false;
+      if (previewKind === "block") {
+        _sgShowBlocked(cfg, "预览模式：拦截提示演示", net, previewKind);
+        return;
+      }
+      if (previewKind === "check") {
+        _sgSetBoxState("passed", cfg.passedText);
+        return;
+      }
+      const res = evaluateSecurityGatePolicy(cfg, net);
+      if (!res.allowed) {
+        _sgShowBlocked(cfg, res.reason, net, "");
+        return;
+      }
+      _sgCompleted = true;
+      _sgWritePass();
+      _sgSetBoxState("passed", cfg.passedText);
+      setTimeout(_sgHideGate, 480);
+    }
+    function _sgBindEvents(getCfg, getPreview) {
+      if (_sgBound) return;
+      _sgBound = true;
+      $("#sg-check-btn")?.addEventListener("click", () => {
+        if ($("#sg-check-btn").disabled) return;
+        _sgRunVerification(getCfg(), getPreview());
+      });
+      $("#sg-retry-btn")?.addEventListener("click", () => {
+        S.netInfo = null;
+        _sgCompleted = false;
+        _sgRunVerification(getCfg(), getPreview());
+      });
+      const exitPrev = () => {
+        _sgCompleted = true;
+        _sgHideGate();
+        const url = new URL(location.href);
+        url.searchParams.delete("gatePreview");
+        history.replaceState({}, "", url.toString());
+      };
+      $("#sg-preview-exit")?.addEventListener("click", exitPrev);
+      $("#sg-preview-close")?.addEventListener("click", exitPrev);
+    }
+    async function evaluateSecurityGate(forceRecheck = false) {
+      const ov = $("#sec-gate");
+      if (!ov) return;
+      const cfg = normalizeSecurityGate(S.config?.securityGate);
+      const qPrev = new URLSearchParams(location.search).get("gatePreview") || "";
+      const previewKind = (qPrev === "check" || qPrev === "block") ? qPrev : "";
+      if (previewKind) {
+        _sgRenderText(cfg, previewKind);
+        _sgBindEvents(() => normalizeSecurityGate(S.config?.securityGate), () => previewKind);
+        ov.classList.add("show");
+        document.body.style.overflow = "hidden";
+        if (previewKind === "block") {
+          _sgShowBlocked(cfg, "预览模式：拦截提示演示", S.netInfo || {}, "block");
+        } else if (cfg.mode === "checkbox") {
+          $("#sg-block-box").classList.remove("show");
+          _sgSetBoxState("idle", cfg.boxLabel);
+        } else {
+          _sgRunVerification(cfg, "check");
+        }
+        return;
+      }
+      // Completely inactive when both connection check and IP/geo policy are OFF
+      if (!cfg.enabled && cfg.policyMode === "off") {
+        _sgHideGate();
+        return;
+      }
+      // Admins are never locked out of the main site
+      if (S.profile?.role === "admin") {
+        _sgHideGate();
+        return;
+      }
+      if (!forceRecheck && _sgCompleted) return;
+      // Silent policy enforcement when only geo/IP policy is enabled (check screen OFF)
+      if (!cfg.enabled && cfg.policyMode !== "off") {
+        const net = await detectClientNet();
+        if (S.profile?.role === "admin") { _sgHideGate(); return; }
+        const res = evaluateSecurityGatePolicy(cfg, net);
+        if (!res.allowed) {
+          _sgRenderText(cfg, "");
+          _sgBindEvents(() => normalizeSecurityGate(S.config?.securityGate), () => "");
+          _sgShowBlocked(cfg, res.reason, net, "");
+        } else {
+          _sgCompleted = true;
+          _sgHideGate();
+        }
+        return;
+      }
+      // Connection check screen ON: still enforce geo/IP policy even if visitor has a pass token
+      if (!forceRecheck && _sgHasValidPass(cfg)) {
+        if (cfg.policyMode !== "off") {
+          const net = await detectClientNet();
+          if (S.profile?.role === "admin") { _sgHideGate(); return; }
+          const res = evaluateSecurityGatePolicy(cfg, net);
+          if (!res.allowed) {
+            _sgRenderText(cfg, "");
+            _sgBindEvents(() => normalizeSecurityGate(S.config?.securityGate), () => "");
+            _sgShowBlocked(cfg, res.reason, net, "");
+            return;
+          }
+        }
+        _sgCompleted = true;
+        _sgHideGate();
+        return;
+      }
+      _sgRenderText(cfg, "");
+      _sgBindEvents(() => normalizeSecurityGate(S.config?.securityGate), () => "");
+      ov.classList.add("show");
+      document.body.style.overflow = "hidden";
+      if (cfg.mode === "checkbox") {
+        $("#sg-block-box").classList.remove("show");
+        _sgSetBoxState("idle", cfg.boxLabel);
+      } else {
+        _sgRunVerification(cfg, "");
+      }
     }
 
     async function syncProfileTelemetry() {
@@ -4762,16 +5168,12 @@
       if (sortMode === "newest") list.sort((a, b) => String(b.created_at).localeCompare(String(a.created_at)));
       else list.sort((a, b) => (b.votes_count || 0) - (a.votes_count || 0));
       if (!list.length) { box.innerHTML = `<div class="empty">${S.wishFilter === "全部" ? "暂无许愿记录，来提交第一个吧。" : `当前暂无「${esc(S.wishFilter)}」状态的许愿。`}</div>`; return; }
-      const maxVotes = Math.max(1, ...all.map(w => w.votes_count || 0));
       box.innerHTML = list.map((w, idx) => {
         const voted = S.wishVoted.has(w.id);
         const status = w.status || "待评估";
         const cls = stKey(status);
         const author = w.author_name || "飞友";
-        const initial = Array.from(author.trim())[0] || "飞";
-        const pct = Math.max(6, Math.round(((w.votes_count || 0) / maxVotes) * 100));
-        const rankCls = sortMode === "votes" ? (idx === 0 ? "r-1" : (idx === 1 ? "r-2" : (idx === 2 ? "r-3" : ""))) : "";
-        const rankHtml = sortMode === "votes" ? `<div class="wish-rank ${rankCls}">${idx + 1}</div>` : "";
+        const rankHtml = sortMode === "votes" ? `<div class="wish-rank">${String(idx + 1).padStart(2, "0")}</div>` : "";
         return `<div class="wish-row ${cls}">
           ${rankHtml}
           <div class="wish-main">
@@ -4781,11 +5183,9 @@
             </div>
             ${w.note ? `<div class="wish-note">${esc(w.note)}</div>` : ""}
             <div class="wish-meta">
-              <span class="wish-avatar">${esc(initial)}</span>
               <span>${esc(author)}</span>
               <span>·</span>
               <span>${String(w.created_at || "").slice(0, 10)}</span>
-              <span class="wish-meter" aria-hidden="true"><i style="width:${pct}%"></i></span>
             </div>
           </div>
           <button type="button" class="vote-btn ${voted ? "voted" : ""}" data-wv="${esc(w.id)}" aria-label="${voted ? "取消助力" : "助力此许愿"}">

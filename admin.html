@@ -738,6 +738,126 @@
         </div>
 
         <div class="card">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px;flex-wrap:wrap;">
+            <div>
+              <h3 style="margin:0;">连接检查页与 IP / 国家 / 区域限制（默认关闭）</h3>
+              <p style="margin:3px 0 0;font-size:12px;color:var(--ink-3);">仿极简安全检查过渡页（Dou Papercraft 正在检查连接）。管理员登录主站后自动绕过不会被锁出；由于站点为静态托管，地区/IP 校验在浏览器端配合公共 IP 库完成。</p>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <button type="button" class="btn-line" id="sg-preview-check" style="height:30px;font-size:12px;">预览检查页</button>
+              <button type="button" class="btn-line" id="sg-preview-block" style="height:30px;font-size:12px;">预览拦截页</button>
+            </div>
+          </div>
+          <form id="sg-settings-form" class="fg">
+            <div class="fld">
+              <label>启用连接检查页</label>
+              <select id="sg-enabled">
+                <option value="false">关闭（默认）</option>
+                <option value="true">开启</option>
+              </select>
+            </div>
+            <div class="fld">
+              <label>交互模式</label>
+              <select id="sg-mode">
+                <option value="auto">自动检查并进入</option>
+                <option value="checkbox">点击勾选确认后检查进入</option>
+              </select>
+            </div>
+            <div class="fld">
+              <label>通过后免重复检查（小时，0 = 每次刷新）</label>
+              <input id="sg-pass-hours" type="number" min="0" max="720" value="12" />
+            </div>
+            <div class="fld">
+              <label>检查停留时长（毫秒）</label>
+              <input id="sg-delay-ms" type="number" min="300" max="8000" step="100" value="1400" />
+            </div>
+            <div class="fld">
+              <label>主标题</label>
+              <input id="sg-title" placeholder="Dou Papercraft" />
+            </div>
+            <div class="fld">
+              <label>副标题</label>
+              <input id="sg-subtitle" placeholder="正在检查连接" />
+            </div>
+            <div class="fld">
+              <label>确认框文案</label>
+              <input id="sg-box-label" placeholder="确认连接安全" />
+            </div>
+            <div class="fld">
+              <label>右侧品牌字样</label>
+              <input id="sg-box-brand" placeholder="DOU PAPERCRAFT" />
+            </div>
+            <div class="fld">
+              <label>右侧副标签</label>
+              <input id="sg-box-sub" placeholder="连接检查" />
+            </div>
+            <div class="fld">
+              <label>检查中提示</label>
+              <input id="sg-checking-text" placeholder="正在检查连接…" />
+            </div>
+            <div class="fld full">
+              <label>下方说明正文</label>
+              <input id="sg-desc" placeholder="Dou Papercraft 正在检查当前网络环境与访问策略，验证通过后将自动进入。" />
+            </div>
+            <div class="fld">
+              <label>通过时提示</label>
+              <input id="sg-passed-text" placeholder="验证已通过，正在进入…" />
+            </div>
+            <div class="fld">
+              <label>无法获取 IP / 地区时</label>
+              <select id="sg-fail-closed">
+                <option value="false">默认放行（推荐，防误伤）</option>
+                <option value="true">严格拦截</option>
+              </select>
+            </div>
+            <div class="fld full">
+              <label>IP / 国家 / 区域访问策略（可独立于检查页生效）</label>
+              <select id="sg-policy-mode">
+                <option value="off">不限制（默认）</option>
+                <option value="blocklist">黑名单模式（拦截下列 IP / 国家 / 区域）</option>
+                <option value="allowlist">白名单模式（仅允许下列 IP / 国家 / 区域访问）</option>
+              </select>
+            </div>
+            <div class="fld">
+              <label>拦截国家（逗号/换行分隔，ISO 代码或国名）</label>
+              <textarea id="sg-blk-countries" rows="2" placeholder="如：CN, RU, China"></textarea>
+            </div>
+            <div class="fld">
+              <label>允许国家（仅白名单模式生效）</label>
+              <textarea id="sg-allow-countries" rows="2" placeholder="如：US, JP, SG, HK, TW"></textarea>
+            </div>
+            <div class="fld">
+              <label>拦截区域 / 省州 / 城市</label>
+              <textarea id="sg-blk-regions" rows="2" placeholder="如：California, Guangdong, Beijing"></textarea>
+            </div>
+            <div class="fld">
+              <label>允许区域 / 省州 / 城市（仅白名单模式生效）</label>
+              <textarea id="sg-allow-regions" rows="2" placeholder="如：CA, New York, Tokyo"></textarea>
+            </div>
+            <div class="fld">
+              <label>拦截 IP / 前缀 / CIDR</label>
+              <textarea id="sg-blk-ips" rows="2" placeholder="如：1.2.3.4, 203.0.113.0/24, 10.0.*"></textarea>
+            </div>
+            <div class="fld">
+              <label>允许 IP / 前缀 / CIDR（白名单特例放行）</label>
+              <textarea id="sg-allow-ips" rows="2" placeholder="如：198.51.100.8, 192.168.1.*"></textarea>
+            </div>
+            <div class="fld">
+              <label>拦截页标题</label>
+              <input id="sg-blocked-title" placeholder="当前网络或地区暂不支持访问" />
+            </div>
+            <div class="fld">
+              <label>拦截页说明</label>
+              <input id="sg-blocked-body" placeholder="根据站点访问策略，你当前的 IP、地区或国家暂不在允许范围内。如有疑问请联系站长。" />
+            </div>
+            <div class="fld full" style="flex-direction:row;gap:8px;align-items:center;flex-wrap:wrap;">
+              <button type="submit" class="btn-ink" id="sg-save-btn">保存连接检查与地区策略</button>
+              <span id="sg-settings-st" style="font-size:12px;color:var(--ink-3);"></span>
+            </div>
+          </form>
+        </div>
+
+        <div class="card">
           <h3 style="margin-bottom:10px;">新增账号 / 设备 / IP 限制或白名单放行</h3>
           <form id="ar-form" class="fg">
             <div class="fld">
@@ -2768,6 +2888,31 @@
       $("#c-ban-link").value = b.link || "";
       $("#c-ban-speed").value = Number(b.speed) || 24;
       $("#c-ban-dismiss").value = b.dismissible === false ? "false" : "true";
+      const sg = c.securityGate || {};
+      if ($("#sg-enabled")) {
+        $("#sg-enabled").value = sg.enabled === true ? "true" : "false";
+        $("#sg-mode").value = sg.mode === "checkbox" ? "checkbox" : "auto";
+        $("#sg-pass-hours").value = Number.isFinite(Number(sg.passHours)) ? Number(sg.passHours) : 12;
+        $("#sg-delay-ms").value = Number.isFinite(Number(sg.delayMs)) ? Number(sg.delayMs) : 1400;
+        $("#sg-title").value = sg.title || "Dou Papercraft";
+        $("#sg-subtitle").value = sg.subtitle || "正在检查连接";
+        $("#sg-box-label").value = sg.boxLabel || "确认连接安全";
+        $("#sg-box-brand").value = sg.boxBrand || "DOU PAPERCRAFT";
+        $("#sg-box-sub").value = sg.boxSub || "连接检查";
+        $("#sg-checking-text").value = sg.checkingText || "正在检查连接…";
+        $("#sg-desc").value = sg.description || "Dou Papercraft 正在检查当前网络环境与访问策略，验证通过后将自动进入。";
+        $("#sg-passed-text").value = sg.passedText || "验证已通过，正在进入…";
+        $("#sg-blocked-title").value = sg.blockedTitle || "当前网络或地区暂不支持访问";
+        $("#sg-blocked-body").value = sg.blockedBody || "根据站点访问策略，你当前的 IP、地区或国家暂不在允许范围内。如有疑问请联系站长。";
+        $("#sg-policy-mode").value = (sg.policyMode === "blocklist" || sg.policyMode === "allowlist") ? sg.policyMode : "off";
+        $("#sg-blk-countries").value = sg.blockedCountries || "";
+        $("#sg-allow-countries").value = sg.allowedCountries || "";
+        $("#sg-blk-regions").value = sg.blockedRegions || "";
+        $("#sg-allow-regions").value = sg.allowedRegions || "";
+        $("#sg-blk-ips").value = sg.blockedIps || "";
+        $("#sg-allow-ips").value = sg.allowedIps || "";
+        $("#sg-fail-closed").value = sg.failClosed === true ? "true" : "false";
+      }
       const rawPopups = Array.isArray(c.popups) ? c.popups : (c.popup ? [c.popup] : []);
       A.popups = rawPopups.map((p, idx) => {
         const freq = ["once", "session", "always"].includes(p.freq) ? p.freq : (p.showOnce === false ? "always" : "once");
@@ -3099,6 +3244,30 @@
           url: $("#c-sb-url").value.trim(),
           anonKey: $("#c-sb-key").value.trim(),
         },
+        securityGate: $("#sg-enabled") ? {
+          enabled: $("#sg-enabled").value === "true",
+          mode: $("#sg-mode").value === "checkbox" ? "checkbox" : "auto",
+          passHours: Math.max(0, Math.min(720, Number($("#sg-pass-hours").value) || 0)),
+          delayMs: Math.max(300, Math.min(8000, Number($("#sg-delay-ms").value) || 1400)),
+          title: $("#sg-title").value.trim() || "Dou Papercraft",
+          subtitle: $("#sg-subtitle").value.trim() || "正在检查连接",
+          boxLabel: $("#sg-box-label").value.trim() || "确认连接安全",
+          boxBrand: $("#sg-box-brand").value.trim() || "DOU PAPERCRAFT",
+          boxSub: $("#sg-box-sub").value.trim() || "连接检查",
+          checkingText: $("#sg-checking-text").value.trim() || "正在检查连接…",
+          description: $("#sg-desc").value.trim() || "Dou Papercraft 正在检查当前网络环境与访问策略，验证通过后将自动进入。",
+          passedText: $("#sg-passed-text").value.trim() || "验证已通过，正在进入…",
+          blockedTitle: $("#sg-blocked-title").value.trim() || "当前网络或地区暂不支持访问",
+          blockedBody: $("#sg-blocked-body").value.trim() || "根据站点访问策略，你当前的 IP、地区或国家暂不在允许范围内。如有疑问请联系站长。",
+          policyMode: (["blocklist", "allowlist"].includes($("#sg-policy-mode").value)) ? $("#sg-policy-mode").value : "off",
+          blockedCountries: $("#sg-blk-countries").value.trim(),
+          allowedCountries: $("#sg-allow-countries").value.trim(),
+          blockedRegions: $("#sg-blk-regions").value.trim(),
+          allowedRegions: $("#sg-allow-regions").value.trim(),
+          blockedIps: $("#sg-blk-ips").value.trim(),
+          allowedIps: $("#sg-allow-ips").value.trim(),
+          failClosed: $("#sg-fail-closed").value === "true",
+        } : (base.securityGate || { enabled: false, policyMode: "off" }),
       };
     }
 
@@ -3448,6 +3617,28 @@
         renderAccessControl();
         st.style.color = "var(--ok)"; st.textContent = "已保存并即时生效";
         toast("全局下载策略已更新");
+      });
+      $("#sg-settings-form")?.addEventListener("submit", async e => {
+        e.preventDefault();
+        const st = $("#sg-settings-st");
+        st.style.color = "var(--ink-3)";
+        st.textContent = "保存中...";
+        const ok = await saveSiteSettingsToSupabase({ silent: true });
+        if (!ok) { st.style.color = "var(--danger)"; st.textContent = "保存失败，请确认管理员登录状态"; return; }
+        broadcastAccessSync();
+        st.style.color = "var(--ok)";
+        const en = $("#sg-enabled").value === "true";
+        const pm = $("#sg-policy-mode").value;
+        st.textContent = `已保存并实时同步（检查页：${en ? "开启" : "关闭"}，地区策略：${pm === "off" ? "不限制" : (pm === "blocklist" ? "黑名单" : "白名单")}）`;
+        toast("连接检查与地区策略已更新");
+      });
+      $("#sg-preview-check")?.addEventListener("click", () => {
+        const base = location.pathname.replace(/[^/]*$/, "") + "index.html?gatePreview=check";
+        window.open(base, "_blank", "noopener");
+      });
+      $("#sg-preview-block")?.addEventListener("click", () => {
+        const base = location.pathname.replace(/[^/]*$/, "") + "index.html?gatePreview=block";
+        window.open(base, "_blank", "noopener");
       });
       $("#ar-form")?.addEventListener("submit", async e => {
         e.preventDefault();
