@@ -2232,6 +2232,8 @@
       if ($("#oe-dep-wrap")) $("#oe-dep-wrap").style.display = is5050 ? "flex" : "none";
       if ($("#oe-bal-wrap")) $("#oe-bal-wrap").style.display = is5050 ? "flex" : "none";
       if ($("#oe-bal-paid-wrap")) $("#oe-bal-paid-wrap").style.display = is5050 ? "inline-flex" : "none";
+      const isPriv = $("#oe-excl")?.value === "private";
+      if ($("#oe-excl-fee-wrap")) $("#oe-excl-fee-wrap").style.display = isPriv ? "flex" : "none";
       if ($("#oe-dep-paid-lbl")) $("#oe-dep-paid-lbl").textContent = is5050 ? "定金（50%）已收款" : "全款已收款";
       if (recalc && is5050) {
         const tot = parseFloat($("#oe-total")?.value || "");
@@ -2266,6 +2268,11 @@
       $("#oe-tier").value = isCreate ? "简模定制" : (o.tier || "简模定制");
       $("#oe-comp").value = isCreate ? "常规涂装" : (o.complexity || "常规涂装");
       $("#oe-excl").value = isCreate ? "public" : (o.exclusivity || "public");
+      if ($("#oe-excl-fee")) {
+        const parsedEf = (!isCreate && o.exclusivity_fee == null) ? getExclusivityFee(o) : null;
+        $("#oe-excl-fee").value = (!isCreate && o.exclusivity_fee != null) ? String(o.exclusivity_fee) : "";
+        $("#oe-excl-fee").placeholder = parsedEf != null ? `自动识别 ¥${parsedEf}（保存后写入字段）` : "如：60.00";
+      }
       $("#oe-scale").value = isCreate ? "1:120" : (o.scale || "1:120");
       $("#oe-price").value = isCreate ? "" : (o.quoted_price || "");
       $("#oe-days").value = isCreate ? "" : (o.estimated_days || "");
@@ -2318,6 +2325,11 @@
         </td>
         <td data-label="报价" class="mono" style="font-size:12px;">
           <div>${esc(r.total_amount != null ? `¥${Number(r.total_amount).toFixed(2).replace(/\.00$/, "")}` : (r.quoted_price || "—"))}</div>
+          ${(() => {
+            const ef = getExclusivityFee(r);
+            if (r.exclusivity !== "private" && ef == null) return "";
+            return `<div style="margin-top:2px;font-size:10.5px;color:var(--ink-2);"><span class="pill" style="font-size:10px;padding:1px 6px;">私人独家</span> ${ef != null ? `独家费 ¥${String(ef).replace(/\.00$/, "")}` : "独家费待定"}</div>`;
+          })()}
           ${payMeta}
         </td>
         <td data-label="状态 / 进度">
@@ -2384,6 +2396,13 @@
       const d = s.slice(at);
       return (n.length <= 2 ? n[0] + "***" : n.slice(0, 2) + "***" + n.slice(-1)) + d;
     }
+    function getExclusivityFee(o) {
+      if (o?.exclusivity_fee != null && Number.isFinite(Number(o.exclusivity_fee)) && Number(o.exclusivity_fee) > 0) {
+        return Number(o.exclusivity_fee);
+      }
+      const m = String(o?.quoted_price || "").match(/独家费[^0-9¥￥]{0,6}[¥￥]?\s*(\d+(?:\.\d{1,2})?)/);
+      return m ? Number(m[1]) : null;
+    }
     function fmtMoneyVal(v) {
       const n = Number(v);
       if (!Number.isFinite(n)) return "";
@@ -2407,6 +2426,18 @@
       const depVal = o.deposit_amount != null ? Number(o.deposit_amount) : (totNum != null ? Math.round(totNum * 50) / 100 : null);
       const balVal = o.balance_amount != null ? Number(o.balance_amount) : (totNum != null && depVal != null ? Math.round((totNum - depVal) * 100) / 100 : null);
       const lines = [];
+      const exclFee = getExclusivityFee(o);
+      if (o.exclusivity === "private" || exclFee != null) {
+        if (totNum != null && exclFee != null && totNum >= exclFee) {
+          const baseAmt = Math.round((totNum - exclFee) * 100) / 100;
+          lines.push({ label: "基础制作费", value: fmtMoneyVal(baseAmt), paid: false });
+          lines.push({ label: "定制独家费", value: `+${fmtMoneyVal(exclFee)}`, badge: "独家", paid: false });
+        } else if (exclFee != null) {
+          lines.push({ label: "定制独家费", value: fmtMoneyVal(exclFee), badge: "另计", paid: false });
+        } else {
+          lines.push({ label: "定制独家费", value: "另计（待确认报价）", paid: false });
+        }
+      }
       if (is5050) {
         lines.push({
           label: "定金 (50%)",
@@ -4202,6 +4233,7 @@
         if (st in ORD_PCT_DEFAULT) $("#oe-pct").value = String(ORD_PCT_DEFAULT[st]);
       });
       $("#oe-pay-mode")?.addEventListener("change", () => syncOrderPayUI(true));
+      $("#oe-excl")?.addEventListener("change", () => syncOrderPayUI(false));
       $("#oe-total")?.addEventListener("input", () => {
         const tot = parseFloat($("#oe-total").value || "");
         if ($("#oe-mode").value === "create" && Number.isFinite(tot) && tot >= 50 && $("#oe-pay-mode").value === "full") {
@@ -4358,6 +4390,9 @@
           tier: $("#oe-tier").value,
           complexity: $("#oe-comp").value,
           exclusivity: $("#oe-excl").value,
+          exclusivity_fee: ($("#oe-excl").value === "private" && ($("#oe-excl-fee")?.value || "").trim() !== "")
+            ? Math.max(0, parseFloat($("#oe-excl-fee").value) || 0)
+            : ($("#oe-excl").value === "private" ? getExclusivityFee({ quoted_price: $("#oe-price").value }) : null),
           scale: $("#oe-scale").value,
           quoted_price: $("#oe-price").value.trim() || (totalAmt != null ? `¥${totalAmt.toFixed(2).replace(/\.00$/, "")}` : null),
           estimated_days: $("#oe-days").value.trim() || null,
@@ -5050,6 +5085,7 @@
           <div class="fld"><label>模型规格</label><select id="oe-tier"><option>简模定制</option><option>精模定制</option></select></div>
           <div class="fld"><label>涂装类型</label><select id="oe-comp"><option>常规涂装</option><option>特殊彩绘</option></select></div>
           <div class="fld"><label>授权方式</label><select id="oe-excl"><option value="public">普通定制</option><option value="private">私人独家定制</option></select></div>
+          <div class="fld" id="oe-excl-fee-wrap" style="display:none;"><label>定制独家费（¥ · 同步至小票与查单）</label><input id="oe-excl-fee" type="number" min="0" step="0.01" placeholder="如：60.00" /></div>
           <div class="fld"><label>确认报价（展示文案）</label><input id="oe-price" placeholder="如：¥80 或 ¥19.9" /></div>
           <div class="fld"><label>预计工期</label><input id="oe-days" placeholder="如：3–5 个工作日" /></div>
           <div class="fld">

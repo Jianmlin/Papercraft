@@ -4650,7 +4650,7 @@
           const [mp, mw, mo, qr, lr] = await Promise.all([
             S.sb.from("moments_posts").select("id,content,model_id,created_at").eq("user_id", S.user.id).order("created_at", { ascending: false }).limit(20),
             S.sb.from("wishes").select("id,aircraft,livery,votes_count,status,created_at").eq("user_id", S.user.id).order("created_at", { ascending: false }).limit(20),
-            S.sb.from("custom_orders").select("order_no,aircraft,livery,tier,scale,quoted_price,payment_mode,total_amount,deposit_amount,balance_amount,deposit_paid_at,balance_paid_at,status,progress_pct,created_at").eq("user_id", S.user.id).order("created_at", { ascending: false }).limit(30),
+            S.sb.from("custom_orders").select("order_no,aircraft,livery,tier,scale,exclusivity,exclusivity_fee,quoted_price,payment_mode,total_amount,deposit_amount,balance_amount,deposit_paid_at,balance_paid_at,status,progress_pct,created_at").eq("user_id", S.user.id).order("created_at", { ascending: false }).limit(30),
             S.sb.rpc("get_my_profile_quotas"),
             S.sb.from("profile_change_logs").select("id,field_name,old_value,new_value,verified_by,created_at").eq("user_id", S.user.id).order("created_at", { ascending: false }).limit(30),
           ]);
@@ -4688,6 +4688,7 @@
             <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
               <span class="prof-ord-no">${esc(o.order_no)}</span>
               <span class="ord-badge ${isCancel ? "muted" : ""}" style="font-size:11px;padding:2px 9px;">${esc(o.status)}</span>
+              ${o.exclusivity === "private" ? `<span class="prof-ord-pay">私人独家</span>` : ""}
               ${is5050 ? `<span class="prof-ord-pay">50/50 定金尾款</span>` : ""}
             </div>
             <span class="prof-ord-date">${esc(fmtShortDate(o.created_at))}</span>
@@ -4695,7 +4696,13 @@
           <div class="prof-ord-mid">
             <div style="min-width:0;">
               <div class="prof-ord-title">${esc(o.aircraft)} · ${esc(o.livery)}</div>
-              <div class="prof-ord-meta">${esc(o.tier || "定制")} / ${esc(o.scale || "—")}${priceTxt ? ` · ${esc(priceTxt)}` : ""}${is5050 ? ` · ${o.deposit_paid_at ? "定金已付" : "待付定金"} / ${o.balance_paid_at ? "尾款已付" : "待付尾款"}` : ""}</div>
+              <div class="prof-ord-meta">${(() => {
+                const ef = getExclusivityFee(o);
+                const efTxt = (o.exclusivity === "private" || ef != null)
+                  ? ` · ${ef != null ? `含独家费 ¥${String(ef).replace(/\.00$/, "")}` : "独家费另计"}`
+                  : "";
+                return `${esc(o.tier || "定制")} / ${esc(o.scale || "—")}${priceTxt ? ` · ${esc(priceTxt)}` : ""}${efTxt}${is5050 ? ` · ${o.deposit_paid_at ? "定金已付" : "待付定金"} / ${o.balance_paid_at ? "尾款已付" : "待付尾款"}` : ""}`;
+              })()}</div>
             </div>
             <button type="button" class="btn-line" data-prof-track="${esc(o.order_no)}" style="height:30px;padding:0 12px;font-size:12px;flex-shrink:0;">查看进度</button>
           </div>
@@ -6082,6 +6089,13 @@
       if (status === "已取消") return { src: "./assets/order-art/confirm.jpg?v=1", cls: "muted", alt: "订单已取消" };
       return { src: "./assets/order-art/making.jpg?v=1", cls: "moving", alt: "制作中 A320neo 技术三视图蓝图" };
     }
+    function getExclusivityFee(o) {
+      if (o?.exclusivity_fee != null && Number.isFinite(Number(o.exclusivity_fee)) && Number(o.exclusivity_fee) > 0) {
+        return Number(o.exclusivity_fee);
+      }
+      const m = String(o?.quoted_price || "").match(/独家费[^0-9¥￥]{0,6}[¥￥]?\s*(\d+(?:\.\d{1,2})?)/);
+      return m ? Number(m[1]) : null;
+    }
     function fmtMoney(v) {
       if (v == null || v === "" || !Number.isFinite(Number(v))) return "待定";
       return `¥${Number(v).toFixed(2).replace(/\.00$/, "")}`;
@@ -6172,6 +6186,18 @@
             <div class="ue-kv"><span>期望机型</span><strong>${esc(o.aircraft)}</strong></div>
             <div class="ue-kv"><span>航司 / 涂装</span><strong>${esc(o.livery)}${o.registration ? " · " + esc(o.registration) : ""}</strong></div>
             <div class="ue-kv"><span>规格与比例</span><strong>${esc(o.tier)} · ${esc(o.scale)}</strong></div>
+            <div class="ue-kv"><span>授权方式</span><strong>${o.exclusivity === "private" ? "私人独家定制（不公开上架）" : "普通定制（公开收录）"}</strong></div>
+            ${(() => {
+              const ef = getExclusivityFee(o);
+              if (o.exclusivity !== "private" && ef == null) return "";
+              const hasTot = o.total_amount != null && Number.isFinite(Number(o.total_amount)) && Number(o.total_amount) > 0;
+              const totNum = hasTot ? Number(o.total_amount) : null;
+              if (totNum != null && ef != null && totNum >= ef) {
+                const base = Math.round((totNum - ef) * 100) / 100;
+                return `<div class="ue-kv"><span>基础制作费</span><strong>${esc(fmtMoney(base))}</strong></div><div class="ue-kv"><span>定制独家费</span><strong>+${esc(fmtMoney(ef))}</strong></div>`;
+              }
+              return `<div class="ue-kv"><span>定制独家费</span><strong>${ef != null ? esc(fmtMoney(ef)) : "另计（待确认报价）"}</strong></div>`;
+            })()}
             <div class="ue-kv"><span>付款模式</span><strong>${is5050 ? "50/50 定金尾款制" : "全款支付"}</strong></div>
             <div class="ue-kv"><span>确认报价</span><strong>${esc(o.total_amount != null ? fmtMoney(o.total_amount) : (o.quoted_price || "待确认"))}</strong></div>
             <div class="ue-kv"><span>下单时间</span><strong style="font-family:var(--mono);font-size:12.5px;">${esc(fmtDateTime(o.created_at))}</strong></div>
@@ -6196,7 +6222,7 @@
     async function loadMyCustomOrders() {
       const panel = $("#ord-mine-panel"), list = $("#ord-mine-list");
       if (!panel || !list || !S.sb || !S.user) { if (panel) panel.style.display = "none"; return; }
-      const { data } = await S.sb.from("custom_orders").select("order_no,aircraft,livery,payment_mode,status,progress_pct,created_at").eq("user_id", S.user.id).order("created_at", { ascending: false }).limit(20);
+      const { data } = await S.sb.from("custom_orders").select("order_no,aircraft,livery,exclusivity,exclusivity_fee,quoted_price,payment_mode,status,progress_pct,created_at").eq("user_id", S.user.id).order("created_at", { ascending: false }).limit(20);
       const rows = data || [];
       if (!rows.length) { panel.style.display = "none"; return; }
       panel.style.display = "block";
@@ -6204,6 +6230,7 @@
         <div style="min-width:0;">
           <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
             <span class="mono" style="font-size:12.5px;font-weight:600;">${esc(r.order_no)}</span>
+            ${r.exclusivity === "private" ? `<span class="prof-ord-pay">独家${getExclusivityFee(r) != null ? ` ¥${String(getExclusivityFee(r)).replace(/\.00$/, "")}` : ""}</span>` : ""}
             ${r.payment_mode === "deposit_50_50" ? `<span class="prof-ord-pay">50/50</span>` : ""}
           </div>
           <div style="font-size:12.5px;color:var(--ink-2);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${esc(r.aircraft)} · ${esc(r.livery)}</div>
