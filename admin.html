@@ -126,6 +126,43 @@
     .pill.ok { color: var(--ok); border-color: #c6decb; background: #f3faf5; }
     .pill.off { color: var(--danger); border-color: #e5c5c5; background: #fdf4f4; }
     .pill.warn { color: #8a5a14; border-color: #dfd0b2; background: #fbf6ec; }
+    /* Order Receipt / Summary Slip */
+    .rcpt-wrap { background: #f6f6f4; border: 1px solid #e8e8e3; border-radius: 14px; padding: 14px; }
+    .rcpt-card { background: #fff; border: 1px solid #e2e2db; border-radius: 14px; padding: 20px 20px 18px; color: #141413; box-shadow: 0 2px 10px rgba(20, 20, 19, 0.04); }
+    .rcpt-hd { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; padding-bottom: 14px; border-bottom: 1px dashed #d6d6ce; }
+    .rcpt-brand { display: flex; align-items: center; gap: 9px; min-width: 0; }
+    .rcpt-brand img { width: 32px; height: 32px; border-radius: 50%; object-fit: cover; border: 1px solid #e8e8e3; flex-shrink: 0; }
+    .rcpt-brand-name { font-size: 13.5px; font-weight: 600; line-height: 1.25; }
+    .rcpt-brand-sub { font-family: var(--mono); font-size: 9.5px; letter-spacing: 0.08em; color: var(--ink-3); text-transform: uppercase; margin-top: 2px; }
+    .rcpt-st-pill { display: inline-block; padding: 2px 9px; border-radius: 999px; border: 1px solid #141413; font-size: 11px; font-weight: 600; white-space: nowrap; background: #fff; color: #141413; }
+    .rcpt-st-pill.done { background: #141413; color: #fff; }
+    .rcpt-meta { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; padding: 12px 0; border-bottom: 1px dashed #d6d6ce; }
+    .rcpt-no { font-family: var(--mono); font-size: 16px; font-weight: 700; letter-spacing: 0.01em; color: #141413; }
+    .rcpt-time { font-family: var(--mono); font-size: 10.5px; color: var(--ink-3); white-space: nowrap; }
+    .rcpt-sec { padding: 11px 0; border-bottom: 1px dashed #d6d6ce; display: flex; flex-direction: column; gap: 6px; }
+    .rcpt-row { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; font-size: 12.5px; line-height: 1.45; }
+    .rcpt-row .k { color: var(--ink-3); font-size: 12px; white-space: nowrap; flex-shrink: 0; }
+    .rcpt-row .v { color: #141413; font-weight: 500; text-align: right; word-break: break-word; min-width: 0; }
+    .rcpt-row .v.mono { font-family: var(--mono); font-size: 12px; font-weight: 600; word-break: break-all; font-variant-numeric: tabular-nums; }
+    .rcpt-tag { display: inline-block; margin-left: 5px; padding: 0 6px; border-radius: 999px; border: 1px solid #d4d4cc; background: #f6f6f4; color: #141413; font-size: 10px; font-weight: 600; line-height: 16px; vertical-align: middle; }
+    .rcpt-tag.ok { border-color: #141413; background: #141413; color: #fff; }
+    .rcpt-total-row { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; margin-top: 8px; padding-top: 9px; border-top: 1px solid #e8e8e3; }
+    .rcpt-total-row .k { font-size: 12.5px; font-weight: 600; color: #141413; }
+    .rcpt-total-row .v { font-family: var(--mono); font-size: 18px; font-weight: 700; color: #141413; font-variant-numeric: tabular-nums; text-align: right; }
+    .rcpt-note { font-size: 12px; line-height: 1.6; color: #555550; }
+    .rcpt-terms { font-size: 11px; line-height: 1.55; color: var(--ink-3); padding-top: 10px; }
+    .rcpt-terms strong { color: #141413; }
+    .rcpt-barcode { margin-top: 12px; display: flex; flex-direction: column; align-items: center; gap: 5px; color: var(--ink-3); }
+    .rcpt-barcode-bars { width: 100%; max-width: 240px; height: 22px; display: block; opacity: 0.72; }
+    .rcpt-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 12px; }
+    .rcpt-actions button { height: 36px; justify-content: center; font-size: 12.5px; }
+    .rcpt-send-box { margin-top: 14px; background: #fafaf8; border: 1px solid #e8e8e3; border-radius: 12px; padding: 13px; display: flex; flex-direction: column; gap: 9px; }
+    .rcpt-send-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 8px; }
+    @media (max-width: 520px) {
+      .rcpt-send-grid { grid-template-columns: 1fr; }
+      .rcpt-card { padding: 16px 15px 15px; }
+    }
+
     .status { font-size: 12.5px; padding: 9px 12px; border-radius: 8px; background: var(--bg); color: var(--ink-2); margin-top: 12px; }
     .status.ok { background: #f3faf5; color: var(--ok); }
     .status.err { background: #fdf4f4; color: var(--danger); }
@@ -329,11 +366,11 @@
       .fld input, .fld select, .fld textarea { padding: 9px 12px; }
       .btn-ink, .btn-line { padding: 8px 13px; }
       .toast { max-width: calc(100vw - 24px); text-align: center; bottom: calc(16px + env(safe-area-inset-bottom, 0px)); }
-      #ord-edit-modal, #user-edit-modal, #post-edit-modal, #comment-edit-modal, #wish-edit-modal, #wish-voters-modal, #model-wl-modal {
+      #ord-edit-modal, #ord-receipt-modal, #user-edit-modal, #post-edit-modal, #comment-edit-modal, #wish-edit-modal, #wish-voters-modal, #model-wl-modal {
         padding: 10px !important;
         align-items: flex-end !important;
       }
-      #ord-edit-modal > div, #user-edit-modal > div, #post-edit-modal > div, #comment-edit-modal > div, #wish-edit-modal > div, #wish-voters-modal > div, #model-wl-modal > div {
+      #ord-edit-modal > div, #ord-receipt-modal > div, #user-edit-modal > div, #post-edit-modal > div, #comment-edit-modal > div, #wish-edit-modal > div, #wish-voters-modal > div, #model-wl-modal > div {
         max-height: 90dvh !important;
         border-radius: 16px !important;
       }
@@ -981,6 +1018,10 @@
                 <input id="em-att-input" type="file" multiple accept=".pdf,.png,.jpg,.jpeg,.webp,.gif,.zip,.txt" />
                 <div id="em-att-list" style="display:flex;flex-wrap:wrap;gap:6px;margin-top:4px;"></div>
                 <div style="font-size:11px;color:var(--ink-3);line-height:1.45;">单封总大小 ≤ 12 MB（Gmail 附件编码上限约 25 MB）；超过 12 MB 的高清矢量 PDF 建议压缩或改填网盘/直链放进正文或按钮。</div>
+              </div>
+              <div id="em-receipt-bar" class="fld full" style="display:none;flex-direction:row;align-items:center;justify-content:space-between;gap:8px;padding:9px 12px;background:#fafaf8;border:1px solid var(--line);border-radius:10px;font-size:12px;">
+                <span id="em-receipt-bar-txt" class="mono" style="color:var(--ink);font-weight:600;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;"></span>
+                <button type="button" class="btn-del" id="em-receipt-rm" style="flex-shrink:0;">移除小票</button>
               </div>
               <div class="fld full" style="flex-direction:row;gap:8px;align-items:center;flex-wrap:wrap;">
                 <button type="submit" class="btn-ink" id="em-send-btn" style="height:38px;padding:0 20px;">发送邮件</button>
@@ -2242,6 +2283,7 @@
       $("#oe-note").placeholder = isCreate ? "如：已通过小红书确认需求，进入排期" : "留空则保留原说明；填写新内容将追加至进度时间线";
       $("#oe-submit-btn").textContent = isCreate ? "创建订单" : "保存并更新订单";
       $("#oe-status-msg").style.display = "none";
+      if ($("#oe-open-rcpt-btn")) $("#oe-open-rcpt-btn").style.display = isCreate ? "none" : "inline-flex";
       openAdmModal("ord-edit-modal");
     }
     function renderOrders() {
@@ -2283,12 +2325,18 @@
           <div class="mono" style="font-size:11px;color:var(--ink-3);margin-top:3px;">${r.progress_pct ?? 0}%</div>
         </td>
         <td class="m-actions" style="white-space:nowrap;">
-          <button class="btn-edit" data-ord-edit="${esc(r.order_no)}">编辑 / 更新</button>
+          <button class="btn-edit" data-ord-rcpt="${esc(r.order_no)}">小票</button>
+          <button class="btn-edit" data-ord-edit="${esc(r.order_no)}" style="margin-left:4px;">编辑 / 更新</button>
           <button class="btn-edit" data-ord-mail="${esc(r.order_no)}" style="margin-left:4px;">发邮件</button>
           <button class="btn-del" data-ord-del="${esc(r.order_no)}" style="margin-left:4px;">删除</button>
         </td>
       </tr>`;
       }).join("") || `<tr><td colspan="6" style="color:var(--ink-3);">暂无定制订单</td></tr>`;
+      $$("[data-ord-rcpt]").forEach(b => b.addEventListener("click", () => {
+        const o = (A.customOrders || []).find(x => x.order_no === b.dataset.ordRcpt);
+        if (!o) return;
+        openOrderReceiptModal(o);
+      }));
       $$("[data-ord-edit]").forEach(b => b.addEventListener("click", () => {
         const o = (A.customOrders || []).find(x => x.order_no === b.dataset.ordEdit);
         if (!o) return;
@@ -2309,8 +2357,9 @@
         $("#em-cta-url").value = "https://dou-papercraft.netlify.app/#orders";
         $("#em-callout").value = "基础模板源于 CityCraft；成品仅供个人学习打印使用，请勿二次倒卖。";
         if (emAttachments.length) { emAttachments = []; renderEmAttachments(); }
+        setEmReceipt(buildOrderReceipt(o, { maskEmail: false }));
         renderEmailPreview();
-        toast("已预填定制交付邮件模板");
+        toast("已预填定制邮件与订单小票");
       }));
       $$("[data-ord-del]").forEach(b => b.addEventListener("click", async () => {
         if (!confirm(`确定删除订单 ${b.dataset.ordDel} 吗？`)) return;
@@ -2320,6 +2369,441 @@
         renderOrders();
         toast("订单已删除");
       }));
+    }
+
+
+    let emReceipt = null;
+    let activeReceiptOrder = null;
+    let rcptMaskEmail = false;
+
+    function maskEmailAddr(email) {
+      const s = String(email || "").trim();
+      const at = s.indexOf("@");
+      if (at <= 0) return s;
+      const n = s.slice(0, at);
+      const d = s.slice(at);
+      return (n.length <= 2 ? n[0] + "***" : n.slice(0, 2) + "***" + n.slice(-1)) + d;
+    }
+    function fmtMoneyVal(v) {
+      const n = Number(v);
+      if (!Number.isFinite(n)) return "";
+      return "¥" + n.toFixed(2).replace(/\.00$/, "");
+    }
+    function extractCleanOrderNote(rawNote) {
+      const s = String(rawNote || "");
+      const agreed = /\[条款确认\]/.test(s);
+      const clean = s
+        .split(/\n+/)
+        .filter(ln => !/^\[条款确认\]/.test(ln.trim()))
+        .join("\n")
+        .trim();
+      return { clean, agreed };
+    }
+    function buildOrderReceipt(o, opts = {}) {
+      const mask = !!opts.maskEmail;
+      const is5050 = o.payment_mode === "deposit_50_50";
+      const hasTotal = o.total_amount != null && Number.isFinite(Number(o.total_amount)) && Number(o.total_amount) > 0;
+      const totNum = hasTotal ? Number(o.total_amount) : null;
+      const depVal = o.deposit_amount != null ? Number(o.deposit_amount) : (totNum != null ? Math.round(totNum * 50) / 100 : null);
+      const balVal = o.balance_amount != null ? Number(o.balance_amount) : (totNum != null && depVal != null ? Math.round((totNum - depVal) * 100) / 100 : null);
+      const lines = [];
+      if (is5050) {
+        lines.push({
+          label: "定金 (50%)",
+          value: depVal != null ? fmtMoneyVal(depVal) : "待确认",
+          badge: o.deposit_paid_at ? "已支付" : "待支付",
+          paid: !!o.deposit_paid_at,
+        });
+        lines.push({
+          label: "尾款 (50%)",
+          value: balVal != null ? fmtMoneyVal(balVal) : "待确认",
+          badge: o.balance_paid_at ? "已结清" : "待支付",
+          paid: !!o.balance_paid_at,
+        });
+      } else {
+        lines.push({
+          label: "付款状态",
+          value: o.deposit_paid_at ? (totNum != null ? fmtMoneyVal(totNum) : (o.quoted_price || "已收款")) : "待付款",
+          badge: o.deposit_paid_at ? "已收款" : "待付款",
+          paid: !!o.deposit_paid_at,
+        });
+      }
+      const { clean, agreed } = extractCleanOrderNote(o.note);
+      const defaultNote = (opts.noteOverride !== undefined)
+        ? String(opts.noteOverride || "").trim()
+        : [clean, o.status_note && !/^需求已收到|^状态更新为：/.test(o.status_note) ? o.status_note : ""].filter(Boolean).join(" / ");
+      const issuedSrc = o.updated_at || o.created_at || new Date().toISOString();
+      return {
+        orderNo: String(o.order_no || ""),
+        issuedAt: fmtTimeShort(issuedSrc),
+        status: String(o.status || "待确认"),
+        progressPct: Number.isFinite(Number(o.progress_pct)) ? Number(o.progress_pct) : 0,
+        customerName: String(o.contact_name || "").trim() || undefined,
+        customerEmail: o.contact_email ? (mask ? maskEmailAddr(o.contact_email) : String(o.contact_email).trim()) : undefined,
+        aircraft: String(o.aircraft || "").trim() || undefined,
+        livery: String(o.livery || "").trim() || undefined,
+        registration: String(o.registration || "").trim() || undefined,
+        tier: String(o.tier || "").trim() || undefined,
+        complexity: String(o.complexity || "").trim() || undefined,
+        scale: String(o.scale || "").trim() || undefined,
+        exclusivityLabel: o.exclusivity === "private" ? "私人独家（不公开上架）" : "公开收录档案库",
+        estimatedDays: o.estimated_days ? (/天|周|日/.test(String(o.estimated_days)) ? String(o.estimated_days) : `${o.estimated_days} 天`) : undefined,
+        paymentModeLabel: is5050 ? "50/50 定金尾款制" : "全款制",
+        totalLabel: hasTotal ? fmtMoneyVal(totNum) : String(o.quoted_price || "待确认报价"),
+        isConfirmedTotal: hasTotal,
+        lines,
+        note: defaultNote || undefined,
+        termsAgreed: agreed,
+        footerNote: "核对无误请回复确认；如有细节修改请随时联系。",
+      };
+    }
+    function buildReceiptText(rcpt) {
+      return [
+        `【订单核对小票】${rcpt.orderNo}`,
+        `品牌：谁说这豆老啊 · 航空纸模定制`,
+        `状态：${rcpt.status}（进度 ${rcpt.progressPct ?? 0}%）`,
+        rcpt.issuedAt ? `更新时间：${rcpt.issuedAt}` : "",
+        `────────────────`,
+        rcpt.customerName ? `客户称呼：${rcpt.customerName}` : "",
+        rcpt.customerEmail ? `接收邮箱：${rcpt.customerEmail}` : "",
+        rcpt.aircraft ? `定制机型：${rcpt.aircraft}` : "",
+        rcpt.livery ? `航司 / 涂装：${rcpt.livery}` : "",
+        rcpt.registration ? `注册号：${rcpt.registration}` : "",
+        [rcpt.tier, rcpt.complexity, rcpt.scale].filter(Boolean).length ? `制作规格：${[rcpt.tier, rcpt.complexity, rcpt.scale].filter(Boolean).join(" · ")}` : "",
+        rcpt.exclusivityLabel ? `归属授权：${rcpt.exclusivityLabel}` : "",
+        rcpt.estimatedDays ? `预计工期：${rcpt.estimatedDays}` : "",
+        `────────────────`,
+        `结算方式：${rcpt.paymentModeLabel}`,
+        ...(rcpt.lines || []).map(l => `${l.label}：${l.value}${l.badge ? ` [${l.badge}]` : ""}`),
+        `${rcpt.isConfirmedTotal ? "订单总额" : "参考报价"}：${rcpt.totalLabel}`,
+        rcpt.note ? `核对备注：${rcpt.note}` : "",
+        `────────────────`,
+        rcpt.termsAgreed ? `✓ 已确认同意《服务须知与价格说明》` : "",
+        `确认下单后请及时付款；制作中取消扣 50% 手续费，待验收/已交付不可退款，图纸误差免费修改。`,
+        rcpt.footerNote || "",
+        `查单地址：https://dou-papercraft.netlify.app/#orders`,
+      ].filter(Boolean).join("\n");
+    }
+    function buildReceiptBarcodeSvg(orderNo) {
+      let seed = 2166136261;
+      const s = String(orderNo || "DOU");
+      for (let i = 0; i < s.length; i++) { seed ^= s.charCodeAt(i); seed = Math.imul(seed, 16777619); }
+      const bars = [];
+      let x = 2;
+      for (let i = 0; i < 80 && x < 236; i++) {
+        seed ^= seed << 13; seed ^= seed >>> 17; seed ^= seed << 5;
+        const w = (Math.abs(seed) % 3) + 1;
+        const gap = (Math.abs(seed >>> 3) % 3) + 1.5;
+        bars.push(`<rect x="${x.toFixed(1)}" y="0" width="${w}" height="22" fill="#141413"/>`);
+        x += w + gap;
+      }
+      return `<svg class="rcpt-barcode-bars" viewBox="0 0 240 22" preserveAspectRatio="none" aria-hidden="true">${bars.join("")}</svg>`;
+    }
+    function buildReceiptEmailBlock(rcpt) {
+      if (!rcpt) return "";
+      const row = (k, v, mono, badge) => {
+        const b = badge ? ` <span style="display:inline-block;padding:1px 6px;border-radius:999px;border:1px solid #d4d4cc;background:#f6f6f4;color:#141413;font-size:10px;font-weight:600;margin-left:4px;">${esc(badge)}</span>` : "";
+        const vs = mono ? "font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12.5px;color:#141413;font-weight:600;word-break:break-all;" : "font-size:12.5px;color:#141413;font-weight:500;word-break:break-word;";
+        return `<tr><td valign="top" style="padding:5px 10px 5px 0;font-size:12px;color:#6c6c66;white-space:nowrap;width:82px;">${esc(k)}</td><td valign="top" align="right" style="padding:5px 0;${vs}">${esc(v)}${b}</td></tr>`;
+      };
+      const specs = [
+        rcpt.customerName && row("客户称呼", rcpt.customerName),
+        rcpt.customerEmail && row("接收邮箱", rcpt.customerEmail, true),
+        rcpt.aircraft && row("定制机型", rcpt.aircraft),
+        rcpt.livery && row("航司 / 涂装", rcpt.livery),
+        rcpt.registration && row("注册号", rcpt.registration, true),
+        [rcpt.tier, rcpt.complexity, rcpt.scale].filter(Boolean).length && row("制作规格", [rcpt.tier, rcpt.complexity, rcpt.scale].filter(Boolean).join(" · ")),
+        rcpt.exclusivityLabel && row("归属授权", rcpt.exclusivityLabel),
+        rcpt.estimatedDays && row("预计工期", rcpt.estimatedDays),
+      ].filter(Boolean).join("");
+      const pays = [
+        rcpt.paymentModeLabel && row("结算方式", rcpt.paymentModeLabel),
+        ...(rcpt.lines || []).map(l => row(l.label, l.value, true, l.badge)),
+      ].filter(Boolean).join("");
+      return `<table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="background-color:#fafaf8;border:1px solid #e2e2db;border-radius:14px;margin:0 0 20px 0;"><tr><td style="padding:18px 18px 16px;">
+        <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0"><tr>
+          <td valign="top" style="padding-bottom:12px;border-bottom:1px dashed #d6d6ce;"><div style="font-family:monospace;font-size:10px;letter-spacing:.8px;color:#6c6c66;">ORDER RECEIPT · 核对小票</div><div style="font-family:monospace;font-size:16px;font-weight:700;color:#141413;margin-top:3px;">${esc(rcpt.orderNo)}</div>${rcpt.issuedAt ? `<div style="font-family:monospace;font-size:10.5px;color:#8a8a82;margin-top:2px;">${esc(rcpt.issuedAt)}</div>` : ""}</td>
+          <td valign="top" align="right" style="padding-bottom:12px;border-bottom:1px dashed #d6d6ce;">${rcpt.status ? `<span style="display:inline-block;padding:3px 9px;border-radius:999px;border:1px solid #141413;background:${rcpt.status === "已通过邮件交付" ? "#141413" : "#fff"};color:${rcpt.status === "已通过邮件交付" ? "#fff" : "#141413"};font-size:11px;font-weight:600;white-space:nowrap;">${esc(rcpt.status)}</span>` : ""}<div style="font-family:monospace;font-size:10.5px;color:#6c6c66;margin-top:4px;">进度 ${rcpt.progressPct ?? 0}%</div></td>
+        </tr></table>
+        <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="margin-top:10px;">${specs}</table>
+        <div style="margin-top:10px;padding-top:10px;border-top:1px dashed #d6d6ce;">
+          <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0">${pays}</table>
+          <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="margin-top:8px;padding-top:10px;border-top:1px solid #e8e8e3;"><tr><td style="font-size:12.5px;font-weight:600;color:#141413;">${rcpt.isConfirmedTotal ? "订单总额" : "参考报价"}</td><td align="right" style="font-family:monospace;font-size:17px;font-weight:700;color:#141413;">${esc(rcpt.totalLabel || "—")}</td></tr></table>
+        </div>
+        ${rcpt.note ? `<div style="margin-top:12px;padding-top:10px;border-top:1px dashed #d6d6ce;font-size:12px;line-height:1.65;color:#555550;"><strong style="color:#141413;">核对备注：</strong>${esc(rcpt.note).replace(/\n/g, "<br/>")}</div>` : ""}
+        <div style="margin-top:12px;padding-top:10px;border-top:1px dashed #d6d6ce;font-size:11px;line-height:1.6;color:#6c6c66;">
+          ${rcpt.termsAgreed ? `<div style="color:#141413;font-weight:600;margin-bottom:3px;">✓ 已确认同意《服务须知与价格说明》</div>` : ""}
+          <div>确认下单后请及时付款；制作中取消扣 50% 手续费，待验收/已交付不可退款，误差免费修改。</div>
+          ${rcpt.footerNote ? `<div style="margin-top:4px;color:#555550;">${esc(rcpt.footerNote)}</div>` : ""}
+        </div>
+      </td></tr></table>`;
+    }
+    function setEmReceipt(rcpt) {
+      emReceipt = rcpt || null;
+      const bar = $("#em-receipt-bar");
+      const txt = $("#em-receipt-bar-txt");
+      if (bar) bar.style.display = emReceipt ? "flex" : "none";
+      if (txt && emReceipt) txt.textContent = `已附带订单小票：${emReceipt.orderNo}（${emReceipt.totalLabel || "—"}）`;
+    }
+    function renderReceiptCard() {
+      const box = $("#ord-receipt-card");
+      if (!box || !activeReceiptOrder) return null;
+      const noteIn = $("#rcpt-note-in");
+      const rcpt = buildOrderReceipt(activeReceiptOrder, {
+        maskEmail: rcptMaskEmail,
+        noteOverride: noteIn ? noteIn.value : undefined,
+      });
+      const specCombo = [rcpt.tier, rcpt.complexity, rcpt.scale].filter(Boolean).join(" · ");
+      const row = (k, v, mono, badge, paid) => `<div class="rcpt-row"><span class="k">${esc(k)}</span><span class="v ${mono ? "mono" : ""}">${esc(v)}${badge ? `<span class="rcpt-tag ${paid ? "ok" : ""}">${esc(badge)}</span>` : ""}</span></div>`;
+      box.innerHTML = `
+        <div class="rcpt-hd">
+          <div class="rcpt-brand">
+            <img src="./assets/logo.jpg" alt="" />
+            <div>
+              <div class="rcpt-brand-name">谁说这豆老啊</div>
+              <div class="rcpt-brand-sub">ORDER RECEIPT · 核对小票</div>
+            </div>
+          </div>
+          <div style="text-align:right;flex-shrink:0;">
+            <span class="rcpt-st-pill ${rcpt.status === "已通过邮件交付" ? "done" : ""}">${esc(rcpt.status)}</span>
+            <div class="mono" style="font-size:10.5px;color:var(--ink-3);margin-top:4px;">进度 ${rcpt.progressPct}%</div>
+          </div>
+        </div>
+        <div class="rcpt-meta">
+          <span class="rcpt-no">${esc(rcpt.orderNo)}</span>
+          <span class="rcpt-time">${esc(rcpt.issuedAt)}</span>
+        </div>
+        <div class="rcpt-sec">
+          ${rcpt.customerName ? row("客户称呼", rcpt.customerName) : ""}
+          ${rcpt.customerEmail ? row("接收邮箱", rcpt.customerEmail, true) : ""}
+          ${rcpt.aircraft ? row("定制机型", rcpt.aircraft) : ""}
+          ${rcpt.livery ? row("航司 / 涂装", rcpt.livery) : ""}
+          ${rcpt.registration ? row("注册号", rcpt.registration, true) : ""}
+          ${specCombo ? row("制作规格", specCombo) : ""}
+          ${row("归属授权", rcpt.exclusivityLabel)}
+          ${rcpt.estimatedDays ? row("预计工期", rcpt.estimatedDays) : ""}
+        </div>
+        <div class="rcpt-sec">
+          ${row("结算方式", rcpt.paymentModeLabel)}
+          ${(rcpt.lines || []).map(l => row(l.label, l.value, true, l.badge, l.paid)).join("")}
+          <div class="rcpt-total-row">
+            <span class="k">${rcpt.isConfirmedTotal ? "订单总额" : "参考报价"}</span>
+            <span class="v">${esc(rcpt.totalLabel)}</span>
+          </div>
+        </div>
+        ${rcpt.note ? `<div class="rcpt-sec"><div class="rcpt-note"><strong style="color:#141413;">核对备注：</strong>${esc(rcpt.note).replace(/\n/g, "<br/>")}</div></div>` : ""}
+        <div class="rcpt-terms">
+          ${rcpt.termsAgreed ? `<div><strong>✓ 已确认同意《服务须知与价格说明》</strong></div>` : ""}
+          <div>确认下单后请及时付款；制作中取消扣 50% 手续费，待验收/已交付不可退款，误差免费修改。</div>
+          <div>${esc(rcpt.footerNote)}</div>
+        </div>
+        <div class="rcpt-barcode">
+          ${buildReceiptBarcodeSvg(rcpt.orderNo)}
+          <div class="mono" style="font-size:9.5px;letter-spacing:.02em;white-space:nowrap;">小红书 9137830815 · dou-papercraft.netlify.app</div>
+        </div>
+      `;
+      const maskBtn = $("#rcpt-mask-btn");
+      if (maskBtn) {
+        maskBtn.textContent = rcptMaskEmail ? "显示完整邮箱" : "脱敏邮箱";
+        maskBtn.classList.toggle("ok", rcptMaskEmail);
+      }
+      return rcpt;
+    }
+    function openOrderReceiptModal(o) {
+      activeReceiptOrder = o;
+      rcptMaskEmail = false;
+      const { clean } = extractCleanOrderNote(o.note);
+      const initNote = [clean, o.status_note && !/^需求已收到|^状态更新为：/.test(o.status_note) ? o.status_note : ""].filter(Boolean).join(" / ");
+      if ($("#rcpt-note-in")) $("#rcpt-note-in").value = initNote;
+      if ($("#rcpt-em-to")) $("#rcpt-em-to").value = o.contact_email || "";
+      if ($("#rcpt-em-cc")) $("#rcpt-em-cc").value = "";
+      if ($("#rcpt-em-subject")) $("#rcpt-em-subject").value = `订单核对小票 · ${o.order_no}`;
+      if ($("#rcpt-em-msg")) $("#rcpt-em-msg").value = `你好，${o.contact_name || "飞友"}！以下是你的定制纸模订单核对小票，请确认机型、涂装、规格及费用信息。如有需要调整或补充之处，请直接回复本邮件或小红书私信联系。`;
+      if ($("#rcpt-em-status")) $("#rcpt-em-status").style.display = "none";
+      renderReceiptCard();
+      openAdmModal("ord-receipt-modal");
+    }
+    function canvasWrapText(ctx, text, maxW) {
+      const lines = [];
+      for (const para of String(text || "").split("\n")) {
+        let cur = "";
+        for (const ch of para) {
+          const next = cur + ch;
+          if (cur && ctx.measureText(next).width > maxW) {
+            lines.push(cur);
+            cur = ch;
+          } else {
+            cur = next;
+          }
+        }
+        if (cur) lines.push(cur);
+      }
+      return lines;
+    }
+    async function downloadReceiptPng(rcpt) {
+      const scale = 2;
+      const outerW = 680, padOuter = 24, cardX = padOuter, cardW = outerW - padOuter * 2, innerX = cardX + 34, innerW = cardW - 68;
+      const fontSans = "'PingFang SC','Hiragino Sans GB','Microsoft YaHei',-apple-system,BlinkMacSystemFont,Arial,sans-serif";
+      const fontMono = "ui-monospace,SFMono-Regular,Menlo,Consolas,monospace";
+      const mCanvas = document.createElement("canvas");
+      const mCtx = mCanvas.getContext("2d");
+      const specEntries = [
+        rcpt.customerName ? ["客户称呼", rcpt.customerName, false] : null,
+        rcpt.customerEmail ? ["接收邮箱", rcpt.customerEmail, true] : null,
+        rcpt.aircraft ? ["定制机型", rcpt.aircraft, false] : null,
+        rcpt.livery ? ["航司 / 涂装", rcpt.livery, false] : null,
+        rcpt.registration ? ["注册号", rcpt.registration, true] : null,
+        [rcpt.tier, rcpt.complexity, rcpt.scale].filter(Boolean).length ? ["制作规格", [rcpt.tier, rcpt.complexity, rcpt.scale].filter(Boolean).join(" · "), false] : null,
+        ["归属授权", rcpt.exclusivityLabel, false],
+        rcpt.estimatedDays ? ["预计工期", rcpt.estimatedDays, false] : null,
+      ].filter(Boolean);
+      const valMaxW = innerW - 104;
+      const specH = specEntries.reduce((acc, [, v, mono]) => {
+        mCtx.font = mono ? `600 13px ${fontMono}` : `500 13px ${fontSans}`;
+        return acc + Math.max(1, canvasWrapText(mCtx, v, valMaxW).length) * 20 + 8;
+      }, 0);
+      const payEntries = [
+        ["结算方式", rcpt.paymentModeLabel, false, "", false],
+        ...(rcpt.lines || []).map(l => [l.label, l.value, true, l.badge || "", !!l.paid]),
+      ];
+      const payH = payEntries.length * 28 + 54;
+      mCtx.font = `400 12.5px ${fontSans}`;
+      const noteLines = rcpt.note ? canvasWrapText(mCtx, `核对备注：${rcpt.note}`, innerW) : [];
+      const noteH = noteLines.length ? noteLines.length * 19 + 28 : 0;
+      const termsLines = canvasWrapText(mCtx, "确认下单后请及时付款；制作中取消扣 50% 手续费，待验收/已交付不可退款，误差免费修改。", innerW);
+      const termsH = (rcpt.termsAgreed ? 22 : 0) + termsLines.length * 18 + 24;
+      const totalH = padOuter + 86 + 52 + (specH + 26) + (payH + 20) + noteH + termsH + 74 + padOuter;
+
+      const c = document.createElement("canvas");
+      c.width = outerW * scale; c.height = totalH * scale;
+      const ctx = c.getContext("2d");
+      ctx.scale(scale, scale);
+      ctx.fillStyle = "#f6f6f4";
+      ctx.fillRect(0, 0, outerW, totalH);
+
+      const roundRect = (x, y, w, h, r) => {
+        ctx.beginPath();
+        ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r);
+        ctx.arcTo(x + w, y + h, x, y + h, r); ctx.arcTo(x, y + h, x, y, r);
+        ctx.arcTo(x, y, x + w, y, r); ctx.closePath();
+      };
+      roundRect(cardX, padOuter, cardW, totalH - padOuter * 2, 18);
+      ctx.fillStyle = "#ffffff"; ctx.fill();
+      ctx.strokeStyle = "#e2e2db"; ctx.lineWidth = 1; ctx.stroke();
+
+      const drawDash = (yy) => {
+        ctx.save(); ctx.strokeStyle = "#d6d6ce"; ctx.lineWidth = 1;
+        ctx.setLineDash([5, 4]); ctx.beginPath(); ctx.moveTo(innerX, yy); ctx.lineTo(innerX + innerW, yy); ctx.stroke();
+        ctx.restore();
+      };
+
+      let y = padOuter + 26;
+      try {
+        const logo = await new Promise((res, rej) => { const im = new Image(); im.onload = () => res(im); im.onerror = rej; im.src = "./assets/logo.jpg"; });
+        ctx.save(); ctx.beginPath(); ctx.arc(innerX + 20, y + 18, 20, 0, Math.PI * 2); ctx.clip();
+        ctx.drawImage(logo, innerX, y - 2, 40, 40); ctx.restore();
+        ctx.strokeStyle = "#e8e8e3"; ctx.lineWidth = 1; ctx.beginPath(); ctx.arc(innerX + 20, y + 18, 20, 0, Math.PI * 2); ctx.stroke();
+      } catch {}
+      ctx.textAlign = "left"; ctx.fillStyle = "#141413"; ctx.font = `600 16px ${fontSans}`;
+      ctx.fillText("谁说这豆老啊", innerX + 52, y + 14);
+      ctx.fillStyle = "#6c6c66"; ctx.font = `500 10.5px ${fontMono}`;
+      ctx.fillText("ORDER RECEIPT · 核对小票", innerX + 52, y + 32);
+
+      ctx.font = `600 12px ${fontSans}`;
+      const stW = ctx.measureText(rcpt.status).width + 20;
+      roundRect(innerX + innerW - stW, y + 2, stW, 26, 13);
+      if (rcpt.status === "已通过邮件交付") { ctx.fillStyle = "#141413"; ctx.fill(); ctx.fillStyle = "#ffffff"; }
+      else { ctx.fillStyle = "#ffffff"; ctx.fill(); ctx.strokeStyle = "#141413"; ctx.stroke(); ctx.fillStyle = "#141413"; }
+      ctx.textAlign = "center"; ctx.fillText(rcpt.status, innerX + innerW - stW / 2, y + 19.5);
+      ctx.textAlign = "right"; ctx.fillStyle = "#6c6c66"; ctx.font = `500 11px ${fontMono}`;
+      ctx.fillText(`进度 ${rcpt.progressPct}%`, innerX + innerW, y + 44);
+
+      y = padOuter + 86; drawDash(y);
+      y += 32; ctx.textAlign = "left"; ctx.fillStyle = "#141413"; ctx.font = `700 20px ${fontMono}`;
+      ctx.fillText(rcpt.orderNo, innerX, y);
+      ctx.textAlign = "right"; ctx.fillStyle = "#8a8a82"; ctx.font = `400 12px ${fontMono}`;
+      ctx.fillText(rcpt.issuedAt || "", innerX + innerW, y);
+      y += 20; drawDash(y);
+
+      y += 24;
+      for (const [k, v, mono] of specEntries) {
+        ctx.textAlign = "left"; ctx.fillStyle = "#6c6c66"; ctx.font = `400 12.5px ${fontSans}`;
+        ctx.fillText(k, innerX, y);
+        ctx.textAlign = "right"; ctx.fillStyle = "#141413";
+        ctx.font = mono ? `600 13px ${fontMono}` : `500 13px ${fontSans}`;
+        const wl = canvasWrapText(ctx, v, valMaxW);
+        wl.forEach((ln, idx) => ctx.fillText(ln, innerX + innerW, y + idx * 20));
+        y += Math.max(1, wl.length) * 20 + 8;
+      }
+      y += 2; drawDash(y);
+
+      y += 24;
+      for (const [k, v, mono, badge, paid] of payEntries) {
+        ctx.textAlign = "left"; ctx.fillStyle = "#6c6c66"; ctx.font = `400 12.5px ${fontSans}`;
+        ctx.fillText(k, innerX, y);
+        let rightX = innerX + innerW;
+        if (badge) {
+          ctx.font = `600 10.5px ${fontSans}`;
+          const bw = ctx.measureText(badge).width + 12;
+          roundRect(rightX - bw, y - 13, bw, 18, 9);
+          if (paid) { ctx.fillStyle = "#141413"; ctx.fill(); ctx.fillStyle = "#ffffff"; }
+          else { ctx.fillStyle = "#f6f6f4"; ctx.fill(); ctx.strokeStyle = "#d4d4cc"; ctx.stroke(); ctx.fillStyle = "#141413"; }
+          ctx.textAlign = "center"; ctx.fillText(badge, rightX - bw / 2, y - 0.5);
+          rightX -= bw + 8;
+        }
+        ctx.textAlign = "right"; ctx.fillStyle = "#141413";
+        ctx.font = mono ? `600 13px ${fontMono}` : `500 13px ${fontSans}`;
+        ctx.fillText(v, rightX, y);
+        y += 28;
+      }
+      ctx.strokeStyle = "#e8e8e3"; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(innerX, y - 8); ctx.lineTo(innerX + innerW, y - 8); ctx.stroke();
+      y += 22;
+      ctx.textAlign = "left"; ctx.fillStyle = "#141413"; ctx.font = `600 13.5px ${fontSans}`;
+      ctx.fillText(rcpt.isConfirmedTotal ? "订单总额" : "参考报价", innerX, y);
+      ctx.textAlign = "right"; ctx.font = `700 22px ${fontMono}`;
+      ctx.fillText(rcpt.totalLabel || "—", innerX + innerW, y);
+      y += 20; drawDash(y);
+
+      if (noteLines.length) {
+        y += 22; ctx.textAlign = "left"; ctx.fillStyle = "#555550"; ctx.font = `400 12.5px ${fontSans}`;
+        noteLines.forEach(ln => { ctx.fillText(ln, innerX, y); y += 19; });
+        y += 6; drawDash(y);
+      }
+
+      y += 20; ctx.textAlign = "left";
+      if (rcpt.termsAgreed) {
+        ctx.fillStyle = "#141413"; ctx.font = `600 11.5px ${fontSans}`;
+        ctx.fillText("✓ 已确认同意《服务须知与价格说明》", innerX, y);
+        y += 22;
+      }
+      ctx.fillStyle = "#6c6c66"; ctx.font = `400 11.5px ${fontSans}`;
+      termsLines.forEach(ln => { ctx.fillText(ln, innerX, y); y += 18; });
+
+      y += 14;
+      let seed = 2166136261;
+      for (let i = 0; i < rcpt.orderNo.length; i++) { seed ^= rcpt.orderNo.charCodeAt(i); seed = Math.imul(seed, 16777619); }
+      const bwTotal = 264, bxStart = outerW / 2 - bwTotal / 2;
+      let bx = bxStart; ctx.fillStyle = "rgba(20,20,19,0.72)";
+      while (bx < bxStart + bwTotal) {
+        seed ^= seed << 13; seed ^= seed >>> 17; seed ^= seed << 5;
+        const w = (Math.abs(seed) % 3) + 1;
+        const g = (Math.abs(seed >>> 3) % 3) + 2;
+        ctx.fillRect(bx, y, w, 24);
+        bx += w + g;
+      }
+      y += 42;
+      ctx.textAlign = "center"; ctx.fillStyle = "#8a8a82"; ctx.font = `400 11px ${fontMono}`;
+      ctx.fillText("小红书 9137830815 · dou-papercraft.netlify.app", outerW / 2, y);
+
+      c.toBlob(blob => {
+        if (!blob) return;
+        const a = document.createElement("a");
+        a.href = URL.createObjectURL(blob);
+        a.download = `receipt-${rcpt.orderNo}.png`;
+        a.click();
+        setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+        toast("已导出高清小票 PNG");
+      }, "image/png");
     }
 
     const EM_MAX_ATT = 5;
@@ -2384,7 +2868,8 @@
       const orderNo = ($("#em-order")?.value || "").trim();
       const paras = bodyText.split(/\n{2,}/).map(x => x.trim()).filter(Boolean)
         .map(x => `<p style="margin:0 0 14px 0;font-size:14px;line-height:1.75;color:#3d3d39;">${esc(x).replace(/\n/g, "<br/>")}</p>`).join("");
-      const orderBlock = orderNo
+      const receiptBlock = emReceipt ? buildReceiptEmailBlock(emReceipt) : "";
+      const orderBlock = (orderNo && !emReceipt)
         ? `<table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="background-color:#f6f6f4;border:1px solid #e8e8e3;border-radius:12px;margin:0 0 18px 0;"><tr><td style="padding:14px 18px;font-size:12.5px;color:#555550;">关联定制单号：<strong style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:#141413;font-size:14px;">${esc(orderNo)}</strong></td></tr></table>`
         : "";
       const attachmentBlock = emAttachments.length
@@ -2396,7 +2881,7 @@
       const calloutBlock = callout
         ? `<div style="margin:4px 0 0;padding:11px 14px;background-color:#fafaf8;border-left:2px solid #141413;border-radius:0 8px 8px 0;font-size:12px;line-height:1.65;color:#6c6c66;">${esc(callout).replace(/\n/g, "<br/>")}</div>`
         : "";
-      return `<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/><title>${esc(subject)}</title><style>body{margin:0;padding:0;background:#f6f6f4}table{border-collapse:collapse}img{border:0;outline:none;text-decoration:none}@media only screen and (max-width:480px){.ft-stack{display:block!important;width:100%!important;padding-left:0!important;padding-right:0!important}.ft-col-gap{padding-top:16px!important;padding-left:48px!important}.ft-badge{display:none!important}.ft-icon-td{padding:0 7px!important}}</style></head><body style="margin:0;padding:0;background:#f6f6f4;color:#141413;font-family:-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',Arial,sans-serif;"><table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="background:#f6f6f4;"><tr><td align="center" style="padding:24px 12px;"><table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="max-width:560px;background:#fff;border:1px solid #e8e8e3;border-radius:18px;overflow:hidden;"><tr><td style="background:#141413;padding:16px 26px;"><table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0"><tr><td width="38"><img src="https://jianmlin.github.io/Papercraft/assets/logo.jpg" width="32" height="32" alt="豆" style="display:block;border-radius:999px;border:1px solid rgba(255,255,255,0.22);"/></td><td style="padding-left:6px;"><div style="font-size:14px;font-weight:600;color:#fff;">谁说这豆老啊</div><div style="font-size:11px;color:#b8b8b2;">航空纸模免费图纸档案馆</div></td><td align="right" class="ft-badge"><span style="display:inline-block;padding:3px 9px;border-radius:999px;border:1px solid rgba(255,255,255,0.2);font-size:10px;color:#e5e5e0;font-family:monospace;">${esc(badge)}</span></td></tr></table></td></tr><tr><td style="padding:28px 26px 24px;"><h1 style="margin:0 0 12px;font-size:20px;font-weight:600;color:#141413;">${esc(heading)}</h1>${greeting ? `<p style="margin:0 0 12px;font-size:14px;line-height:1.7;color:#32322f;">${esc(greeting)}</p>` : ""}${orderBlock}${attachmentBlock}${paras}${ctaBlock}${calloutBlock}</td></tr><tr><td style="border-top:1px solid #e8e8e3;background:#fff;padding:28px 26px 24px;"><table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0"><tr><td class="ft-stack" valign="top" width="54%" style="padding-right:16px;"><table role="presentation" cellspacing="0" cellpadding="0" border="0"><tr><td width="34" valign="top"><img src="https://jianmlin.github.io/Papercraft/assets/logo.jpg" width="32" height="32" alt="豆" style="display:block;border-radius:999px;border:1px solid #e8e8e3;"/></td><td style="padding-left:12px;font-size:12.5px;line-height:1.65;color:#5c5c57;"><div style="font-weight:600;color:#141413;">谁说这豆老啊</div><div>航空纸模免费图纸档案馆</div><div>小红书 <span style="font-family:monospace;">9137830815</span> · 大号 @momo</div></td></tr></table></td><td class="ft-stack ft-col-gap" valign="top" width="46%" style="padding-left:12px;font-size:12.5px;line-height:1.65;color:#5c5c57;"><div style="font-weight:600;color:#141413;">基础白模来源</div><div>源自 CityCraft 等社区</div><div>仅供个人学习交流与免费下载</div></td></tr></table><table role="presentation" width="100%" style="margin-top:22px;"><tr><td align="center"><table role="presentation"><tr>${["xhs","ig","discord","fb","qq","x","line"].map(ic => `<td class="ft-icon-td" style="padding:0 10px;"><img src="https://jianmlin.github.io/Papercraft/assets/email-icons/${ic}.png" width="21" height="21" alt="${ic}" style="display:block;width:21px;height:21px;"/></td>`).join("")}</tr></table></td></tr></table><table role="presentation" width="100%" style="margin-top:14px;"><tr><td align="center" style="font-size:13px;color:#5c5c57;">l.jianming0718@gmail.com <span style="color:#a6a6a0;padding:0 6px;">:</span> <span style="font-family:monospace;">9137830815</span></td></tr></table><table role="presentation" width="100%" style="margin-top:20px;"><tr><td align="center" style="font-size:11px;color:#8f8f88;">© 2026 谁说这豆老啊 · 定制与邮件通知</td></tr></table></td></tr></table></td></tr></table></body></html>`;
+      return `<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/><title>${esc(subject)}</title><style>body{margin:0;padding:0;background:#f6f6f4}table{border-collapse:collapse}img{border:0;outline:none;text-decoration:none}@media only screen and (max-width:480px){.ft-stack{display:block!important;width:100%!important;padding-left:0!important;padding-right:0!important}.ft-col-gap{padding-top:16px!important;padding-left:48px!important}.ft-badge{display:none!important}.ft-icon-td{padding:0 7px!important}}</style></head><body style="margin:0;padding:0;background:#f6f6f4;color:#141413;font-family:-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',Arial,sans-serif;"><table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="background:#f6f6f4;"><tr><td align="center" style="padding:24px 12px;"><table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="max-width:560px;background:#fff;border:1px solid #e8e8e3;border-radius:18px;overflow:hidden;"><tr><td style="background:#141413;padding:16px 26px;"><table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0"><tr><td width="38"><img src="https://jianmlin.github.io/Papercraft/assets/logo.jpg" width="32" height="32" alt="豆" style="display:block;border-radius:999px;border:1px solid rgba(255,255,255,0.22);"/></td><td style="padding-left:6px;"><div style="font-size:14px;font-weight:600;color:#fff;">谁说这豆老啊</div><div style="font-size:11px;color:#b8b8b2;">航空纸模免费图纸档案馆</div></td><td align="right" class="ft-badge"><span style="display:inline-block;padding:3px 9px;border-radius:999px;border:1px solid rgba(255,255,255,0.2);font-size:10px;color:#e5e5e0;font-family:monospace;">${esc(badge)}</span></td></tr></table></td></tr><tr><td style="padding:28px 26px 24px;"><h1 style="margin:0 0 12px;font-size:20px;font-weight:600;color:#141413;">${esc(heading)}</h1>${greeting ? `<p style="margin:0 0 12px;font-size:14px;line-height:1.7;color:#32322f;">${esc(greeting)}</p>` : ""}${orderBlock}${receiptBlock}${attachmentBlock}${paras}${ctaBlock}${calloutBlock}</td></tr><tr><td style="border-top:1px solid #e8e8e3;background:#fff;padding:28px 26px 24px;"><table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0"><tr><td class="ft-stack" valign="top" width="54%" style="padding-right:16px;"><table role="presentation" cellspacing="0" cellpadding="0" border="0"><tr><td width="34" valign="top"><img src="https://jianmlin.github.io/Papercraft/assets/logo.jpg" width="32" height="32" alt="豆" style="display:block;border-radius:999px;border:1px solid #e8e8e3;"/></td><td style="padding-left:12px;font-size:12.5px;line-height:1.65;color:#5c5c57;"><div style="font-weight:600;color:#141413;">谁说这豆老啊</div><div>航空纸模免费图纸档案馆</div><div>小红书 <span style="font-family:monospace;">9137830815</span> · 大号 @momo</div></td></tr></table></td><td class="ft-stack ft-col-gap" valign="top" width="46%" style="padding-left:12px;font-size:12.5px;line-height:1.65;color:#5c5c57;"><div style="font-weight:600;color:#141413;">基础白模来源</div><div>源自 CityCraft 等社区</div><div>仅供个人学习交流与免费下载</div></td></tr></table><table role="presentation" width="100%" style="margin-top:22px;"><tr><td align="center"><table role="presentation"><tr>${["xhs","ig","discord","fb","qq","x","line"].map(ic => `<td class="ft-icon-td" style="padding:0 10px;"><img src="https://jianmlin.github.io/Papercraft/assets/email-icons/${ic}.png" width="21" height="21" alt="${ic}" style="display:block;width:21px;height:21px;"/></td>`).join("")}</tr></table></td></tr></table><table role="presentation" width="100%" style="margin-top:14px;"><tr><td align="center" style="font-size:13px;color:#5c5c57;">l.jianming0718@gmail.com <span style="color:#a6a6a0;padding:0 6px;">:</span> <span style="font-family:monospace;">9137830815</span></td></tr></table><table role="presentation" width="100%" style="margin-top:20px;"><tr><td align="center" style="font-size:11px;color:#8f8f88;">© 2026 谁说这豆老啊 · 定制与邮件通知</td></tr></table></td></tr></table></td></tr></table></body></html>`;
     }
     function renderEmailPreview() {
       const f = $("#em-preview");
@@ -3732,6 +4217,111 @@
         }
       });
       $("#ord-edit-modal")?.addEventListener("click", e => { if (e.target.id === "ord-edit-modal") closeAdmModal("ord-edit-modal"); });
+      $("#ord-receipt-modal")?.addEventListener("click", e => { if (e.target.id === "ord-receipt-modal") closeAdmModal("ord-receipt-modal"); });
+      $("#oe-open-rcpt-btn")?.addEventListener("click", () => {
+        const no = $("#oe-no")?.value;
+        const o = (A.customOrders || []).find(x => x.order_no === no);
+        if (!o) return;
+        closeAdmModal("ord-edit-modal");
+        openOrderReceiptModal(o);
+      });
+      $("#rcpt-mask-btn")?.addEventListener("click", () => {
+        rcptMaskEmail = !rcptMaskEmail;
+        renderReceiptCard();
+      });
+      $("#rcpt-note-in")?.addEventListener("input", renderReceiptCard);
+      $("#rcpt-copy-txt")?.addEventListener("click", async () => {
+        const rcpt = renderReceiptCard();
+        if (!rcpt) return;
+        const txt = buildReceiptText(rcpt);
+        try { await navigator.clipboard.writeText(txt); }
+        catch {
+          const ta = document.createElement("textarea"); ta.value = txt;
+          document.body.appendChild(ta); ta.select(); document.execCommand("copy"); ta.remove();
+        }
+        toast("已复制文字核对小票");
+      });
+      $("#rcpt-dl-png")?.addEventListener("click", () => {
+        const rcpt = renderReceiptCard();
+        if (!rcpt) return;
+        downloadReceiptPng(rcpt);
+      });
+      $("#rcpt-print")?.addEventListener("click", () => {
+        const rcpt = renderReceiptCard();
+        if (!rcpt) return;
+        const w = window.open("", "_blank", "width=520,height=780");
+        if (!w) { toast("请允许弹窗以打印或保存 PDF"); return; }
+        w.document.write(`<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8"/><title>${esc(rcpt.orderNo)} 核对小票</title><style>body{font-family:-apple-system,'PingFang SC','Microsoft YaHei',sans-serif;background:#fff;padding:24px;display:flex;justify-content:center}@media print{body{padding:0}}</style></head><body><div style="width:100%;max-width:440px;">${buildReceiptEmailBlock(rcpt)}<div style="text-align:center;font-size:11px;color:#8a8a82;margin-top:8px;">谁说这豆老啊 · 小红书 9137830815</div></div><script>window.onload=()=>window.print();<\/script></body></html>`);
+        w.document.close();
+      });
+      $("#rcpt-to-composer")?.addEventListener("click", () => {
+        const rcpt = renderReceiptCard();
+        if (!rcpt || !activeReceiptOrder) return;
+        const o = activeReceiptOrder;
+        closeAdmModal("ord-receipt-modal");
+        switchPane("email-sender");
+        $("#em-to").value = $("#rcpt-em-to")?.value.trim() || o.contact_email || "";
+        $("#em-cc").value = $("#rcpt-em-cc")?.value.trim() || "";
+        $("#em-order").value = o.order_no;
+        $("#em-badge").value = "RECEIPT";
+        $("#em-subject").value = $("#rcpt-em-subject")?.value.trim() || `订单核对小票 · ${o.order_no}`;
+        $("#em-heading").value = `定制订单核对小票`;
+        $("#em-greeting").value = `你好，${o.contact_name || "飞友"}：`;
+        $("#em-body").value = $("#rcpt-em-msg")?.value.trim() || "以下是你的定制纸模订单核对小票，请确认细节无误。";
+        $("#em-cta-lbl").value = "查询订单进度";
+        $("#em-cta-url").value = "https://dou-papercraft.netlify.app/#orders";
+        $("#em-callout").value = "如信息有误或需补充涂装参考图，请直接回复本邮件或小红书私信联系。";
+        setEmReceipt(rcpt);
+        renderEmailPreview();
+        toast("已带入发信台（可继续加 PDF 附件）");
+      });
+      $("#em-receipt-rm")?.addEventListener("click", () => {
+        setEmReceipt(null);
+        renderEmailPreview();
+      });
+      $("#rcpt-email-form")?.addEventListener("submit", async e => {
+        e.preventDefault();
+        const rcpt = renderReceiptCard();
+        if (!rcpt) return;
+        const to = ($("#rcpt-em-to")?.value || "").trim();
+        const cc = ($("#rcpt-em-cc")?.value || "").trim();
+        const subject = ($("#rcpt-em-subject")?.value || "").trim() || `订单核对小票 · ${rcpt.orderNo}`;
+        const msg = ($("#rcpt-em-msg")?.value || "").trim() || "以下是你的定制纸模订单核对小票，请确认信息无误。";
+        if (!to) { setSt("rcpt-em-status", "请填写客户收件邮箱", "err"); return; }
+        const btn = $("#rcpt-em-send-btn");
+        if (btn) { btn.disabled = true; btn.textContent = "发送中..."; }
+        setSt("rcpt-em-status", "正在通过 Gmail SMTP 发送订单小票...");
+        try {
+          const { data: sess } = await A.sb.auth.getSession();
+          const tok = sess?.session?.access_token;
+          if (!tok) throw new Error("登录会话已失效，请重新登录后台。");
+          const resp = await fetch("https://aowkvmqryipbaqrwagmf.supabase.co/functions/v1/send-custom-email", {
+            method: "POST",
+            headers: { "Content-Type": "application/json", "Authorization": `Bearer ${tok}` },
+            body: JSON.stringify({
+              to, cc, subject,
+              badge: "RECEIPT",
+              orderNo: rcpt.orderNo,
+              heading: "定制订单核对小票",
+              greeting: `你好，${activeReceiptOrder?.contact_name || "飞友"}：`,
+              bodyText: msg,
+              receipt: rcpt,
+              ctaLabel: "查询订单进度",
+              ctaUrl: "https://dou-papercraft.netlify.app/#orders",
+              callout: "如信息有误或需补充涂装细节，请直接回复本邮件或小红书私信联系。",
+            }),
+          });
+          const res = await resp.json().catch(() => ({}));
+          if (!resp.ok) throw new Error(res.error || `HTTP ${resp.status}`);
+          setSt("rcpt-em-status", "订单小票已通过 Gmail 成功发送！", "ok");
+          toast("小票邮件发送成功");
+          refreshSupabaseData();
+        } catch (err) {
+          setSt("rcpt-em-status", err.message || "发送失败", "err");
+        } finally {
+          if (btn) { btn.disabled = false; btn.textContent = "发送小票邮件"; }
+        }
+      });
       $("#ord-edit-form")?.addEventListener("submit", async e => {
         e.preventDefault();
         const mode = $("#oe-mode").value;
@@ -3935,13 +4525,16 @@
               ctaLabel: $("#em-cta-lbl").value.trim(),
               ctaUrl: $("#em-cta-url").value.trim(),
               callout: $("#em-callout").value.trim(),
+              receipt: emReceipt || undefined,
               attachments: emAttachments.map(a => ({ filename: a.filename, contentBase64: a.contentBase64 })),
             }),
           });
           const res = await resp.json().catch(() => ({}));
           if (resp.status === 413) throw new Error("附件编码后体积超出云端请求上限，请压缩 PDF 或改填网盘/直链发送。");
           if (!resp.ok) throw new Error(res.error || `HTTP ${resp.status}`);
-          if (attCount) { emAttachments = []; renderEmAttachments(); renderEmailPreview(); }
+          if (attCount) { emAttachments = []; renderEmAttachments(); }
+          if (emReceipt) setEmReceipt(null);
+          renderEmailPreview();
           setSt("em-status", attCount ? `邮件已通过 Gmail 成功发出（附带 ${attCount} 个文件）！` : "邮件已通过 Gmail 成功发出！", "ok");
           toast("邮件发送成功");
           refreshSupabaseData();
@@ -4490,9 +5083,53 @@
           <div class="fld full"><label>最新进度说明（用户查询时可见，自动写入时间线）</label><textarea id="oe-note" rows="2" placeholder="留空保留原说明；填写则追加至进度时间线"></textarea></div>
           <div class="fld full" style="flex-direction:row;gap:8px;justify-content:flex-end;align-items:center;">
             <span id="oe-status-msg" class="status" style="display:none;margin:0 auto 0 0;"></span>
+            <button type="button" class="btn-line" id="oe-open-rcpt-btn" style="display:none;">查看小票</button>
             <button type="button" class="btn-line" data-close-adm="ord-edit-modal">取消</button>
             <button type="submit" class="btn-ink" id="oe-submit-btn">保存并更新订单</button>
           </div>
+        </form>
+      </div>
+    </div>
+  </div>
+  <div id="ord-receipt-modal" style="position:fixed;inset:0;background:rgba(20,20,19,.42);z-index:113;display:none;align-items:center;justify-content:center;padding:18px;">
+    <div style="background:#fff;border:1px solid #e8e8e3;border-radius:16px;width:100%;max-width:520px;max-height:92vh;display:flex;flex-direction:column;overflow:hidden;">
+      <div style="padding:13px 18px;border-bottom:1px solid #e8e8e3;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-shrink:0;background:#fff;">
+        <h3 style="margin:0;font-size:15px;">订单小票 · 核对单</h3>
+        <div style="display:flex;align-items:center;gap:8px;flex-shrink:0;">
+          <button type="button" class="pill" id="rcpt-mask-btn" style="cursor:pointer;">脱敏邮箱</button>
+          <button type="button" data-close-adm="ord-receipt-modal" style="border:0;background:transparent;font-size:20px;color:#555550;cursor:pointer;line-height:1;">×</button>
+        </div>
+      </div>
+      <div style="padding:14px 16px 18px;overflow-y:auto;flex:1;">
+        <div class="rcpt-wrap">
+          <div class="rcpt-card" id="ord-receipt-card"></div>
+        </div>
+        <div class="fld" style="margin-top:12px;">
+          <label style="font-size:12px;color:var(--ink-2);">核对备注（实时同步到小票 / PNG / 邮件）</label>
+          <textarea id="rcpt-note-in" rows="2" placeholder="如：请核对注册号与 1:120 比例，确认后支付 50% 定金排期"></textarea>
+        </div>
+        <div class="rcpt-actions">
+          <button type="button" class="btn-ink" id="rcpt-dl-png">下载小票 PNG</button>
+          <button type="button" class="btn-line" id="rcpt-copy-txt">复制文字核对单</button>
+          <button type="button" class="btn-line" id="rcpt-print">打印 / 存 PDF</button>
+          <button type="button" class="btn-line" id="rcpt-to-composer">带入发信台（加附件）</button>
+        </div>
+        <form id="rcpt-email-form" class="rcpt-send-box">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+            <strong style="font-size:12.5px;color:var(--ink);">直接发送小票邮件给客户</strong>
+            <span class="mono" style="font-size:10.5px;color:var(--ink-3);">Gmail SMTP</span>
+          </div>
+          <div class="rcpt-send-grid">
+            <div class="fld"><label style="font-size:11.5px;">收件人邮箱 To *</label><input id="rcpt-em-to" type="email" required placeholder="customer@example.com" /></div>
+            <div class="fld"><label style="font-size:11.5px;">抄送 Cc（可选）</label><input id="rcpt-em-cc" placeholder="留空不抄送" /></div>
+          </div>
+          <div class="fld"><label style="font-size:11.5px;">邮件主题 *</label><input id="rcpt-em-subject" required /></div>
+          <div class="fld"><label style="font-size:11.5px;">邮件附言</label><textarea id="rcpt-em-msg" rows="2" placeholder="简短确认问候..."></textarea></div>
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+            <button type="submit" class="btn-ink" id="rcpt-em-send-btn" style="height:36px;padding:0 18px;">发送小票邮件</button>
+            <span style="font-size:11px;color:var(--ink-3);">发出后自动记录到「已发送邮件记录」</span>
+          </div>
+          <div id="rcpt-em-status" class="status" style="display:none;margin-top:2px;"></div>
         </form>
       </div>
     </div>
