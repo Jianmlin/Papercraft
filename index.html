@@ -876,6 +876,365 @@
     .auth-result-card span { display: block; font-size: 11.5px; color: var(--ink-3); margin-bottom: 6px; }
     .auth-result-card strong { display: block; font-family: var(--mono); font-size: 22px; font-weight: 700; color: var(--ink); letter-spacing: 0.4px; word-break: break-all; }
     @media (max-width: 420px) { .pin-row { gap: 6px; } .pin-cell { height: 44px; font-size: 19px; } }
+    /* Full-screen Auth Experience (minimal monochrome + reference OTP layout & keypad) */
+    #auth-modal.auth-fullscreen {
+      padding: 0;
+      background: var(--bg);
+      backdrop-filter: none;
+      -webkit-backdrop-filter: none;
+      z-index: 96;
+      align-items: stretch;
+      justify-content: stretch;
+    }
+    #auth-modal.auth-fullscreen.open { animation: auth-fs-fade .18s ease; }
+    @keyframes auth-fs-fade { from { opacity: 0; } to { opacity: 1; } }
+    .auth-fs-shell {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      background: var(--bg);
+      overflow: hidden;
+      animation: auth-fs-up .22s cubic-bezier(.22, 1, .36, 1);
+    }
+    @keyframes auth-fs-up { from { opacity: 0.7; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+    .auth-fs-top {
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: calc(14px + env(safe-area-inset-top, 0px)) max(18px, env(safe-area-inset-right, 0px)) 10px max(18px, env(safe-area-inset-left, 0px));
+    }
+    @media (min-width: 641px) {
+      .auth-fs-top { padding: 24px 36px 12px; }
+    }
+    .auth-fs-back {
+      width: 40px;
+      height: 40px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: #fff;
+      color: var(--ink);
+      display: grid;
+      place-items: center;
+      padding: 0;
+      cursor: pointer;
+      box-shadow: 0 2px 8px rgba(20, 20, 19, 0.05);
+      transition: background .14s, border-color .14s, transform .12s;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .auth-fs-back:hover { background: var(--surface-2); border-color: var(--line-2); }
+    .auth-fs-back:active { transform: scale(0.94); }
+    .auth-fs-back svg { width: 18px; height: 18px; }
+    .auth-fs-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12.5px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      color: var(--ink-2);
+      user-select: none;
+    }
+    .auth-fs-brand img {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 1px solid var(--line);
+      display: block;
+    }
+    .auth-fs-body {
+      flex: 1 1 auto;
+      min-height: 0;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      overscroll-behavior: contain;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 12px 24px calc(28px + env(safe-area-inset-bottom, 0px));
+    }
+    #auth-modal.auth-fullscreen.has-keypad:not(.use-sys-kb) .auth-fs-body {
+      padding-bottom: 18px;
+    }
+    .auth-fs-inner {
+      width: 100%;
+      max-width: 392px;
+      margin: auto 0;
+      display: flex;
+      flex-direction: column;
+    }
+    .auth-fs-head {
+      text-align: center;
+      margin-bottom: 24px;
+    }
+    .auth-fs-head h2 {
+      margin: 0;
+      font-size: 24px;
+      font-weight: 650;
+      letter-spacing: -0.025em;
+      line-height: 1.25;
+      color: var(--ink);
+    }
+    .auth-fs-head p:empty { display: none; }
+    .auth-fs-head p {
+      margin: 8px auto 0;
+      max-width: 320px;
+      font-size: 13.5px;
+      line-height: 1.55;
+      color: var(--ink-2);
+      word-break: break-word;
+    }
+    .auth-fs-head p strong {
+      color: var(--ink);
+      font-weight: 600;
+      word-break: break-all;
+    }
+    #auth-modal.auth-fullscreen #auth-seg {
+      width: 100%;
+      background: #eaeae5;
+      padding: 4px;
+      border-radius: 999px;
+      border: 0;
+      margin: 0 0 22px;
+      display: flex;
+      gap: 2px;
+    }
+    #auth-modal.auth-fullscreen #auth-seg button {
+      flex: 1;
+      height: 36px;
+      border-radius: 999px;
+      font-size: 13.5px;
+      font-weight: 500;
+      color: var(--ink-2);
+      background: transparent;
+      border: 0;
+      transition: background .16s, color .16s, box-shadow .16s;
+    }
+    #auth-modal.auth-fullscreen #auth-seg button.active {
+      background: #fff;
+      color: var(--ink);
+      font-weight: 600;
+      box-shadow: 0 1px 3px rgba(20, 20, 19, 0.08);
+    }
+    #auth-modal.auth-fullscreen .fg { gap: 14px; }
+    #auth-modal.auth-fullscreen .fld { gap: 6px; }
+    #auth-modal.auth-fullscreen .fld > label {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--ink-2);
+      padding-left: 2px;
+    }
+    #auth-modal.auth-fullscreen .fld > input {
+      height: 48px;
+      border-radius: 14px;
+      background: #fff;
+      border: 1px solid #e2e2db;
+      padding: 0 15px;
+      font-size: 14.5px;
+      color: var(--ink);
+      transition: border-color .15s, box-shadow .15s;
+    }
+    @media (max-width: 640px) {
+      #auth-modal.auth-fullscreen .fld > input { font-size: 16px; }
+    }
+    #auth-modal.auth-fullscreen .fld > input:focus {
+      outline: none;
+      border-color: var(--ink);
+      box-shadow: 0 0 0 3px rgba(20, 20, 19, 0.06);
+    }
+    #auth-modal.auth-fullscreen .swatches { gap: 10px; padding-top: 2px; }
+    #auth-modal.auth-fullscreen .swatch { width: 26px; height: 26px; }
+    #auth-modal.auth-fullscreen .auth-links {
+      justify-content: space-between;
+      margin: -2px 2px 2px;
+      font-size: 12.5px;
+    }
+    #auth-modal.auth-fullscreen .auth-link {
+      font-size: 12.5px;
+      color: var(--ink-2);
+    }
+    #auth-modal.auth-fullscreen .btn-ink {
+      width: 100%;
+      height: 50px;
+      border-radius: 999px;
+      font-size: 15px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      background: var(--ink);
+      color: #fff;
+      margin-top: 4px;
+      transition: opacity .14s, transform .12s;
+    }
+    #auth-modal.auth-fullscreen .btn-ink:active:not(:disabled) { transform: scale(0.985); }
+    #auth-modal.auth-fullscreen .btn-line {
+      height: 48px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 500;
+      background: #fff;
+      border: 1px solid #deded7;
+      color: var(--ink);
+    }
+    #auth-modal.auth-fullscreen .pin-row {
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 10px;
+      margin: 6px 0 8px;
+    }
+    #auth-modal.auth-fullscreen .pin-cell {
+      height: 60px;
+      border-radius: 14px;
+      border: 1.5px solid #e5e5df;
+      background-color: #efefe9;
+      color: var(--ink);
+      font-family: var(--mono);
+      font-size: 24px;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      caret-color: transparent;
+      background-image: linear-gradient(#c7c7bf, #c7c7bf);
+      background-size: 16px 2px;
+      background-position: center calc(100% - 10px);
+      background-repeat: no-repeat;
+      transition: border-color .14s, background-color .14s, box-shadow .14s;
+      cursor: pointer;
+    }
+    #auth-modal.auth-fullscreen .pin-cell.filled {
+      background-color: #fff;
+      border-color: #d6d6ce;
+      background-image: linear-gradient(transparent, transparent);
+      box-shadow: 0 1px 2px rgba(20, 20, 19, 0.04);
+    }
+    #auth-modal.auth-fullscreen .pin-cell:focus,
+    #auth-modal.auth-fullscreen .pin-cell.is-active {
+      background-color: #fff;
+      border-color: var(--ink);
+      box-shadow: 0 0 0 3px rgba(20, 20, 19, 0.06);
+      background-image: linear-gradient(var(--ink), var(--ink));
+      outline: none;
+    }
+    #auth-modal.auth-fullscreen .pin-cell.filled:focus,
+    #auth-modal.auth-fullscreen .pin-cell.filled.is-active {
+      background-image: linear-gradient(transparent, transparent);
+    }
+    @media (max-width: 380px) {
+      .auth-fs-body { padding-left: 18px; padding-right: 18px; }
+      #auth-modal.auth-fullscreen .pin-row { gap: 7px; }
+      #auth-modal.auth-fullscreen .pin-cell { height: 54px; font-size: 22px; }
+    }
+    #auth-modal.auth-fullscreen .auth-sub {
+      text-align: center;
+      margin: 0 0 18px;
+      font-size: 13px;
+      line-height: 1.55;
+      color: var(--ink-2);
+    }
+    #auth-modal.auth-fullscreen .auth-resend-row {
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin: 14px 0 4px;
+      font-size: 12.5px;
+      color: var(--ink-3);
+      text-align: center;
+    }
+    #auth-modal.auth-fullscreen .auth-resend-btn {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+    #auth-modal.auth-fullscreen .auth-resend-btn:disabled {
+      font-weight: 400;
+      color: var(--ink-3);
+    }
+    .auth-fs-sublinks {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      margin-top: 14px;
+      flex-wrap: wrap;
+    }
+    .auth-fs-sublinks .auth-back,
+    .auth-fs-sublinks .auth-link {
+      margin: 0;
+      font-size: 12.5px;
+      color: var(--ink-2);
+    }
+    .auth-kb-toggle {
+      display: none;
+      margin: 10px auto 0;
+      border: 0;
+      background: transparent;
+      color: var(--ink-3);
+      font-size: 12px;
+      cursor: pointer;
+      padding: 4px 8px;
+    }
+    .auth-kb-toggle:hover { color: var(--ink); }
+    #auth-modal.auth-fullscreen .auth-result-card {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 22px 16px;
+      margin-bottom: 16px;
+    }
+    #auth-modal.auth-fullscreen #au-status {
+      margin-top: 14px;
+      border-radius: 12px;
+      text-align: center;
+      font-size: 12.5px;
+      line-height: 1.5;
+    }
+    .auth-keypad {
+      display: none;
+      flex-shrink: 0;
+      background: #dcdfe4;
+      border-top: 1px solid rgba(20, 20, 19, 0.06);
+      padding: 8px 8px calc(8px + env(safe-area-inset-bottom, 0px));
+      user-select: none;
+      -webkit-user-select: none;
+    }
+    .auth-kp-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 7px;
+      max-width: 440px;
+      margin: 0 auto;
+    }
+    .auth-kp-key {
+      height: 50px;
+      border: 0;
+      border-radius: 9px;
+      background: #fff;
+      color: var(--ink);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 0;
+      cursor: pointer;
+      box-shadow: 0 1px 0 rgba(20, 20, 19, 0.24);
+      -webkit-tap-highlight-color: transparent;
+      transition: transform .06s, background .08s;
+    }
+    .auth-kp-key:active { transform: scale(0.96); background: #ecece8; }
+    .auth-kp-key .kp-n { font-size: 22px; font-weight: 500; line-height: 1.05; font-variant-numeric: tabular-nums; }
+    .auth-kp-key .kp-l { font-size: 8.5px; font-weight: 600; letter-spacing: 0.1em; color: #6e6e68; margin-top: 1px; line-height: 1; }
+    .auth-kp-key.kp-alt { background: transparent; box-shadow: none; color: #3a3a37; font-size: 13.5px; font-weight: 500; }
+    .auth-kp-key.kp-alt:active { background: rgba(20, 20, 19, 0.08); }
+    .auth-kp-key.kp-alt svg { width: 22px; height: 22px; }
+    @media (max-width: 640px) {
+      #auth-modal.auth-fullscreen.has-keypad:not(.use-sys-kb) .auth-keypad { display: block; }
+      #auth-modal.auth-fullscreen.has-keypad .auth-kb-toggle { display: inline-flex; align-items: center; gap: 4px; }
+      #auth-modal.auth-fullscreen.has-keypad:not(.use-sys-kb) .auth-fs-head { margin-bottom: 18px; }
+      #auth-modal.auth-fullscreen.has-keypad:not(.use-sys-kb) .auth-fs-head h2 { font-size: 22px; }
+      #auth-modal.auth-fullscreen.has-keypad:not(.use-sys-kb) .auth-sub { margin-bottom: 14px; font-size: 12.5px; }
+      #auth-modal.auth-fullscreen.has-keypad:not(.use-sys-kb) .pin-cell { height: 54px; }
+      body.auth-keypad-open .toast { bottom: calc(252px + env(safe-area-inset-bottom, 0px)); }
+    }
 
     /* Terms / Service Notice (ToC) modal & consent gate */
     #tip-modal { z-index: 95; }
@@ -1103,12 +1462,12 @@
     }
 
     @media (max-width: 640px) {
-      /* Keep #tip-modal, #popup-modal, and #dl-restrict-modal centered; use bottom sheets for detail/auth */
-      #detail-modal, #auth-modal {
+      /* Keep #tip-modal, #popup-modal, and #dl-restrict-modal centered; #auth-modal is full-screen; #detail-modal is bottom sheet */
+      #detail-modal {
         padding: 0 !important;
         align-items: flex-end !important;
       }
-      #detail-modal > .modal, #auth-modal > .modal {
+      #detail-modal > .modal {
         width: 100%;
         max-width: 100% !important;
         max-height: 92dvh !important;
@@ -1117,7 +1476,7 @@
         box-shadow: 0 -10px 40px rgba(20, 20, 19, 0.16);
         animation: sheet-up .22s cubic-bezier(.22, 1, .36, 1);
       }
-      #detail-modal > .modal::before, #auth-modal > .modal::before {
+      #detail-modal > .modal::before {
         content: "";
         display: block;
         width: 38px;
@@ -1127,10 +1486,10 @@
         margin: 8px auto 0;
         flex-shrink: 0;
       }
-      #detail-modal .modal-hd, #auth-modal .modal-hd {
+      #detail-modal .modal-hd {
         padding: 10px 14px 10px 18px;
       }
-      #detail-modal .modal-bd, #auth-modal .modal-bd {
+      #detail-modal .modal-bd {
         padding-bottom: calc(18px + env(safe-area-inset-bottom, 0px)) !important;
       }
       .dd-btn-pri { height: 44px; }
@@ -2017,60 +2376,69 @@
     </div>
   </div>
 
-  <!-- 登录 / 注册 / 找回密码 / 找回 NetID 弹窗 -->
-  <div class="backdrop" id="auth-modal">
-    <div class="modal sm">
-      <div class="modal-hd"><h3 id="auth-title">登录账号</h3><button class="modal-x" data-close="auth-modal">×</button></div>
-      <div class="modal-bd">
-        <div class="seg" id="auth-seg" style="width:100%;margin-bottom:16px;">
-          <button type="button" class="active" id="at-login" style="flex:1;">登录</button>
-          <button type="button" id="at-reg" style="flex:1;">注册新账号</button>
+  <!-- 登录 / 注册 / 找回密码 / 找回 NetID 全屏界面 -->
+  <div class="backdrop auth-fullscreen" id="auth-modal" role="dialog" aria-modal="true" aria-labelledby="auth-title">
+    <div class="auth-fs-shell">
+      <div class="auth-fs-top">
+        <button type="button" class="auth-fs-back" id="auth-fs-back-btn" aria-label="返回">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
+        </button>
+        <div class="auth-fs-brand" aria-hidden="true">
+          <img src="./assets/logo.jpg" alt="" />
+          <span>谁说这豆老啊</span>
         </div>
+      </div>
 
-        <!-- 主表单：登录 / 注册 -->
-        <form id="auth-form" class="fg" style="grid-template-columns:1fr;">
-          <div class="fld" id="af-netid-wrap" style="display:none;">
-            <label>NetID（用户名，可选）</label>
-            <input id="au-netid" placeholder="如：SpotterA350" maxlength="24" autocomplete="username" />
+      <div class="auth-fs-body">
+        <div class="auth-fs-inner">
+          <div class="auth-fs-head">
+            <h2 id="auth-title">登录账号</h2>
+            <p id="auth-head-sub">使用 NetID 或邮箱登录图纸档案库</p>
           </div>
-          <div class="fld" id="af-nick-wrap" style="display:none;">
-            <label>昵称 *</label>
-            <input id="au-nick" placeholder="显示在留言板上的名字" maxlength="24" />
+
+          <div class="seg" id="auth-seg">
+            <button type="button" class="active" id="at-login">登录</button>
+            <button type="button" id="at-reg">注册新账号</button>
           </div>
-          <div class="fld" id="af-color-wrap" style="display:none;">
-            <label>头像底色</label>
-            <div class="swatches" id="au-swatches">
-              <button type="button" class="swatch active" data-c="#141413" style="background:#141413"></button>
-              <button type="button" class="swatch" data-c="#334155" style="background:#334155"></button>
-              <button type="button" class="swatch" data-c="#3f5a4a" style="background:#3f5a4a"></button>
-              <button type="button" class="swatch" data-c="#6b4444" style="background:#6b4444"></button>
-              <button type="button" class="swatch" data-c="#5a5244" style="background:#5a5244"></button>
-              <button type="button" class="swatch" data-c="#2f4f6f" style="background:#2f4f6f"></button>
+
+          <!-- 主表单：登录 / 注册 -->
+          <form id="auth-form" class="fg" style="grid-template-columns:1fr;">
+            <div class="fld" id="af-netid-wrap" style="display:none;">
+              <label>NetID（用户名，可选）</label>
+              <input id="au-netid" placeholder="如：SpotterA350" maxlength="24" autocomplete="username" />
             </div>
-          </div>
-          <div class="fld">
-            <label id="au-email-lbl">NetID 或邮箱 *</label>
-            <input id="au-email" type="text" required placeholder="输入 NetID 或邮箱" autocomplete="username" />
-          </div>
-          <div class="fld"><label>密码 *</label><input id="au-pass" type="password" required minlength="6" placeholder="至少 6 位" autocomplete="current-password" /></div>
-          <div class="auth-links" id="auth-helper-links">
-            <button type="button" class="auth-link" id="go-forgot-netid">忘记 NetID？</button>
-            <button type="button" class="auth-link" id="go-forgot-pwd">忘记密码？</button>
-          </div>
-          <button class="btn-ink" type="submit" id="au-submit" style="height:38px;">登录</button>
-          <p id="au-reg-hint" style="display:none;margin:2px 0 0;font-size:11.5px;line-height:1.5;color:var(--ink-3);text-align:center;">每个邮箱仅限注册 1 个账号，须输入邮箱收到的 6 位验证码后账号才会正式创建。</p>
-        </form>
-
-        <!-- 注册邮箱 6 位验证码验证 -->
-        <div id="auth-verify-panel" style="display:none;">
-          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;">
-            <button type="button" class="auth-back" data-auth-back="register" style="margin:0;">← 更换邮箱重新填写</button>
-            <button type="button" class="auth-link" data-auth-back="login" style="font-size:12px;">已有账号登录</button>
-          </div>
-          <p class="auth-sub">我们已向 <strong id="av-email-text"></strong> 发送 6 位数字验证码。<strong>完成验证前账号不会创建</strong>，请在下方输入以继续。</p>
-          <form id="auth-verify-form" class="fg" style="grid-template-columns:1fr;">
+            <div class="fld" id="af-nick-wrap" style="display:none;">
+              <label>昵称 *</label>
+              <input id="au-nick" placeholder="显示在留言板上的名字" maxlength="24" />
+            </div>
+            <div class="fld" id="af-color-wrap" style="display:none;">
+              <label>头像底色</label>
+              <div class="swatches" id="au-swatches">
+                <button type="button" class="swatch active" data-c="#141413" style="background:#141413"></button>
+                <button type="button" class="swatch" data-c="#334155" style="background:#334155"></button>
+                <button type="button" class="swatch" data-c="#3f5a4a" style="background:#3f5a4a"></button>
+                <button type="button" class="swatch" data-c="#6b4444" style="background:#6b4444"></button>
+                <button type="button" class="swatch" data-c="#5a5244" style="background:#5a5244"></button>
+                <button type="button" class="swatch" data-c="#2f4f6f" style="background:#2f4f6f"></button>
+              </div>
+            </div>
             <div class="fld">
-              <label>6 位验证码 *</label>
+              <label id="au-email-lbl">NetID 或邮箱 *</label>
+              <input id="au-email" type="text" required placeholder="输入 NetID 或邮箱" autocomplete="username" />
+            </div>
+            <div class="fld"><label>密码 *</label><input id="au-pass" type="password" required minlength="6" placeholder="至少 6 位" autocomplete="current-password" /></div>
+            <div class="auth-links" id="auth-helper-links">
+              <button type="button" class="auth-link" id="go-forgot-netid">忘记 NetID？</button>
+              <button type="button" class="auth-link" id="go-forgot-pwd">忘记密码？</button>
+            </div>
+            <button class="btn-ink" type="submit" id="au-submit">登录</button>
+            <p id="au-reg-hint" style="display:none;margin:2px 0 0;font-size:12px;line-height:1.55;color:var(--ink-3);text-align:center;">每个邮箱限注册 1 个账号，完成邮箱验证后正式创建。</p>
+          </form>
+
+          <!-- 注册邮箱 6 位验证码验证 -->
+          <div id="auth-verify-panel" style="display:none;">
+            <p class="auth-sub" style="margin-top:-10px;">已发送至 <strong id="av-email-text"></strong><br/>完成验证前账号不会创建</p>
+            <form id="auth-verify-form" class="fg" style="grid-template-columns:1fr;">
               <div class="pin-row" id="pin-signup" data-pin-group="signup">
                 <input class="pin-cell" type="text" inputmode="numeric" maxlength="1" autocomplete="one-time-code" aria-label="第 1 位验证码" />
                 <input class="pin-cell" type="text" inputmode="numeric" maxlength="1" aria-label="第 2 位验证码" />
@@ -2079,58 +2447,58 @@
                 <input class="pin-cell" type="text" inputmode="numeric" maxlength="1" aria-label="第 5 位验证码" />
                 <input class="pin-cell" type="text" inputmode="numeric" maxlength="1" aria-label="第 6 位验证码" />
               </div>
-            </div>
-            <button class="btn-ink" type="submit" id="av-submit-btn" style="height:38px;">验证并完成注册</button>
-          </form>
-          <div class="auth-resend-row">
-            <span>未收到？请检查垃圾邮件箱</span>
-            <button type="button" class="auth-resend-btn" id="av-resend">重新发送</button>
-          </div>
-        </div>
-
-        <!-- 忘记密码 -->
-        <div id="auth-fp-panel" style="display:none;">
-          <button type="button" class="auth-back" data-auth-back="login">← 返回登录</button>
-          <form id="fp-send-form" class="fg" style="grid-template-columns:1fr;">
-            <p class="auth-sub" style="margin:0;">输入你注册时绑定的邮箱，我们将发送 6 位数字验证码用于重置密码。</p>
-            <div class="fld"><label>绑定邮箱 *</label><input id="fp-email" type="email" required placeholder="name@qq.com" autocomplete="email" /></div>
-            <button class="btn-ink" type="submit" id="fp-send-btn" style="height:38px;">发送 6 位验证码</button>
-          </form>
-          <form id="fp-reset-form" class="fg" style="grid-template-columns:1fr;display:none;">
-            <p class="auth-sub" style="margin:0;">已向 <strong id="fp-email-text"></strong> 发送 6 位验证码，请输入并设置新密码。</p>
-            <div class="fld">
-              <label>6 位验证码 *</label>
-              <div class="pin-row" id="pin-recovery" data-pin-group="recovery">
-                <input class="pin-cell" type="text" inputmode="numeric" maxlength="1" autocomplete="one-time-code" aria-label="第 1 位验证码" />
-                <input class="pin-cell" type="text" inputmode="numeric" maxlength="1" aria-label="第 2 位验证码" />
-                <input class="pin-cell" type="text" inputmode="numeric" maxlength="1" aria-label="第 3 位验证码" />
-                <input class="pin-cell" type="text" inputmode="numeric" maxlength="1" aria-label="第 4 位验证码" />
-                <input class="pin-cell" type="text" inputmode="numeric" maxlength="1" aria-label="第 5 位验证码" />
-                <input class="pin-cell" type="text" inputmode="numeric" maxlength="1" aria-label="第 6 位验证码" />
+              <div class="auth-resend-row" style="margin:6px 0 2px;">
+                <span>未收到验证码？</span>
+                <button type="button" class="auth-resend-btn" id="av-resend">重新发送</button>
               </div>
+              <button class="btn-ink" type="submit" id="av-submit-btn">验证并完成注册</button>
+            </form>
+            <div class="auth-fs-sublinks">
+              <button type="button" class="auth-back" data-auth-back="register">更换邮箱重新填写</button>
+              <button type="button" class="auth-link" data-auth-back="login">已有账号登录</button>
             </div>
-            <div class="fld"><label>新密码 *</label><input id="fp-new-pass" type="password" required minlength="6" placeholder="至少 6 位" autocomplete="new-password" /></div>
-            <div class="fld"><label>确认新密码 *</label><input id="fp-new-pass2" type="password" required minlength="6" placeholder="再次输入新密码" autocomplete="new-password" /></div>
-            <button class="btn-ink" type="submit" style="height:38px;">验证并重置密码</button>
-            <div class="auth-resend-row" style="margin-top:2px;">
-              <span>未收到验证码？</span>
-              <button type="button" class="auth-resend-btn" id="fp-resend">重新发送</button>
+            <div style="text-align:center;">
+              <button type="button" class="auth-kb-toggle" data-toggle-syskb>使用系统键盘输入</button>
             </div>
-          </form>
-        </div>
+          </div>
 
-        <!-- 忘记 NetID（用户名） -->
-        <div id="auth-fn-panel" style="display:none;">
-          <button type="button" class="auth-back" data-auth-back="login">← 返回登录</button>
-          <form id="fn-send-form" class="fg" style="grid-template-columns:1fr;">
-            <p class="auth-sub" style="margin:0;">输入绑定邮箱，我们将发送 6 位验证码（邮件内也会直接附上你的 NetID），验证后可立即查看并登录。</p>
-            <div class="fld"><label>绑定邮箱 *</label><input id="fn-email" type="email" required placeholder="name@qq.com" autocomplete="email" /></div>
-            <button class="btn-ink" type="submit" id="fn-send-btn" style="height:38px;">发送 6 位验证码</button>
-          </form>
-          <form id="fn-verify-form" class="fg" style="grid-template-columns:1fr;display:none;">
-            <p class="auth-sub" style="margin:0;">已向 <strong id="fn-email-text"></strong> 发送 6 位验证码，请输入以验证身份并查看 NetID。</p>
-            <div class="fld">
-              <label>6 位验证码 *</label>
+          <!-- 忘记密码 -->
+          <div id="auth-fp-panel" style="display:none;">
+            <form id="fp-send-form" class="fg" style="grid-template-columns:1fr;">
+              <div class="fld"><label>绑定邮箱 *</label><input id="fp-email" type="email" required placeholder="name@qq.com" autocomplete="email" /></div>
+              <button class="btn-ink" type="submit" id="fp-send-btn">发送 6 位验证码</button>
+            </form>
+            <form id="fp-reset-form" class="fg" style="grid-template-columns:1fr;display:none;">
+              <p class="auth-sub" style="margin:-8px 0 2px;">已发送至 <strong id="fp-email-text"></strong></p>
+              <div class="fld">
+                <label>6 位验证码 *</label>
+                <div class="pin-row" id="pin-recovery" data-pin-group="recovery">
+                  <input class="pin-cell" type="text" inputmode="numeric" maxlength="1" autocomplete="one-time-code" aria-label="第 1 位验证码" />
+                  <input class="pin-cell" type="text" inputmode="numeric" maxlength="1" aria-label="第 2 位验证码" />
+                  <input class="pin-cell" type="text" inputmode="numeric" maxlength="1" aria-label="第 3 位验证码" />
+                  <input class="pin-cell" type="text" inputmode="numeric" maxlength="1" aria-label="第 4 位验证码" />
+                  <input class="pin-cell" type="text" inputmode="numeric" maxlength="1" aria-label="第 5 位验证码" />
+                  <input class="pin-cell" type="text" inputmode="numeric" maxlength="1" aria-label="第 6 位验证码" />
+                </div>
+              </div>
+              <div class="fld"><label>新密码 *</label><input id="fp-new-pass" type="password" required minlength="6" placeholder="至少 6 位" autocomplete="new-password" /></div>
+              <div class="fld"><label>确认新密码 *</label><input id="fp-new-pass2" type="password" required minlength="6" placeholder="再次输入新密码" autocomplete="new-password" /></div>
+              <div class="auth-resend-row" style="margin:2px 0;">
+                <span>未收到验证码？</span>
+                <button type="button" class="auth-resend-btn" id="fp-resend">重新发送</button>
+              </div>
+              <button class="btn-ink" type="submit">验证并重置密码</button>
+            </form>
+          </div>
+
+          <!-- 忘记 NetID（用户名） -->
+          <div id="auth-fn-panel" style="display:none;">
+            <form id="fn-send-form" class="fg" style="grid-template-columns:1fr;">
+              <div class="fld"><label>绑定邮箱 *</label><input id="fn-email" type="email" required placeholder="name@qq.com" autocomplete="email" /></div>
+              <button class="btn-ink" type="submit" id="fn-send-btn">发送 6 位验证码</button>
+            </form>
+            <form id="fn-verify-form" class="fg" style="grid-template-columns:1fr;display:none;">
+              <p class="auth-sub" style="margin:-10px 0 4px;">已发送至 <strong id="fn-email-text"></strong></p>
               <div class="pin-row" id="pin-netid" data-pin-group="netid">
                 <input class="pin-cell" type="text" inputmode="numeric" maxlength="1" autocomplete="one-time-code" aria-label="第 1 位验证码" />
                 <input class="pin-cell" type="text" inputmode="numeric" maxlength="1" aria-label="第 2 位验证码" />
@@ -2139,32 +2507,31 @@
                 <input class="pin-cell" type="text" inputmode="numeric" maxlength="1" aria-label="第 5 位验证码" />
                 <input class="pin-cell" type="text" inputmode="numeric" maxlength="1" aria-label="第 6 位验证码" />
               </div>
-            </div>
-            <button class="btn-ink" type="submit" style="height:38px;">验证并查看 NetID</button>
-            <div class="auth-resend-row" style="margin-top:2px;">
-              <span>未收到验证码？</span>
-              <button type="button" class="auth-resend-btn" id="fn-resend">重新发送</button>
-            </div>
-          </form>
-          <div id="fn-result-wrap" style="display:none;">
-            <div class="auth-result-card">
-              <span>当前账号绑定的 NetID</span>
-              <strong id="fn-result-id">—</strong>
-            </div>
-            <div style="display:flex;gap:8px;flex-wrap:wrap;">
-              <button type="button" class="btn-ink" id="fn-copy-btn" style="flex:1;height:38px;">复制 NetID</button>
-              <button type="button" class="btn-line" id="fn-profile-btn" style="flex:1;height:38px;">进入个人主页</button>
+              <div class="auth-resend-row" style="margin:6px 0 2px;">
+                <span>未收到验证码？</span>
+                <button type="button" class="auth-resend-btn" id="fn-resend">重新发送</button>
+              </div>
+              <button class="btn-ink" type="submit">验证并查看 NetID</button>
+              <div style="text-align:center;">
+                <button type="button" class="auth-kb-toggle" data-toggle-syskb>使用系统键盘输入</button>
+              </div>
+            </form>
+            <div id="fn-result-wrap" style="display:none;">
+              <div class="auth-result-card">
+                <span>当前账号绑定的 NetID</span>
+                <strong id="fn-result-id">—</strong>
+              </div>
+              <div style="display:flex;flex-direction:column;gap:10px;">
+                <button type="button" class="btn-ink" id="fn-copy-btn">复制 NetID</button>
+                <button type="button" class="btn-line" id="fn-profile-btn">进入个人主页</button>
+              </div>
             </div>
           </div>
-        </div>
 
-        <!-- 登录邮箱双重验证（2FA） -->
-        <div id="auth-2fa-panel" style="display:none;">
-          <button type="button" class="auth-back" data-auth-back="login">← 返回登录</button>
-          <p class="auth-sub">该账号已开启邮箱双重验证。我们已向 <strong id="a2f-email-text"></strong> 发送 6 位安全验证码，请输入完成登录。</p>
-          <form id="auth-2fa-form" class="fg" style="grid-template-columns:1fr;">
-            <div class="fld">
-              <label>6 位安全验证码 *</label>
+          <!-- 登录邮箱双重验证（2FA） -->
+          <div id="auth-2fa-panel" style="display:none;">
+            <p class="auth-sub" style="margin-top:-10px;">安全验证码已发送至 <strong id="a2f-email-text"></strong></p>
+            <form id="auth-2fa-form" class="fg" style="grid-template-columns:1fr;">
               <div class="pin-row" id="pin-login-2fa" data-pin-group="login-2fa">
                 <input class="pin-cell" type="text" inputmode="numeric" maxlength="1" autocomplete="one-time-code" aria-label="第 1 位验证码" />
                 <input class="pin-cell" type="text" inputmode="numeric" maxlength="1" aria-label="第 2 位验证码" />
@@ -2173,16 +2540,39 @@
                 <input class="pin-cell" type="text" inputmode="numeric" maxlength="1" aria-label="第 5 位验证码" />
                 <input class="pin-cell" type="text" inputmode="numeric" maxlength="1" aria-label="第 6 位验证码" />
               </div>
+              <div class="auth-resend-row" style="margin:6px 0 2px;">
+                <span>未收到验证码？</span>
+                <button type="button" class="auth-resend-btn" id="a2f-resend">重新发送</button>
+              </div>
+              <button class="btn-ink" type="submit" id="a2f-submit-btn">验证并完成登录</button>
+            </form>
+            <div style="text-align:center;">
+              <button type="button" class="auth-kb-toggle" data-toggle-syskb>使用系统键盘输入</button>
             </div>
-            <button class="btn-ink" type="submit" id="a2f-submit-btn" style="height:38px;">验证并完成登录</button>
-          </form>
-          <div class="auth-resend-row">
-            <span>未收到？请检查垃圾邮件箱</span>
-            <button type="button" class="auth-resend-btn" id="a2f-resend">重新发送</button>
           </div>
-        </div>
 
-        <div class="status-note" id="au-status" style="display:none;"></div>
+          <div class="status-note" id="au-status" style="display:none;"></div>
+        </div>
+      </div>
+
+      <!-- 移动端纯验证码界面数字键盘（参考 iOS 极简键盘风格） -->
+      <div class="auth-keypad" id="auth-keypad" aria-label="数字验证码键盘">
+        <div class="auth-kp-grid">
+          <button type="button" class="auth-kp-key" data-kp="1"><span class="kp-n">1</span><span class="kp-l">&nbsp;</span></button>
+          <button type="button" class="auth-kp-key" data-kp="2"><span class="kp-n">2</span><span class="kp-l">ABC</span></button>
+          <button type="button" class="auth-kp-key" data-kp="3"><span class="kp-n">3</span><span class="kp-l">DEF</span></button>
+          <button type="button" class="auth-kp-key" data-kp="4"><span class="kp-n">4</span><span class="kp-l">GHI</span></button>
+          <button type="button" class="auth-kp-key" data-kp="5"><span class="kp-n">5</span><span class="kp-l">JKL</span></button>
+          <button type="button" class="auth-kp-key" data-kp="6"><span class="kp-n">6</span><span class="kp-l">MNO</span></button>
+          <button type="button" class="auth-kp-key" data-kp="7"><span class="kp-n">7</span><span class="kp-l">PQRS</span></button>
+          <button type="button" class="auth-kp-key" data-kp="8"><span class="kp-n">8</span><span class="kp-l">TUV</span></button>
+          <button type="button" class="auth-kp-key" data-kp="9"><span class="kp-n">9</span><span class="kp-l">WXYZ</span></button>
+          <button type="button" class="auth-kp-key kp-alt" data-kp="paste">粘贴</button>
+          <button type="button" class="auth-kp-key" data-kp="0"><span class="kp-n">0</span></button>
+          <button type="button" class="auth-kp-key kp-alt" data-kp="del" aria-label="删除">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 5H9l-6 7 6 7h12a1 1 0 0 0 1-1V6a1 1 0 0 0-1-1z"/><path d="m17 9-6 6"/><path d="m11 9 6 6"/></svg>
+          </button>
+        </div>
       </div>
     </div>
   </div>
@@ -2632,10 +3022,12 @@
       if (bd) bd.scrollTop = 0;
       document.body.classList.add("modal-open");
       document.body.style.overflow = "hidden";
+      if (id === "auth-modal" && typeof window._syncAuthKeypadMode === "function") window._syncAuthKeypadMode();
     }
     function closeModal(id) {
       const m = $("#" + id);
       if (m) m.classList.remove("open");
+      if (id === "auth-modal") document.body.classList.remove("auth-keypad-open");
       if (!document.querySelector(".backdrop.open")) {
         document.body.classList.remove("modal-open");
         document.body.style.overflow = "";
@@ -5955,31 +6347,84 @@
       }
       function getPinCells(groupId) { return $$(".pin-cell", $("#" + groupId)); }
       function getPinValue(groupId) { return getPinCells(groupId).map(el => el.value.trim()).join(""); }
+      function syncPinGroupVisual(groupId) {
+        const cells = getPinCells(groupId);
+        cells.forEach(c => c.classList.toggle("filled", !!c.value.trim()));
+      }
+      function setPinActiveCell(groupId, idx) {
+        const cells = getPinCells(groupId);
+        cells.forEach((c, i) => c.classList.toggle("is-active", i === idx));
+      }
       function clearPin(groupId, focusFirst = false) {
         const cells = getPinCells(groupId);
-        cells.forEach(c => { c.value = ""; });
-        if (focusFirst && cells[0]) setTimeout(() => cells[0].focus(), 30);
+        cells.forEach(c => { c.value = ""; c.classList.remove("filled", "is-active"); });
+        if (focusFirst && cells[0]) {
+          cells[0].classList.add("is-active");
+          if (!cells[0].readOnly) setTimeout(() => cells[0].focus(), 30);
+        }
+      }
+      let activeKeypadPinId = "";
+      function isMobileAuthViewport() {
+        return window.matchMedia && window.matchMedia("(max-width: 640px)").matches;
+      }
+      function syncAuthKeypadMode() {
+        const modal = $("#auth-modal");
+        if (!modal) return;
+        let gid = "";
+        if (S.authMode === "verify_signup") gid = "pin-signup";
+        else if (S.authMode === "verify_2fa") gid = "pin-login-2fa";
+        else if (S.authMode === "forgot_netid" && $("#fn-verify-form")?.style.display !== "none") gid = "pin-netid";
+        activeKeypadPinId = gid;
+        const hasKp = !!gid;
+        modal.classList.toggle("has-keypad", hasKp);
+        const sysKb = modal.classList.contains("use-sys-kb");
+        const mobKpActive = hasKp && !sysKb && isMobileAuthViewport() && modal.classList.contains("open");
+        document.body.classList.toggle("auth-keypad-open", mobKpActive);
+        ["pin-signup", "pin-login-2fa", "pin-netid"].forEach(id => {
+          getPinCells(id).forEach(c => {
+            c.readOnly = (id === gid && hasKp && !sysKb && isMobileAuthViewport());
+          });
+        });
+        $$("[data-toggle-syskb]", modal).forEach(b => {
+          b.textContent = sysKb ? "切回内置数字键盘" : "使用系统键盘输入";
+        });
+        if (gid) {
+          const cells = getPinCells(gid);
+          const firstEmpty = cells.findIndex(c => !c.value);
+          setPinActiveCell(gid, firstEmpty >= 0 ? firstEmpty : cells.length - 1);
+          syncPinGroupVisual(gid);
+        }
       }
       function bindPinGroup(groupId) {
         const cells = getPinCells(groupId);
         cells.forEach((cell, idx) => {
+          cell.addEventListener("focus", () => setPinActiveCell(groupId, idx));
+          cell.addEventListener("click", () => setPinActiveCell(groupId, idx));
           cell.addEventListener("input", () => {
             const digits = cell.value.replace(/\D/g, "");
             if (digits.length > 1) {
               digits.slice(0, cells.length).split("").forEach((ch, k) => { if (cells[k]) cells[k].value = ch; });
-              cells[Math.min(digits.length, cells.length) - 1].focus();
+              syncPinGroupVisual(groupId);
+              const t = Math.min(digits.length, cells.length) - 1;
+              setPinActiveCell(groupId, t);
+              cells[t].focus();
               return;
             }
             cell.value = digits;
-            if (digits && cells[idx + 1]) cells[idx + 1].focus();
+            syncPinGroupVisual(groupId);
+            if (digits && cells[idx + 1]) { setPinActiveCell(groupId, idx + 1); cells[idx + 1].focus(); }
           });
           cell.addEventListener("keydown", e => {
             if (e.key === "Backspace" && !cell.value && cells[idx - 1]) {
               cells[idx - 1].value = "";
+              syncPinGroupVisual(groupId);
+              setPinActiveCell(groupId, idx - 1);
               cells[idx - 1].focus();
             } else if (e.key === "ArrowLeft" && cells[idx - 1]) {
+              setPinActiveCell(groupId, idx - 1);
               cells[idx - 1].focus();
             } else if (e.key === "ArrowRight" && cells[idx + 1]) {
+              setPinActiveCell(groupId, idx + 1);
               cells[idx + 1].focus();
             }
           });
@@ -5988,7 +6433,10 @@
             if (!pasted) return;
             e.preventDefault();
             pasted.slice(0, cells.length).split("").forEach((ch, k) => { if (cells[k]) cells[k].value = ch; });
-            cells[Math.min(pasted.length, cells.length) - 1].focus();
+            syncPinGroupVisual(groupId);
+            const t = Math.min(pasted.length, cells.length) - 1;
+            setPinActiveCell(groupId, t);
+            cells[t].focus();
           });
         });
       }
@@ -6017,7 +6465,7 @@
             return;
           }
           btn.disabled = true;
-          btn.textContent = `${left}s 后重发`;
+          btn.textContent = `${left} 秒后重发`;
           left -= 1;
         };
         tick();
@@ -6038,42 +6486,52 @@
         $("#auth-helper-links").style.display = mode === "login" ? "flex" : "none";
         const regHint = $("#au-reg-hint");
         if (regHint) regHint.style.display = mode === "register" ? "block" : "none";
+        const headSub = $("#auth-head-sub");
+        $("#auth-modal")?.classList.remove("use-sys-kb");
         if (mode === "login") {
           $("#af-netid-wrap").style.display = "none"; $("#af-nick-wrap").style.display = "none"; $("#af-color-wrap").style.display = "none";
           $("#au-email-lbl").textContent = "NetID 或邮箱 *"; $("#au-email").type = "text"; $("#au-email").placeholder = "输入 NetID 或邮箱";
           $("#au-pass").setAttribute("autocomplete", "current-password");
           $("#auth-title").textContent = "登录账号"; $("#au-submit").textContent = "登录";
+          if (headSub) headSub.textContent = "使用 NetID 或邮箱登录图纸档案库";
         } else if (mode === "register") {
           $("#af-netid-wrap").style.display = "flex"; $("#af-nick-wrap").style.display = "flex"; $("#af-color-wrap").style.display = "flex";
           $("#au-email-lbl").textContent = "真实邮箱（必填，接收 6 位验证码） *"; $("#au-email").type = "email"; $("#au-email").placeholder = "name@qq.com";
           $("#au-pass").setAttribute("autocomplete", "new-password");
-          $("#auth-title").textContent = "注册新账号"; $("#au-submit").textContent = "发送 6 位验证码";
+          $("#auth-title").textContent = "创建新账号"; $("#au-submit").textContent = "发送 6 位验证码";
+          if (headSub) headSub.textContent = "注册前须通过 6 位邮箱验证码校验";
         } else if (mode === "verify_signup") {
-          $("#auth-title").textContent = "验证邮箱以完成注册";
+          $("#auth-title").textContent = "输入验证码";
+          if (headSub) headSub.textContent = "";
           $("#av-email-text").textContent = authState.pendingEmail || getSavedPendingSignup();
           clearPin("pin-signup", true);
         } else if (mode === "verify_2fa") {
-          $("#auth-title").textContent = "双重验证（2FA）";
+          $("#auth-title").textContent = "双重验证";
+          if (headSub) headSub.textContent = "";
           $("#a2f-email-text").textContent = authState.pendingDisplayEmail || maskEmail(authState.pendingEmail);
           clearPin("pin-login-2fa", true);
         } else if (mode === "forgot_password") {
           $("#auth-title").textContent = "重置密码";
+          if (headSub) headSub.textContent = "输入注册邮箱，获取 6 位验证码重置密码";
           $("#fp-send-form").style.display = "grid";
           $("#fp-reset-form").style.display = "none";
           clearPin("pin-recovery", false);
           if (!$("#fp-email").value && $("#au-email").value.includes("@")) $("#fp-email").value = $("#au-email").value.trim();
         } else if (mode === "forgot_netid") {
           $("#auth-title").textContent = "找回 NetID";
+          if (headSub) headSub.textContent = "输入绑定邮箱，验证后即可查看你的 NetID";
           $("#fn-send-form").style.display = "grid";
           $("#fn-verify-form").style.display = "none";
           $("#fn-result-wrap").style.display = "none";
           clearPin("pin-netid", false);
           if (!$("#fn-email").value && $("#au-email").value.includes("@")) $("#fn-email").value = $("#au-email").value.trim();
         }
+        syncAuthKeypadMode();
       }
 
       const savedPending = getSavedPendingSignup();
       if (savedPending) authState.pendingEmail = savedPending;
+      window._syncAuthKeypadMode = syncAuthKeypadMode;
       window._syncAuthModalPending = () => {
         const pend = getSavedPendingSignup();
         if (pend && !S.user) {
@@ -6107,6 +6565,70 @@
         }
         setAuthMode(b.dataset.authBack);
       }));
+      $("#auth-fs-back-btn")?.addEventListener("click", () => {
+        if (S.authMode === "forgot_password" || S.authMode === "forgot_netid" || S.authMode === "verify_2fa") {
+          setAuthMode("login");
+          return;
+        }
+        closeModal("auth-modal");
+      });
+      $$("[data-toggle-syskb]").forEach(btn => btn.addEventListener("click", () => {
+        const modal = $("#auth-modal");
+        if (!modal) return;
+        modal.classList.toggle("use-sys-kb");
+        syncAuthKeypadMode();
+        if (modal.classList.contains("use-sys-kb") && activeKeypadPinId) {
+          const cells = getPinCells(activeKeypadPinId);
+          const idx = Math.max(0, cells.findIndex(c => !c.value));
+          if (cells[idx]) setTimeout(() => cells[idx].focus(), 30);
+        }
+      }));
+      $("#auth-keypad")?.addEventListener("click", async e => {
+        const keyBtn = e.target.closest("[data-kp]");
+        if (!keyBtn || !activeKeypadPinId) return;
+        const val = keyBtn.dataset.kp;
+        const cells = getPinCells(activeKeypadPinId);
+        if (!cells.length) return;
+        if (val === "paste") {
+          try {
+            const clip = await navigator.clipboard.readText();
+            const digits = (clip || "").replace(/\D/g, "").slice(0, cells.length);
+            if (!digits) { toast("剪贴板未找到数字验证码"); return; }
+            digits.split("").forEach((ch, k) => { if (cells[k]) cells[k].value = ch; });
+            syncPinGroupVisual(activeKeypadPinId);
+            setPinActiveCell(activeKeypadPinId, Math.min(digits.length, cells.length) - 1);
+          } catch {
+            toast("无法直接读取剪贴板，可点「使用系统键盘输入」后长按粘贴");
+          }
+          return;
+        }
+        if (val === "del") {
+          let act = cells.findIndex(c => c.classList.contains("is-active"));
+          if (act < 0) act = cells.length - 1;
+          if (cells[act].value) {
+            cells[act].value = "";
+            setPinActiveCell(activeKeypadPinId, act);
+          } else if (act > 0) {
+            cells[act - 1].value = "";
+            setPinActiveCell(activeKeypadPinId, act - 1);
+          }
+          syncPinGroupVisual(activeKeypadPinId);
+          return;
+        }
+        if (/^\d$/.test(val)) {
+          let act = cells.findIndex(c => c.classList.contains("is-active"));
+          if (act < 0 || (cells[act].value && act < cells.length - 1)) {
+            const firstEmpty = cells.findIndex(c => !c.value);
+            act = firstEmpty >= 0 ? firstEmpty : Math.min(Math.max(act, 0), cells.length - 1);
+          }
+          cells[act].value = val;
+          syncPinGroupVisual(activeKeypadPinId);
+          setPinActiveCell(activeKeypadPinId, Math.min(act + 1, cells.length - 1));
+        }
+      });
+      window.addEventListener("resize", () => {
+        if ($("#auth-modal")?.classList.contains("open")) syncAuthKeypadMode();
+      });
       $$("#au-swatches .swatch").forEach(sw => sw.addEventListener("click", () => { S.avatarColor = sw.dataset.c; $$("#au-swatches .swatch").forEach(x => x.classList.toggle("active", x === sw)); }));
 
       $("#auth-form").addEventListener("submit", async e => {
@@ -6297,6 +6819,7 @@
         $("#fp-email-text").textContent = email;
         $("#fp-send-form").style.display = "none";
         $("#fp-reset-form").style.display = "grid";
+        if ($("#auth-head-sub")) $("#auth-head-sub").textContent = "输入 6 位验证码并设置新密码";
         clearPin("pin-recovery", true);
         startResendCooldown("fp-resend", 60);
         setAuthStatus("6 位重置验证码已发送，请查收邮箱。", "ok");
@@ -6347,7 +6870,10 @@
         $("#fn-send-form").style.display = "none";
         $("#fn-verify-form").style.display = "grid";
         $("#fn-result-wrap").style.display = "none";
+        $("#auth-title").textContent = "输入验证码";
+        if ($("#auth-head-sub")) $("#auth-head-sub").textContent = "输入验证码以查看并登录你的 NetID";
         clearPin("pin-netid", true);
+        syncAuthKeypadMode();
         startResendCooldown("fn-resend", 60);
         setAuthStatus("6 位验证码已发送（邮件内同时附有你的 NetID）。", "ok");
       }
@@ -6385,6 +6911,9 @@
           $("#fn-copy-btn").onclick = () => copy(nid, `已复制 NetID：${nid}`);
           $("#fn-verify-form").style.display = "none";
           $("#fn-result-wrap").style.display = "block";
+          $("#auth-title").textContent = "已找回 NetID";
+          if ($("#auth-head-sub")) $("#auth-head-sub").textContent = "验证成功，已为你自动登录";
+          syncAuthKeypadMode();
           setAuthStatus(nid ? "验证成功，已为你找回 NetID 并登录！" : "验证成功！你暂未设置 NetID，可进入个人主页设置。", "ok");
         } catch (err) { setAuthStatus(friendlyAuthErr(err), "err"); }
       });
@@ -6951,7 +7480,8 @@
       document.addEventListener("keydown", e => {
         if (e.key !== "Escape") return;
         if ($("#tip-modal")?.classList.contains("open")) { closeModal("tip-modal"); return; }
-        if ($("#custom-toc-modal")?.classList.contains("open")) { closeModal("custom-toc-modal"); }
+        if ($("#custom-toc-modal")?.classList.contains("open")) { closeModal("custom-toc-modal"); return; }
+        if ($("#auth-modal")?.classList.contains("open")) { closeModal("auth-modal"); }
       });
       $("#dlr-login-btn")?.addEventListener("click", () => { closeModal("dl-restrict-modal"); openModal("auth-modal"); });
       $$("#custom-sub-switch button").forEach(b => b.addEventListener("click", () => setCustomSub(b.dataset.csub)));
