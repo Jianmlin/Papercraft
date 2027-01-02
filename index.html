@@ -1236,6 +1236,69 @@
       body.auth-keypad-open .toast { bottom: calc(252px + env(safe-area-inset-bottom, 0px)); }
     }
 
+
+    /* Custom Order Reviews — minimal monochrome editorial */
+    .rev-stars { display: inline-flex; align-items: center; gap: 2px; vertical-align: middle; line-height: 0; }
+    .rev-stars svg { width: 13px; height: 13px; display: block; }
+    .rev-stars.lg svg { width: 16px; height: 16px; }
+    .rev-teaser { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 14px 16px; margin-bottom: 14px; }
+    .rev-teaser-hd { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+    .rev-teaser-score { display: flex; align-items: center; gap: 10px; min-width: 0; flex-wrap: wrap; }
+    .rev-score-num { font-family: var(--mono); font-size: 24px; font-weight: 700; letter-spacing: -0.02em; color: var(--ink); line-height: 1; font-variant-numeric: tabular-nums; }
+    .rev-score-meta { display: flex; flex-direction: column; gap: 3px; }
+    .rev-score-cnt { font-size: 12px; color: var(--ink-3); }
+    .rev-teaser-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--line); }
+    .rev-mini { min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+    .rev-mini-top { display: flex; align-items: center; gap: 6px; font-size: 11.5px; color: var(--ink-2); flex-wrap: wrap; }
+    .rev-mini-top strong { color: var(--ink); font-weight: 600; }
+    .rev-mini-txt { font-size: 12.5px; line-height: 1.5; color: var(--ink-2); margin: 0; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+    @media (max-width: 640px) { .rev-teaser-list { grid-template-columns: 1fr; } }
+
+    .rev-sum { display: grid; grid-template-columns: 180px minmax(0, 1fr); gap: 22px; background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 20px 22px; margin-bottom: 14px; align-items: center; }
+    .rev-sum-l { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; padding-right: 20px; border-right: 1px solid var(--line); }
+    .rev-sum-big { font-family: var(--mono); font-size: 38px; font-weight: 700; line-height: 1; letter-spacing: -0.03em; color: var(--ink); font-variant-numeric: tabular-nums; }
+    .rev-bars { display: flex; flex-direction: column; gap: 6px; }
+    .rev-bar-row { display: grid; grid-template-columns: 34px minmax(0, 1fr) 30px; gap: 10px; align-items: center; font-family: var(--mono); font-size: 11.5px; color: var(--ink-2); }
+    .rev-bar-track { height: 6px; border-radius: 999px; background: #ebebea; overflow: hidden; }
+    .rev-bar-fill { height: 100%; border-radius: 999px; background: var(--ink); }
+    .rev-bar-cnt { text-align: right; color: var(--ink-3); font-variant-numeric: tabular-nums; }
+    @media (max-width: 600px) {
+      .rev-sum { grid-template-columns: 1fr; gap: 14px; padding: 16px; }
+      .rev-sum-l { border-right: 0; border-bottom: 1px solid var(--line); padding-right: 0; padding-bottom: 12px; }
+    }
+
+    .rev-filters { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; margin-bottom: 12px; }
+    .rev-list { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; overflow: hidden; }
+    .rev-card { padding: 16px 20px; border-bottom: 1px solid var(--line); }
+    .rev-card:last-child { border-bottom: 0; }
+    .rev-card-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+    .rev-card-author { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; min-width: 0; }
+    .rev-card-author strong { font-size: 13.5px; font-weight: 600; color: var(--ink); }
+    .rev-pill { display: inline-flex; align-items: center; padding: 1px 7px; border-radius: 999px; border: 1px solid var(--line-2); background: var(--bg); color: var(--ink-2); font-size: 10.5px; font-weight: 500; white-space: nowrap; }
+    .rev-pill.ok { border-color: var(--ink); background: var(--ink); color: #fff; }
+    .rev-date { font-family: var(--mono); font-size: 11px; color: var(--ink-3); white-space: nowrap; }
+    .rev-model { font-family: var(--mono); font-size: 11.5px; color: var(--ink-3); margin-top: 5px; }
+    .rev-content { font-size: 13.5px; line-height: 1.65; color: var(--ink); margin: 8px 0 0; white-space: pre-wrap; word-break: break-word; }
+    .rev-tags { display: flex; gap: 5px; flex-wrap: wrap; margin-top: 9px; }
+    .rev-reply { margin-top: 10px; padding: 9px 12px; background: var(--bg); border-left: 2px solid var(--ink); border-radius: 0 8px 8px 0; font-size: 12.5px; line-height: 1.55; color: var(--ink-2); }
+    .rev-reply strong { color: var(--ink); }
+    .rev-empty { padding: 34px 20px; text-align: center; color: var(--ink-3); font-size: 13px; line-height: 1.65; }
+
+    /* Delivered-order review composer inside order tracking sheet */
+    .ue-rev-box { margin-top: 16px; padding: 16px; background: var(--bg); border: 1px solid var(--line); border-radius: 14px; }
+    .ue-rev-hd { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; flex-wrap: wrap; }
+    .ue-rev-hd strong { font-size: 13.5px; color: var(--ink); }
+    .star-pick { display: flex; align-items: center; gap: 6px; margin-bottom: 10px; flex-wrap: wrap; }
+    .star-btn { width: 34px; height: 34px; border: 1px solid var(--line-2); border-radius: 10px; background: #fff; color: #c8c8c0; display: grid; place-items: center; padding: 0; cursor: pointer; transition: transform .1s, border-color .12s, color .12s, background .12s; }
+    .star-btn svg { width: 18px; height: 18px; }
+    .star-btn.on { border-color: var(--ink); background: var(--ink); color: #fff; }
+    .star-btn:active { transform: scale(0.92); }
+    .star-lbl { font-size: 12px; color: var(--ink-2); margin-left: 4px; font-weight: 500; }
+    .rev-tag-pick { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 10px; }
+    .rev-tag-btn { border: 1px solid var(--line-2); background: #fff; color: var(--ink-2); border-radius: 999px; padding: 4px 10px; font-size: 11.5px; cursor: pointer; transition: all .12s; }
+    .rev-tag-btn.on { border-color: var(--ink); background: var(--ink); color: #fff; }
+    .ue-rev-done { margin-top: 16px; padding: 14px 16px; background: var(--bg); border: 1px solid var(--line); border-radius: 14px; }
+
     /* Terms / Service Notice (ToC) modal & consent gate */
     #tip-modal { z-index: 95; }
     .modal.toc-wide { max-width: 700px; }
@@ -1901,10 +1964,24 @@
         <div class="ord-switch" id="custom-sub-switch">
           <button type="button" class="active" data-csub="order">提交定制 / 报价</button>
           <button type="button" data-csub="track">查询订单进度</button>
+          <button type="button" data-csub="reviews" id="csub-reviews-btn">评价</button>
         </div>
       </div>
 
       <div id="custom-pane-order">
+        <div class="rev-teaser" id="ord-rev-teaser">
+          <div class="rev-teaser-hd">
+            <div class="rev-teaser-score">
+              <span class="rev-score-num" id="rev-teaser-avg">—</span>
+              <div class="rev-score-meta">
+                <span class="rev-stars" id="rev-teaser-stars"></span>
+                <span class="rev-score-cnt" id="rev-teaser-cnt">暂无定制评价 · 交付后可由飞友评分</span>
+              </div>
+            </div>
+            <button type="button" class="btn-line" id="rev-open-all-btn" style="height:30px;padding:0 12px;font-size:12px;">查看全部评价</button>
+          </div>
+          <div class="rev-teaser-list" id="rev-teaser-list" style="display:none;"></div>
+        </div>
         <div class="two">
           <div>
             <div class="panel">
@@ -2037,6 +2114,28 @@
         <div class="ord-mine-wrap" id="ord-mine-panel" style="display:none;">
           <div class="ord-mine-lbl">我的定制订单</div>
           <div id="ord-mine-list"></div>
+        </div>
+      </div>
+
+      <div id="custom-pane-reviews" style="display:none;">
+        <div class="rev-sum">
+          <div class="rev-sum-l">
+            <div class="rev-score-num rev-sum-big" id="rev-sum-avg">—</div>
+            <div class="rev-stars lg" id="rev-sum-stars"></div>
+            <div class="rev-score-cnt" id="rev-sum-cnt">0 条评价</div>
+          </div>
+          <div class="rev-bars" id="rev-sum-bars"></div>
+        </div>
+        <div class="rev-filters" id="rev-filter-row">
+          <button type="button" class="chip active" data-rf="all">全部</button>
+          <button type="button" class="chip" data-rf="5">5 星</button>
+          <button type="button" class="chip" data-rf="4">4 星</button>
+          <button type="button" class="chip" data-rf="low">3 星及以下</button>
+          <button type="button" class="chip" data-rf="verified">已交付验证</button>
+          <button type="button" class="btn-line" id="rev-go-write-btn" style="margin-left:auto;height:30px;padding:0 12px;font-size:12px;">凭单号写评价</button>
+        </div>
+        <div class="rev-list" id="rev-list">
+          <div class="rev-empty">正在加载定制评价...</div>
         </div>
       </div>
     </section>
@@ -2988,6 +3087,8 @@
       sessionMeta: null,
       posts: [],
       wishes: [],
+      reviews: [],
+      revFilter: "all",
       wishVoted: new Set(),
       authMode: "login",
       avatarColor: "#141413",
@@ -3252,6 +3353,7 @@
       if (t === "moments" && S.sbReady) loadMoments();
       if (t === "chat" && S.sbReady) enterChatTab();
       if (t === "wish" && S.sbReady) loadWishes();
+      if (t === "custom" && S.sbReady) loadCustomReviews();
       if (t === "profile") renderProfilePage();
       window.scrollTo({ top: 0, behavior: "instant" });
     }
@@ -3718,7 +3820,7 @@
           subscribeChatRealtime();
           refreshAccessStatus(true);
         });
-        await Promise.all([loadMoments(), loadWishes(), refreshAccessStatus()]);
+        await Promise.all([loadMoments(), loadWishes(), loadCustomReviews(), refreshAccessStatus()]);
         subscribeAccessRealtime();
         setInterval(() => { if (!document.hidden) refreshAccessStatus(true, "poll"); }, 45000);
         document.addEventListener("visibilitychange", () => { if (!document.hidden) refreshAccessStatus(true, "focus"); });
@@ -4704,7 +4806,13 @@
                 return `${esc(o.tier || "定制")} / ${esc(o.scale || "—")}${priceTxt ? ` · ${esc(priceTxt)}` : ""}${efTxt}${is5050 ? ` · ${o.deposit_paid_at ? "定金已付" : "待付定金"} / ${o.balance_paid_at ? "尾款已付" : "待付尾款"}` : ""}`;
               })()}</div>
             </div>
-            <button type="button" class="btn-line" data-prof-track="${esc(o.order_no)}" style="height:30px;padding:0 12px;font-size:12px;flex-shrink:0;">查看进度</button>
+            ${(() => {
+              const rev = (S.reviews || []).find(r => r.order_no === o.order_no);
+              const isDel = o.status === "已通过邮件交付";
+              if (rev) return `<button type="button" class="btn-line" data-prof-track="${esc(o.order_no)}" style="height:30px;padding:0 12px;font-size:12px;flex-shrink:0;">已评 ${rev.rating}★</button>`;
+              if (isDel) return `<button type="button" class="btn-ink" data-prof-track="${esc(o.order_no)}" style="height:30px;padding:0 12px;font-size:12px;flex-shrink:0;">去评价</button>`;
+              return `<button type="button" class="btn-line" data-prof-track="${esc(o.order_no)}" style="height:30px;padding:0 12px;font-size:12px;flex-shrink:0;">查看进度</button>`;
+            })()}
           </div>
           <div class="prof-ord-segs" style="--seg-n:${segTotal};" aria-hidden="true">${segs}</div>
         </div>`;
@@ -6060,6 +6168,117 @@
       openModal("dl-restrict-modal");
     }
 
+
+    const REV_TAG_PRESETS = ["细节还原", "出图快", "比例精准", "沟通顺畅", "拼装友好"];
+    const STAR_LABELS = { 1: "不满意", 2: "一般", 3: "还不错", 4: "很满意", 5: "非常满意" };
+    function starSvg(filled) {
+      return filled
+        ? `<svg viewBox="0 0 24 24" fill="#141413" stroke="#141413" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="m12 2.5 2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.3 6.2 20.4l1.1-6.5-4.7-4.6 6.5-.9L12 2.5z"/></svg>`
+        : `<svg viewBox="0 0 24 24" fill="none" stroke="#c8c8c0" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="m12 2.5 2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.3 6.2 20.4l1.1-6.5-4.7-4.6 6.5-.9L12 2.5z"/></svg>`;
+    }
+    function renderStarsHtml(score, lg = false) {
+      const n = Math.max(0, Math.min(5, Math.round(Number(score) || 0)));
+      return Array.from({ length: 5 }, (_, i) => starSvg(i < n)).join("");
+    }
+    function renderCustomReviews() {
+      const all = Array.isArray(S.reviews) ? S.reviews : [];
+      const total = all.length;
+      const avg = total ? (all.reduce((a, r) => a + Number(r.rating || 0), 0) / total) : 0;
+      const avgTxt = total ? avg.toFixed(1) : "—";
+
+      // Update 3rd tab count
+      const tabBtn = $("#csub-reviews-btn");
+      if (tabBtn) tabBtn.textContent = total ? `评价 (${total})` : "评价";
+
+      // Update teaser strip on order form
+      if ($("#rev-teaser-avg")) $("#rev-teaser-avg").textContent = avgTxt;
+      if ($("#rev-teaser-stars")) $("#rev-teaser-stars").innerHTML = renderStarsHtml(avg);
+      if ($("#rev-teaser-cnt")) {
+        $("#rev-teaser-cnt").textContent = total
+          ? `共 ${total} 条评价 · ${Math.round((all.filter(r => Number(r.rating) === 5).length / total) * 100)}% 五星好评`
+          : "暂无定制评价 · 交付后可由飞友评分";
+      }
+      const teaserList = $("#rev-teaser-list");
+      if (teaserList) {
+        const featured = all.filter(r => (r.content || "").trim()).slice(0, 2);
+        if (!featured.length) {
+          teaserList.style.display = "none";
+          teaserList.innerHTML = "";
+        } else {
+          teaserList.style.display = "grid";
+          teaserList.innerHTML = featured.map(r => `<div class="rev-mini">
+            <div class="rev-mini-top">
+              <span class="rev-stars">${renderStarsHtml(r.rating)}</span>
+              <strong>${esc(r.author_name || "飞友")}</strong>
+              ${r.aircraft ? `<span>${esc(r.aircraft)}</span>` : ""}
+            </div>
+            <p class="rev-mini-txt">${esc(r.content)}</p>
+          </div>`).join("");
+        }
+      }
+
+      // Update full reviews pane summary
+      if ($("#rev-sum-avg")) $("#rev-sum-avg").textContent = avgTxt;
+      if ($("#rev-sum-stars")) $("#rev-sum-stars").innerHTML = renderStarsHtml(avg, true);
+      if ($("#rev-sum-cnt")) $("#rev-sum-cnt").textContent = total ? `${total} 条评价` : "暂无评价";
+      const barsEl = $("#rev-sum-bars");
+      if (barsEl) {
+        barsEl.innerHTML = [5, 4, 3, 2, 1].map(s => {
+          const cnt = all.filter(r => Number(r.rating) === s).length;
+          const pct = total ? Math.round((cnt / total) * 100) : 0;
+          return `<div class="rev-bar-row"><span>${s} 星</span><div class="rev-bar-track"><div class="rev-bar-fill" style="width:${pct}%"></div></div><span class="rev-bar-cnt">${cnt}</span></div>`;
+        }).join("");
+      }
+
+      // Filtered list
+      const f = S.revFilter || "all";
+      const rows = all.filter(r => {
+        const rt = Number(r.rating || 0);
+        if (f === "5") return rt === 5;
+        if (f === "4") return rt === 4;
+        if (f === "low") return rt <= 3;
+        if (f === "verified") return !!r.is_verified;
+        return true;
+      });
+      const listEl = $("#rev-list");
+      if (!listEl) return;
+      if (!rows.length) {
+        listEl.innerHTML = `<div class="rev-empty">${total ? "当前筛选条件下暂无评价。" : "暂无定制评价。<br/>首单完成邮件交付后，可在「查询订单进度」凭单号提交评分与反馈。"}</div>`;
+        return;
+      }
+      listEl.innerHTML = rows.map(r => {
+        const meta = [r.aircraft, r.livery, r.tier, r.scale].filter(Boolean).join(" · ");
+        const tags = Array.isArray(r.tags) ? r.tags.filter(Boolean) : [];
+        return `<article class="rev-card">
+          <div class="rev-card-top">
+            <div class="rev-card-author">
+              <span class="rev-stars">${renderStarsHtml(r.rating)}</span>
+              <strong>${esc(r.author_name || "飞友")}</strong>
+              <span class="rev-pill ${r.is_verified ? "ok" : ""}">${esc(r.is_verified ? "已交付验证" : (r.source_label || "客户反馈"))}</span>
+            </div>
+            <span class="rev-date">${esc(String(r.created_at || "").slice(0, 10))}</span>
+          </div>
+          ${meta ? `<div class="rev-model">${esc(meta)}</div>` : ""}
+          ${r.content ? `<p class="rev-content">${esc(r.content)}</p>` : ""}
+          ${tags.length ? `<div class="rev-tags">${tags.map(t => `<span class="rev-pill">${esc(t)}</span>`).join("")}</div>` : ""}
+          ${r.admin_reply ? `<div class="rev-reply"><strong>创作者回复：</strong>${esc(r.admin_reply)}</div>` : ""}
+        </article>`;
+      }).join("");
+    }
+    async function loadCustomReviews() {
+      if (!S.sb) { renderCustomReviews(); return; }
+      try {
+        const { data, error } = await S.sb
+          .from("custom_reviews")
+          .select("id,order_no,author_name,aircraft,livery,tier,scale,rating,tags,content,is_verified,source_label,admin_reply,replied_at,created_at")
+          .eq("is_visible", true)
+          .order("created_at", { ascending: false })
+          .limit(100);
+        if (!error && Array.isArray(data)) S.reviews = data;
+      } catch {}
+      renderCustomReviews();
+    }
+
     const ORD_STEPS_FULL = ["待确认", "待付款", "制作中", "待验收", "已通过邮件交付"];
     const ORD_LABELS_FULL = ["待确认", "付款", "制作", "验收", "交货"];
     const ORD_STEPS_5050 = ["待确认", "待付款", "制作中", "待验收", "待尾款", "已通过邮件交付"];
@@ -6068,10 +6287,12 @@
       $$("#custom-sub-switch button").forEach(b => b.classList.toggle("active", b.dataset.csub === sub));
       $("#custom-pane-order").style.display = sub === "order" ? "block" : "none";
       $("#custom-pane-track").style.display = sub === "track" ? "block" : "none";
+      if ($("#custom-pane-reviews")) $("#custom-pane-reviews").style.display = sub === "reviews" ? "block" : "none";
       if (sub === "order" && S.user && $("#q-email") && !$("#q-email").value.trim()) {
         $("#q-email").value = S.user.email || "";
       }
       if (sub === "track") loadMyCustomOrders();
+      if (sub === "reviews") loadCustomReviews();
     }
     const ORD_HEADLINES = {
       "待确认": "等待确认需求与报价...",
@@ -6215,6 +6436,39 @@
           <div style="margin-top:14px;padding-top:14px;border-top:1px solid #f0f0eb;font-size:11.5px;color:var(--ink-3);line-height:1.65;">
             须知：高价值单（≥ ¥50 / 私人独家定制）采用 50/50 定金尾款制；「待确认 / 待付款」未动工可全额退；「制作中」扣总价 50%；「待验收 / 待尾款」及交货后不可退；纸膜误差免费修改直到无误差。
           </div>
+          ${o.status === "已通过邮件交付" ? (o.has_review && o.review ? `
+            <div class="ue-rev-done">
+              <div class="ue-rev-hd" style="margin-bottom:6px;">
+                <strong>✓ 已完成评价</strong>
+                <span class="rev-stars">${renderStarsHtml(o.review.rating)}</span>
+              </div>
+              ${o.review.content ? `<p class="rev-content" style="margin-top:4px;font-size:13px;">${esc(o.review.content)}</p>` : ""}
+              ${Array.isArray(o.review.tags) && o.review.tags.length ? `<div class="rev-tags">${o.review.tags.map(t => `<span class="rev-pill">${esc(t)}</span>`).join("")}</div>` : ""}
+              ${o.review.admin_reply ? `<div class="rev-reply"><strong>创作者回复：</strong>${esc(o.review.admin_reply)}</div>` : ""}
+              <div style="margin-top:10px;"><button type="button" class="btn-line" data-ue-all-revs style="height:30px;padding:0 12px;font-size:12px;">查看全部评价</button></div>
+            </div>` : `
+            <form class="ue-rev-box" id="ue-rev-form" data-rev-order="${esc(o.order_no)}">
+              <div class="ue-rev-hd">
+                <strong>评价本次定制</strong>
+                <span style="font-size:11.5px;color:var(--ink-3);">评价将公开展示，助力其他飞友参考</span>
+              </div>
+              <div class="star-pick" id="ue-star-pick" data-rating="0">
+                ${[1,2,3,4,5].map(n => `<button type="button" class="star-btn" data-star="${n}" aria-label="${n} 星">${starSvg(false)}</button>`).join("")}
+                <span class="star-lbl" id="ue-star-lbl">点击星星评分</span>
+              </div>
+              <div class="rev-tag-pick" id="ue-rev-tags">
+                ${REV_TAG_PRESETS.map(t => `<button type="button" class="rev-tag-btn" data-rtag="${esc(t)}">${esc(t)}</button>`).join("")}
+              </div>
+              <div class="fg" style="grid-template-columns:1fr;gap:8px;">
+                <div class="fld"><input id="ue-rev-author" maxlength="24" placeholder="展示昵称（可选，留空默认飞友）" value="${esc(o.contact_name || "")}" /></div>
+                ${o.requires_email_for_review ? `<div class="fld"><input id="ue-rev-email" type="email" required placeholder="输入下单时预留的完整邮箱以核实身份 *" /></div>` : ""}
+                <div class="fld"><textarea id="ue-rev-content" rows="3" maxlength="500" placeholder="说说涂装还原度、出图速度、拼装体验等（选填，最多 500 字）"></textarea></div>
+              </div>
+              <div style="display:flex;align-items:center;gap:10px;margin-top:10px;flex-wrap:wrap;">
+                <button type="submit" class="btn-ink" id="ue-rev-submit" style="height:36px;padding:0 18px;">提交评价</button>
+                <span id="ue-rev-st" style="font-size:12px;color:var(--ink-3);"></span>
+              </div>
+            </form>`) : ""}
           <button type="button" class="ue-cta-soft" data-ue-copy="${esc(o.order_no)}">复制单号 · 联系创作者</button>
         </div>
       `;
@@ -6252,6 +6506,58 @@
       $$("[data-ue-copy]", box).forEach(b => b.addEventListener("click", () => copy(b.dataset.ueCopy, `已复制单号：${b.dataset.ueCopy}`)));
       $$("[data-ue-refresh]", box).forEach(b => b.addEventListener("click", () => runOrderLookup(b.dataset.ueRefresh)));
       $$("[data-ue-pay]", box).forEach(b => b.addEventListener("click", () => { renderTipQR(tipChannel); openModal("tip-modal"); }));
+      $$("[data-ue-all-revs]", box).forEach(b => b.addEventListener("click", () => setCustomSub("reviews")));
+      const rf = $("#ue-rev-form", box);
+      if (rf) {
+        const starPick = $("#ue-star-pick", rf);
+        const starLbl = $("#ue-star-lbl", rf);
+        const paintStars = (val) => {
+          starPick.dataset.rating = String(val);
+          $$(".star-btn", starPick).forEach(sb => {
+            const on = Number(sb.dataset.star) <= val;
+            sb.classList.toggle("on", on);
+            sb.innerHTML = on
+              ? `<svg viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="m12 2.5 2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.3 6.2 20.4l1.1-6.5-4.7-4.6 6.5-.9L12 2.5z"/></svg>`
+              : starSvg(false);
+          });
+          if (starLbl) starLbl.textContent = val ? `${val} 星 · ${STAR_LABELS[val] || ""}` : "点击星星评分";
+        };
+        $$(".star-btn", starPick).forEach(sb => sb.addEventListener("click", () => paintStars(Number(sb.dataset.star))));
+        $$("[data-rtag]", rf).forEach(tb => tb.addEventListener("click", () => {
+          if (!tb.classList.contains("on") && $$("[data-rtag].on", rf).length >= 4) { toast("最多选择 4 个标签"); return; }
+          tb.classList.toggle("on");
+        }));
+        rf.addEventListener("submit", async e => {
+          e.preventDefault();
+          const rating = Number(starPick.dataset.rating || 0);
+          const stEl = $("#ue-rev-st", rf);
+          if (rating < 1 || rating > 5) { if (stEl) { stEl.style.color = "#b42318"; stEl.textContent = "请先点击星星选择 1–5 星评分"; } return; }
+          const tags = $$("[data-rtag].on", rf).map(x => x.dataset.rtag);
+          const author = ($("#ue-rev-author", rf)?.value || "").trim() || null;
+          const content = ($("#ue-rev-content", rf)?.value || "").trim();
+          const email = ($("#ue-rev-email", rf)?.value || "").trim() || null;
+          const btn = $("#ue-rev-submit", rf);
+          if (btn) { btn.disabled = true; btn.textContent = "提交中..."; }
+          if (stEl) { stEl.style.color = "var(--ink-3)"; stEl.textContent = ""; }
+          try {
+            const { error: rErr } = await S.sb.rpc("submit_custom_review", {
+              p_order_no: rf.dataset.revOrder,
+              p_rating: rating,
+              p_content: content,
+              p_tags: tags,
+              p_author_name: author,
+              p_contact_email: email,
+            });
+            if (rErr) throw rErr;
+            toast("感谢评价！已公开展示");
+            await Promise.all([loadCustomReviews(), runOrderLookup(rf.dataset.revOrder)]);
+          } catch (err) {
+            if (stEl) { stEl.style.color = "#b42318"; stEl.textContent = err?.message || "提交失败，请重试"; }
+          } finally {
+            if (btn) { btn.disabled = false; btn.textContent = "提交评价"; }
+          }
+        });
+      }
     }
 
     function updateQuote() {
@@ -7512,6 +7818,13 @@
       });
       $("#dlr-login-btn")?.addEventListener("click", () => { closeModal("dl-restrict-modal"); openModal("auth-modal"); });
       $$("#custom-sub-switch button").forEach(b => b.addEventListener("click", () => setCustomSub(b.dataset.csub)));
+      $("#rev-open-all-btn")?.addEventListener("click", () => setCustomSub("reviews"));
+      $("#rev-go-write-btn")?.addEventListener("click", () => { setCustomSub("track"); setTimeout(() => $("#ord-search-inp")?.focus(), 40); });
+      $$("#rev-filter-row [data-rf]").forEach(btn => btn.addEventListener("click", () => {
+        S.revFilter = btn.dataset.rf;
+        $$("#rev-filter-row [data-rf]").forEach(x => x.classList.toggle("active", x === btn));
+        renderCustomReviews();
+      }));
       $("#btn-submit-order")?.addEventListener("click", async () => {
         if (!S.sb) { toast("订单系统初始化中，请稍后重试"); return; }
         const ac = $("#q-ac").value.trim();

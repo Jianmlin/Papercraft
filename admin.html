@@ -366,11 +366,11 @@
       .fld input, .fld select, .fld textarea { padding: 9px 12px; }
       .btn-ink, .btn-line { padding: 8px 13px; }
       .toast { max-width: calc(100vw - 24px); text-align: center; bottom: calc(16px + env(safe-area-inset-bottom, 0px)); }
-      #ord-edit-modal, #ord-receipt-modal, #user-edit-modal, #post-edit-modal, #comment-edit-modal, #wish-edit-modal, #wish-voters-modal, #model-wl-modal {
+      #ord-edit-modal, #ord-receipt-modal, #rev-edit-modal, #user-edit-modal, #post-edit-modal, #comment-edit-modal, #wish-edit-modal, #wish-voters-modal, #model-wl-modal {
         padding: 10px !important;
         align-items: flex-end !important;
       }
-      #ord-edit-modal > div, #ord-receipt-modal > div, #user-edit-modal > div, #post-edit-modal > div, #comment-edit-modal > div, #wish-edit-modal > div, #wish-voters-modal > div, #model-wl-modal > div {
+      #ord-edit-modal > div, #ord-receipt-modal > div, #rev-edit-modal > div, #user-edit-modal > div, #post-edit-modal > div, #comment-edit-modal > div, #wish-edit-modal > div, #wish-voters-modal > div, #model-wl-modal > div {
         max-height: 90dvh !important;
         border-radius: 16px !important;
       }
@@ -982,6 +982,31 @@
             <table class="m-cards">
               <thead><tr><th>单号 / 时间</th><th>定制机型与涂装</th><th>客户 / 接收邮箱</th><th>报价</th><th>状态 / 进度</th><th>操作</th></tr></thead>
               <tbody id="ord-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2c. 定制评价管理 -->
+      <section class="pane" id="pane-reviews">
+        <div class="pane-head">
+          <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+            <input id="rev-q" placeholder="搜索昵称 / 单号 / 机型 / 内容..." style="height:34px;border:1px solid var(--line-2);border-radius:999px;padding:0 12px;font-size:12.5px;background:#fff;width:230px;" />
+            <button class="btn-line" id="rev-refresh">刷新</button>
+            <button class="btn-ink" id="rev-create-btn">+ 手动录入评价</button>
+          </div>
+        </div>
+        <div class="stats">
+          <div class="stat"><div class="stat-v" id="rev-st-total">0</div><div class="stat-k">评价总数</div></div>
+          <div class="stat"><div class="stat-v" id="rev-st-avg">—</div><div class="stat-k">平均评分</div></div>
+          <div class="stat"><div class="stat-v" id="rev-st-5pct">—</div><div class="stat-k">五星好评率</div></div>
+          <div class="stat"><div class="stat-v" id="rev-st-hidden">0</div><div class="stat-k">已隐藏</div></div>
+        </div>
+        <div class="card">
+          <div class="tbl-wrap" style="border:0;">
+            <table class="m-cards">
+              <thead><tr><th>星级 / 来源</th><th>客户与评价内容</th><th>关联单号 / 机型</th><th>状态</th><th>创作者回复</th><th>操作</th></tr></thead>
+              <tbody id="rev-tbody"></tbody>
             </table>
           </div>
         </div>
@@ -2334,7 +2359,10 @@
         </td>
         <td data-label="状态 / 进度">
           <span class="pill" style="${r.status === "已通过邮件交付" ? "background:#141413;color:#fff;border-color:#141413;" : ""}">${esc(r.status)}</span>
-          <div class="mono" style="font-size:11px;color:var(--ink-3);margin-top:3px;">${r.progress_pct ?? 0}%</div>
+          <div class="mono" style="font-size:11px;color:var(--ink-3);margin-top:3px;">${r.progress_pct ?? 0}%${(() => {
+            const rv = (A.customReviews || []).find(x => x.order_no === r.order_no);
+            return rv ? ` · <span style="color:#141413;font-weight:600;">已评 ${rv.rating}★</span>` : "";
+          })()}</div>
         </td>
         <td class="m-actions" style="white-space:nowrap;">
           <button class="btn-edit" data-ord-rcpt="${esc(r.order_no)}">小票</button>
@@ -2383,6 +2411,93 @@
       }));
     }
 
+
+
+    function openRevModal(mode, r = null) {
+      $("#rev-edit-form").reset();
+      $("#re-mode").value = mode;
+      const isCreate = mode === "create";
+      $("#re-title").textContent = isCreate ? "手动录入客户评价" : `回复 / 编辑评价`;
+      $("#re-id").value = isCreate ? "" : (r.id || "");
+      $("#re-author").value = isCreate ? "" : (r.author_name || "");
+      $("#re-rating").value = isCreate ? "5" : String(r.rating || 5);
+      $("#re-order").value = isCreate ? "" : (r.order_no || "");
+      $("#re-ac").value = isCreate ? "" : (r.aircraft || "");
+      $("#re-liv").value = isCreate ? "" : (r.livery || "");
+      $("#re-spec").value = isCreate ? "" : [r.tier, r.scale].filter(Boolean).join(" / ");
+      $("#re-source").value = isCreate ? "小红书反馈" : (r.source_label || "站内订单");
+      $("#re-tags").value = isCreate ? "" : (Array.isArray(r.tags) ? r.tags.join(", ") : "");
+      $("#re-content").value = isCreate ? "" : (r.content || "");
+      $("#re-reply").value = isCreate ? "" : (r.admin_reply || "");
+      $("#re-visible").checked = isCreate ? true : r.is_visible !== false;
+      $("#re-status-msg").style.display = "none";
+      openAdmModal("rev-edit-modal");
+    }
+    function renderAdminReviews() {
+      const all = A.customReviews || [];
+      const q = ($("#rev-q")?.value || "").trim().toLowerCase();
+      const rows = all.filter(r => !q || [r.author_name, r.order_no, r.aircraft, r.livery, r.content, r.source_label, r.admin_reply].some(v => String(v || "").toLowerCase().includes(q)));
+      const total = all.length;
+      const avg = total ? (all.reduce((a, r) => a + Number(r.rating || 0), 0) / total).toFixed(1) : "—";
+      const fivePct = total ? `${Math.round((all.filter(r => Number(r.rating) === 5).length / total) * 100)}%` : "—";
+      if ($("#rev-st-total")) $("#rev-st-total").textContent = total;
+      if ($("#rev-st-avg")) $("#rev-st-avg").textContent = avg;
+      if ($("#rev-st-5pct")) $("#rev-st-5pct").textContent = fivePct;
+      if ($("#rev-st-hidden")) $("#rev-st-hidden").textContent = all.filter(r => r.is_visible === false).length;
+      const tb = $("#rev-tbody");
+      if (!tb) return;
+      tb.innerHTML = rows.map(r => {
+        const stars = "★".repeat(Number(r.rating || 0)) + "☆".repeat(Math.max(0, 5 - Number(r.rating || 0)));
+        const tags = Array.isArray(r.tags) ? r.tags.filter(Boolean) : [];
+        return `<tr>
+          <td data-label="星级">
+            <div style="font-size:13px;letter-spacing:1px;color:#141413;">${stars}</div>
+            <div style="margin-top:3px;"><span class="pill ${r.is_verified ? "ok" : ""}" style="font-size:10px;padding:1px 6px;">${esc(r.is_verified ? "已交付验证" : (r.source_label || "手动录入"))}</span></div>
+          </td>
+          <td data-label="评价内容" style="font-size:12px;max-width:300px;">
+            <div><strong>${esc(r.author_name || "飞友")}</strong> <span class="mono" style="font-size:10.5px;color:var(--ink-3);">${fmtTimeShort(r.created_at)}</span></div>
+            <div style="margin-top:3px;line-height:1.5;">${esc(r.content || "（仅评分无文字）")}</div>
+            ${tags.length ? `<div style="margin-top:4px;display:flex;gap:4px;flex-wrap:wrap;">${tags.map(t => `<span class="pill" style="font-size:10px;padding:0 6px;">${esc(t)}</span>`).join("")}</div>` : ""}
+          </td>
+          <td data-label="关联订单" style="font-size:12px;">
+            <div class="mono" style="font-weight:600;">${esc(r.order_no || "—")}</div>
+            <div style="color:var(--ink-3);">${esc([r.aircraft, r.livery].filter(Boolean).join(" · ") || "—")}</div>
+          </td>
+          <td data-label="状态">
+            <span class="pill ${r.is_visible === false ? "off" : "ok"}">${r.is_visible === false ? "已隐藏" : "展示中"}</span>
+          </td>
+          <td data-label="回复" style="font-size:12px;max-width:200px;color:var(--ink-2);">${esc(r.admin_reply || "—")}</td>
+          <td class="m-actions" style="white-space:nowrap;">
+            <button class="btn-edit" data-rv-edit="${esc(r.id)}">回复 / 编辑</button>
+            <button class="btn-edit" data-rv-vis="${esc(r.id)}" style="margin-left:4px;">${r.is_visible === false ? "显示" : "隐藏"}</button>
+            <button class="btn-del" data-rv-del="${esc(r.id)}" style="margin-left:4px;">删除</button>
+          </td>
+        </tr>`;
+      }).join("") || `<tr><td colspan="6" style="color:var(--ink-3);">暂无定制评价</td></tr>`;
+      $$("[data-rv-edit]").forEach(b => b.addEventListener("click", () => {
+        const r = (A.customReviews || []).find(x => x.id === b.dataset.rvEdit);
+        if (r) openRevModal("edit", r);
+      }));
+      $$("[data-rv-vis]").forEach(b => b.addEventListener("click", async () => {
+        const r = (A.customReviews || []).find(x => x.id === b.dataset.rvVis);
+        if (!r) return;
+        const nextVis = r.is_visible === false;
+        const { error } = await A.sb.from("custom_reviews").update({ is_visible: nextVis, updated_at: new Date().toISOString() }).eq("id", r.id);
+        if (error) { toast("操作失败：" + error.message); return; }
+        r.is_visible = nextVis;
+        renderAdminReviews();
+        toast(nextVis ? "已恢复展示" : "已隐藏该评价");
+      }));
+      $$("[data-rv-del]").forEach(b => b.addEventListener("click", async () => {
+        if (!confirm("确定永久删除这条评价吗？")) return;
+        const { error } = await A.sb.from("custom_reviews").delete().eq("id", b.dataset.rvDel);
+        if (error) { toast("删除失败：" + error.message); return; }
+        A.customReviews = (A.customReviews || []).filter(x => x.id !== b.dataset.rvDel);
+        renderAdminReviews();
+        renderOrders();
+        toast("评价已删除");
+      }));
+    }
 
     let emReceipt = null;
     let activeReceiptOrder = null;
@@ -2949,7 +3064,7 @@
         const uRes = await A.sb.from("profiles").select("*").order("created_at", { ascending: false });
         users = uRes.data || [];
       }
-      const [wRes, wvRes, pRes, cRes, lRes, chRes, frRes, llRes, dlRes, dlStRes, ssRes, plRes, asRes, arRes, mwlRes, pdfFlagsRes, ordRes, emRes] = await Promise.all([
+      const [wRes, wvRes, pRes, cRes, lRes, chRes, frRes, llRes, dlRes, dlStRes, ssRes, plRes, asRes, arRes, mwlRes, pdfFlagsRes, ordRes, revRes, emRes] = await Promise.all([
         A.sb.from("wishes").select("*").order("votes_count", { ascending: false }),
         A.sb.from("wish_votes").select("*").order("created_at", { ascending: false }).limit(2000),
         A.sb.from("moments_posts").select("*").order("created_at", { ascending: false }),
@@ -2967,6 +3082,7 @@
         A.sb.from("model_whitelist").select("*").order("created_at", { ascending: false }).limit(1000),
         A.sb.rpc("admin_get_pdf_asset_flags"),
         A.sb.from("custom_orders").select("*").order("created_at", { ascending: false }).limit(300),
+        A.sb.from("custom_reviews").select("*").order("created_at", { ascending: false }).limit(300),
         A.sb.from("email_logs").select("*").order("created_at", { ascending: false }).limit(200),
       ]);
       const wishes = wRes.data || [];
@@ -2987,6 +3103,7 @@
       const pdfFlags = (!pdfFlagsRes.error && Array.isArray(pdfFlagsRes.data)) ? pdfFlagsRes.data : [];
       A.pdfLoginReq = new Set(pdfFlags.filter(r => r && r.require_login).map(r => r.model_id));
       A.customOrders = ordRes.data || [];
+      A.customReviews = revRes.data || [];
       A.emailLogs = emRes.data || [];
       const userMap = Object.fromEntries(users.map(u => [u.id, u]));
       A.users = users; A.wishes = wishes; A.posts = posts; A.comments = comments;
@@ -3001,6 +3118,7 @@
       renderProfileLogs();
       renderAccessControl();
       renderOrders();
+      renderAdminReviews();
       renderEmailLogs();
 
       const openWishVotersModal = (wishId) => {
@@ -3855,7 +3973,7 @@
 
     const NAV_GROUPS = {
       overview: { tabs: [["overview", "概览"]] },
-      catalog: { tabs: [["models", "图纸与 PDF"], ["orders", "定制订单"]] },
+      catalog: { tabs: [["models", "图纸与 PDF"], ["orders", "定制订单"], ["reviews", "定制评价"]] },
       "users-sec": { tabs: [["users", "账号与权限"], ["access-control", "访问限制与封禁"], ["profile-logs", "资料变更记录"]] },
       logs: { tabs: [["login-logs", "登录与会话"], ["download-logs", "下载记录"]] },
       community: { tabs: [["wishes", "许愿池"], ["moments", "朋友圈留言"], ["chat", "聊天与好友"]] },
@@ -4228,6 +4346,55 @@
       $("#ord-refresh")?.addEventListener("click", refreshSupabaseData);
       $("#ord-create-btn")?.addEventListener("click", () => openOrderModal("create"));
       $("#ord-q")?.addEventListener("input", renderOrders);
+      $("#rev-q")?.addEventListener("input", renderAdminReviews);
+      $("#rev-refresh")?.addEventListener("click", refreshSupabaseData);
+      $("#rev-create-btn")?.addEventListener("click", () => openRevModal("create"));
+      $("#rev-edit-modal")?.addEventListener("click", e => { if (e.target.id === "rev-edit-modal") closeAdmModal("rev-edit-modal"); });
+      $("#rev-edit-form")?.addEventListener("submit", async e => {
+        e.preventDefault();
+        const isCreate = $("#re-mode").value === "create";
+        const specParts = ($("#re-spec").value || "").split(/[\s/·]+/).filter(Boolean);
+        const tags = ($("#re-tags").value || "").split(/[,，\s]+/).map(x => x.trim()).filter(Boolean).slice(0, 4);
+        const reply = ($("#re-reply").value || "").trim() || null;
+        const nowIso = new Date().toISOString();
+        const payload = {
+          author_name: ($("#re-author").value || "").trim() || "飞友",
+          rating: Math.max(1, Math.min(5, parseInt($("#re-rating").value || "5", 10) || 5)),
+          order_no: ($("#re-order").value || "").trim().toUpperCase() || null,
+          aircraft: ($("#re-ac").value || "").trim() || null,
+          livery: ($("#re-liv").value || "").trim() || null,
+          tier: specParts[0] || null,
+          scale: specParts[1] || null,
+          source_label: ($("#re-source").value || "").trim() || (isCreate ? "小红书反馈" : "站内订单"),
+          tags,
+          content: ($("#re-content").value || "").trim(),
+          admin_reply: reply,
+          replied_at: reply ? nowIso : null,
+          is_visible: $("#re-visible").checked,
+          updated_at: nowIso,
+        };
+        try {
+          if (isCreate) {
+            payload.is_verified = false;
+            const { data, error } = await A.sb.from("custom_reviews").insert(payload).select("*").maybeSingle();
+            if (error) throw error;
+            A.customReviews = [data || payload, ...(A.customReviews || [])];
+            toast("已录入客户评价");
+          } else {
+            const id = $("#re-id").value;
+            const { data, error } = await A.sb.from("custom_reviews").update(payload).eq("id", id).select("*").maybeSingle();
+            if (error) throw error;
+            const item = (A.customReviews || []).find(x => x.id === id);
+            if (item) Object.assign(item, data || payload);
+            toast("评价与回复已保存");
+          }
+          closeAdmModal("rev-edit-modal");
+          renderAdminReviews();
+          renderOrders();
+        } catch (err) {
+          setSt("re-status-msg", "保存失败：" + (err.message || err), "err");
+        }
+      });
       $("#oe-status")?.addEventListener("change", () => {
         const st = $("#oe-status").value;
         if (st in ORD_PCT_DEFAULT) $("#oe-pct").value = String(ORD_PCT_DEFAULT[st]);
@@ -5168,6 +5335,39 @@
           <div id="rcpt-em-status" class="status" style="display:none;margin-top:2px;"></div>
         </form>
       </div>
+    </div>
+  </div>
+  <div id="rev-edit-modal" style="position:fixed;inset:0;background:rgba(20,20,19,.42);z-index:113;display:none;align-items:center;justify-content:center;padding:18px;">
+    <div style="background:#fff;border:1px solid #e8e8e3;border-radius:14px;width:100%;max-width:540px;max-height:92vh;overflow-y:auto;">
+      <div style="padding:14px 18px;border-bottom:1px solid #e8e8e3;display:flex;align-items:center;justify-content:space-between;">
+        <h3 id="re-title" style="margin:0;font-size:15px;">回复 / 编辑评价</h3>
+        <button type="button" data-close-adm="rev-edit-modal" style="border:0;background:transparent;font-size:20px;color:#555550;cursor:pointer;">×</button>
+      </div>
+      <form id="rev-edit-form" style="padding:18px;" class="fg">
+        <input type="hidden" id="re-mode" value="edit" />
+        <input type="hidden" id="re-id" />
+        <div class="fld"><label>展示昵称 *</label><input id="re-author" required placeholder="飞友昵称" /></div>
+        <div class="fld"><label>星级（1–5）</label><select id="re-rating"><option value="5">5 星（非常满意）</option><option value="4">4 星（很满意）</option><option value="3">3 星（还不错）</option><option value="2">2 星（一般）</option><option value="1">1 星（不满意）</option></select></div>
+        <div class="fld"><label>关联单号（可选）</label><input id="re-order" placeholder="OD-YYMMDD-XXXX" /></div>
+        <div class="fld"><label>来源标签</label><input id="re-source" placeholder="如：小红书反馈 / 微信反馈" /></div>
+        <div class="fld"><label>定制机型</label><input id="re-ac" placeholder="如：Airbus A320neo" /></div>
+        <div class="fld"><label>航司 / 涂装</label><input id="re-liv" placeholder="如：吉祥航空 20周年" /></div>
+        <div class="fld"><label>规格 / 比例</label><input id="re-spec" placeholder="如：精模定制 / 1:120" /></div>
+        <div class="fld"><label>印象标签（逗号分隔，≤4个）</label><input id="re-tags" placeholder="细节还原, 出图快" /></div>
+        <div class="fld full"><label>评价内容</label><textarea id="re-content" rows="3" maxlength="500" placeholder="客户评价原文..."></textarea></div>
+        <div class="fld full"><label>创作者回复（可选，公开展示）</label><textarea id="re-reply" rows="2" maxlength="400" placeholder="如：感谢支持，祝拼装愉快！"></textarea></div>
+        <div class="fld full" style="flex-direction:row;align-items:center;gap:8px;">
+          <label style="display:inline-flex;align-items:center;gap:6px;margin:0;cursor:pointer;font-size:12.5px;color:#141413;">
+            <input type="checkbox" id="re-visible" style="width:15px;height:15px;" checked />
+            <span>前台公开展示该评价</span>
+          </label>
+        </div>
+        <div class="fld full" style="flex-direction:row;gap:8px;justify-content:flex-end;align-items:center;">
+          <span id="re-status-msg" class="status" style="display:none;margin:0 auto 0 0;"></span>
+          <button type="button" class="btn-line" data-close-adm="rev-edit-modal">取消</button>
+          <button type="submit" class="btn-ink">保存评价</button>
+        </div>
+      </form>
     </div>
   </div>
 </body>
